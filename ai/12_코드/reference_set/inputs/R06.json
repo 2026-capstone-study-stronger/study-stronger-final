@@ -1,0 +1,23 @@
+{
+ "quality_flags": [],
+ "items": [
+  {
+   "item_label": null,
+   "printed_blocks": [
+    {
+     "block_id": "p1-b1",
+     "page": 1,
+     "content": "함수 $f(x)=x^3-3x^2-9x+k$의 극댓값이 $10$일 때, 상수 $k$의 값을 구하시오."
+    }
+   ],
+   "student_blocks": [
+    {
+     "block_id": "p1-b2",
+     "page": 1,
+     "content": "5",
+     "low_confidence": false
+    }
+   ]
+  }
+ ]
+}

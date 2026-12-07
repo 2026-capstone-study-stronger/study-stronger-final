@@ -1,0 +1,974 @@
+{
+ "_설명": "오개념 사전 (공통수학1) 초안. 형식·규칙은 misconceptions_미적분1_v0.json과 같다. counterexample.claims는 SymPy 식이며 모두 참인지 검사한다. 성취기준 코드 연결만 교육부 고시 원문 근거다. 착각·반례·원리·습관 문장은 Claude 초안이고(교사 검토 전), 참고로 적은 승준 패키지 대표오류도 패키지 자체 작성 초안이라 공식 출처가 아니다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전)",
+ "status": "DRAFT",
+ "fields": {
+  "id": "MC-<단원>-<번호>",
+  "conceptCode": "개념 코드",
+  "errorType": "이 착각이 채점에서 어떤 오류 유형으로 잡히는지",
+  "studentBelief": "학생이 믿는 틀린 규칙 (한 문장)",
+  "counterexample.text": "반례 설명",
+  "counterexample.claims": "반례가 참임을 보이는 SymPy 식 (모두 True여야 함)",
+  "principle": "원리 한 문장",
+  "habit": "습관 문장",
+  "reviewPoint": "다시 볼 교과서 내용",
+  "signals": "풀이에서 이 착각을 의심할 단서 (AI 참고용)",
+  "status": "DRAFT/CHECKED",
+  "standardCode": "2022 개정 성취기준 코드 (승준 패키지와 연결)",
+  "source": "어디서 온 항목인지"
+ },
+ "items": [
+  {
+   "id": "MC-CM1-01",
+   "conceptCode": "MATH-2022-CM1-POLY-001",
+   "standardCode": "10공수1-01-01",
+   "errorType": "REASONING_ERROR",
+   "name": "나머지 차수 조건 누락",
+   "studentBelief": "A=BQ+R 꼴로만 쓰면 R이 나머지다",
+   "counterexample": {
+    "text": "x²+1=(x−1)·x+(x+1)도 등식은 맞지만 x+1은 x−1과 차수가 같아 나머지가 아니다. 실제로는 x²+1=(x−1)(x+1)+2, 나머지는 2다.",
+    "claims": [
+     "Eq(expand((x-1)*x+(x+1)), x**2+1)",
+     "Eq(rem(x**2+1, x-1), 2)"
+    ]
+   },
+   "principle": "나머지의 차수는 나누는 식의 차수보다 낮아야 한다.",
+   "habit": "나눗셈 결과를 쓰면 나머지 차수가 나누는 식보다 낮은지 확인한다.",
+   "reviewPoint": "공통수학1 · 다항식의 나눗셈",
+   "signals": [
+    "나머지",
+    "몫",
+    "A=BQ+R"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-01-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '항을 곱할 때 일부 항 누락, 나눗셈의 나머지 차수 조건 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-02",
+   "conceptCode": "MATH-2022-CM1-POLY-001",
+   "standardCode": "10공수1-01-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "합의 제곱을 제곱의 합으로",
+   "studentBelief": "(a+b)² = a²+b²",
+   "counterexample": {
+    "text": "(x+1)²을 전개하면 x²+2x+1이라 x²+1과 2x만큼 다르다. x=1이면 4와 2.",
+    "claims": [
+     "Eq(expand((x+1)**2)-(x**2+1), 2*x)"
+    ]
+   },
+   "principle": "(a+b)² = a²+2ab+b². 곱셈공식은 가운데 항 2ab가 있다.",
+   "habit": "전개한 뒤 x=1을 넣어 양쪽 값이 같은지 검산한다.",
+   "reviewPoint": "공통수학1 · 곱셈공식",
+   "signals": [
+    "전개",
+    "제곱",
+    "곱셈공식"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-01-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '항을 곱할 때 일부 항 누락, 나눗셈의 나머지 차수 조건 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-03",
+   "conceptCode": "MATH-2022-CM1-POLY-002",
+   "standardCode": "10공수1-01-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "방정식과 항등식 혼동",
+   "studentBelief": "x에 값 하나를 넣어 등식이 맞으면 항등식이다",
+   "counterexample": {
+    "text": "2x = x+1은 x=1에서 성립하지만 x=0이면 0≠1이라 항등식이 아니다.",
+    "claims": [
+     "Eq((2*x).subs(x, 1), (x+1).subs(x, 1))",
+     "Ne((2*x).subs(x, 0), (x+1).subs(x, 0))"
+    ]
+   },
+   "principle": "항등식은 모든 x에서 성립하는 등식이고, 방정식은 특정 x에서만 성립한다.",
+   "habit": "'모든 x에 대하여'라는 말이 있는지 먼저 밑줄 친다.",
+   "reviewPoint": "공통수학1 · 항등식",
+   "signals": [
+    "항등식",
+    "모든 x",
+    "계수비교"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-01-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '방정식과 항등식 혼동, x+a의 나머지를 f(a)로 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-04",
+   "conceptCode": "MATH-2022-CM1-POLY-003",
+   "standardCode": "10공수1-01-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "x+a로 나눈 나머지를 f(a)로",
+   "studentBelief": "f(x)를 x+a로 나눈 나머지는 f(a)다",
+   "counterexample": {
+    "text": "f(x)=x²+x를 x+1로 나누면 x²+x=x(x+1)이라 나머지는 f(−1)=0이다. f(1)=2가 아니다.",
+    "claims": [
+     "Eq(rem(x**2+x, x+1), 0)",
+     "Eq((x**2+x).subs(x, 1), 2)"
+    ]
+   },
+   "principle": "나머지정리: x−a로 나눈 나머지는 f(a). x+a = x−(−a)이므로 f(−a)를 쓴다.",
+   "habit": "나누는 식이 0이 되는 x값을 먼저 적고 그 값을 대입한다.",
+   "reviewPoint": "공통수학1 · 나머지정리",
+   "signals": [
+    "나머지정리",
+    "f(a)",
+    "x+a"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-01-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '방정식과 항등식 혼동, x+a의 나머지를 f(a)로 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-05",
+   "conceptCode": "MATH-2022-CM1-POLY-003",
+   "standardCode": "10공수1-01-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "일차식 ax+b로 나눈 나머지 대입값 오류",
+   "studentBelief": "2x−1로 나눈 나머지는 f(1)이다",
+   "counterexample": {
+    "text": "f(x)=x²를 2x−1로 나눈 나머지는 2x−1=0인 x=1/2을 넣은 f(1/2)=1/4이다. f(1)=1이 아니다.",
+    "claims": [
+     "Eq(rem(x**2, 2*x-1), Rational(1, 4))"
+    ]
+   },
+   "principle": "ax+b로 나눈 나머지는 ax+b=0이 되는 x=−b/a에서의 f값이다.",
+   "habit": "나누는 식=0을 풀어 대입할 x값을 따로 적는다.",
+   "reviewPoint": "공통수학1 · 나머지정리",
+   "signals": [
+    "나머지",
+    "2x-1",
+    "대입"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-01-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '방정식과 항등식 혼동, x+a의 나머지를 f(a)로 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-06",
+   "conceptCode": "MATH-2022-CM1-POLY-003",
+   "standardCode": "10공수1-01-02",
+   "errorType": "REASONING_ERROR",
+   "name": "이차식으로 나눈 나머지를 상수로 놓음",
+   "studentBelief": "어떤 식으로 나누든 나머지는 상수 하나다",
+   "counterexample": {
+    "text": "x³을 x²−1로 나누면 x³=x(x²−1)+x라 나머지는 일차식 x다.",
+    "claims": [
+     "Eq(rem(x**3, x**2-1), x)"
+    ]
+   },
+   "principle": "이차식으로 나눈 나머지는 일차 이하이므로 px+q로 놓아야 한다.",
+   "habit": "나머지를 놓을 때 '나누는 식보다 차수 하나 낮게'를 적는다.",
+   "reviewPoint": "공통수학1 · 나머지정리",
+   "signals": [
+    "px+q",
+    "이차식으로 나눈",
+    "나머지"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-01-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '방정식과 항등식 혼동, x+a의 나머지를 f(a)로 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-07",
+   "conceptCode": "MATH-2022-CM1-POLY-004",
+   "standardCode": "10공수1-01-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "인수정리의 부호 혼동",
+   "studentBelief": "f(a)=0이면 x+a가 인수다",
+   "counterexample": {
+    "text": "f(x)=x²−3x+2는 f(1)=0이라 x−1이 인수다. x+1로 나누면 나머지가 6이라 인수가 아니다.",
+    "claims": [
+     "Eq((x**2-3*x+2).subs(x, 1), 0)",
+     "Eq(rem(x**2-3*x+2, x+1), 6)"
+    ]
+   },
+   "principle": "f(a)=0 ⇔ x−a가 f(x)의 인수다.",
+   "habit": "근 a를 찾으면 인수는 'x 빼기 a'로 쓴다.",
+   "reviewPoint": "공통수학1 · 인수정리",
+   "signals": [
+    "인수정리",
+    "f(a)=0",
+    "조립제법"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-01-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '방정식과 항등식 혼동, x+a의 나머지를 f(a)로 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-08",
+   "conceptCode": "MATH-2022-CM1-POLY-005",
+   "standardCode": "10공수1-01-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "세제곱의 합을 합의 세제곱으로",
+   "studentBelief": "a³+b³ = (a+b)³",
+   "counterexample": {
+    "text": "x³+1=(x+1)(x²−x+1)이고 (x+1)³=x³+3x²+3x+1이라 다르다.",
+    "claims": [
+     "Eq(factor(x**3+1), (x+1)*(x**2-x+1))",
+     "Eq(expand((x+1)**3)-(x**3+1), 3*x**2+3*x)"
+    ]
+   },
+   "principle": "a³+b³ = (a+b)(a²−ab+b²).",
+   "habit": "인수분해 결과를 다시 전개해 원래 식이 나오는지 확인한다.",
+   "reviewPoint": "공통수학1 · 인수분해",
+   "signals": [
+    "세제곱",
+    "a³+b³",
+    "인수분해"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-01-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'a³+b³를 (a+b)³로 처리, 중간항 부호 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-09",
+   "conceptCode": "MATH-2022-CM1-POLY-005",
+   "standardCode": "10공수1-01-03",
+   "errorType": "REASONING_ERROR",
+   "name": "끝까지 인수분해하지 않음",
+   "studentBelief": "한 번 인수분해했으면 끝이다",
+   "counterexample": {
+    "text": "x⁴−1=(x²−1)(x²+1)에서 멈추면 안 된다. x²−1이 다시 (x−1)(x+1)로 분해된다.",
+    "claims": [
+     "Eq(factor(x**4-1), (x-1)*(x+1)*(x**2+1))"
+    ]
+   },
+   "principle": "인수분해는 더 이상 분해되지 않을 때까지 한다(문제의 수 범위 안에서).",
+   "habit": "각 인수마다 '더 쪼개지나?'를 한 번씩 확인한다.",
+   "reviewPoint": "공통수학1 · 인수분해",
+   "signals": [
+    "치환",
+    "x²",
+    "인수분해"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-01-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'a³+b³를 (a+b)³로 처리, 중간항 부호 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-10",
+   "conceptCode": "MATH-2022-CM1-EQ-001",
+   "standardCode": "10공수1-02-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "i²을 1로 계산",
+   "studentBelief": "i² = 1",
+   "counterexample": {
+    "text": "(1+i)² = 1+2i+i² = 2i이다. i²=1로 계산하면 2+2i가 되어 틀린다.",
+    "claims": [
+     "Eq(expand((1+I)**2), 2*I)"
+    ]
+   },
+   "principle": "i는 i² = −1인 수다.",
+   "habit": "i²이 나오면 바로 −1로 바꿔 적는다.",
+   "reviewPoint": "공통수학1 · 복소수의 연산",
+   "signals": [
+    "i²",
+    "허수단위",
+    "복소수"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'i²=1로 계산, 복소수에 실수의 대소 관계 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-11",
+   "conceptCode": "MATH-2022-CM1-EQ-001",
+   "standardCode": "10공수1-02-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "음수의 제곱근 곱을 √(ab)로",
+   "studentBelief": "√a·√b = √(ab)는 항상 성립한다",
+   "counterexample": {
+    "text": "√(−1)·√(−1) = i·i = −1이지만 √((−1)(−1)) = √1 = 1이다.",
+    "claims": [
+     "Eq(sqrt(-1)*sqrt(-1), -1)",
+     "Eq(sqrt((-1)*(-1)), 1)"
+    ]
+   },
+   "principle": "a<0, b<0이면 √a√b = −√(ab)다. 음수의 제곱근은 먼저 i로 바꾼다.",
+   "habit": "근호 안이 음수면 √(−a)=√a·i로 바꾼 뒤 계산한다.",
+   "reviewPoint": "공통수학1 · 음수의 제곱근",
+   "signals": [
+    "√-",
+    "음수의 제곱근",
+    "i"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'i²=1로 계산, 복소수에 실수의 대소 관계 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-12",
+   "conceptCode": "MATH-2022-CM1-EQ-001",
+   "standardCode": "10공수1-02-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "복소수에 대소 관계 적용",
+   "studentBelief": "허수도 크기를 비교할 수 있다 (예: i > 0)",
+   "counterexample": {
+    "text": "i>0이라면 양변에 i를 곱해 −1>0이 되고, i<0이라면 −i>0에서 (−i)(−i)=−1>0이 되어 어느 쪽도 모순이다.",
+    "claims": [
+     "Eq(I*I, -1)",
+     "Eq((-I)*(-I), -1)"
+    ]
+   },
+   "principle": "허수는 대소 관계를 정의하지 않는다. 같은지·다른지만 비교한다.",
+   "habit": "부등호가 나오면 그 수가 실수인지 먼저 확인한다.",
+   "reviewPoint": "공통수학1 · 복소수의 뜻",
+   "signals": [
+    "부등호",
+    "허수",
+    "크기"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'i²=1로 계산, 복소수에 실수의 대소 관계 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-13",
+   "conceptCode": "MATH-2022-CM1-EQ-002",
+   "standardCode": "10공수1-02-02",
+   "errorType": "REASONING_ERROR",
+   "name": "양변을 미지수로 나눠 근 누락",
+   "studentBelief": "x² = 2x 이면 양변을 x로 나눠 x = 2",
+   "counterexample": {
+    "text": "x²=2x는 x(x−2)=0이라 근이 0과 2 두 개다. x로 나누면 x=0을 잃는다.",
+    "claims": [
+     "Eq(set(solve(x**2-2*x, x)), {0, 2})"
+    ]
+   },
+   "principle": "0일 수 있는 식으로 나누면 근을 잃는다. 이항해서 인수분해한다.",
+   "habit": "양변을 문자로 나누기 전에 그 문자가 0일 수 있는지 적는다.",
+   "reviewPoint": "공통수학1 · 이차방정식의 풀이",
+   "signals": [
+    "양변을 x로",
+    "나누어",
+    "x="
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'D<0을 복소수 범위에서도 해 없음으로 설명, a=0 미분리'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-14",
+   "conceptCode": "MATH-2022-CM1-EQ-003",
+   "standardCode": "10공수1-02-02",
+   "errorType": "REASONING_ERROR",
+   "name": "이차항 계수가 0인 경우 미분리",
+   "studentBelief": "kx²+bx+c=0의 조건은 판별식만 보면 된다",
+   "counterexample": {
+    "text": "kx²+2x+1=0이 서로 다른 두 실근을 가질 조건을 D>0만으로 풀면 k<1이지만, k=0이면 2x+1=0이라 근이 하나뿐이다.",
+    "claims": [
+     "Eq(len(solve(2*x+1, x)), 1)",
+     "Eq(solve(4-4*k > 0, k), (k < 1) & (-oo < k))"
+    ]
+   },
+   "principle": "판별식은 이차방정식일 때만 쓴다. 이차항 계수에 문자가 있으면 0인 경우를 따로 본다.",
+   "habit": "계수에 문자가 있으면 '≠0' 조건을 먼저 쓴다.",
+   "reviewPoint": "공통수학1 · 판별식",
+   "signals": [
+    "kx²",
+    "판별식",
+    "D>0"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'D<0을 복소수 범위에서도 해 없음으로 설명, a=0 미분리'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-15",
+   "conceptCode": "MATH-2022-CM1-EQ-003",
+   "standardCode": "10공수1-02-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "실근 조건에서 중근 제외",
+   "studentBelief": "실근을 가지려면 D>0이어야 한다",
+   "counterexample": {
+    "text": "x²−2x+1=0은 D=0이지만 실근 x=1(중근)을 가진다.",
+    "claims": [
+     "Eq(len(solve(x**2-2*x+1, x)), 1)",
+     "Eq(solve(x**2-2*x+1, x)[0], 1)"
+    ]
+   },
+   "principle": "실근을 가질 조건은 D≥0이다. 서로 다른 두 실근일 때만 D>0이다.",
+   "habit": "문제의 말이 '실근'인지 '서로 다른 두 실근'인지 구분해 밑줄 친다.",
+   "reviewPoint": "공통수학1 · 판별식",
+   "signals": [
+    "실근",
+    "D≥0",
+    "중근"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'D<0을 복소수 범위에서도 해 없음으로 설명, a=0 미분리'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-16",
+   "conceptCode": "MATH-2022-CM1-EQ-003",
+   "standardCode": "10공수1-02-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "D<0이면 해가 없다고 단정",
+   "studentBelief": "판별식이 음수면 근이 없다",
+   "counterexample": {
+    "text": "x²+1=0은 D<0이지만 복소수 범위에서 근 ±i를 가진다.",
+    "claims": [
+     "Eq(set(solve(x**2+1, x)), {I, -I})"
+    ]
+   },
+   "principle": "D<0이면 서로 다른 두 허근이다. '실근이 없다'와 '근이 없다'는 다르다.",
+   "habit": "근을 말할 때 실수 범위인지 복소수 범위인지 적는다.",
+   "reviewPoint": "공통수학1 · 판별식",
+   "signals": [
+    "D<0",
+    "허근",
+    "해 없음"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'D<0을 복소수 범위에서도 해 없음으로 설명, a=0 미분리'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-17",
+   "conceptCode": "MATH-2022-CM1-EQ-004",
+   "standardCode": "10공수1-02-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "근의 합 부호 누락",
+   "studentBelief": "ax²+bx+c=0의 두 근의 합은 b/a다",
+   "counterexample": {
+    "text": "2x²−6x+4=0의 두 근은 1, 2라 합이 3이고 −b/a = 6/2 = 3이다. b/a로 쓰면 −3이 된다.",
+    "claims": [
+     "Eq(sum(solve(2*x**2-6*x+4, x)), 3)"
+    ]
+   },
+   "principle": "두 근의 합은 −b/a, 곱은 c/a다.",
+   "habit": "근과 계수의 관계를 쓸 때 실제 근으로 한 번 검산한다.",
+   "reviewPoint": "공통수학1 · 근과 계수의 관계",
+   "signals": [
+    "α+β",
+    "-b/a",
+    "두 근의 합"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '근의 합의 음수 부호 누락, 최고차항 계수 무시'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-18",
+   "conceptCode": "MATH-2022-CM1-EQ-004",
+   "standardCode": "10공수1-02-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "최고차항 계수를 무시",
+   "studentBelief": "두 근의 곱은 상수항 c다",
+   "counterexample": {
+    "text": "2x²−6x+4=0의 두 근 1, 2의 곱은 2이고 c/a = 4/2 = 2다. 상수항 4가 아니다.",
+    "claims": [
+     "Eq(solve(2*x**2-6*x+4, x)[0]*solve(2*x**2-6*x+4, x)[1], 2)"
+    ]
+   },
+   "principle": "근과 계수의 관계는 최고차항 계수 a로 나눈다.",
+   "habit": "a가 1이 아닌지 먼저 확인한다.",
+   "reviewPoint": "공통수학1 · 근과 계수의 관계",
+   "signals": [
+    "αβ",
+    "c/a",
+    "두 근의 곱"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '근의 합의 음수 부호 누락, 최고차항 계수 무시'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-19",
+   "conceptCode": "MATH-2022-CM1-EQ-005",
+   "standardCode": "10공수1-02-05",
+   "errorType": "CONCEPT_ERROR",
+   "name": "두 함수를 각자의 판별식으로 판단",
+   "studentBelief": "y=f(x), y=g(x)가 만나는지는 각 식의 판별식으로 본다",
+   "counterexample": {
+    "text": "y=x²+1은 x축과 만나지 않지만(x²+1=0의 D<0) 직선 y=2x와는 x²−2x+1=0에서 x=1로 접한다.",
+    "claims": [
+     "Eq(len(solve(x**2+1-2*x, x)), 1)",
+     "Eq(solve(x**2+1-2*x, x)[0], 1)"
+    ]
+   },
+   "principle": "두 그래프의 위치 관계는 f(x)−g(x)=0 하나의 방정식의 판별식으로 판정한다.",
+   "habit": "두 식을 빼서 한 방정식으로 만든 뒤 판별식을 쓴다.",
+   "reviewPoint": "공통수학1 · 이차함수와 직선의 위치 관계",
+   "signals": [
+    "판별식",
+    "접한다",
+    "만나지 않는다"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-05 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '두 함수를 각각의 판별식으로 판단'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-20",
+   "conceptCode": "MATH-2022-CM1-EQ-006",
+   "standardCode": "10공수1-02-06",
+   "errorType": "REASONING_ERROR",
+   "name": "범위 밖 꼭짓점을 최솟값으로",
+   "studentBelief": "이차함수의 최솟값은 항상 꼭짓점의 y좌표다",
+   "counterexample": {
+    "text": "y=(x−3)²+1을 0≤x≤2에서 보면 꼭짓점 x=3이 범위 밖이라 최솟값은 x=2에서 2다. 1이 아니다.",
+    "claims": [
+     "Eq(((x-3)**2+1).subs(x, 2), 2)",
+     "Eq(((x-3)**2+1).subs(x, 0), 10)"
+    ]
+   },
+   "principle": "범위가 있으면 꼭짓점이 범위 안인지 보고, 양 끝 함숫값과 비교한다.",
+   "habit": "범위가 있으면 꼭짓점, 양 끝 세 값을 한 줄에 적는다.",
+   "reviewPoint": "공통수학1 · 이차함수의 최대와 최소",
+   "signals": [
+    "꼭짓점",
+    "범위",
+    "최솟값"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-06 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '구간 밖 꼭짓점 값을 최솟값으로 선택, 끝점 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-21",
+   "conceptCode": "MATH-2022-CM1-EQ-007",
+   "standardCode": "10공수1-02-07",
+   "errorType": "REASONING_ERROR",
+   "name": "일부 인수의 근 누락",
+   "studentBelief": "x³=1의 근은 1 하나다",
+   "counterexample": {
+    "text": "x³−1=(x−1)(x²+x+1)이라 복소수 범위에서 근은 1과 x²+x+1=0의 두 허근, 모두 3개다.",
+    "claims": [
+     "Eq(len(solve(x**3-1, x)), 3)"
+    ]
+   },
+   "principle": "인수분해한 뒤 모든 인수에서 근을 구한다. n차방정식의 근은 복소수 범위에서 중복 포함 n개다.",
+   "habit": "인수마다 '=0'을 따로 풀어 근을 모은다.",
+   "reviewPoint": "공통수학1 · 삼차방정식과 사차방정식",
+   "signals": [
+    "x³",
+    "인수",
+    "근"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-07 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '일부 인수의 근 누락, 치환 변수의 조건 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-22",
+   "conceptCode": "MATH-2022-CM1-EQ-007",
+   "standardCode": "10공수1-02-07",
+   "errorType": "REASONING_ERROR",
+   "name": "치환한 문자의 값으로 답함",
+   "studentBelief": "x²=t로 치환해 t를 구하면 끝이다",
+   "counterexample": {
+    "text": "x⁴−5x²+4=0에서 t=x²라 놓으면 t=1, 4이고, 답은 x=±1, ±2 네 개다.",
+    "claims": [
+     "Eq(set(solve(x**4-5*x**2+4, x)), {-2, -1, 1, 2})"
+    ]
+   },
+   "principle": "치환으로 구한 값은 원래 문자로 되돌려야 답이 된다.",
+   "habit": "치환하면 '되돌리기'를 할 일 목록에 적어 둔다.",
+   "reviewPoint": "공통수학1 · 삼차방정식과 사차방정식",
+   "signals": [
+    "치환",
+    "t=",
+    "x²"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-07 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '일부 인수의 근 누락, 치환 변수의 조건 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-23",
+   "conceptCode": "MATH-2022-CM1-EQ-008",
+   "standardCode": "10공수1-02-08",
+   "errorType": "REASONING_ERROR",
+   "name": "x, y 값을 따로 구해 아무렇게나 짝지음",
+   "studentBelief": "x 값들과 y 값들을 구하면 아무 조합이나 해다",
+   "counterexample": {
+    "text": "x+y=3, x²+y²=5의 해는 (1, 2), (2, 1)이다. (1, 1)은 x+y=2라 해가 아니다.",
+    "claims": [
+     "Eq(len(solve([x+y-3, x**2+y**2-5], [x, y])), 2)",
+     "Ne(Integer(1)+1, 3)"
+    ]
+   },
+   "principle": "연립방정식의 해는 두 식을 동시에 만족하는 순서쌍이다.",
+   "habit": "구한 순서쌍을 두 식에 모두 대입해 확인한다.",
+   "reviewPoint": "공통수학1 · 연립이차방정식",
+   "signals": [
+    "순서쌍",
+    "대입",
+    "연립"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-08 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '한 식만 만족하는 해 채택, 순서쌍 일부 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-24",
+   "conceptCode": "MATH-2022-CM1-EQ-009",
+   "standardCode": "10공수1-02-09",
+   "errorType": "CONCEPT_ERROR",
+   "name": "음수로 나눌 때 부등호 방향 유지",
+   "studentBelief": "부등식 양변을 나눠도 부등호는 그대로다",
+   "counterexample": {
+    "text": "−2x<4의 해는 x>−2다. x<−2로 쓰면 x=−3에서 −2·(−3)=6<4가 거짓이라 틀린다.",
+    "claims": [
+     "Eq(solveset(-2*x < 4, x, Reals), Interval.open(-2, oo))"
+    ]
+   },
+   "principle": "부등식 양변에 음수를 곱하거나 나누면 부등호 방향이 바뀐다.",
+   "habit": "음수로 나눌 때 부등호를 다시 쓰며 방향을 표시한다.",
+   "reviewPoint": "공통수학1 · 일차부등식",
+   "signals": [
+    "음수",
+    "부등호 방향",
+    "나누면"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-09 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '교집합을 합집합으로 처리, 끝점 포함 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-25",
+   "conceptCode": "MATH-2022-CM1-EQ-009",
+   "standardCode": "10공수1-02-09",
+   "errorType": "CONCEPT_ERROR",
+   "name": "연립부등식의 해를 합집합으로",
+   "studentBelief": "연립부등식의 해는 각 해를 합친 것이다",
+   "counterexample": {
+    "text": "x>1과 x<3을 동시에 만족하는 해는 1<x<3이다. x=5는 첫 식만 만족한다.",
+    "claims": [
+     "Eq(Interval.open(1, oo).intersect(Interval.open(-oo, 3)), Interval.open(1, 3))"
+    ]
+   },
+   "principle": "연립부등식은 모든 부등식을 동시에 만족해야 하므로 공통부분이 해다.",
+   "habit": "수직선에 두 해를 그리고 겹친 부분만 칠한다.",
+   "reviewPoint": "공통수학1 · 연립일차부등식",
+   "signals": [
+    "연립",
+    "공통부분",
+    "수직선"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-09 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '교집합을 합집합으로 처리, 끝점 포함 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-26",
+   "conceptCode": "MATH-2022-CM1-EQ-010",
+   "standardCode": "10공수1-02-10",
+   "errorType": "CONCEPT_ERROR",
+   "name": "부호 확인 없이 절댓값 제거",
+   "studentBelief": "|x−1|<2 이면 x−1<2",
+   "counterexample": {
+    "text": "|x−1|<2의 해는 −1<x<3이다. x−1<2만 풀면 x=−5도 들어가는데 |−5−1|=6이다.",
+    "claims": [
+     "Eq(solveset(Abs(x-1) < 2, x, Reals), Interval.open(-1, 3))"
+    ]
+   },
+   "principle": "|X|<a ⇔ −a<X<a. 절댓값은 안의 부호로 범위를 나누거나 이 성질로 푼다.",
+   "habit": "절댓값 안이 0이 되는 값을 기준으로 범위를 나눈다.",
+   "reviewPoint": "공통수학1 · 절댓값을 포함한 일차부등식",
+   "signals": [
+    "절댓값",
+    "|x",
+    "범위"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-10 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '또는과 그리고 혼동, 절댓값을 부호 확인 없이 제거'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-27",
+   "conceptCode": "MATH-2022-CM1-EQ-010",
+   "standardCode": "10공수1-02-10",
+   "errorType": "CONCEPT_ERROR",
+   "name": "'또는'과 '그리고' 혼동",
+   "studentBelief": "|x|>2 이면 −2<x<2",
+   "counterexample": {
+    "text": "|x|>2의 해는 x<−2 또는 x>2다. −2<x<2는 |x|<2의 해다.",
+    "claims": [
+     "Eq(solveset(Abs(x) > 2, x, Reals), Interval.open(-oo, -2) + Interval.open(2, oo))"
+    ]
+   },
+   "principle": "|X|>a ⇔ X<−a 또는 X>a. 큰 쪽 절댓값 부등식은 바깥쪽 두 범위다.",
+   "habit": "부등호 방향에 따라 '안쪽'인지 '바깥쪽'인지 그림으로 확인한다.",
+   "reviewPoint": "공통수학1 · 절댓값을 포함한 일차부등식",
+   "signals": [
+    "또는",
+    "그리고",
+    "|x|>"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-10 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '또는과 그리고 혼동, 절댓값을 부호 확인 없이 제거'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-28",
+   "conceptCode": "MATH-2022-CM1-EQ-011",
+   "standardCode": "10공수1-02-11",
+   "errorType": "CONCEPT_ERROR",
+   "name": "부등호와 무관하게 '근 사이'로 답함",
+   "studentBelief": "이차부등식의 해는 두 근 사이다",
+   "counterexample": {
+    "text": "x²−x−2>0의 해는 x<−1 또는 x>2다. −1<x<2는 x²−x−2<0의 해다.",
+    "claims": [
+     "Eq(solveset(x**2-x-2 > 0, x, Reals), Interval.open(-oo, -1) + Interval.open(2, oo))"
+    ]
+   },
+   "principle": "이차부등식의 해는 그래프가 x축 위(>0)인지 아래(<0)인지로 정한다.",
+   "habit": "포물선을 그리고 부등호가 원하는 부분(위·아래)을 칠한다.",
+   "reviewPoint": "공통수학1 · 이차부등식",
+   "signals": [
+    "근 사이",
+    "이차부등식",
+    "그래프"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-11 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '근 사이가 항상 양수라고 암기, 중근에서 등호 처리 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-29",
+   "conceptCode": "MATH-2022-CM1-EQ-011",
+   "standardCode": "10공수1-02-11",
+   "errorType": "CONCEPT_ERROR",
+   "name": "D<0인 이차부등식은 해가 없다고 단정",
+   "studentBelief": "판별식이 음수면 이차부등식의 해가 없다",
+   "counterexample": {
+    "text": "x²+1>0은 D<0이지만 모든 실수에서 성립한다.",
+    "claims": [
+     "Eq(solveset(x**2+1 > 0, x, Reals), Reals)"
+    ]
+   },
+   "principle": "D<0이면 그래프가 x축과 만나지 않으므로 a>0이면 항상 양수다. 부등호에 따라 '모든 실수' 또는 '해 없음'이다.",
+   "habit": "D<0이면 포물선이 x축 위에 있는지 아래에 있는지 그린다.",
+   "reviewPoint": "공통수학1 · 이차부등식",
+   "signals": [
+    "D<0",
+    "모든 실수",
+    "해가 없다"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-11 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '근 사이가 항상 양수라고 암기, 중근에서 등호 처리 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-30",
+   "conceptCode": "MATH-2022-CM1-EQ-011",
+   "standardCode": "10공수1-02-11",
+   "errorType": "CONCEPT_ERROR",
+   "name": "중근에서 등호 처리 오류",
+   "studentBelief": "(x−1)²≤0 의 해는 없다",
+   "counterexample": {
+    "text": "(x−1)²≤0은 x=1일 때 0≤0으로 성립한다. 해는 x=1 하나다.",
+    "claims": [
+     "Eq(solveset((x-1)**2 <= 0, x, Reals), FiniteSet(1))"
+    ]
+   },
+   "principle": "완전제곱식은 0 이상이므로 ≤0이면 0이 되는 점만 해다.",
+   "habit": "중근이면 등호가 있는지 따로 확인한다.",
+   "reviewPoint": "공통수학1 · 이차부등식",
+   "signals": [
+    "중근",
+    "≤0",
+    "완전제곱"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-11 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '근 사이가 항상 양수라고 암기, 중근에서 등호 처리 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-31",
+   "conceptCode": "MATH-2022-CM1-EQ-012",
+   "standardCode": "10공수1-02-11",
+   "errorType": "CONCEPT_ERROR",
+   "name": "연립이차부등식에서 합집합",
+   "studentBelief": "연립이차부등식의 해는 두 해를 합친 것이다",
+   "counterexample": {
+    "text": "x²−4<0과 x>1을 동시에 만족하는 해는 1<x<2다.",
+    "claims": [
+     "Eq(solveset(x**2-4 < 0, x, Reals).intersect(Interval.open(1, oo)), Interval.open(1, 2))"
+    ]
+   },
+   "principle": "연립부등식의 해는 공통부분이다.",
+   "habit": "수직선 위에 각 해를 그리고 겹친 곳만 답으로 쓴다.",
+   "reviewPoint": "공통수학1 · 연립이차부등식",
+   "signals": [
+    "연립",
+    "공통부분",
+    "이차부등식"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-02-11 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '근 사이가 항상 양수라고 암기, 중근에서 등호 처리 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-32",
+   "conceptCode": "MATH-2022-CM1-COUNT-001",
+   "standardCode": "10공수1-03-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "겹치는 경우를 그대로 더함",
+   "studentBelief": "A 또는 B의 경우의 수는 A의 수 + B의 수다",
+   "counterexample": {
+    "text": "1~10에서 2의 배수 또는 3의 배수는 5+3=8개가 아니라 6이 두 번 세어져 7개다.",
+    "claims": [
+     "Eq(len([i for i in range(1, 11) if i % 2 == 0 or i % 3 == 0]), 7)"
+    ]
+   },
+   "principle": "합의 법칙은 두 사건이 동시에 일어나지 않을 때만 그대로 더한다. 겹치면 겹친 만큼 뺀다.",
+   "habit": "더하기 전에 두 경우가 겹치는지 예를 하나 찾아본다.",
+   "reviewPoint": "공통수학1 · 합의 법칙과 곱의 법칙",
+   "signals": [
+    "또는",
+    "합의 법칙",
+    "중복"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-03-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '동시에 일어날 수 있는 경우를 그대로 더함'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-33",
+   "conceptCode": "MATH-2022-CM1-COUNT-002",
+   "standardCode": "10공수1-03-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "순서 없는 선택에 순열 사용",
+   "studentBelief": "몇 개를 고르면 nPr이다",
+   "counterexample": {
+    "text": "5명 중 대표 2명(역할 구분 없음)을 뽑는 경우는 ₅C₂=10이다. ₅P₂=20은 (A, B)와 (B, A)를 다르게 센다.",
+    "claims": [
+     "Eq(binomial(5, 2), 10)",
+     "Eq(ff(5, 2), 20)"
+    ]
+   },
+   "principle": "순서(자리·역할)를 구별하면 순열, 구별하지 않으면 조합이다.",
+   "habit": "뽑은 둘을 바꿔도 같은 경우인지 먼저 따진다.",
+   "reviewPoint": "공통수학1 · 순열",
+   "signals": [
+    "순열",
+    "nPr",
+    "뽑는"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-03-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '순서가 없는 선택에 순열 사용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-34",
+   "conceptCode": "MATH-2022-CM1-COUNT-003",
+   "standardCode": "10공수1-03-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "'적어도'를 직접 세다 중복",
+   "studentBelief": "적어도 1명을 먼저 뽑고 나머지를 아무나 뽑으면 된다",
+   "counterexample": {
+    "text": "남 4명, 여 3명 중 3명을 뽑을 때 여학생이 적어도 1명인 경우는 ₇C₃−₄C₃=31이다. ₃C₁·₆C₂=45는 같은 모둠을 여러 번 센다.",
+    "claims": [
+     "Eq(binomial(7, 3)-binomial(4, 3), 31)",
+     "Eq(binomial(3, 1)*binomial(6, 2), 45)"
+    ]
+   },
+   "principle": "'적어도'는 여사건(하나도 없는 경우)을 전체에서 빼면 중복 없이 센다.",
+   "habit": "'적어도'가 보이면 여사건부터 떠올린다.",
+   "reviewPoint": "공통수학1 · 조합",
+   "signals": [
+    "적어도",
+    "nCr",
+    "여사건"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-03-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '고른 순서를 별개 경우로 중복 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-35",
+   "conceptCode": "MATH-2022-CM1-MATRIX-001",
+   "standardCode": "10공수1-04-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "행과 열을 뒤바꿈",
+   "studentBelief": "2×3 행렬은 열이 2개다",
+   "counterexample": {
+    "text": "[[1, 2, 3], [4, 5, 6]]은 행이 2개, 열이 3개인 2×3 행렬이고 (1, 3) 성분은 3이다.",
+    "claims": [
+     "Eq(Matrix([[1, 2, 3], [4, 5, 6]]).shape[0], 2)",
+     "Eq(Matrix([[1, 2, 3], [4, 5, 6]])[0, 2], 3)"
+    ]
+   },
+   "principle": "m×n 행렬은 행(가로줄)이 m개, 열(세로줄)이 n개이고, (i, j) 성분은 i행 j열이다.",
+   "habit": "성분을 읽을 때 '행 먼저, 열 나중'을 적는다.",
+   "reviewPoint": "공통수학1 · 행렬의 뜻",
+   "signals": [
+    "행",
+    "열",
+    "성분"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-04-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '행과 열을 뒤바꿈, 자료 단위 무시'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-36",
+   "conceptCode": "MATH-2022-CM1-MATRIX-002",
+   "standardCode": "10공수1-04-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "꼴이 다른 행렬끼리 더함",
+   "studentBelief": "성분 수만 같으면 더할 수 있다",
+   "counterexample": {
+    "text": "1×2 행렬 [1, 2]와 2×1 행렬은 성분이 2개씩이지만 꼴이 달라 덧셈이 정의되지 않는다.",
+    "claims": [
+     "Ne(Matrix([[1, 2]]).shape[0], Matrix([[1], [2]]).shape[0])"
+    ]
+   },
+   "principle": "행렬의 덧셈·뺄셈은 꼴(행 수와 열 수)이 같을 때만 정의된다.",
+   "habit": "더하기 전에 두 행렬의 꼴을 적어 비교한다.",
+   "reviewPoint": "공통수학1 · 행렬의 덧셈",
+   "signals": [
+    "꼴",
+    "덧셈",
+    "같은 위치"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-04-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '곱을 성분끼리 곱하기로 처리, AB=BA라고 가정'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-37",
+   "conceptCode": "MATH-2022-CM1-MATRIX-003",
+   "standardCode": "10공수1-04-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "실수배를 일부 성분에만",
+   "studentBelief": "2A는 첫 행(또는 한 성분)만 2배다",
+   "counterexample": {
+    "text": "A=[[1, 2], [3, 4]]이면 2A=[[2, 4], [6, 8]]으로 모든 성분이 2배다.",
+    "claims": [
+     "Eq(2*Matrix([[1, 2], [3, 4]]), Matrix([[2, 4], [6, 8]]))"
+    ]
+   },
+   "principle": "행렬의 실수배는 모든 성분에 그 수를 곱한 것이다.",
+   "habit": "실수배 뒤 성분 수만큼 곱했는지 센다.",
+   "reviewPoint": "공통수학1 · 행렬의 실수배",
+   "signals": [
+    "실수배",
+    "kA",
+    "성분"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-04-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '곱을 성분끼리 곱하기로 처리, AB=BA라고 가정'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-38",
+   "conceptCode": "MATH-2022-CM1-MATRIX-004",
+   "standardCode": "10공수1-04-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "행렬의 곱을 성분끼리 곱으로",
+   "studentBelief": "AB의 (i, j) 성분은 A와 B의 (i, j) 성분의 곱이다",
+   "counterexample": {
+    "text": "A=[[1, 1], [0, 1]]이면 A²=[[1, 2], [0, 1]]이다. 성분끼리 곱하면 A가 그대로 나와 틀린다.",
+    "claims": [
+     "Eq(Matrix([[1, 1], [0, 1]])**2, Matrix([[1, 2], [0, 1]]))"
+    ]
+   },
+   "principle": "AB의 (i, j) 성분은 A의 i행과 B의 j열의 성분을 차례로 곱해 더한 값이다.",
+   "habit": "곱셈은 '행 × 열'을 손가락으로 짚으며 계산한다.",
+   "reviewPoint": "공통수학1 · 행렬의 곱셈",
+   "signals": [
+    "곱셈",
+    "행렬의 곱",
+    "성분"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-04-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '곱을 성분끼리 곱하기로 처리, AB=BA라고 가정'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM1-39",
+   "conceptCode": "MATH-2022-CM1-MATRIX-004",
+   "standardCode": "10공수1-04-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "행렬의 곱에 교환법칙 적용",
+   "studentBelief": "AB = BA다",
+   "counterexample": {
+    "text": "A=[[1, 1], [0, 1]], B=[[1, 0], [1, 1]]이면 AB=[[2, 1], [1, 1]], BA=[[1, 1], [1, 2]]로 다르다.",
+    "claims": [
+     "Eq(Matrix([[1, 1], [0, 1]])*Matrix([[1, 0], [1, 1]]), Matrix([[2, 1], [1, 1]]))",
+     "Eq(Matrix([[1, 0], [1, 1]])*Matrix([[1, 1], [0, 1]]), Matrix([[1, 1], [1, 2]]))"
+    ]
+   },
+   "principle": "행렬의 곱은 일반적으로 교환법칙이 성립하지 않는다.",
+   "habit": "(A+B)² 같은 식을 전개할 때 AB와 BA를 따로 적는다.",
+   "reviewPoint": "공통수학1 · 행렬의 곱셈",
+   "signals": [
+    "AB=BA",
+    "교환법칙",
+    "(A+B)²"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수1-04-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '곱을 성분끼리 곱하기로 처리, AB=BA라고 가정'",
+   "status": "DRAFT"
+  }
+ ]
+}

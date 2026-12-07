@@ -1,0 +1,14 @@
+{
+  "mathGrades": {
+    "SCHOOL": {
+      "grade": 3,
+      "gradeScale": 5,
+      "examDate": null
+    },
+    "MOCK": {
+      "grade": 6,
+      "gradeScale": 9,
+      "examDate": "2026-09-02"
+    }
+  }
+}

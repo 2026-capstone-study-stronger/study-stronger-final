@@ -1,0 +1,524 @@
+{
+ "_설명": "평가 요소 표 초안 — 대수. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+ "status": "DRAFT",
+ "common": {
+  "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+   "단순 사칙 계산",
+   "인수분해·전개의 중간 과정 (단, 인수분해 후 해 제시는 필요)",
+   "문제 조건 옮겨 쓰기",
+   "교과서 기본 공식"
+  ],
+  "생략 시 감점(★, 교사 A 2-9)": [
+   "부호 변화 확인",
+   "조건·범위 확인",
+   "경우 나눔의 근거",
+   "결론으로 넘어가는 이유"
+  ],
+  "근거 인정 규칙(교사 A·B 2-8)": [
+   "교육과정 안 성질 → 충족",
+   "교육과정 밖이지만 맞는 성질 → 결과 인정, 근거만 부분충족",
+   "틀림·근거 없음 → 미충족",
+   "애매하면 부분충족 + '확인 필요' (교사 A 8-6)"
+  ]
+ },
+ "rows": [
+  {
+   "concept_code": "MATH-2022-ALG-EXPLOG-001",
+   "concept_name": "거듭제곱근",
+   "standards": [
+    "12대수01-01"
+   ],
+   "elements": [
+    "거듭제곱근의 뜻(xⁿ=a의 해)에 맞는 값",
+    "★ n이 짝수일 때 a의 부호에 따른 실근 개수·부호 확인 (√(a²)=|a|)",
+    "계산 결과"
+   ],
+   "as_sub_concept_check": "거듭제곱근 값",
+   "allowed_omission": "단순 지수 계산",
+   "outside_method": "—",
+   "common_error": "√(a²)=a로 단정 / 짝수 거듭제곱근의 부호·개수 오류 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수01-01] 거듭제곱과 거듭제곱근의 뜻을 알고, 그 성질을 이용하여 계산할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)"
+    ],
+    "packageDraftCommonError": [
+     "√(a²)=a로 단정하여 ∣a∣ 누락"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-EXPLOG-002",
+   "concept_name": "지수의 확장과 지수법칙",
+   "standards": [
+    "12대수01-02",
+    "12대수01-03"
+   ],
+   "elements": [
+    "지수법칙(aᵐ·aⁿ=aᵐ⁺ⁿ, (aᵐ)ⁿ=aᵐⁿ 등)을 적용한 식",
+    "★ 유리수·실수 지수에서 밑이 양수인지 확인",
+    "간단히 한 식·값"
+   ],
+   "as_sub_concept_check": "식·값",
+   "allowed_omission": "지수 계산 중간 과정",
+   "outside_method": "—",
+   "common_error": "지수의 합과 곱 혼동 / a⁰=0 / 음의 밑에 유리수 지수법칙 적용 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수01-02] 지수가 유리수, 실수까지 확장될 수 있음을 이해하고, 이를 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)",
+     "[12대수01-03] 지수법칙을 이해하고, 이를 이용하여 식을 간단히 나타낼 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)"
+    ],
+    "packageDraftCommonError": [
+     "음의 밑에 유리수·실수 지수 법칙을 조건 없이 적용",
+     "지수의 합과 곱을 혼동, a^0=0으로 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-EXPLOG-003",
+   "concept_name": "로그의 뜻과 성질",
+   "standards": [
+    "12대수01-04"
+   ],
+   "elements": [
+    "★ 밑 조건(a>0, a≠1)과 진수 조건(>0) 확인",
+    "로그의 성질(곱→합, 몫→차, 거듭제곱→곱, 밑 변환)을 적용한 식",
+    "값"
+   ],
+   "as_sub_concept_check": "로그 값",
+   "allowed_omission": "성질 적용 후 계산",
+   "outside_method": "—",
+   "common_error": "log(x+y)=log x+log y / log(M/N)=log M/log N / 진수 조건 누락 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수01-04] 로그의 뜻을 알고, 그 성질을 이용하여 계산할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)"
+    ],
+    "packageDraftCommonError": [
+     "log(x+y)=log x+log y로 전개, 진수 조건 누락"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-EXPLOG-004",
+   "concept_name": "상용로그",
+   "standards": [
+    "12대수01-05"
+   ],
+   "elements": [
+    "상용로그 값 (지표·가수 분리 등 방법 무관)",
+    "★ 자릿수·소수 첫째 자리 판단의 근거(10ⁿ ≤ N < 10ⁿ⁺¹ 등)",
+    "실생활 맥락의 결론"
+   ],
+   "as_sub_concept_check": "자릿수·값",
+   "allowed_omission": "로그표 읽기",
+   "outside_method": "—",
+   "common_error": "자릿수를 정수 부분으로 / 소수 자리 규칙을 정수와 같게 적용 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수01-05] 상용로그를 이해하고, 이를 실생활과 연결하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)"
+    ],
+    "packageDraftCommonError": [
+     "소수 자릿수와 정수 자릿수 공식을 무조건 동일 적용"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-EXPLOG-005",
+   "concept_name": "지수함수의 그래프",
+   "standards": [
+    "12대수01-06",
+    "12대수01-07"
+   ],
+   "elements": [
+    "★ 밑 a의 범위(a>1 증가, 0<a<1 감소)를 근거로 그래프·대소 판단",
+    "점근선(y=0 또는 평행이동한 선)과 지나는 점",
+    "그래프 성질·값"
+   ],
+   "as_sub_concept_check": "그래프·대소",
+   "allowed_omission": "평행이동 대입",
+   "outside_method": "—",
+   "common_error": "밑이 1보다 작은데 증가함수로 처리 / 밑 1 허용 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수01-06] 지수함수와 로그함수의 뜻을 알고, 이를 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)",
+     "[12대수01-07] 지수함수와 로그함수의 그래프를 그릴 수 있고, 그 성질을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)"
+    ],
+    "packageDraftCommonError": [
+     "a=1을 일반적인 지수·로그함수의 밑으로 허용",
+     "밑이 1보다 작은데 증가함수처럼 부등호 유지"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-EXPLOG-006",
+   "concept_name": "로그함수의 그래프",
+   "standards": [
+    "12대수01-06",
+    "12대수01-07"
+   ],
+   "elements": [
+    "★ 정의역(진수 > 0)과 점근선(x=0 또는 평행이동한 선) 확정",
+    "★ 밑의 범위로 증가·감소 판단",
+    "그래프 성질·값"
+   ],
+   "as_sub_concept_check": "그래프·대소",
+   "allowed_omission": "평행이동 대입",
+   "outside_method": "—",
+   "common_error": "정의역 누락 / 밑이 1보다 작을 때 대소 반대 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수01-06] 지수함수와 로그함수의 뜻을 알고, 이를 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)",
+     "[12대수01-07] 지수함수와 로그함수의 그래프를 그릴 수 있고, 그 성질을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)"
+    ],
+    "packageDraftCommonError": [
+     "a=1을 일반적인 지수·로그함수의 밑으로 허용",
+     "밑이 1보다 작은데 증가함수처럼 부등호 유지"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-EXPLOG-007",
+   "concept_name": "지수방정식과 지수부등식",
+   "standards": [
+    "12대수01-08"
+   ],
+   "elements": [
+    "밑을 같게 하거나 치환(t=aˣ)으로 식 변형",
+    "★ 치환했으면 t>0 조건 확인",
+    "★ (부등식) 밑의 범위에 따라 부등호 방향 결정",
+    "해"
+   ],
+   "as_sub_concept_check": "해",
+   "allowed_omission": "지수 계산",
+   "outside_method": "—",
+   "common_error": "t>0 조건 누락 / 밑<1에서 부등호 유지 → REASONING_ERROR·CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수01-08] 지수함수, 로그함수를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)"
+    ],
+    "packageDraftCommonError": [
+     "로그를 취할 수 없는 값까지 해에 포함"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-EXPLOG-008",
+   "concept_name": "로그방정식과 로그부등식",
+   "standards": [
+    "12대수01-08"
+   ],
+   "elements": [
+    "★ 진수 조건(진수 > 0)과 밑 조건 먼저 확인",
+    "로그 성질로 정리한 방정식·부등식",
+    "★ (부등식) 밑의 범위에 따른 부등호 방향, 진수 조건과 공통부분",
+    "해"
+   ],
+   "as_sub_concept_check": "해",
+   "allowed_omission": "로그 계산",
+   "outside_method": "—",
+   "common_error": "진수 조건 밖의 값을 해에 포함 → REASONING_ERROR / 밑<1에서 부등호 유지 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수01-08] 지수함수, 로그함수를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.106)"
+    ],
+    "packageDraftCommonError": [
+     "로그를 취할 수 없는 값까지 해에 포함"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-TRIG-001",
+   "concept_name": "일반각과 호도법",
+   "standards": [
+    "12대수02-01"
+   ],
+   "elements": [
+    "일반각 360°n+α 표현",
+    "★ 호도법 공식(l=rθ, S=½r²θ)에 θ를 라디안으로 넣음",
+    "값"
+   ],
+   "as_sub_concept_check": "각·호의 길이·넓이",
+   "allowed_omission": "단위 환산 계산",
+   "outside_method": "—",
+   "common_error": "호도법 공식에 도 단위 값 대입 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수02-01] 일반각과 호도법의 뜻을 알고, 그 관계를 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.107)"
+    ],
+    "packageDraftCommonError": [
+     "호도법 공식에 도 단위 값을 그대로 대입"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-TRIG-002",
+   "concept_name": "삼각함수의 뜻과 관계",
+   "standards": [
+    "12대수02-02"
+   ],
+   "elements": [
+    "삼각함수 정의(단위원 위 점의 좌표 등) 또는 관계식 sin²θ+cos²θ=1, tanθ=sinθ/cosθ",
+    "★ 각이 속한 사분면으로 부호 결정",
+    "값"
+   ],
+   "as_sub_concept_check": "삼각함수 값",
+   "allowed_omission": "관계식 대입 계산",
+   "outside_method": "—",
+   "common_error": "사분면 부호 혼동 / sinθ+cosθ=1로 계산 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수02-02] 삼각함수의 개념을 이해하여 사인함수, 코사인함수, 탄젠트함수의 그래프를 그리고, 그 성질을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.107)"
+    ],
+    "packageDraftCommonError": [
+     "정의역의 해 누락, 삼각비의 부호·주기 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-TRIG-003",
+   "concept_name": "삼각함수의 그래프",
+   "standards": [
+    "12대수02-02"
+   ],
+   "elements": [
+    "★ 주기·최댓값·최솟값을 계수로부터 확정 (y=a sin(bx+c)+d 등)",
+    "그래프 개형(평행이동·대칭)",
+    "요구한 값"
+   ],
+   "as_sub_concept_check": "주기·최대최소",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "주기를 2πb 또는 2π로 / 진폭과 평행이동 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수02-02] 삼각함수의 개념을 이해하여 사인함수, 코사인함수, 탄젠트함수의 그래프를 그리고, 그 성질을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.107)"
+    ],
+    "packageDraftCommonError": [
+     "정의역의 해 누락, 삼각비의 부호·주기 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-TRIG-004",
+   "concept_name": "삼각함수를 포함한 방정식과 부등식",
+   "standards": [
+    "12대수02-02"
+   ],
+   "elements": [
+    "단위원·그래프로 기준 각 확정",
+    "★ 주어진 범위 안의 해를 모두 찾음(주기·대칭 이용)",
+    "해 또는 해의 합 등"
+   ],
+   "as_sub_concept_check": "해",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "범위 안의 해 일부 누락 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수02-02] 삼각함수의 개념을 이해하여 사인함수, 코사인함수, 탄젠트함수의 그래프를 그리고, 그 성질을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.107)"
+    ],
+    "packageDraftCommonError": [
+     "정의역의 해 누락, 삼각비의 부호·주기 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-TRIG-005",
+   "concept_name": "사인법칙",
+   "standards": [
+    "12대수02-03"
+   ],
+   "elements": [
+    "a/sinA=b/sinB=2R 관계로 식 세움 (변과 대각을 맞게 대응)",
+    "★ 각을 구할 때 예각·둔각 두 경우 가능성 확인",
+    "값"
+   ],
+   "as_sub_concept_check": "변·각·외접원 반지름",
+   "allowed_omission": "비례식 계산",
+   "outside_method": "—",
+   "common_error": "둔각 가능성 누락 → REASONING_ERROR / 변과 각 대응 오류 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수02-03] 사인법칙과 코사인법칙을 이해하고, 실생활 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.107)"
+    ],
+    "packageDraftCommonError": [
+     "둔각 가능성 누락, 변과 각의 대응 오류"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-TRIG-006",
+   "concept_name": "코사인법칙",
+   "standards": [
+    "12대수02-03"
+   ],
+   "elements": [
+    "★ a²=b²+c²−2bc·cosA에서 구하는 변의 대각을 맞게 사용",
+    "cos 값의 부호(둔각이면 음수) 반영",
+    "값"
+   ],
+   "as_sub_concept_check": "변·각",
+   "allowed_omission": "제곱 계산",
+   "outside_method": "—",
+   "common_error": "−2bc cosA 부호 오류 / 변과 대각 대응 오류 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수02-03] 사인법칙과 코사인법칙을 이해하고, 실생활 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.107)"
+    ],
+    "packageDraftCommonError": [
+     "둔각 가능성 누락, 변과 각의 대응 오류"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-TRIG-007",
+   "concept_name": "삼각형의 넓이",
+   "standards": [
+    "12대수02-03"
+   ],
+   "elements": [
+    "★ S=½ab·sinC에서 두 변의 끼인각 사용",
+    "넓이 값"
+   ],
+   "as_sub_concept_check": "넓이",
+   "allowed_omission": "곱셈 계산",
+   "outside_method": "헤론 공식 → 결과 인정, 근거 부분충족",
+   "common_error": "끼인각이 아닌 각 사용 / cos 사용 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수02-03] 사인법칙과 코사인법칙을 이해하고, 실생활 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.107)"
+    ],
+    "packageDraftCommonError": [
+     "둔각 가능성 누락, 변과 각의 대응 오류"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-SEQ-001",
+   "concept_name": "등차수열과 합",
+   "standards": [
+    "12대수03-01",
+    "12대수03-02"
+   ],
+   "elements": [
+    "일반항 aₙ=a₁+(n−1)d",
+    "★ 항의 개수와 마지막 항(또는 n)의 대응 확인",
+    "합 Sₙ=n(a₁+aₙ)/2 등과 값"
+   ],
+   "as_sub_concept_check": "일반항·합",
+   "allowed_omission": "대입 계산",
+   "outside_method": "—",
+   "common_error": "n번째 항에 nd 사용 / 항 수와 마지막 항 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수03-01] 수열의 뜻을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.108)",
+     "[12대수03-02] 등차수열의 뜻을 알고, 일반항, 첫째항부터 제n항까지의 합을 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.108)"
+    ],
+    "packageDraftCommonError": [
+     "몇 개의 항만 보고 일반항을 유일하게 단정",
+     "n번째 항에서 nd 사용, 항 수와 마지막 항 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-SEQ-002",
+   "concept_name": "등비수열과 합",
+   "standards": [
+    "12대수03-03"
+   ],
+   "elements": [
+    "일반항 aₙ=a₁rⁿ⁻¹",
+    "★ 합 공식 사용 전 r≠1 확인 (r=1이면 na₁)",
+    "합·값"
+   ],
+   "as_sub_concept_check": "일반항·합",
+   "allowed_omission": "거듭제곱 계산",
+   "outside_method": "—",
+   "common_error": "r=1에 공식 그대로 사용 / 지수를 n으로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수03-03] 등비수열의 뜻을 알고, 일반항, 첫째항부터 제n항까지의 합을 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.108)"
+    ],
+    "packageDraftCommonError": [
+     "r=1일 때 분모가 0인 공식을 그대로 사용"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-SEQ-003",
+   "concept_name": "합의 기호 시그마",
+   "standards": [
+    "12대수03-04",
+    "12대수03-05"
+   ],
+   "elements": [
+    "Σ의 성질(합·실수배)과 공식(Σk, Σk² 등) 적용",
+    "★ 시작 첨자·항의 개수 확인, Σc=cn",
+    "★ (Sₙ으로 aₙ 구할 때) n=1은 a₁=S₁로 따로 확인",
+    "값"
+   ],
+   "as_sub_concept_check": "합·일반항",
+   "allowed_omission": "공식 대입 계산",
+   "outside_method": "—",
+   "common_error": "Σc=c / Σ(aₖbₖ)=Σaₖ·Σbₖ / n=1 확인 누락 → CONCEPT_ERROR·REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수03-04] ∑의 뜻과 성질을 이해하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.108)",
+     "[12대수03-05] 여러 가지 수열의 첫째항부터 제n항까지의 합을 구하는 방법을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.108)"
+    ],
+    "packageDraftCommonError": [
+     "Σc=c로 계산, 시작 첨자 무시",
+     "a_n=S_n-S_(n-1)을 n=1에 무조건 적용"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-SEQ-004",
+   "concept_name": "수열의 귀납적 정의",
+   "standards": [
+    "12대수03-06"
+   ],
+   "elements": [
+    "★ 초기 조건(a₁ 등)과 점화식을 함께 사용",
+    "첨자를 맞춰 항을 차례로 구하거나 일반항 유도",
+    "요구한 항"
+   ],
+   "as_sub_concept_check": "항의 값",
+   "allowed_omission": "대입 계산",
+   "outside_method": "—",
+   "common_error": "초기조건 누락 / aₙ₊₁과 aₙ 첨자 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수03-06] 수열의 귀납적 정의를 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.108)"
+    ],
+    "packageDraftCommonError": [
+     "초기조건 누락, a_(n+1)과 a_n의 첨자 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-ALG-SEQ-005",
+   "concept_name": "수학적 귀납법",
+   "standards": [
+    "12대수03-07"
+   ],
+   "elements": [
+    "★ n=1(시작값)에서 성립 확인",
+    "★ n=k에서 성립 가정 → n=k+1에서 성립을 가정을 이용해 보임",
+    "결론"
+   ],
+   "as_sub_concept_check": "증명 단계",
+   "allowed_omission": "식 정리 중간",
+   "outside_method": "—",
+   "common_error": "유한 사례 나열로 증명 / 귀납 가정 미사용 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[12대수03-07] 수학적 귀납법의 원리를 이해하고, 이를 이용하여 명제를 증명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.108)"
+    ],
+    "packageDraftCommonError": [
+     "귀납가정 없이 결론을 대입하거나 유한 사례만 나열"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+  "snapshotDate": "2026-12-08",
+  "sourceFiles": 1688,
+  "sourceChecks": 22,
+  "syntaxFiles": 449,
+  "flutter": {
+    "sdk": "3.47.8",
+    "dart": "3.13.7",
+    "passed": 351,
+    "skipped": 5,
+    "analyzerIssues": 0,
+    "serviceWebBuild": true,
+    "betaWebBuild": true
+  },
+  "backend": {
+    "api": {
+      "total": 434,
+      "passed": 215,
+      "skipped": 219,
+      "skipReasons": {
+        "use tests/run_account_isolation.py": 57,
+        "010 격리 DB와 TEST_AI_REPO 필요": 18,
+        "use tests/run_learning_link.py": 59,
+        "007 격리 DB 테스트 별도 활성화": 13,
+        "tesseract executable missing": 1,
+        "Linux/POSIX process-group test; os.killpg unavailable on Windows": 1,
+        "disposable account test database required": 6,
+        "008 별도 테스트 DB 필요": 12,
+        "Isolated 011/012 DB required": 8,
+        "Disposable CI database required": 11,
+        "격리 DB 통합 테스트는 별도 활성화": 16,
+        "isolated TEST_WORKER_DB_DSN required": 9,
+        "009 빈 격리 테스트 DB 필요": 8
+      },
+      "result": "pass"
+    },
+    "worker": {
+      "total": 415,
+      "passed": 204,
+      "skipped": 211,
+      "skipReasons": {
+        "use tests/run_account_isolation.py": 57,
+        "010 격리 DB와 TEST_AI_REPO 필요": 18,
+        "use tests/run_learning_link.py": 56,
+        "007 격리 DB 테스트 별도 활성화": 13,
+        "tesseract executable missing": 1,
+        "Linux/POSIX process-group test; os.killpg unavailable on Windows": 1,
+        "disposable account test database required": 6,
+        "008 별도 테스트 DB 필요": 12,
+        "Isolated 011/012 DB required": 8,
+        "Disposable CI database required": 6,
+        "격리 DB 통합 테스트는 별도 활성화": 16,
+        "isolated TEST_WORKER_DB_DSN required": 9,
+        "009 빈 격리 테스트 DB 필요": 8
+      },
+      "result": "pass"
+    }
+  },
+  "portal": {
+    "databaseTestsSkipped": 9,
+    "sourceSyntaxChecked": true
+  },
+  "ai": {
+    "offlineCommandsPassed": 8,
+    "recallBankQuestionsVerified": 480,
+    "paidRequests": 0
+  },
+  "apk": {
+    "status": "building"
+  },
+  "limits": [
+    "No disposable PostgreSQL engine was available (Docker daemon stopped); database integration cases kept their original skip guards.",
+    "One POSIX process-group test and unavailable Tesseract OCR were skipped on Windows. Linux CI runs the original POSIX test.",
+    "No phone installation, production DB write, live AI resubmission, or server redeployment in this packaging task."
+  ]
+}

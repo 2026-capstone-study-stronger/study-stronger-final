@@ -1,0 +1,685 @@
+{
+ "_설명": "오개념 사전 (공통수학2) 초안. 형식·규칙은 misconceptions_미적분1_v0.json과 같다. counterexample.claims는 SymPy 식이며 모두 참인지 검사한다. 성취기준 코드 연결만 교육부 고시 원문 근거다. 착각·반례·원리·습관 문장은 Claude 초안이고(교사 검토 전), 참고로 적은 승준 패키지 대표오류도 패키지 자체 작성 초안이라 공식 출처가 아니다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전)",
+ "status": "DRAFT",
+ "fields": {
+  "id": "MC-<단원>-<번호>",
+  "conceptCode": "개념 코드",
+  "errorType": "이 착각이 채점에서 어떤 오류 유형으로 잡히는지",
+  "studentBelief": "학생이 믿는 틀린 규칙 (한 문장)",
+  "counterexample.text": "반례 설명",
+  "counterexample.claims": "반례가 참임을 보이는 SymPy 식 (모두 True여야 함)",
+  "principle": "원리 한 문장",
+  "habit": "습관 문장",
+  "reviewPoint": "다시 볼 교과서 내용",
+  "signals": "풀이에서 이 착각을 의심할 단서 (AI 참고용)",
+  "status": "DRAFT/CHECKED",
+  "standardCode": "2022 개정 성취기준 코드 (승준 패키지와 연결)",
+  "source": "어디서 온 항목인지"
+ },
+ "items": [
+  {
+   "id": "MC-CM2-01",
+   "conceptCode": "MATH-2022-CM2-COORD-001",
+   "standardCode": "10공수2-01-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "거리를 좌표 차의 합으로",
+   "studentBelief": "두 점 사이 거리 = |x₂−x₁|+|y₂−y₁|",
+   "counterexample": {
+    "text": "(0, 0)과 (3, 4) 사이 거리는 √(9+16)=5다. 좌표 차를 더하면 7이 된다.",
+    "claims": [
+     "Eq(sqrt(3**2+4**2), 5)"
+    ]
+   },
+   "principle": "두 점 사이 거리는 피타고라스 정리로 √((x₂−x₁)²+(y₂−y₁)²)다.",
+   "habit": "거리를 구할 때 직각삼각형을 그려 빗변을 구한다.",
+   "reviewPoint": "공통수학2 · 두 점 사이의 거리",
+   "signals": [
+    "거리",
+    "√",
+    "두 점"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-01-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '가중치를 같은 쪽 점에 붙여 내분비 반대로 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-02",
+   "conceptCode": "MATH-2022-CM2-COORD-002",
+   "standardCode": "10공수2-01-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "내분비를 반대로 적용",
+   "studentBelief": "m:n 내분점 = (mx₁+nx₂)/(m+n)",
+   "counterexample": {
+    "text": "A(0), B(10)을 1:4로 내분하는 점은 (1·10+4·0)/5=2로 A에 가깝다. 반대로 붙이면 8이 되어 B에 가깝다.",
+    "claims": [
+     "Eq(Rational(1*10+4*0, 5), 2)",
+     "Eq(Rational(1*0+4*10, 5), 8)"
+    ]
+   },
+   "principle": "m:n 내분점은 (mx₂+nx₁)/(m+n). 비의 숫자는 반대쪽 점에 곱한다.",
+   "habit": "내분점을 구한 뒤 어느 점에 더 가까운지 비와 맞는지 확인한다.",
+   "reviewPoint": "공통수학2 · 선분의 내분",
+   "signals": [
+    "내분",
+    "m:n",
+    "내분점"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-01-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '가중치를 같은 쪽 점에 붙여 내분비 반대로 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-03",
+   "conceptCode": "MATH-2022-CM2-COORD-003",
+   "standardCode": "10공수2-01-02",
+   "errorType": "REASONING_ERROR",
+   "name": "평행 조건에서 일치하는 경우 미구분",
+   "studentBelief": "기울기가 같으면 두 직선은 평행이다",
+   "counterexample": {
+    "text": "y=2x+1과 2y=4x+2는 기울기가 같지만 같은 직선(일치)이다. 평행은 기울기가 같고 y절편이 다를 때다.",
+    "claims": [
+     "Eq(expand(2*(2*x+1)), 4*x+2)"
+    ]
+   },
+   "principle": "평행: 기울기 같고 y절편 다름. 일치: 기울기와 y절편 모두 같음.",
+   "habit": "기울기가 같으면 y절편도 비교해 평행인지 일치인지 적는다.",
+   "reviewPoint": "공통수학2 · 두 직선의 위치 관계",
+   "signals": [
+    "평행",
+    "기울기",
+    "일치"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-01-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '기울기가 없는 직선에도 곱=-1을 그대로 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-04",
+   "conceptCode": "MATH-2022-CM2-COORD-003",
+   "standardCode": "10공수2-01-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "기울기 없는 직선에 곱=−1 적용",
+   "studentBelief": "수직이면 항상 기울기의 곱이 −1이다",
+   "counterexample": {
+    "text": "x=1(세로)과 y=2(가로)는 수직이지만 x=1은 기울기가 없다. 방향 (0, 1)과 (1, 0)의 수직은 내적이 0인 것으로 확인된다.",
+    "claims": [
+     "Eq(Matrix([0, 1]).dot(Matrix([1, 0])), 0)"
+    ]
+   },
+   "principle": "기울기의 곱=−1은 두 직선이 모두 기울기를 가질 때의 조건이다. ax+by+c=0 꼴이면 aa′+bb′=0으로 본다.",
+   "habit": "직선 중 x=상수 꼴이 있는지 먼저 확인한다.",
+   "reviewPoint": "공통수학2 · 두 직선의 위치 관계",
+   "signals": [
+    "수직",
+    "기울기의 곱",
+    "-1"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-01-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '기울기가 없는 직선에도 곱=-1을 그대로 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-05",
+   "conceptCode": "MATH-2022-CM2-COORD-004",
+   "standardCode": "10공수2-01-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "점과 직선 거리 공식의 절댓값 누락",
+   "studentBelief": "거리 = (ax₁+by₁+c)/√(a²+b²)",
+   "counterexample": {
+    "text": "원점과 직선 3x+4y−10=0 사이 거리는 |−10|/5=2다. 절댓값을 빼면 −2가 되어 거리가 음수가 된다.",
+    "claims": [
+     "Eq(Abs(3*0+4*0-10)/sqrt(3**2+4**2), 2)"
+    ]
+   },
+   "principle": "거리는 음수가 될 수 없으므로 분자에 절댓값, 분모에 √(a²+b²)를 쓴다.",
+   "habit": "거리 공식을 쓸 때 절댓값과 제곱근이 있는지 두 곳을 확인한다.",
+   "reviewPoint": "공통수학2 · 점과 직선 사이의 거리",
+   "signals": [
+    "점과 직선",
+    "거리 공식",
+    "절댓값"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-01-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '분자 절댓값 또는 분모의 제곱근 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-06",
+   "conceptCode": "MATH-2022-CM2-COORD-005",
+   "standardCode": "10공수2-01-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "반지름과 반지름의 제곱 혼동",
+   "studentBelief": "(x−1)²+(y−2)²=9의 반지름은 9다",
+   "counterexample": {
+    "text": "(x−1)²+(y−2)²=9는 반지름이 √9=3인 원이다.",
+    "claims": [
+     "Eq(sqrt(9), 3)"
+    ]
+   },
+   "principle": "원의 방정식 (x−a)²+(y−b)²=r²의 우변은 반지름의 제곱이다.",
+   "habit": "우변 값을 보면 √를 씌워 반지름으로 바꿔 적는다.",
+   "reviewPoint": "공통수학2 · 원의 방정식",
+   "signals": [
+    "반지름",
+    "r²",
+    "원의 방정식"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-01-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '반지름과 반지름의 제곱 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-07",
+   "conceptCode": "MATH-2022-CM2-COORD-005",
+   "standardCode": "10공수2-01-05",
+   "errorType": "CONCEPT_ERROR",
+   "name": "접할 조건을 d=r²로",
+   "studentBelief": "원과 직선이 접하면 중심과 직선 사이 거리 = r²",
+   "counterexample": {
+    "text": "x²+y²=4와 직선 x=2는 접한다. 중심에서 직선까지 거리 2가 반지름 2와 같다(4가 아니다).",
+    "claims": [
+     "Eq(Abs(0-2), 2)",
+     "Eq(sqrt(4), 2)"
+    ]
+   },
+   "principle": "원과 직선이 접하면 d=r, 두 점에서 만나면 d<r, 만나지 않으면 d>r이다.",
+   "habit": "d와 비교할 것이 r인지 r²인지 단위를 확인한다.",
+   "reviewPoint": "공통수학2 · 원과 직선의 위치 관계",
+   "signals": [
+    "접한다",
+    "d=r",
+    "중심과 직선"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-01-05 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '접할 때 거리=반지름²로 비교'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-08",
+   "conceptCode": "MATH-2022-CM2-COORD-006",
+   "standardCode": "10공수2-01-06",
+   "errorType": "CONCEPT_ERROR",
+   "name": "도형의 평행이동에서 부호 반대",
+   "studentBelief": "y=f(x)를 x축 방향으로 a만큼 옮기면 y=f(x+a)",
+   "counterexample": {
+    "text": "y=x²를 x축 방향으로 2만큼 옮기면 꼭짓점이 (2, 0)인 y=(x−2)²이다. (x+2)²이면 꼭짓점이 (−2, 0)이다.",
+    "claims": [
+     "Eq(((x-2)**2).subs(x, 2), 0)",
+     "Eq(((x+2)**2).subs(x, -2), 0)"
+    ]
+   },
+   "principle": "도형을 (a, b)만큼 옮기면 식에서 x 대신 x−a, y 대신 y−b를 넣는다. 점은 (x+a, y+b)다.",
+   "habit": "이동한 식의 꼭짓점(중심)을 찍어 방향이 맞는지 확인한다.",
+   "reviewPoint": "공통수학2 · 평행이동",
+   "signals": [
+    "평행이동",
+    "x-a",
+    "꼭짓점"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-01-06 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '식에서도 좌표와 같은 부호로 대입'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-09",
+   "conceptCode": "MATH-2022-CM2-COORD-006",
+   "standardCode": "10공수2-01-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "원점 대칭과 y=x 대칭 혼동",
+   "studentBelief": "y=x에 대한 대칭은 (x, y)→(−x, −y)다",
+   "counterexample": {
+    "text": "점 (1, 2)를 y=x에 대해 대칭이동하면 (2, 1), 원점에 대해 대칭이동하면 (−1, −2)다.",
+    "claims": [
+     "Eq(Matrix([[0, 1], [1, 0]])*Matrix([1, 2]), Matrix([2, 1]))",
+     "Eq(-Matrix([1, 2]), Matrix([-1, -2]))"
+    ]
+   },
+   "principle": "y=x 대칭은 x, y를 바꾸고, 원점 대칭은 두 부호를 모두 바꾼다.",
+   "habit": "대칭이동 후 점을 찍어 대칭축에 대해 맞는지 그림으로 확인한다.",
+   "reviewPoint": "공통수학2 · 대칭이동",
+   "signals": [
+    "대칭이동",
+    "y=x",
+    "원점"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-01-07 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '원점대칭과 y=x 대칭 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-10",
+   "conceptCode": "MATH-2022-CM2-SET-001",
+   "standardCode": "10공수2-02-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "∅와 {∅} 혼동",
+   "studentBelief": "{∅}는 공집합이다",
+   "counterexample": {
+    "text": "∅은 원소가 0개, {∅}는 공집합을 원소로 가진 원소 1개짜리 집합이다.",
+    "claims": [
+     "Eq(len(FiniteSet()), 0)",
+     "Eq(len(FiniteSet(FiniteSet())), 1)"
+    ]
+   },
+   "principle": "공집합은 원소가 없는 집합이고, {∅}는 공집합 하나를 원소로 가진다.",
+   "habit": "중괄호 안에 무엇이 있는지 원소 개수를 세어 적는다.",
+   "reviewPoint": "공통수학2 · 집합의 뜻",
+   "signals": [
+    "공집합",
+    "∅",
+    "{∅}"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '공집합과 공집합을 원소로 갖는 집합 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-11",
+   "conceptCode": "MATH-2022-CM2-SET-001",
+   "standardCode": "10공수2-02-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "원소 기호와 포함 기호 혼동",
+   "studentBelief": "1⊂{1, 2} 이다",
+   "counterexample": {
+    "text": "1은 {1, 2}의 원소(1∈{1, 2})이고, 부분집합인 것은 {1}이다({1}⊂{1, 2}).",
+    "claims": [
+     "Eq(FiniteSet(1).is_subset(FiniteSet(1, 2)), True)",
+     "Eq(FiniteSet(1, 2).contains(1), True)"
+    ]
+   },
+   "principle": "∈는 원소와 집합, ⊂는 집합과 집합 사이의 관계다.",
+   "habit": "기호 왼쪽이 원소인지 집합인지 먼저 표시한다.",
+   "reviewPoint": "공통수학2 · 집합의 표현과 포함 관계",
+   "signals": [
+    "∈",
+    "⊂",
+    "부분집합"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-02-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '원소 관계와 포함 관계 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-12",
+   "conceptCode": "MATH-2022-CM2-SET-002",
+   "standardCode": "10공수2-02-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "차집합의 순서 무시",
+   "studentBelief": "A−B = B−A",
+   "counterexample": {
+    "text": "A={1, 2, 3}, B={3, 4}이면 A−B={1, 2}, B−A={4}로 다르다.",
+    "claims": [
+     "Eq(FiniteSet(1, 2, 3)-FiniteSet(3, 4), FiniteSet(1, 2))",
+     "Eq(FiniteSet(3, 4)-FiniteSet(1, 2, 3), FiniteSet(4))"
+    ]
+   },
+   "principle": "A−B는 A에는 있고 B에는 없는 원소의 집합이다. 순서를 바꾸면 다른 집합이다.",
+   "habit": "차집합은 '앞 집합에서 뒤 집합을 지운다'로 읽는다.",
+   "reviewPoint": "공통수학2 · 집합의 연산",
+   "signals": [
+    "차집합",
+    "A-B",
+    "B-A"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-02-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '차집합의 순서 무시, 드모르간에서 연산을 바꾸지 않음'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-13",
+   "conceptCode": "MATH-2022-CM2-SET-002",
+   "standardCode": "10공수2-02-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "드모르간 법칙에서 연산을 바꾸지 않음",
+   "studentBelief": "(A∪B)ᶜ = Aᶜ∪Bᶜ",
+   "counterexample": {
+    "text": "U={1, 2, 3, 4}, A={1}, B={2}이면 (A∪B)ᶜ={3, 4}인데 Aᶜ∪Bᶜ=U로 다르다. 맞는 식은 Aᶜ∩Bᶜ다.",
+    "claims": [
+     "Eq(FiniteSet(1, 2, 3, 4)-(FiniteSet(1)+FiniteSet(2)), FiniteSet(3, 4))",
+     "Eq((FiniteSet(1, 2, 3, 4)-FiniteSet(1))+(FiniteSet(1, 2, 3, 4)-FiniteSet(2)), FiniteSet(1, 2, 3, 4))"
+    ]
+   },
+   "principle": "(A∪B)ᶜ=Aᶜ∩Bᶜ, (A∩B)ᶜ=Aᶜ∪Bᶜ. 여집합을 나눠 줄 때 ∪와 ∩가 바뀐다.",
+   "habit": "벤 다이어그램에 색칠해 양쪽이 같은지 확인한다.",
+   "reviewPoint": "공통수학2 · 집합의 연산",
+   "signals": [
+    "드모르간",
+    "여집합",
+    "∪"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-02-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '차집합의 순서 무시, 드모르간에서 연산을 바꾸지 않음'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-14",
+   "conceptCode": "MATH-2022-CM2-SET-003",
+   "standardCode": "10공수2-02-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "'모든'의 부정을 '모든 … 아니다'로",
+   "studentBelief": "'모든 실수 x에 대해 x²>0'의 부정은 '모든 실수 x에 대해 x²≤0'이다",
+   "counterexample": {
+    "text": "부정은 '어떤 실수 x에 대해 x²≤0'이다. x=0이 그 예로, 원래 명제는 거짓이다.",
+    "claims": [
+     "Eq((x**2).subs(x, 0), 0)"
+    ]
+   },
+   "principle": "'모든 x에 대해 p'의 부정은 '어떤 x에 대해 ~p'다. 반례 하나면 '모든' 명제는 거짓이다.",
+   "habit": "'모든'을 부정할 때 '어떤'으로 바꾸고 반례를 찾아본다.",
+   "reviewPoint": "공통수학2 · 명제와 조건",
+   "signals": [
+    "모든",
+    "어떤",
+    "부정"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-02-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '모든의 부정을 모든이 아님으로만 처리하여 논리 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-15",
+   "conceptCode": "MATH-2022-CM2-SET-004",
+   "standardCode": "10공수2-02-05",
+   "errorType": "CONCEPT_ERROR",
+   "name": "역과 대우를 같은 명제로",
+   "studentBelief": "명제가 참이면 역도 참이다",
+   "counterexample": {
+    "text": "'x=1이면 x²=1'은 참이지만 역 'x²=1이면 x=1'은 x=−1 때문에 거짓이다. 대우 'x²≠1이면 x≠1'은 참이다.",
+    "claims": [
+     "Eq(set(solve(x**2-1, x)), {-1, 1})"
+    ]
+   },
+   "principle": "명제와 대우는 참·거짓이 같지만, 역은 따로 판정해야 한다.",
+   "habit": "역을 판정할 때 반례를 하나 찾아본다.",
+   "reviewPoint": "공통수학2 · 명제의 역과 대우",
+   "signals": [
+    "역",
+    "대우",
+    "참"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-02-05 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '역과 대우를 같은 명제로 취급'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-16",
+   "conceptCode": "MATH-2022-CM2-SET-005",
+   "standardCode": "10공수2-02-06",
+   "errorType": "CONCEPT_ERROR",
+   "name": "충분조건과 필요조건을 반대로",
+   "studentBelief": "p⇒q이면 p는 q의 필요조건이다",
+   "counterexample": {
+    "text": "p: x=1, q: x²=1이면 p⇒q는 참, q⇒p는 x=−1 때문에 거짓이다. 그래서 p는 q의 충분조건, q는 p의 필요조건이다.",
+    "claims": [
+     "Eq((x**2).subs(x, 1), 1)",
+     "Eq((x**2).subs(x, -1), 1)"
+    ]
+   },
+   "principle": "p⇒q일 때 화살표가 나가는 p가 충분조건, 받는 q가 필요조건이다. 진리집합으로는 P⊂Q.",
+   "habit": "진리집합을 그려 작은 집합이 충분조건임을 확인한다.",
+   "reviewPoint": "공통수학2 · 필요조건과 충분조건",
+   "signals": [
+    "충분조건",
+    "필요조건",
+    "⇒"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-02-06 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '화살표 방향과 조건 이름을 반대로 연결'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-17",
+   "conceptCode": "MATH-2022-CM2-SET-006",
+   "standardCode": "10공수2-02-08",
+   "errorType": "REASONING_ERROR",
+   "name": "산술·기하 평균 부등식의 조건 누락",
+   "studentBelief": "a+b≥2√(ab)는 모든 실수에서 성립한다",
+   "counterexample": {
+    "text": "a=b=−1이면 a+b=−2인데 2√(ab)=2라 부등식이 성립하지 않는다. a>0, b>0이 필요하다.",
+    "claims": [
+     "Eq(Integer(-1)+(-1), -2)",
+     "Eq(2*sqrt((-1)*(-1)), 2)"
+    ]
+   },
+   "principle": "a+b≥2√(ab)는 a>0, b>0일 때 성립하고, 등호는 a=b일 때다.",
+   "habit": "절대부등식을 쓸 때 양수 조건과 등호 조건을 한 줄씩 적는다.",
+   "reviewPoint": "공통수학2 · 절대부등식",
+   "signals": [
+    "산술평균",
+    "기하평균",
+    "등호"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-02-08 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'a,b의 비음수 조건이나 등호 성립 조건 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-18",
+   "conceptCode": "MATH-2022-CM2-FUNC-001",
+   "standardCode": "10공수2-03-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "하나의 입력에 여러 출력 허용",
+   "studentBelief": "y²=x 도 함수 y=f(x)다",
+   "counterexample": {
+    "text": "y²=4이면 y=2, −2 두 값이 대응해 x=4 하나에 y가 두 개다. 함수가 아니다.",
+    "claims": [
+     "Eq(len(solve(y**2-4, y)), 2)"
+    ]
+   },
+   "principle": "함수는 정의역의 각 원소에 공역의 원소가 하나씩만 대응한다.",
+   "habit": "x 하나를 정해 y가 몇 개 나오는지 확인한다.",
+   "reviewPoint": "공통수학2 · 함수의 뜻",
+   "signals": [
+    "대응",
+    "함수",
+    "하나"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '하나의 입력에 여러 출력 허용, 공역과 치역 동일시'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-19",
+   "conceptCode": "MATH-2022-CM2-FUNC-001",
+   "standardCode": "10공수2-03-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "공역과 치역을 같다고 봄",
+   "studentBelief": "f: R→R, f(x)=x²의 치역은 R이다",
+   "counterexample": {
+    "text": "x²=−1을 만족하는 실수는 없으므로 −1은 치역에 없다. 치역은 0 이상인 실수다.",
+    "claims": [
+     "Eq(len(solveset(x**2+1, x, Reals)), 0)"
+    ]
+   },
+   "principle": "공역은 대응할 수 있는 값 전체, 치역은 실제로 나오는 함숫값의 집합이다.",
+   "habit": "치역을 말할 때 그 값이 실제로 나오는 x가 있는지 확인한다.",
+   "reviewPoint": "공통수학2 · 함수의 뜻",
+   "signals": [
+    "치역",
+    "공역",
+    "정의역"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '하나의 입력에 여러 출력 허용, 공역과 치역 동일시'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-20",
+   "conceptCode": "MATH-2022-CM2-FUNC-002",
+   "standardCode": "10공수2-03-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "세로선과 두 번 만나는 그래프를 함수로",
+   "studentBelief": "곡선이면 모두 함수의 그래프다",
+   "counterexample": {
+    "text": "원 x²+y²=1은 x=0에서 y=1, −1 두 점을 지나 함수의 그래프가 아니다.",
+    "claims": [
+     "Eq(len(solve(Integer(0)**2+y**2-1, y)), 2)"
+    ]
+   },
+   "principle": "함수의 그래프는 어떤 세로선과도 두 점 이상에서 만나지 않는다.",
+   "habit": "그래프 위에 세로선을 그어 교점 수를 센다.",
+   "reviewPoint": "공통수학2 · 함수의 그래프",
+   "signals": [
+    "그래프",
+    "세로선",
+    "함수"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '하나의 입력에 여러 출력 허용, 공역과 치역 동일시'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-21",
+   "conceptCode": "MATH-2022-CM2-FUNC-003",
+   "standardCode": "10공수2-03-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "합성함수를 곱으로",
+   "studentBelief": "(f∘g)(x) = f(x)·g(x)",
+   "counterexample": {
+    "text": "f(x)=x+1, g(x)=2x이면 (f∘g)(x)=f(2x)=2x+1이다. 곱 (x+1)·2x와 다르고, g∘f=2x+2와도 다르다.",
+    "claims": [
+     "Eq(expand((x+1)*2*x)-(2*x+1), 2*x**2-1)",
+     "Eq(expand(2*(x+1))-(2*x+1), 1)"
+    ]
+   },
+   "principle": "(f∘g)(x)=f(g(x)): 안쪽 g를 먼저 계산하고 그 결과를 f에 넣는다.",
+   "habit": "합성할 때 안쪽 함수를 괄호로 묶어 대입한다.",
+   "reviewPoint": "공통수학2 · 합성함수",
+   "signals": [
+    "f∘g",
+    "합성",
+    "f(g(x))"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'f∘g를 f(x)g(x)로 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-22",
+   "conceptCode": "MATH-2022-CM2-FUNC-004",
+   "standardCode": "10공수2-03-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "일대일 확인 없이 역함수를 구함",
+   "studentBelief": "모든 함수는 x, y를 바꾸면 역함수가 있다",
+   "counterexample": {
+    "text": "실수 전체에서 f(x)=x²는 f(1)=f(−1)=1이라 일대일이 아니어서 역함수가 없다.",
+    "claims": [
+     "Eq(Integer(1)**2, (-1)**2)"
+    ]
+   },
+   "principle": "역함수는 일대일 대응일 때만 존재한다. 필요하면 정의역을 제한한다.",
+   "habit": "역함수를 구하기 전에 같은 y값이 두 번 나오는지 확인한다.",
+   "reviewPoint": "공통수학2 · 역함수",
+   "signals": [
+    "역함수",
+    "일대일",
+    "x, y"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '일대일 여부를 보지 않고 무조건 x,y를 교환'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-23",
+   "conceptCode": "MATH-2022-CM2-FUNC-004",
+   "standardCode": "10공수2-03-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "역함수를 역수로",
+   "studentBelief": "f⁻¹(x) = 1/f(x)",
+   "counterexample": {
+    "text": "f(x)=2x의 역함수는 x/2라 f⁻¹(2)=1이다. 1/f(2)=1/4과 다르다.",
+    "claims": [
+     "Eq(Rational(2, 2), 1)",
+     "Eq(1/(2*Integer(2)), Rational(1, 4))"
+    ]
+   },
+   "principle": "f⁻¹는 f의 대응을 거꾸로 하는 함수다. 지수 −1은 역수가 아니다.",
+   "habit": "f(f⁻¹(x))=x인지 넣어 검산한다.",
+   "reviewPoint": "공통수학2 · 역함수",
+   "signals": [
+    "f⁻¹",
+    "역수",
+    "역함수"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '일대일 여부를 보지 않고 무조건 x,y를 교환'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-24",
+   "conceptCode": "MATH-2022-CM2-FUNC-005",
+   "standardCode": "10공수2-03-04",
+   "errorType": "REASONING_ERROR",
+   "name": "약분 후 제외점 누락",
+   "studentBelief": "(x²−1)/(x−1) = x+1 이므로 정의역은 실수 전체다",
+   "counterexample": {
+    "text": "(x²−1)/(x−1)은 x=1에서 분모가 0이라 정의되지 않는다. 약분해도 x≠1은 남는다.",
+    "claims": [
+     "Eq(simplify((x**2-1)/(x-1)), x+1)",
+     "Eq((x-1).subs(x, 1), 0)"
+    ]
+   },
+   "principle": "유리함수의 정의역은 분모가 0이 되는 값을 뺀 실수다. 약분 전 식에서 정한다.",
+   "habit": "약분하기 전에 분모가 0이 되는 값을 먼저 적어 둔다.",
+   "reviewPoint": "공통수학2 · 유리함수",
+   "signals": [
+    "약분",
+    "분모",
+    "정의역"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '분모가 0인 점을 포함, 약분한 뒤 제외점을 잊음'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-25",
+   "conceptCode": "MATH-2022-CM2-FUNC-005",
+   "standardCode": "10공수2-03-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "유리함수의 점근선 오류",
+   "studentBelief": "y=(2x+1)/(x−1)의 가로 점근선은 y=1이다",
+   "counterexample": {
+    "text": "x가 커지면 (2x+1)/(x−1)은 2에 가까워져 가로 점근선은 y=2다. 식을 y=3/(x−1)+2로 바꾸면 보인다.",
+    "claims": [
+     "Eq(limit((2*x+1)/(x-1), x, oo), 2)",
+     "Eq(simplify(3/(x-1)+2-(2*x+1)/(x-1)), 0)"
+    ]
+   },
+   "principle": "y=k/(x−p)+q 꼴로 바꾸면 점근선이 x=p, y=q다.",
+   "habit": "점근선을 구하기 전에 식을 k/(x−p)+q 꼴로 고친다.",
+   "reviewPoint": "공통수학2 · 유리함수의 그래프",
+   "signals": [
+    "점근선",
+    "유리함수",
+    "k/(x-p)+q"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '분모가 0인 점을 포함, 약분한 뒤 제외점을 잊음'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-26",
+   "conceptCode": "MATH-2022-CM2-FUNC-006",
+   "standardCode": "10공수2-03-05",
+   "errorType": "REASONING_ERROR",
+   "name": "무리방정식에서 무연근 검산 생략",
+   "studentBelief": "제곱해서 나온 해는 모두 답이다",
+   "counterexample": {
+    "text": "√(x+2)=x를 제곱하면 x²−x−2=0에서 x=2, −1이지만 x=−1은 √1=1≠−1이라 답이 아니다. 답은 x=2 하나다.",
+    "claims": [
+     "Eq(len(solve(sqrt(x+2)-x, x)), 1)",
+     "Eq(sqrt(-1+2), 1)"
+    ]
+   },
+   "principle": "제곱하면 원래 식에 없던 해(무연근)가 생길 수 있다. 원래 식에 대입해 확인한다.",
+   "habit": "제곱한 뒤 나온 해를 원래 식에 한 번씩 넣어 본다.",
+   "reviewPoint": "공통수학2 · 무리함수",
+   "signals": [
+    "제곱",
+    "무연근",
+    "√"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-05 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '근호 안의 조건 누락, 제곱 후 무연근 검산 생략'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-CM2-27",
+   "conceptCode": "MATH-2022-CM2-FUNC-006",
+   "standardCode": "10공수2-03-05",
+   "errorType": "REASONING_ERROR",
+   "name": "근호 안 조건 누락",
+   "studentBelief": "y=√(x−1)의 정의역은 실수 전체다",
+   "counterexample": {
+    "text": "x=0이면 √(−1)이 실수가 아니므로 정의역은 x≥1이다.",
+    "claims": [
+     "Eq(sqrt(Integer(0)-1), I)"
+    ]
+   },
+   "principle": "무리함수의 정의역은 근호 안이 0 이상인 x다.",
+   "habit": "무리함수가 나오면 '근호 안 ≥ 0'부터 적는다.",
+   "reviewPoint": "공통수학2 · 무리함수",
+   "signals": [
+    "정의역",
+    "근호",
+    "≥0"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 10공수2-03-05 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '근호 안의 조건 누락, 제곱 후 무연근 검산 생략'",
+   "status": "DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "checkedTables": 21,
+  "structuralDifferences": [],
+  "checks": [
+    "columns",
+    "types",
+    "nullable/default",
+    "constraints",
+    "table grants",
+    "column grants"
+  ],
+  "enumCastRenderingNormalized": true
+}

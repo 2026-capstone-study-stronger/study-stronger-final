@@ -1,0 +1,7 @@
+-r requirements-storage.txt
+# study-stronger-ai bce000b48bef2ee3c6067ff082334b92b96176a0 runtime
+sympy>=1.13,<2
+antlr4-python3-runtime==4.11.1
+numpy>=2.0,<3
+opencv-python-headless>=4.10,<5
+PyMuPDF>=1.24,<2

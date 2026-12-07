@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evaluation_result.v1",
+  "title": "평가 결과 (GET /submissions/{id}/evaluation)",
+  "description": "DB v5.1 evaluation_jobs + evaluation_results + evaluation_result_concepts를 묶은 응답. 화면 1쪽(결과): grade, exp / 2쪽(피드백): criteria, feedbackDetail, weakConcepts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "submissionId",
+    "evaluationId",
+    "status",
+    "evaluation"
+  ],
+  "properties": {
+    "submissionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "evaluationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "status": {
+      "enum": [
+        "QUEUED",
+        "RUNNING",
+        "COMPLETED",
+        "REJECTED",
+        "FAILED"
+      ],
+      "description": "job 상태를 화면용으로 줄임. REJECTED = 채점 불가(reject_code)"
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "error": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "errorCode": {
+          "enum": [
+            "NO_PROBLEM_CONTEXT",
+            "NO_HANDWRITING",
+            "OFF_TOPIC",
+            "UNREADABLE",
+            "LLM_OUTPUT_INVALID",
+            "PROVIDER_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "evaluation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "resultStatus",
+        "score",
+        "scoreScale",
+        "grade",
+        "normalizedScore",
+        "criteria",
+        "errors",
+        "weakConcepts",
+        "feedback",
+        "feedbackDetail",
+        "nextDirection",
+        "method",
+        "evaluatorVersion",
+        "rubricVersion",
+        "transcriptionVersion"
+      ],
+      "properties": {
+        "resultStatus": {
+          "enum": [
+            "VALID",
+            "NEEDS_REVIEW",
+            "INVALID"
+          ],
+          "description": "evaluation_results.status"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "score_value. inOverall 항목 평균"
+        },
+        "scoreScale": {
+          "const": "SCORE_1_5"
+        },
+        "grade": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "gradeCapped": {
+          "type": "boolean",
+          "description": "최종 답 오답으로 A→B 상한이 적용됐는지"
+        },
+        "normalizedScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "criteria": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "criterionId",
+              "label",
+              "score",
+              "level",
+              "grade",
+              "rationale"
+            ],
+            "properties": {
+              "criterionId": {
+                "enum": [
+                  "CONCEPT_UNDERSTANDING",
+                  "SOLUTION_PROCESS",
+                  "FINAL_ANSWER",
+                  "EXPLANATION_ACCURACY"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "score": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "level": {
+                "enum": [
+                  "충족",
+                  "부분충족",
+                  "미충족"
+                ]
+              },
+              "grade": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              "inOverall": {
+                "type": "boolean"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "evidenceBlockIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^p\\d+-b\\d+$"
+                }
+              }
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "description"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "CALCULATION_ERROR",
+                  "CONCEPT_ERROR",
+                  "REASONING_ERROR",
+                  "OTHER"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "itemLabel": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conceptId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidenceBlockIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^p\\d+-b\\d+$"
+                }
+              }
+            }
+          }
+        },
+        "weakConcepts": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "conceptId",
+              "name",
+              "reason",
+              "priority"
+            ],
+            "properties": {
+              "conceptId": {
+                "type": "string",
+                "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "masteryScore": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "feedback": {
+          "type": "string",
+          "description": "feedback_text. 결과 화면 첫 줄"
+        },
+        "feedbackDetail": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strengths",
+            "errorCauses",
+            "concepts",
+            "nextQuestions"
+          ],
+          "properties": {
+            "strengths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "errorCauses": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "concepts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "nextQuestions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "evaluation_results.feedback jsonb (4요소)"
+        },
+        "recommendedQuestionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "서버가 weakConcepts로 문제은행에서 고른 문항. LLM이 만들지 않음"
+        },
+        "nextDirection": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "blockIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^p\\d+-b\\d+$"
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "isProvisional": {
+          "type": "boolean"
+        },
+        "method": {
+          "enum": [
+            "llm",
+            "rule"
+          ]
+        },
+        "evaluatorVersion": {
+          "type": "string"
+        },
+        "rubricVersion": {
+          "type": "string"
+        },
+        "modelIdentifier": {
+          "type": "string"
+        },
+        "transcriptionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "transcriptionVersion": {
+          "type": "integer"
+        }
+      }
+    },
+    "reward": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "승준 님 EXP 설계 확정 후 채움. EXP 산출물 = 5 + 3×S",
+      "properties": {
+        "status": {
+          "enum": [
+            "PENDING",
+            "GRANTED",
+            "FAILED",
+            "NOT_APPLIED"
+          ]
+        },
+        "totalExp": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reasonCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

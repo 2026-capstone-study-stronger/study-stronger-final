@@ -1,0 +1,92 @@
+{
+  "submissionId": "22222222-2222-4222-8222-222222222222",
+  "transcriptionId": "77777777-7777-4777-8777-777777777777",
+  "transcriptionStatus": "COMPLETED",
+  "version": 1,
+  "error": null,
+  "qualityFlags": [],
+  "pages": [
+    {
+      "page": 1,
+      "fileId": "66666666-6666-4666-8666-666666666661",
+      "pageInFile": 1,
+      "mimeType": "image/jpeg",
+      "imageUrl": "https://…/p1.jpg"
+    }
+  ],
+  "items": [
+    {
+      "itemLabel": "13",
+      "printedBlocks": [
+        {
+          "blockId": "p1-b1",
+          "page": 1,
+          "content": "13. 함수\n$$f(x)=\\begin{cases} -x^2-2x+6 & (x<0) \\\\ -x^2+2x+6 & (x \\ge 0) \\end{cases}$$\n의 그래프가 $x$축과 만나는 서로 다른 두 점을 P, Q라 하고, 상수 $k\\,(k>4)$에 대하여 직선 $x=k$가 $x$축과 만나는 점을 R이라 하자. 곡선 $y=f(x)$와 선분 PQ로 둘러싸인 부분의 넓이를 $A$, 곡선 $y=f(x)$와 직선 $x=k$ 및 선분 QR로 둘러싸인 부분의 넓이를 $B$라 하자. $A=2B$일 때, $k$의 값은? (단, 점 P의 $x$좌표는 음수이다.) [4점]"
+        },
+        {
+          "blockId": "p1-b3",
+          "page": 1,
+          "content": "① $\\frac{9}{2}$ ② $5$ ③ $\\frac{11}{2}$ ④ $6$ ⑤ $\\frac{13}{2}$"
+        }
+      ],
+      "studentBlocks": [
+        {
+          "blockId": "p1-b2",
+          "page": 1,
+          "content": "$-(x^2+2x+1-1)+6$\n$-(x+1)^2+7$",
+          "lowConfidence": false,
+          "edited": false
+        },
+        {
+          "blockId": "p1-b4",
+          "page": 1,
+          "content": "[보기 ④에 체크 표시]",
+          "lowConfidence": false,
+          "edited": false
+        },
+        {
+          "blockId": "p1-b5",
+          "page": 1,
+          "content": "[그림: y=f(x) 개형 손그림, y절편 6, x=-1 부근에서 꼭짓점, x축과 왼쪽 점 P와 오른쪽 점에서 만남, 점선 x=k와 x축의 교점 R 표시, 원점 0 표시]",
+          "lowConfidence": false,
+          "edited": false
+        },
+        {
+          "blockId": "p1-b6",
+          "page": 1,
+          "content": "$\\frac{2 \\pm \\sqrt{4+24}}{-2}$\n$\\frac{2 \\pm 2\\sqrt{7}}{-2}$\n$-1 \\mp \\sqrt{7}$",
+          "lowConfidence": true,
+          "edited": false
+        },
+        {
+          "blockId": "p1-b7",
+          "page": 1,
+          "content": "[그림: 아래로 볼록한 곡선 모양 낙서]",
+          "lowConfidence": true,
+          "edited": false
+        },
+        {
+          "blockId": "p1-b8",
+          "page": 1,
+          "content": "$f(x)=\\begin{cases} -x^2-2x+6 & (x<0) \\\\ -x^2+2x+6 & (x \\ge 0) \\end{cases}$",
+          "lowConfidence": false,
+          "edited": false
+        },
+        {
+          "blockId": "p1-b9",
+          "page": 1,
+          "content": "$\\int_{-1+\\sqrt{7}}^{k} -x^2+2x+6$\n$\\left[-\\frac{1}{3}x^3+x^2+6x\\right]_{-1+\\sqrt{7}}^{k}$\n$-\\frac{1}{3}k^3+k^2+6k-\\left(\\frac{20}{3}+\\frac{2}{3}\\sqrt{7}\\right)$\n$\\frac{2}{3}k^3-2k^2-12k$\n$2k^3-6k^2-36k$\n$2k(k^2-3k-(18))$\n$(k-6)(k+3)$",
+          "lowConfidence": true,
+          "edited": false
+        },
+        {
+          "blockId": "p1-b10",
+          "page": 1,
+          "content": "$2\\int_{0}^{-1+\\sqrt{7}} -x^2+2x+6$\n$=2\\left[-\\frac{1}{3}x^3+x^2+6x\\right]_{0}^{-1+\\sqrt{7}}$\n$=2\\left[-\\frac{1}{3}(-22+10\\sqrt{7})+8-2\\sqrt{7}-6+6\\sqrt{7}\\right]$\n$2\\left[\\frac{22}{9}-\\frac{10}{9}\\sqrt{7}+8-2\\sqrt{7}-6+6\\sqrt{7}\\right]$\n$\\frac{28}{9}+\\frac{2}{3}\\sqrt{7}$\n$\\frac{56}{9}+\\frac{4}{3}\\sqrt{7}$\n$\\frac{56}{3}+\\frac{4}{3}\\sqrt{7}=$",
+          "lowConfidence": true,
+          "edited": false
+        }
+      ]
+    }
+  ]
+}

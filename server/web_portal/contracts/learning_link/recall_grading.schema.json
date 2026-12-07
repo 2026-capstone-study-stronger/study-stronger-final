@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recall_grading.v1",
+  "$defs": {
+    "GradeResult": {
+      "additionalProperties": false,
+      "properties": {
+        "questionNo": {
+          "minimum": 1,
+          "title": "Questionno",
+          "type": "integer"
+        },
+        "verdict": {
+          "pattern": "^(CORRECT|PARTIAL|INCORRECT|BLANK)$",
+          "title": "Verdict",
+          "type": "string"
+        },
+        "feedback": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Feedback",
+          "type": "string"
+        },
+        "coveredCriteria": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Coveredcriteria",
+          "type": "array"
+        },
+        "missingCriteria": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Missingcriteria",
+          "type": "array"
+        }
+      },
+      "required": [
+        "questionNo",
+        "verdict",
+        "feedback",
+        "coveredCriteria",
+        "missingCriteria"
+      ],
+      "title": "GradeResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "results": {
+      "items": {
+        "$ref": "#/$defs/GradeResult"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "results"
+  ],
+  "title": "GradeOutput",
+  "type": "object"
+}

@@ -1,0 +1,267 @@
+[
+ {
+  "sourceKey": "TEAM-2026-11-CAL-31",
+  "version": 1,
+  "sourceType": "AUTHORED",
+  "sourceMetadata": {
+   "org": "TEAM",
+   "exam": "팀 예시 문항",
+   "schoolYear": 2027,
+   "month": 11,
+   "grade": "고2",
+   "section": "기타",
+   "number": 1,
+   "points": null,
+   "curriculum": "2022"
+  },
+  "subjectCode": "MATH",
+  "unitCode": "MATH-2022-CAL1-DIFF",
+  "conceptCodes": [
+   "MATH-2022-CAL1-DIFF-006"
+  ],
+  "format": "INTEGER",
+  "prompt": "함수 $f(x)=x^3-3x^2-9x+k$의 극댓값이 $10$일 때, 상수 $k$의 값을 구하시오.",
+  "choices": [],
+  "correctAnswer": "5",
+  "explanation": null,
+  "examSource": null,
+  "correctRate": 0.35,
+  "correctRateSource": "GPT 추정",
+  "correctRateSourceUrl": null,
+  "aiDifficultyEstimate": null,
+  "typeCode": "DIF_EXTREMUM_PARAM",
+  "typeNameRaw": "극값 조건 미정계수",
+  "misconceptionIds": [
+   "MC-DIF-10",
+   "MC-DIF-09",
+   "MC-DIF-11"
+  ],
+  "assets": [],
+  "status": "ACTIVE",
+  "review": {
+   "extractedBy": "human(대경)",
+   "checkedBy": "승준",
+   "checked": {
+    "prompt": true,
+    "answer": true,
+    "explanation": true,
+    "classification": true
+   },
+   "notes": "오류: AI가 추정한 정답률"
+  }
+ },
+ {
+  "sourceKey": "TEAM-2026-11-CAL-32",
+  "version": 1,
+  "sourceType": "AUTHORED",
+  "sourceMetadata": {
+   "org": "TEAM",
+   "exam": "팀 예시 문항",
+   "schoolYear": 2027,
+   "month": 11,
+   "grade": "고2",
+   "section": "기타",
+   "number": 4,
+   "points": null,
+   "curriculum": "2022"
+  },
+  "subjectCode": "MATH",
+  "unitCode": "MATH-2022-CAL1-DIFF",
+  "conceptCodes": [
+   "MATH-2022-CAL1-DIFF-006"
+  ],
+  "format": "CHOICE",
+  "prompt": "함수 $f(x)=x^3$에 대한 설명으로 옳은 것은?",
+  "choices": [
+   {
+    "id": "1",
+    "text": "$x=0$에서 극댓값을 갖는다"
+   },
+   {
+    "id": "2",
+    "text": "$x=0$에서 극솟값을 갖는다"
+   },
+   {
+    "id": "3",
+    "text": "극값을 갖지 않는다"
+   },
+   {
+    "id": "4",
+    "text": "$f'(0)\\neq 0$이다"
+   }
+  ],
+  "correctAnswer": "6",
+  "explanation": null,
+  "examSource": null,
+  "correctRate": 0.71,
+  "correctRateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+  "correctRateSourceUrl": null,
+  "aiDifficultyEstimate": null,
+  "typeCode": "DIF_GRAPH_SHAPE",
+  "typeNameRaw": "그래프 개형",
+  "misconceptionIds": [
+   "MC-DIF-09"
+  ],
+  "assets": [],
+  "status": "ACTIVE",
+  "review": {
+   "extractedBy": "human(대경)",
+   "checkedBy": "승준",
+   "checked": {
+    "prompt": true,
+    "answer": true,
+    "explanation": true,
+    "classification": true
+   },
+   "notes": "오류: 보기 4개, 정답 6"
+  }
+ },
+ {
+  "sourceKey": "TEAM-2026-11-CAL-33",
+  "version": 1,
+  "sourceType": "AUTHORED",
+  "sourceMetadata": {
+   "org": "TEAM",
+   "exam": "팀 예시 문항",
+   "schoolYear": 2027,
+   "month": 11,
+   "grade": "고2",
+   "section": "기타",
+   "number": 5,
+   "points": null,
+   "curriculum": "2022"
+  },
+  "subjectCode": "MATH",
+  "unitCode": "MATH-2022-CAL1-DIFF",
+  "conceptCodes": [
+   "MATH-2022-CAL1-DIFF-010"
+  ],
+  "format": "INTEGER",
+  "prompt": "방정식 $x^3-3x=k$가 서로 다른 세 실근을 갖도록 하는 정수 $k$의 개수를 구하시오.",
+  "choices": [],
+  "correctAnswer": "3",
+  "explanation": null,
+  "examSource": null,
+  "correctRate": 0.55,
+  "correctRateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+  "correctRateSourceUrl": null,
+  "aiDifficultyEstimate": null,
+  "typeCode": "실근개수",
+  "typeNameRaw": "실근개수",
+  "misconceptionIds": [
+   "MC-DIF-14",
+   "MC-DIF-13"
+  ],
+  "assets": [],
+  "status": "ACTIVE",
+  "review": {
+   "extractedBy": "human(대경)",
+   "checkedBy": "승준",
+   "checked": {
+    "prompt": true,
+    "answer": true,
+    "explanation": true,
+    "classification": true
+   },
+   "notes": "오류: 목록에 없는 유형·개념 코드"
+  }
+ },
+ {
+  "sourceKey": "TEAM-2026-11-CAL-34",
+  "version": 1,
+  "sourceType": "AUTHORED",
+  "sourceMetadata": {
+   "org": "TEAM",
+   "exam": "팀 예시 문항",
+   "schoolYear": 2027,
+   "month": 11,
+   "grade": "고2",
+   "section": "기타",
+   "number": 6,
+   "points": null,
+   "curriculum": "2022"
+  },
+  "subjectCode": "MATH",
+  "unitCode": "MATH-2022-CAL1-DIFF",
+  "conceptCodes": [
+   "MATH-2022-CAL1-DIFF-008"
+  ],
+  "format": "INTEGER",
+  "prompt": "방정식 $x^3-3x=k$의 서로 다른 실근이 $2$개가 되도록 하는 모든 실수 $k$의 값의 합을 구하시오.",
+  "choices": [],
+  "correctAnswer": "0",
+  "explanation": null,
+  "examSource": null,
+  "correctRate": 0.37,
+  "correctRateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+  "correctRateSourceUrl": null,
+  "aiDifficultyEstimate": null,
+  "typeCode": "DIF_ROOT_COUNT",
+  "typeNameRaw": "실근의 개수",
+  "misconceptionIds": [
+   "MC-DIF-13"
+  ],
+  "assets": [],
+  "status": "ACTIVE",
+  "review": {
+   "extractedBy": "gpt-추출",
+   "checkedBy": null,
+   "checked": {
+    "prompt": true,
+    "answer": false,
+    "explanation": true,
+    "classification": true
+   },
+   "notes": "오류: 검수자 없이, 정답 확인 안 했는데 ACTIVE"
+  }
+ },
+ {
+  "sourceKey": "TEAM-2026-11-CAL-34",
+  "version": 1,
+  "sourceType": "AUTHORED",
+  "sourceMetadata": {
+   "org": "TEAM",
+   "exam": "팀 예시 문항",
+   "schoolYear": 2027,
+   "month": 11,
+   "grade": "고2",
+   "section": "기타",
+   "number": 7,
+   "points": null,
+   "curriculum": "2022"
+  },
+  "subjectCode": "MATH",
+  "unitCode": "MATH-2022-CAL1-DIFF",
+  "conceptCodes": [
+   "MATH-2022-CAL1-DIFF-007"
+  ],
+  "format": "INTEGER",
+  "prompt": "닫힌구간 $[0,3]$에서 함수 $f(x)=x^3-3x$의 최댓값을 $M$, 최솟값을 $m$이라 할 때, $M+m$의 값을 구하시오.",
+  "choices": [],
+  "correctAnswer": "16",
+  "explanation": null,
+  "examSource": null,
+  "correctRate": 0.52,
+  "correctRateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+  "correctRateSourceUrl": null,
+  "aiDifficultyEstimate": null,
+  "typeCode": "DIF_MAX_MIN",
+  "typeNameRaw": "최대 최소",
+  "misconceptionIds": [
+   "MC-DIF-12"
+  ],
+  "assets": [],
+  "status": "ACTIVE",
+  "review": {
+   "extractedBy": "human(대경)",
+   "checkedBy": "승준",
+   "checked": {
+    "prompt": true,
+    "answer": true,
+    "explanation": true,
+    "classification": true
+   },
+   "notes": "오류: sourceKey 중복"
+  }
+ }
+]

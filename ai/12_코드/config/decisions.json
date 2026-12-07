@@ -1,0 +1,21 @@
+{
+ "_설명": "주말 협의(13_협의안건_결정로그) 결정값. 등급 계산(llm_to_api.py)과 변형 시험 기대 결과(variant_tests)가 이 파일 하나를 함께 읽는다. 협의가 끝나면 이 값만 바꾸면 된다. 11/26 교사 3명(현직 교사 2명·학원 강사 1명)이 현재 방식에 동의해 제안안을 모두 확정함.",
+ "no_double_penalty": true,
+ "_no_double_penalty": "안건 ① — true: 근거 생략은 풀이에서만 감점(개념 유지, 확정, 11/26 교사 검토) / false: 개념도 부분충족",
+ "final_answer_mode": "cap",
+ "_final_answer_mode": "안건 ② — cap: 최종 답 오답이면 최대 B (10/28 확정). 정답 미입력이면 AI가 직접 푼 답으로 판정해 같은 상한 + 확인 필요, 최종 답 판독 불확실이면 보류. 'separate'(별도 점수)는 미채택",
+ "out_of_curriculum": "partial",
+ "_out_of_curriculum": "안건 ③ — partial: 결과 인정, 핵심 풀이 근거 최대 부분충족 (확정, 11/26 교사 검토) / accept: 그대로 인정 / reject: 근거 미충족",
+ "prior_course": "accept",
+ "_prior_course": "안건 ⑥ — accept: 그 문제에서 타당하면 인정 (확정, 11/26 교사 검토) / partial: ③과 같게",
+ "area_formula": "partial",
+ "_area_formula": "안건 ⑦ — partial: 넓이 공식(1/6 등)은 근거 부분충족 (확정, 11/26 교사 검토) / accept: 그대로 인정",
+ "answer_only_message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+ "_answer_only_message": "확정 (10/23 지환·대경). 산출물 평가에만 적용",
+ "presentation_omission": "advisory",
+ "_presentation_omission": "11/26 — advisory: 표현상 생략(결론 문장·표준 계산 절차·대입식·공식 형태·기호)만 있으면 핵심 풀이 근거를 낮추지 않고 보완 권장으로 표시 (eval-v0.6 omission_kind) / penalize: 예전처럼 모델 판정 그대로",
+ "check_low_confidence": "answer_line",
+ "_check_low_confidence": "11/26 — 학생 확인 화면에 띄울 불확실 줄 (1,000건 실측). answer_line: '판독 불가'가 남은 줄 + 각 문항의 마지막 답 줄 → 확인 요청 61.4% → 50.0%, 답이 다르게 읽힌 오탐 59건 중 46건·놓친 오답 27건 중 17건은 계속 확인 화면에 뜸 / unreadable_only: 43.0%, 44건·14건 / all: 예전처럼 모두 61.4%, 53건·22건. 수식 연결 불일치와 최종 답 질문은 모든 모드에서 그대로",
+ "feedback_votes": 3,
+ "_feedback_votes": "12/5 — 같은 문항을 몇 번 채점·첨삭해 다수결에 가장 가까운 1회 결과를 쓸지 (worker_adapter.run_evaluation_and_feedback). 3: 원인 진단 일치 63.4% → 73.1%, 오류 유형 81.8% → 88.7%, 틀린 줄 93.1% → 95.3%, 등급 93.3% → 95.7% (12/3, 같은 300건 6회 실측). 비용 3배, 시간은 동시 실행이라 거의 같음 / 1: 예전처럼 한 번만"
+}

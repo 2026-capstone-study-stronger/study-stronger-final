@@ -1,0 +1,4870 @@
+{
+  "datasetVersion": "2026-11-16-draft-v1",
+  "subject": "미적분Ⅱ",
+  "scope": "ADVANCED_NOT_CSAT_2028",
+  "createdDate": "2026-11-16",
+  "totalConcepts": 15,
+  "totalQuestions": 60,
+  "status": "DRAFT_NOT_APPROVED",
+  "warning": "수학 교사 검수 및 표기·정답 동치 확인 후 승인. DB나 앱에 자동 배포하지 않음.",
+  "questions": [
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-001",
+      "conceptName": "수열의 수렴과 극한 계산",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-01, 12미적Ⅱ-01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-01",
+            "12미적Ⅱ-01-02"
+          ],
+          "achievementStatements": [
+            "수열의 수렴, 발산의 뜻을 알고, 이를 판정할 수 있다.",
+            "수열의 극한에 대한 성질을 이해하고, 이를 활용하여 극한값을 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-001-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "aₙ=1/n의 n→∞ 극한은?",
+      "correctAnswer": "0",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "explanation": "정답: 0. 개념 근거: n→∞에서 항이 하나의 유한 값에 가까워지면 수렴이다. 양·음의 무한대 발산과 진동 발산을 구분한다. 수렴 조건 아래 사칙연산 성질을 사용하고 분모의 극한이 0인지 확인한다. 최고차항으로 나누기와 조임 등 타당한 전략을 선택한다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "0",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-001",
+      "conceptName": "수열의 수렴과 극한 계산",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-01, 12미적Ⅱ-01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-01",
+            "12미적Ⅱ-01-02"
+          ],
+          "achievementStatements": [
+            "수열의 수렴, 발산의 뜻을 알고, 이를 판정할 수 있다.",
+            "수열의 극한에 대한 성질을 이해하고, 이를 활용하여 극한값을 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-001-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "aₙ=1/n의 n→∞ 극한은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "0"
+        },
+        {
+          "id": "2",
+          "text": "1"
+        },
+        {
+          "id": "3",
+          "text": "-1"
+        },
+        {
+          "id": "4",
+          "text": "2"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: 0. 개념 근거: n→∞에서 항이 하나의 유한 값에 가까워지면 수렴이다. 양·음의 무한대 발산과 진동 발산을 구분한다. 수렴 조건 아래 사칙연산 성질을 사용하고 분모의 극한이 0인지 확인한다. 최고차항으로 나누기와 조임 등 타당한 전략을 선택한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "0",
+        "distractors": [
+          "1",
+          "-1",
+          "2"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-001",
+      "conceptName": "수열의 수렴과 극한 계산",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-01, 12미적Ⅱ-01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-01",
+            "12미적Ⅱ-01-02"
+          ],
+          "achievementStatements": [
+            "수열의 수렴, 발산의 뜻을 알고, 이를 판정할 수 있다.",
+            "수열의 극한에 대한 성질을 이해하고, 이를 활용하여 극한값을 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-001-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「aₙ=1/n의 n→∞ 극한은?」의 정답은 '0'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 0. 개념 근거: n→∞에서 항이 하나의 유한 값에 가까워지면 수렴이다. 양·음의 무한대 발산과 진동 발산을 구분한다. 수렴 조건 아래 사칙연산 성질을 사용하고 분모의 극한이 0인지 확인한다. 최고차항으로 나누기와 조임 등 타당한 전략을 선택한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-001",
+      "conceptName": "수열의 수렴과 극한 계산",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-01, 12미적Ⅱ-01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-01",
+            "12미적Ⅱ-01-02"
+          ],
+          "achievementStatements": [
+            "수열의 수렴, 발산의 뜻을 알고, 이를 판정할 수 있다.",
+            "수열의 극한에 대한 성질을 이해하고, 이를 활용하여 극한값을 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-001-ES-01",
+      "type": "ESSAY",
+      "prompt": "'수열의 수렴과 극한 계산'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 진동하는 수열을 값 0에 수렴한다고 판단 / 수렴하지 않는 수열에 극한 연산을 무조건 적용",
+      "correctAnswer": "n→∞에서 항이 하나의 유한 값에 가까워지면 수렴이다. 양·음의 무한대 발산과 진동 발산을 구분한다. 수렴 조건 아래 사칙연산 성질을 사용하고 분모의 극한이 0인지 확인한다. 최고차항으로 나누기와 조임 등 타당한 전략을 선택한다. (대표 오류: 진동하는 수열을 값 0에 수렴한다고 판단 / 수렴하지 않는 수열에 극한 연산을 무조건 적용)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 수열의 수렴, 발산, 진동"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: n→∞에서 항이 하나의 유한 값에 가까워지면 수렴이다. 양·음의 무한대 발산과 진동 발산을 구분한다. 수렴 조건 아래 사칙연산 성질을 사용하고 분모의 극한이 0인지 확인한다. 최고차항으로 나누기와 조임 등 타당한 전략을 선택한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 진동하는 수열을 값 0에 수렴한다고 판단 / 수렴하지 않는 수열에 극한 연산을 무조건 적용"
+        }
+      ],
+      "explanation": "모범 설명: n→∞에서 항이 하나의 유한 값에 가까워지면 수렴이다. 양·음의 무한대 발산과 진동 발산을 구분한다. 수렴 조건 아래 사칙연산 성질을 사용하고 분모의 극한이 0인지 확인한다. 최고차항으로 나누기와 조임 등 타당한 전략을 선택한다.\n주의할 오개념: 진동하는 수열을 값 0에 수렴한다고 판단 / 수렴하지 않는 수열에 극한 연산을 무조건 적용",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-002",
+      "conceptName": "등비수열의 극한",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-03"
+          ],
+          "achievementStatements": [
+            "등비수열의 수렴, 발산을 판정하고, 수렴하는 경우 그 극한값을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-002-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "aₙ=(1/2)ⁿ의 n→∞ 극한은?",
+      "correctAnswer": "0",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "explanation": "정답: 0. 개념 근거: r^n은 |r|<1이면 0, r=1이면 1, r=-1이면 진동한다. r>1 또는 r<-1의 거동과 첫 항 0인 특수 경우를 구분한다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "0",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-002",
+      "conceptName": "등비수열의 극한",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-03"
+          ],
+          "achievementStatements": [
+            "등비수열의 수렴, 발산을 판정하고, 수렴하는 경우 그 극한값을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-002-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "aₙ=(1/2)ⁿ의 n→∞ 극한은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "1"
+        },
+        {
+          "id": "2",
+          "text": "-1"
+        },
+        {
+          "id": "3",
+          "text": "2"
+        },
+        {
+          "id": "4",
+          "text": "0"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: 0. 개념 근거: r^n은 |r|<1이면 0, r=1이면 1, r=-1이면 진동한다. r>1 또는 r<-1의 거동과 첫 항 0인 특수 경우를 구분한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "0",
+        "distractors": [
+          "1",
+          "-1",
+          "2"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-002",
+      "conceptName": "등비수열의 극한",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-03"
+          ],
+          "achievementStatements": [
+            "등비수열의 수렴, 발산을 판정하고, 수렴하는 경우 그 극한값을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-002-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「aₙ=(1/2)ⁿ의 n→∞ 극한은?」의 정답은 '1'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 0. 개념 근거: r^n은 |r|<1이면 0, r=1이면 1, r=-1이면 진동한다. r>1 또는 r<-1의 거동과 첫 항 0인 특수 경우를 구분한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-002",
+      "conceptName": "등비수열의 극한",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-03"
+          ],
+          "achievementStatements": [
+            "등비수열의 수렴, 발산을 판정하고, 수렴하는 경우 그 극한값을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-002-ES-01",
+      "type": "ESSAY",
+      "prompt": "'등비수열의 극한'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: r=-1 또는 첫 항 0의 특수 경우 누락",
+      "correctAnswer": "r^n은 |r|<1이면 0, r=1이면 1, r=-1이면 진동한다. r>1 또는 r<-1의 거동과 첫 항 0인 특수 경우를 구분한다. (대표 오류: r=-1 또는 첫 항 0의 특수 경우 누락)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 공비에 따른 극한, 등비수열의 수렴 조건"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: r^n은 |r|<1이면 0, r=1이면 1, r=-1이면 진동한다. r>1 또는 r<-1의 거동과 첫 항 0인 특수 경우를 구분한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: r=-1 또는 첫 항 0의 특수 경우 누락"
+        }
+      ],
+      "explanation": "모범 설명: r^n은 |r|<1이면 0, r=1이면 1, r=-1이면 진동한다. r>1 또는 r<-1의 거동과 첫 항 0인 특수 경우를 구분한다.\n주의할 오개념: r=-1 또는 첫 항 0의 특수 경우 누락",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-003",
+      "conceptName": "급수의 수렴과 등비급수",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-04, 12미적Ⅱ-01-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-04",
+            "12미적Ⅱ-01-05"
+          ],
+          "achievementStatements": [
+            "급수의 수렴, 발산의 뜻을 알고, 이를 판정할 수 있다.",
+            "등비급수의 합을 구하고, 이를 활용할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-003-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "첫째항 1, 공비 1/2인 무한등비급수의 합은?",
+      "correctAnswer": "2",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "explanation": "정답: 2. 개념 근거: 급수의 합은 부분합 수열의 극한이다. 급수가 수렴하면 일반항은 0으로 가지만 그 역은 성립하지 않는다. 첫 항 a≠0인 등비급수는 |r|<1일 때 a/(1-r)로 수렴한다. 반복 도형·소수 문제에서는 첫 항과 공비를 근거와 함께 정한다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "2",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-003",
+      "conceptName": "급수의 수렴과 등비급수",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-04, 12미적Ⅱ-01-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-04",
+            "12미적Ⅱ-01-05"
+          ],
+          "achievementStatements": [
+            "급수의 수렴, 발산의 뜻을 알고, 이를 판정할 수 있다.",
+            "등비급수의 합을 구하고, 이를 활용할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-003-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "첫째항 1, 공비 1/2인 무한등비급수의 합은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "-2"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "2"
+        },
+        {
+          "id": "4",
+          "text": "1"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: 2. 개념 근거: 급수의 합은 부분합 수열의 극한이다. 급수가 수렴하면 일반항은 0으로 가지만 그 역은 성립하지 않는다. 첫 항 a≠0인 등비급수는 |r|<1일 때 a/(1-r)로 수렴한다. 반복 도형·소수 문제에서는 첫 항과 공비를 근거와 함께 정한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "2",
+        "distractors": [
+          "1",
+          "-2",
+          "3"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-003",
+      "conceptName": "급수의 수렴과 등비급수",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-04, 12미적Ⅱ-01-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-04",
+            "12미적Ⅱ-01-05"
+          ],
+          "achievementStatements": [
+            "급수의 수렴, 발산의 뜻을 알고, 이를 판정할 수 있다.",
+            "등비급수의 합을 구하고, 이를 활용할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-003-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「첫째항 1, 공비 1/2인 무한등비급수의 합은?」의 정답은 '2'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 2. 개념 근거: 급수의 합은 부분합 수열의 극한이다. 급수가 수렴하면 일반항은 0으로 가지만 그 역은 성립하지 않는다. 첫 항 a≠0인 등비급수는 |r|<1일 때 a/(1-r)로 수렴한다. 반복 도형·소수 문제에서는 첫 항과 공비를 근거와 함께 정한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-LIMIT-003",
+      "conceptName": "급수의 수렴과 등비급수",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-LIMIT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-01-04, 12미적Ⅱ-01-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-LIMIT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-01-04",
+            "12미적Ⅱ-01-05"
+          ],
+          "achievementStatements": [
+            "급수의 수렴, 발산의 뜻을 알고, 이를 판정할 수 있다.",
+            "등비급수의 합을 구하고, 이를 활용할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-LIMIT-003-ES-01",
+      "type": "ESSAY",
+      "prompt": "'급수의 수렴과 등비급수'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 일반항이 0으로 가면 급수도 수렴한다고 단정 / 공비의 수렴 조건을 확인하지 않음",
+      "correctAnswer": "급수의 합은 부분합 수열의 극한이다. 급수가 수렴하면 일반항은 0으로 가지만 그 역은 성립하지 않는다. 첫 항 a≠0인 등비급수는 |r|<1일 때 a/(1-r)로 수렴한다. 반복 도형·소수 문제에서는 첫 항과 공비를 근거와 함께 정한다. (대표 오류: 일반항이 0으로 가면 급수도 수렴한다고 단정 / 공비의 수렴 조건을 확인하지 않음)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 부분합, 급수의 수렴, 항의 극한과 급수"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 급수의 합은 부분합 수열의 극한이다. 급수가 수렴하면 일반항은 0으로 가지만 그 역은 성립하지 않는다. 첫 항 a≠0인 등비급수는 |r|<1일 때 a/(1-r)로 수렴한다. 반복 도형·소수 문제에서는 첫 항과 공비를 근거와 함께 정한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 일반항이 0으로 가면 급수도 수렴한다고 단정 / 공비의 수렴 조건을 확인하지 않음"
+        }
+      ],
+      "explanation": "모범 설명: 급수의 합은 부분합 수열의 극한이다. 급수가 수렴하면 일반항은 0으로 가지만 그 역은 성립하지 않는다. 첫 항 a≠0인 등비급수는 |r|<1일 때 a/(1-r)로 수렴한다. 반복 도형·소수 문제에서는 첫 항과 공비를 근거와 함께 정한다.\n주의할 오개념: 일반항이 0으로 가면 급수도 수렴한다고 단정 / 공비의 수렴 조건을 확인하지 않음",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-001",
+      "conceptName": "지수·로그함수의 극한과 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-01"
+          ],
+          "achievementStatements": [
+            "지수함수와 로그함수의 극한을 구하고 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-001-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "e^x의 도함수는?",
+      "correctAnswer": "e^x",
+      "acceptedAnswers": [
+        "e^x"
+      ],
+      "explanation": "정답: e^x. 개념 근거: (e^x)'=e^x, (a^x)'=a^x ln a, (ln x)'=1/x (x>0), (log_a x)'=1/(x ln a), a>0,a≠1. 합성식은 안쪽 미분을 곱한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "e^x",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-001",
+      "conceptName": "지수·로그함수의 극한과 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-01"
+          ],
+          "achievementStatements": [
+            "지수함수와 로그함수의 극한을 구하고 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-001-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "e^x의 도함수는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "1/e^x"
+        },
+        {
+          "id": "2",
+          "text": "e^x"
+        },
+        {
+          "id": "3",
+          "text": "e^(x+1)"
+        },
+        {
+          "id": "4",
+          "text": "xe^x"
+        }
+      ],
+      "correctAnswer": "2",
+      "explanation": "정답: e^x. 개념 근거: (e^x)'=e^x, (a^x)'=a^x ln a, (ln x)'=1/x (x>0), (log_a x)'=1/(x ln a), a>0,a≠1. 합성식은 안쪽 미분을 곱한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "e^x",
+        "distractors": [
+          "e^(x+1)",
+          "xe^x",
+          "1/e^x"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-001",
+      "conceptName": "지수·로그함수의 극한과 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-01"
+          ],
+          "achievementStatements": [
+            "지수함수와 로그함수의 극한을 구하고 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-001-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「e^x의 도함수는?」의 정답은 'e^(x+1)'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: e^x. 개념 근거: (e^x)'=e^x, (a^x)'=a^x ln a, (ln x)'=1/x (x>0), (log_a x)'=1/(x ln a), a>0,a≠1. 합성식은 안쪽 미분을 곱한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-001",
+      "conceptName": "지수·로그함수의 극한과 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-01"
+          ],
+          "achievementStatements": [
+            "지수함수와 로그함수의 극한을 구하고 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-001-ES-01",
+      "type": "ESSAY",
+      "prompt": "'지수·로그함수의 극한과 미분'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 밑에 따른 ln a 인자 누락, 정의역 무시",
+      "correctAnswer": "(e^x)'=e^x, (a^x)'=a^x ln a, (ln x)'=1/x (x>0), (log_a x)'=1/(x ln a), a>0,a≠1. 합성식은 안쪽 미분을 곱한다. (대표 오류: 밑에 따른 ln a 인자 누락, 정의역 무시)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 자연로그의 밑 e, 지수함수의 미분, 로그함수의 미분"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: (e^x)'=e^x, (a^x)'=a^x ln a, (ln x)'=1/x (x>0), (log_a x)'=1/(x ln a), a>0,a≠1. 합성식은 안쪽 미분을 곱한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 밑에 따른 ln a 인자 누락, 정의역 무시"
+        }
+      ],
+      "explanation": "모범 설명: (e^x)'=e^x, (a^x)'=a^x ln a, (ln x)'=1/x (x>0), (log_a x)'=1/(x ln a), a>0,a≠1. 합성식은 안쪽 미분을 곱한다.\n주의할 오개념: 밑에 따른 ln a 인자 누락, 정의역 무시",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-002",
+      "conceptName": "삼각함수의 덧셈과 극한·미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-02, 12미적Ⅱ-02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-02",
+            "12미적Ⅱ-02-03"
+          ],
+          "achievementStatements": [
+            "삼각함수의 덧셈정리를 설명하고, 이를 활용할 수 있다.",
+            "삼각함수의 극한을 구하고, 사인함수와 코사인함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-002-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "sin x의 도함수는?",
+      "correctAnswer": "cos x",
+      "acceptedAnswers": [
+        "cos x"
+      ],
+      "explanation": "정답: cos x. 개념 근거: sin(α±β)=sinα cosβ±cosα sinβ, cos(α±β)=cosα cosβ∓sinα sinβ. 특수값을 대입하여 부호를 확인한다. 호도법에서 lim_(x→0) sin x/x=1. (sin x)'=cos x, (cos x)'=-sin x이며 합성함수는 안쪽 미분을 곱한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "cos x",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-002",
+      "conceptName": "삼각함수의 덧셈과 극한·미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-02, 12미적Ⅱ-02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-02",
+            "12미적Ⅱ-02-03"
+          ],
+          "achievementStatements": [
+            "삼각함수의 덧셈정리를 설명하고, 이를 활용할 수 있다.",
+            "삼각함수의 극한을 구하고, 사인함수와 코사인함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-002-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "sin x의 도함수는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "cos x"
+        },
+        {
+          "id": "2",
+          "text": "-cos x"
+        },
+        {
+          "id": "3",
+          "text": "sin x"
+        },
+        {
+          "id": "4",
+          "text": "-sin x"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: cos x. 개념 근거: sin(α±β)=sinα cosβ±cosα sinβ, cos(α±β)=cosα cosβ∓sinα sinβ. 특수값을 대입하여 부호를 확인한다. 호도법에서 lim_(x→0) sin x/x=1. (sin x)'=cos x, (cos x)'=-sin x이며 합성함수는 안쪽 미분을 곱한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "cos x",
+        "distractors": [
+          "-cos x",
+          "sin x",
+          "-sin x"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-002",
+      "conceptName": "삼각함수의 덧셈과 극한·미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-02, 12미적Ⅱ-02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-02",
+            "12미적Ⅱ-02-03"
+          ],
+          "achievementStatements": [
+            "삼각함수의 덧셈정리를 설명하고, 이를 활용할 수 있다.",
+            "삼각함수의 극한을 구하고, 사인함수와 코사인함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-002-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「sin x의 도함수는?」의 정답은 'cos x'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: cos x. 개념 근거: sin(α±β)=sinα cosβ±cosα sinβ, cos(α±β)=cosα cosβ∓sinα sinβ. 특수값을 대입하여 부호를 확인한다. 호도법에서 lim_(x→0) sin x/x=1. (sin x)'=cos x, (cos x)'=-sin x이며 합성함수는 안쪽 미분을 곱한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-002",
+      "conceptName": "삼각함수의 덧셈과 극한·미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-02, 12미적Ⅱ-02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-02",
+            "12미적Ⅱ-02-03"
+          ],
+          "achievementStatements": [
+            "삼각함수의 덧셈정리를 설명하고, 이를 활용할 수 있다.",
+            "삼각함수의 극한을 구하고, 사인함수와 코사인함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-002-ES-01",
+      "type": "ESSAY",
+      "prompt": "'삼각함수의 덧셈과 극한·미분'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: cos 덧셈정리의 부호를 sin과 동일하게 사용 / 도 단위에서 같은 극한 공식 적용, cos 미분 부호 누락",
+      "correctAnswer": "sin(α±β)=sinα cosβ±cosα sinβ, cos(α±β)=cosα cosβ∓sinα sinβ. 특수값을 대입하여 부호를 확인한다. 호도법에서 lim_(x→0) sin x/x=1. (sin x)'=cos x, (cos x)'=-sin x이며 합성함수는 안쪽 미분을 곱한다. (대표 오류: cos 덧셈정리의 부호를 sin과 동일하게 사용 / 도 단위에서 같은 극한 공식 적용, cos 미분 부호 누락)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 삼각함수의 덧셈정리, 배각과 반각, 삼각함수의 극한"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: sin(α±β)=sinα cosβ±cosα sinβ, cos(α±β)=cosα cosβ∓sinα sinβ. 특수값을 대입하여 부호를 확인한다. 호도법에서 lim_(x→0) sin x/x=1. (sin x)'=cos x, (cos x)'=-sin x이며 합성함수는 안쪽 미분을 곱한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: cos 덧셈정리의 부호를 sin과 동일하게 사용 / 도 단위에서 같은 극한 공식 적용, cos 미분 부호 누락"
+        }
+      ],
+      "explanation": "모범 설명: sin(α±β)=sinα cosβ±cosα sinβ, cos(α±β)=cosα cosβ∓sinα sinβ. 특수값을 대입하여 부호를 확인한다. 호도법에서 lim_(x→0) sin x/x=1. (sin x)'=cos x, (cos x)'=-sin x이며 합성함수는 안쪽 미분을 곱한다.\n주의할 오개념: cos 덧셈정리의 부호를 sin과 동일하게 사용 / 도 단위에서 같은 극한 공식 적용, cos 미분 부호 누락",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-003",
+      "conceptName": "몫과 합성함수의 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-04, 12미적Ⅱ-02-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-04",
+            "12미적Ⅱ-02-05"
+          ],
+          "achievementStatements": [
+            "함수의 몫을 미분할 수 있다.",
+            "합성함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-003-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "y=(x²+1)³의 도함수는?",
+      "correctAnswer": "6x(x²+1)²",
+      "acceptedAnswers": [
+        "6x(x²+1)²"
+      ],
+      "explanation": "정답: 6x(x²+1)². 개념 근거: (f/g)'=(f'g-fg')/g², g≠0. 분자의 순서를 유지하며 약분으로 계산이 쉬워지는지도 확인한다. (f∘g)'(x)=f'(g(x))g'(x). 바깥 함수와 안쪽 함수를 분리하여 여러 겹이면 각 단계의 도함수를 곱한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "6x(x²+1)²",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-003",
+      "conceptName": "몫과 합성함수의 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-04, 12미적Ⅱ-02-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-04",
+            "12미적Ⅱ-02-05"
+          ],
+          "achievementStatements": [
+            "함수의 몫을 미분할 수 있다.",
+            "합성함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-003-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "y=(x²+1)³의 도함수는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "3(x²+1)²"
+        },
+        {
+          "id": "2",
+          "text": "6x(x²+1)³"
+        },
+        {
+          "id": "3",
+          "text": "2x(x²+1)²"
+        },
+        {
+          "id": "4",
+          "text": "6x(x²+1)²"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: 6x(x²+1)². 개념 근거: (f/g)'=(f'g-fg')/g², g≠0. 분자의 순서를 유지하며 약분으로 계산이 쉬워지는지도 확인한다. (f∘g)'(x)=f'(g(x))g'(x). 바깥 함수와 안쪽 함수를 분리하여 여러 겹이면 각 단계의 도함수를 곱한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "6x(x²+1)²",
+        "distractors": [
+          "3(x²+1)²",
+          "6x(x²+1)³",
+          "2x(x²+1)²"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-003",
+      "conceptName": "몫과 합성함수의 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-04, 12미적Ⅱ-02-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-04",
+            "12미적Ⅱ-02-05"
+          ],
+          "achievementStatements": [
+            "함수의 몫을 미분할 수 있다.",
+            "합성함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-003-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「y=(x²+1)³의 도함수는?」의 정답은 '3(x²+1)²'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 6x(x²+1)². 개념 근거: (f/g)'=(f'g-fg')/g², g≠0. 분자의 순서를 유지하며 약분으로 계산이 쉬워지는지도 확인한다. (f∘g)'(x)=f'(g(x))g'(x). 바깥 함수와 안쪽 함수를 분리하여 여러 겹이면 각 단계의 도함수를 곱한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-003",
+      "conceptName": "몫과 합성함수의 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-04, 12미적Ⅱ-02-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-04",
+            "12미적Ⅱ-02-05"
+          ],
+          "achievementStatements": [
+            "함수의 몫을 미분할 수 있다.",
+            "합성함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-003-ES-01",
+      "type": "ESSAY",
+      "prompt": "'몫과 합성함수의 미분'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 분자 순서를 뒤집거나 g'로 나눔 / 안쪽 함수의 미분 누락",
+      "correctAnswer": "(f/g)'=(f'g-fg')/g², g≠0. 분자의 순서를 유지하며 약분으로 계산이 쉬워지는지도 확인한다. (f∘g)'(x)=f'(g(x))g'(x). 바깥 함수와 안쪽 함수를 분리하여 여러 겹이면 각 단계의 도함수를 곱한다. (대표 오류: 분자 순서를 뒤집거나 g'로 나눔 / 안쪽 함수의 미분 누락)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 몫의 미분법, 연쇄법칙, 합성함수의 구조"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: (f/g)'=(f'g-fg')/g², g≠0. 분자의 순서를 유지하며 약분으로 계산이 쉬워지는지도 확인한다. (f∘g)'(x)=f'(g(x))g'(x). 바깥 함수와 안쪽 함수를 분리하여 여러 겹이면 각 단계의 도함수를 곱한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 분자 순서를 뒤집거나 g'로 나눔 / 안쪽 함수의 미분 누락"
+        }
+      ],
+      "explanation": "모범 설명: (f/g)'=(f'g-fg')/g², g≠0. 분자의 순서를 유지하며 약분으로 계산이 쉬워지는지도 확인한다. (f∘g)'(x)=f'(g(x))g'(x). 바깥 함수와 안쪽 함수를 분리하여 여러 겹이면 각 단계의 도함수를 곱한다.\n주의할 오개념: 분자 순서를 뒤집거나 g'로 나눔 / 안쪽 함수의 미분 누락",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-004",
+      "conceptName": "매개변수·음함수·역함수의 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-06, 12미적Ⅱ-02-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-06",
+            "12미적Ⅱ-02-07"
+          ],
+          "achievementStatements": [
+            "매개변수로 나타낸 함수를 미분할 수 있다.",
+            "음함수와 역함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-004-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "x=t², y=t³에서 t=1일 때 dy/dx는?",
+      "correctAnswer": "3/2",
+      "acceptedAnswers": [
+        "3/2"
+      ],
+      "explanation": "정답: 3/2. 개념 근거: x=x(t),y=y(t), x'(t)≠0이면 dy/dx=y'(t)/x'(t). x'(t)=0인 점에서는 수직접선 등 별도 판단이 필요하다. F(x,y)=0에서 y를 x의 함수로 보고 연쇄법칙을 적용한다. 역함수의 미분은 대응점에서 (f^-1)'(b)=1/f'(a), b=f(a), f'(a)≠0이다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "3/2",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-004",
+      "conceptName": "매개변수·음함수·역함수의 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-06, 12미적Ⅱ-02-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-06",
+            "12미적Ⅱ-02-07"
+          ],
+          "achievementStatements": [
+            "매개변수로 나타낸 함수를 미분할 수 있다.",
+            "음함수와 역함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-004-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "x=t², y=t³에서 t=1일 때 dy/dx는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "2/3"
+        },
+        {
+          "id": "2",
+          "text": "4/2"
+        },
+        {
+          "id": "3",
+          "text": "3/2"
+        },
+        {
+          "id": "4",
+          "text": "3/3"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: 3/2. 개념 근거: x=x(t),y=y(t), x'(t)≠0이면 dy/dx=y'(t)/x'(t). x'(t)=0인 점에서는 수직접선 등 별도 판단이 필요하다. F(x,y)=0에서 y를 x의 함수로 보고 연쇄법칙을 적용한다. 역함수의 미분은 대응점에서 (f^-1)'(b)=1/f'(a), b=f(a), f'(a)≠0이다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "3/2",
+        "distractors": [
+          "3/3",
+          "2/3",
+          "4/2"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-004",
+      "conceptName": "매개변수·음함수·역함수의 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-06, 12미적Ⅱ-02-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-06",
+            "12미적Ⅱ-02-07"
+          ],
+          "achievementStatements": [
+            "매개변수로 나타낸 함수를 미분할 수 있다.",
+            "음함수와 역함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-004-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「x=t², y=t³에서 t=1일 때 dy/dx는?」의 정답은 '3/2'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 3/2. 개념 근거: x=x(t),y=y(t), x'(t)≠0이면 dy/dx=y'(t)/x'(t). x'(t)=0인 점에서는 수직접선 등 별도 판단이 필요하다. F(x,y)=0에서 y를 x의 함수로 보고 연쇄법칙을 적용한다. 역함수의 미분은 대응점에서 (f^-1)'(b)=1/f'(a), b=f(a), f'(a)≠0이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-004",
+      "conceptName": "매개변수·음함수·역함수의 미분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-06, 12미적Ⅱ-02-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-06",
+            "12미적Ⅱ-02-07"
+          ],
+          "achievementStatements": [
+            "매개변수로 나타낸 함수를 미분할 수 있다.",
+            "음함수와 역함수를 미분할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-004-ES-01",
+      "type": "ESSAY",
+      "prompt": "'매개변수·음함수·역함수의 미분'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: dy/dt를 dy/dx로 혼동 / 역함수의 도함수 값을 같은 x에서 단순히 역수 취함",
+      "correctAnswer": "x=x(t),y=y(t), x'(t)≠0이면 dy/dx=y'(t)/x'(t). x'(t)=0인 점에서는 수직접선 등 별도 판단이 필요하다. F(x,y)=0에서 y를 x의 함수로 보고 연쇄법칙을 적용한다. 역함수의 미분은 대응점에서 (f^-1)'(b)=1/f'(a), b=f(a), f'(a)≠0이다. (대표 오류: dy/dt를 dy/dx로 혼동 / 역함수의 도함수 값을 같은 x에서 단순히 역수 취함)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 매개변수 미분, 음함수 미분, 역함수 미분"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: x=x(t),y=y(t), x'(t)≠0이면 dy/dx=y'(t)/x'(t). x'(t)=0인 점에서는 수직접선 등 별도 판단이 필요하다. F(x,y)=0에서 y를 x의 함수로 보고 연쇄법칙을 적용한다. 역함수의 미분은 대응점에서 (f^-1)'(b)=1/f'(a), b=f(a), f'(a)≠0이다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: dy/dt를 dy/dx로 혼동 / 역함수의 도함수 값을 같은 x에서 단순히 역수 취함"
+        }
+      ],
+      "explanation": "모범 설명: x=x(t),y=y(t), x'(t)≠0이면 dy/dx=y'(t)/x'(t). x'(t)=0인 점에서는 수직접선 등 별도 판단이 필요하다. F(x,y)=0에서 y를 x의 함수로 보고 연쇄법칙을 적용한다. 역함수의 미분은 대응점에서 (f^-1)'(b)=1/f'(a), b=f(a), f'(a)≠0이다.\n주의할 오개념: dy/dt를 dy/dx로 혼동 / 역함수의 도함수 값을 같은 x에서 단순히 역수 취함",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-005",
+      "conceptName": "이계도함수와 그래프",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-09] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-09"
+          ],
+          "achievementStatements": [
+            "함수의 그래프의 개형을 그릴 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-005-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "f(x)=x³의 이계도함수는?",
+      "correctAnswer": "6x",
+      "acceptedAnswers": [
+        "6x"
+      ],
+      "explanation": "정답: 6x. 개념 근거: f'로 증감, f''로 오목·볼록을 판단한다. f''=0은 변곡점 후보이며 오목·볼록의 실제 변화가 필요하다. 점근선과 정의역도 확인한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "6x",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-005",
+      "conceptName": "이계도함수와 그래프",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-09] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-09"
+          ],
+          "achievementStatements": [
+            "함수의 그래프의 개형을 그릴 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-005-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "f(x)=x³의 이계도함수는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "6x"
+        },
+        {
+          "id": "3",
+          "text": "x³"
+        },
+        {
+          "id": "4",
+          "text": "3x²"
+        }
+      ],
+      "correctAnswer": "2",
+      "explanation": "정답: 6x. 개념 근거: f'로 증감, f''로 오목·볼록을 판단한다. f''=0은 변곡점 후보이며 오목·볼록의 실제 변화가 필요하다. 점근선과 정의역도 확인한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "6x",
+        "distractors": [
+          "x³",
+          "3x²",
+          "6"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-005",
+      "conceptName": "이계도함수와 그래프",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-09] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-09"
+          ],
+          "achievementStatements": [
+            "함수의 그래프의 개형을 그릴 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-005-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「f(x)=x³의 이계도함수는?」의 정답은 'x³'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 6x. 개념 근거: f'로 증감, f''로 오목·볼록을 판단한다. f''=0은 변곡점 후보이며 오목·볼록의 실제 변화가 필요하다. 점근선과 정의역도 확인한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-005",
+      "conceptName": "이계도함수와 그래프",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-09] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-09"
+          ],
+          "achievementStatements": [
+            "함수의 그래프의 개형을 그릴 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-005-ES-01",
+      "type": "ESSAY",
+      "prompt": "'이계도함수와 그래프'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: f''=0인 점을 무조건 변곡점으로 결정",
+      "correctAnswer": "f'로 증감, f''로 오목·볼록을 판단한다. f''=0은 변곡점 후보이며 오목·볼록의 실제 변화가 필요하다. 점근선과 정의역도 확인한다. (대표 오류: f''=0인 점을 무조건 변곡점으로 결정)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 이계도함수, 오목과 볼록, 변곡점"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: f'로 증감, f''로 오목·볼록을 판단한다. f''=0은 변곡점 후보이며 오목·볼록의 실제 변화가 필요하다. 점근선과 정의역도 확인한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: f''=0인 점을 무조건 변곡점으로 결정"
+        }
+      ],
+      "explanation": "모범 설명: f'로 증감, f''로 오목·볼록을 판단한다. f''=0은 변곡점 후보이며 오목·볼록의 실제 변화가 필요하다. 점근선과 정의역도 확인한다.\n주의할 오개념: f''=0인 점을 무조건 변곡점으로 결정",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-006",
+      "conceptName": "접선과 방정식·부등식의 활용",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-08, 12미적Ⅱ-02-10] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-006",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-08",
+            "12미적Ⅱ-02-10"
+          ],
+          "achievementStatements": [
+            "다양한 곡선의 접선의 방정식을 구할 수 있다.",
+            "방정식과 부등식에 대한 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-006-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "y=x²에서 x=2의 접선 기울기는?",
+      "correctAnswer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "정답: 4. 개념 근거: 매개변수·음함수 등에서 접점과 접선 기울기를 구한 뒤 점기울기형으로 식을 쓴다. 수직접선의 경우 y=mx+b 꼴을 강요하지 않는다. 차함수의 증감·최솟값 또는 그래프의 교점으로 조건을 해석한다. 경계에서 접하거나 정의역 끝에 놓이는 경우를 별도로 검사한다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "4",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-006",
+      "conceptName": "접선과 방정식·부등식의 활용",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-08, 12미적Ⅱ-02-10] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-006",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-08",
+            "12미적Ⅱ-02-10"
+          ],
+          "achievementStatements": [
+            "다양한 곡선의 접선의 방정식을 구할 수 있다.",
+            "방정식과 부등식에 대한 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-006-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "y=x²에서 x=2의 접선 기울기는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "5"
+        },
+        {
+          "id": "3",
+          "text": "3"
+        },
+        {
+          "id": "4",
+          "text": "-4"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: 4. 개념 근거: 매개변수·음함수 등에서 접점과 접선 기울기를 구한 뒤 점기울기형으로 식을 쓴다. 수직접선의 경우 y=mx+b 꼴을 강요하지 않는다. 차함수의 증감·최솟값 또는 그래프의 교점으로 조건을 해석한다. 경계에서 접하거나 정의역 끝에 놓이는 경우를 별도로 검사한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "4",
+        "distractors": [
+          "5",
+          "3",
+          "-4"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-006",
+      "conceptName": "접선과 방정식·부등식의 활용",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-08, 12미적Ⅱ-02-10] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-006",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-08",
+            "12미적Ⅱ-02-10"
+          ],
+          "achievementStatements": [
+            "다양한 곡선의 접선의 방정식을 구할 수 있다.",
+            "방정식과 부등식에 대한 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-006-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「y=x²에서 x=2의 접선 기울기는?」의 정답은 '4'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 4. 개념 근거: 매개변수·음함수 등에서 접점과 접선 기울기를 구한 뒤 점기울기형으로 식을 쓴다. 수직접선의 경우 y=mx+b 꼴을 강요하지 않는다. 차함수의 증감·최솟값 또는 그래프의 교점으로 조건을 해석한다. 경계에서 접하거나 정의역 끝에 놓이는 경우를 별도로 검사한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-006",
+      "conceptName": "접선과 방정식·부등식의 활용",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-08, 12미적Ⅱ-02-10] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-006",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-08",
+            "12미적Ⅱ-02-10"
+          ],
+          "achievementStatements": [
+            "다양한 곡선의 접선의 방정식을 구할 수 있다.",
+            "방정식과 부등식에 대한 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-006-ES-01",
+      "type": "ESSAY",
+      "prompt": "'접선과 방정식·부등식의 활용'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 접선의 기울기가 정의되지 않는 경우 누락 / 그래프의 모양만으로 등호 포함 여부 추측",
+      "correctAnswer": "매개변수·음함수 등에서 접점과 접선 기울기를 구한 뒤 점기울기형으로 식을 쓴다. 수직접선의 경우 y=mx+b 꼴을 강요하지 않는다. 차함수의 증감·최솟값 또는 그래프의 교점으로 조건을 해석한다. 경계에서 접하거나 정의역 끝에 놓이는 경우를 별도로 검사한다. (대표 오류: 접선의 기울기가 정의되지 않는 경우 누락 / 그래프의 모양만으로 등호 포함 여부 추측)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 일반 곡선의 접선, 접점의 조건, 함수의 대소 비교"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 매개변수·음함수 등에서 접점과 접선 기울기를 구한 뒤 점기울기형으로 식을 쓴다. 수직접선의 경우 y=mx+b 꼴을 강요하지 않는다. 차함수의 증감·최솟값 또는 그래프의 교점으로 조건을 해석한다. 경계에서 접하거나 정의역 끝에 놓이는 경우를 별도로 검사한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 접선의 기울기가 정의되지 않는 경우 누락 / 그래프의 모양만으로 등호 포함 여부 추측"
+        }
+      ],
+      "explanation": "모범 설명: 매개변수·음함수 등에서 접점과 접선 기울기를 구한 뒤 점기울기형으로 식을 쓴다. 수직접선의 경우 y=mx+b 꼴을 강요하지 않는다. 차함수의 증감·최솟값 또는 그래프의 교점으로 조건을 해석한다. 경계에서 접하거나 정의역 끝에 놓이는 경우를 별도로 검사한다.\n주의할 오개념: 접선의 기울기가 정의되지 않는 경우 누락 / 그래프의 모양만으로 등호 포함 여부 추측",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-007",
+      "conceptName": "미분과 운동",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-11] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-007",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-11"
+          ],
+          "achievementStatements": [
+            "미분을 속도와 가속도에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-007-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "r(t)=(t,t²)에서 t=1의 속력은?",
+      "correctAnswer": "√5",
+      "acceptedAnswers": [
+        "√5"
+      ],
+      "explanation": "정답: √5. 개념 근거: r(t)=(x(t),y(t))이면 속도는 r', 속력은 √(x'²+y'²), 가속도는 r''이다. 벡터와 크기를 구분한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "√5",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-007",
+      "conceptName": "미분과 운동",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-11] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-007",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-11"
+          ],
+          "achievementStatements": [
+            "미분을 속도와 가속도에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-007-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "r(t)=(t,t²)에서 t=1의 속력은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "5"
+        },
+        {
+          "id": "2",
+          "text": "√2"
+        },
+        {
+          "id": "3",
+          "text": "3"
+        },
+        {
+          "id": "4",
+          "text": "√5"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: √5. 개념 근거: r(t)=(x(t),y(t))이면 속도는 r', 속력은 √(x'²+y'²), 가속도는 r''이다. 벡터와 크기를 구분한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "√5",
+        "distractors": [
+          "5",
+          "√2",
+          "3"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-007",
+      "conceptName": "미분과 운동",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-11] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-007",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-11"
+          ],
+          "achievementStatements": [
+            "미분을 속도와 가속도에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-007-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「r(t)=(t,t²)에서 t=1의 속력은?」의 정답은 '5'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: √5. 개념 근거: r(t)=(x(t),y(t))이면 속도는 r', 속력은 √(x'²+y'²), 가속도는 r''이다. 벡터와 크기를 구분한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-DIFF-007",
+      "conceptName": "미분과 운동",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-DIFF",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-02-11] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-DIFF-007",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-02-11"
+          ],
+          "achievementStatements": [
+            "미분을 속도와 가속도에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-DIFF-007-ES-01",
+      "type": "ESSAY",
+      "prompt": "'미분과 운동'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 속력을 x'+y'로 계산",
+      "correctAnswer": "r(t)=(x(t),y(t))이면 속도는 r', 속력은 √(x'²+y'²), 가속도는 r''이다. 벡터와 크기를 구분한다. (대표 오류: 속력을 x'+y'로 계산)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 평면 운동, 속력, 가속도 벡터"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: r(t)=(x(t),y(t))이면 속도는 r', 속력은 √(x'²+y'²), 가속도는 r''이다. 벡터와 크기를 구분한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 속력을 x'+y'로 계산"
+        }
+      ],
+      "explanation": "모범 설명: r(t)=(x(t),y(t))이면 속도는 r', 속력은 √(x'²+y'²), 가속도는 r''이다. 벡터와 크기를 구분한다.\n주의할 오개념: 속력을 x'+y'로 계산",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-001",
+      "conceptName": "여러 함수의 부정적분과 정적분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-01"
+          ],
+          "achievementStatements": [
+            "y=x^n(n은 실수), 지수함수, 삼각함수의 부정적분과 정적분을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-001-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "1/x의 부정적분은?",
+      "correctAnswer": "ln|x|+C",
+      "acceptedAnswers": [
+        "ln|x|+C"
+      ],
+      "explanation": "정답: ln|x|+C. 개념 근거: ∫x^n dx=x^(n+1)/(n+1)+C (n≠-1, 함수가 정의된 구간), ∫1/x dx=ln|x|+C (x≠0). ∫e^x dx=e^x+C, ∫sin x dx=-cos x+C.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "ln|x|+C",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-001",
+      "conceptName": "여러 함수의 부정적분과 정적분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-01"
+          ],
+          "achievementStatements": [
+            "y=x^n(n은 실수), 지수함수, 삼각함수의 부정적분과 정적분을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-001-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "1/x의 부정적분은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "x ln|x|+C"
+        },
+        {
+          "id": "2",
+          "text": "1/x+C"
+        },
+        {
+          "id": "3",
+          "text": "ln|x|+C"
+        },
+        {
+          "id": "4",
+          "text": "2ln|x|+C"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: ln|x|+C. 개념 근거: ∫x^n dx=x^(n+1)/(n+1)+C (n≠-1, 함수가 정의된 구간), ∫1/x dx=ln|x|+C (x≠0). ∫e^x dx=e^x+C, ∫sin x dx=-cos x+C. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "ln|x|+C",
+        "distractors": [
+          "2ln|x|+C",
+          "x ln|x|+C",
+          "1/x+C"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-001",
+      "conceptName": "여러 함수의 부정적분과 정적분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-01"
+          ],
+          "achievementStatements": [
+            "y=x^n(n은 실수), 지수함수, 삼각함수의 부정적분과 정적분을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-001-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「1/x의 부정적분은?」의 정답은 'ln|x|+C'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: ln|x|+C. 개념 근거: ∫x^n dx=x^(n+1)/(n+1)+C (n≠-1, 함수가 정의된 구간), ∫1/x dx=ln|x|+C (x≠0). ∫e^x dx=e^x+C, ∫sin x dx=-cos x+C.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-001",
+      "conceptName": "여러 함수의 부정적분과 정적분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-01"
+          ],
+          "achievementStatements": [
+            "y=x^n(n은 실수), 지수함수, 삼각함수의 부정적분과 정적분을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-001-ES-01",
+      "type": "ESSAY",
+      "prompt": "'여러 함수의 부정적분과 정적분'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: n=-1에 거듭제곱 적분 공식 적용",
+      "correctAnswer": "∫x^n dx=x^(n+1)/(n+1)+C (n≠-1, 함수가 정의된 구간), ∫1/x dx=ln|x|+C (x≠0). ∫e^x dx=e^x+C, ∫sin x dx=-cos x+C. (대표 오류: n=-1에 거듭제곱 적분 공식 적용)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 실수 거듭제곱의 적분, 지수함수의 적분, 삼각함수의 적분"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: ∫x^n dx=x^(n+1)/(n+1)+C (n≠-1, 함수가 정의된 구간), ∫1/x dx=ln|x|+C (x≠0). ∫e^x dx=e^x+C, ∫sin x dx=-cos x+C."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: n=-1에 거듭제곱 적분 공식 적용"
+        }
+      ],
+      "explanation": "모범 설명: ∫x^n dx=x^(n+1)/(n+1)+C (n≠-1, 함수가 정의된 구간), ∫1/x dx=ln|x|+C (x≠0). ∫e^x dx=e^x+C, ∫sin x dx=-cos x+C.\n주의할 오개념: n=-1에 거듭제곱 적분 공식 적용",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-002",
+      "conceptName": "치환적분과 부분적분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-02, 12미적Ⅱ-03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-02",
+            "12미적Ⅱ-03-03"
+          ],
+          "achievementStatements": [
+            "치환적분법을 이해하고, 이를 활용할 수 있다.",
+            "부분적분법을 이해하고, 이를 활용할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-002-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "x e^(x²)의 부정적분은?",
+      "correctAnswer": "(1/2)e^(x²)+C",
+      "acceptedAnswers": [
+        "(1/2)e^(x²)+C"
+      ],
+      "explanation": "정답: (1/2)e^(x²)+C. 개념 근거: u=g(x), du=g'(x)dx로 바꾼다. 정적분은 구간도 u값으로 바꾸거나 원래 변수로 돌아온 뒤 원래 구간을 쓴다. ∫u v' dx=uv-∫u'v dx. 미분하면 단순해지는 항을 u로 잡고 부호·경계항을 확인한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "(1/2)e^(x²)+C",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-002",
+      "conceptName": "치환적분과 부분적분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-02, 12미적Ⅱ-03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-02",
+            "12미적Ⅱ-03-03"
+          ],
+          "achievementStatements": [
+            "치환적분법을 이해하고, 이를 활용할 수 있다.",
+            "부분적분법을 이해하고, 이를 활용할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-002-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "x e^(x²)의 부정적분은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "x e^(x²)+C"
+        },
+        {
+          "id": "2",
+          "text": "(1/2)e^(x²)+C"
+        },
+        {
+          "id": "3",
+          "text": "2e^(x²)+C"
+        },
+        {
+          "id": "4",
+          "text": "e^(x²)+C"
+        }
+      ],
+      "correctAnswer": "2",
+      "explanation": "정답: (1/2)e^(x²)+C. 개념 근거: u=g(x), du=g'(x)dx로 바꾼다. 정적분은 구간도 u값으로 바꾸거나 원래 변수로 돌아온 뒤 원래 구간을 쓴다. ∫u v' dx=uv-∫u'v dx. 미분하면 단순해지는 항을 u로 잡고 부호·경계항을 확인한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "(1/2)e^(x²)+C",
+        "distractors": [
+          "2e^(x²)+C",
+          "e^(x²)+C",
+          "x e^(x²)+C"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-002",
+      "conceptName": "치환적분과 부분적분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-02, 12미적Ⅱ-03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-02",
+            "12미적Ⅱ-03-03"
+          ],
+          "achievementStatements": [
+            "치환적분법을 이해하고, 이를 활용할 수 있다.",
+            "부분적분법을 이해하고, 이를 활용할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-002-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「x e^(x²)의 부정적분은?」의 정답은 '2e^(x²)+C'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: (1/2)e^(x²)+C. 개념 근거: u=g(x), du=g'(x)dx로 바꾼다. 정적분은 구간도 u값으로 바꾸거나 원래 변수로 돌아온 뒤 원래 구간을 쓴다. ∫u v' dx=uv-∫u'v dx. 미분하면 단순해지는 항을 u로 잡고 부호·경계항을 확인한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-002",
+      "conceptName": "치환적분과 부분적분",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-02, 12미적Ⅱ-03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-02",
+            "12미적Ⅱ-03-03"
+          ],
+          "achievementStatements": [
+            "치환적분법을 이해하고, 이를 활용할 수 있다.",
+            "부분적분법을 이해하고, 이를 활용할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-002-ES-01",
+      "type": "ESSAY",
+      "prompt": "'치환적분과 부분적분'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 변수와 구간을 서로 다른 기준으로 혼용 / 곱의 적분을 각 적분의 곱으로 처리",
+      "correctAnswer": "u=g(x), du=g'(x)dx로 바꾼다. 정적분은 구간도 u값으로 바꾸거나 원래 변수로 돌아온 뒤 원래 구간을 쓴다. ∫u v' dx=uv-∫u'v dx. 미분하면 단순해지는 항을 u로 잡고 부호·경계항을 확인한다. (대표 오류: 변수와 구간을 서로 다른 기준으로 혼용 / 곱의 적분을 각 적분의 곱으로 처리)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 치환적분, 적분구간의 치환, 부분적분"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: u=g(x), du=g'(x)dx로 바꾼다. 정적분은 구간도 u값으로 바꾸거나 원래 변수로 돌아온 뒤 원래 구간을 쓴다. ∫u v' dx=uv-∫u'v dx. 미분하면 단순해지는 항을 u로 잡고 부호·경계항을 확인한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 변수와 구간을 서로 다른 기준으로 혼용 / 곱의 적분을 각 적분의 곱으로 처리"
+        }
+      ],
+      "explanation": "모범 설명: u=g(x), du=g'(x)dx로 바꾼다. 정적분은 구간도 u값으로 바꾸거나 원래 변수로 돌아온 뒤 원래 구간을 쓴다. ∫u v' dx=uv-∫u'v dx. 미분하면 단순해지는 항을 u로 잡고 부호·경계항을 확인한다.\n주의할 오개념: 변수와 구간을 서로 다른 기준으로 혼용 / 곱의 적분을 각 적분의 곱으로 처리",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-003",
+      "conceptName": "정적분과 급수의 관계",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-04"
+          ],
+          "achievementStatements": [
+            "정적분과 급수의 합 사이의 관계를 탐구하고 이해한다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-003-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "lim(n→∞) (1/n)Σ(k=1..n)(k/n)은?",
+      "correctAnswer": "1/2",
+      "acceptedAnswers": [
+        "1/2"
+      ],
+      "explanation": "정답: 1/2. 개념 근거: Σ f(a+k(b-a)/n)(b-a)/n을 정적분으로 연결한다. 1/n을 구간폭으로 읽을 때 실제 구간 길이를 함께 맞춘다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "1/2",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-003",
+      "conceptName": "정적분과 급수의 관계",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-04"
+          ],
+          "achievementStatements": [
+            "정적분과 급수의 합 사이의 관계를 탐구하고 이해한다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-003-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "lim(n→∞) (1/n)Σ(k=1..n)(k/n)은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "1/2"
+        },
+        {
+          "id": "2",
+          "text": "2/2"
+        },
+        {
+          "id": "3",
+          "text": "1/3"
+        },
+        {
+          "id": "4",
+          "text": "2/1"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: 1/2. 개념 근거: Σ f(a+k(b-a)/n)(b-a)/n을 정적분으로 연결한다. 1/n을 구간폭으로 읽을 때 실제 구간 길이를 함께 맞춘다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "1/2",
+        "distractors": [
+          "2/2",
+          "1/3",
+          "2/1"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-003",
+      "conceptName": "정적분과 급수의 관계",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-04"
+          ],
+          "achievementStatements": [
+            "정적분과 급수의 합 사이의 관계를 탐구하고 이해한다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-003-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「lim(n→∞) (1/n)Σ(k=1..n)(k/n)은?」의 정답은 '1/2'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 1/2. 개념 근거: Σ f(a+k(b-a)/n)(b-a)/n을 정적분으로 연결한다. 1/n을 구간폭으로 읽을 때 실제 구간 길이를 함께 맞춘다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-003",
+      "conceptName": "정적분과 급수의 관계",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-04"
+          ],
+          "achievementStatements": [
+            "정적분과 급수의 합 사이의 관계를 탐구하고 이해한다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-003-ES-01",
+      "type": "ESSAY",
+      "prompt": "'정적분과 급수의 관계'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 구간폭을 누락하거나 적분구간을 잘못 결정",
+      "correctAnswer": "Σ f(a+k(b-a)/n)(b-a)/n을 정적분으로 연결한다. 1/n을 구간폭으로 읽을 때 실제 구간 길이를 함께 맞춘다. (대표 오류: 구간폭을 누락하거나 적분구간을 잘못 결정)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 리만합, 구간폭, 표본점"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: Σ f(a+k(b-a)/n)(b-a)/n을 정적분으로 연결한다. 1/n을 구간폭으로 읽을 때 실제 구간 길이를 함께 맞춘다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 구간폭을 누락하거나 적분구간을 잘못 결정"
+        }
+      ],
+      "explanation": "모범 설명: Σ f(a+k(b-a)/n)(b-a)/n을 정적분으로 연결한다. 1/n을 구간폭으로 읽을 때 실제 구간 길이를 함께 맞춘다.\n주의할 오개념: 구간폭을 누락하거나 적분구간을 잘못 결정",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-004",
+      "conceptName": "적분으로 구하는 넓이와 부피",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-05, 12미적Ⅱ-03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-05",
+            "12미적Ⅱ-03-06"
+          ],
+          "achievementStatements": [
+            "곡선으로 둘러싸인 도형의 넓이에 대한 문제를 해결할 수 있다.",
+            "입체도형의 부피에 대한 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-004-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "y=x²와 x축 사이 0≤x≤1을 x축 주위로 회전한 부피는?",
+      "correctAnswer": "π/5",
+      "acceptedAnswers": [
+        "π/5"
+      ],
+      "explanation": "정답: π/5. 개념 근거: 교점과 위아래를 확인한 뒤 ∫|f-g|dx로 넓이를 구한다. y를 기준으로 적분하는 타당한 풀이도 인정한다. 위치 x의 단면적이 A(x)이면 부피는 ∫A(x)dx. 회전체는 회전축까지의 거리와 구멍의 유무를 반영하여 단면을 정한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "π/5",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-004",
+      "conceptName": "적분으로 구하는 넓이와 부피",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-05, 12미적Ⅱ-03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-05",
+            "12미적Ⅱ-03-06"
+          ],
+          "achievementStatements": [
+            "곡선으로 둘러싸인 도형의 넓이에 대한 문제를 해결할 수 있다.",
+            "입체도형의 부피에 대한 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-004-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "y=x²와 x축 사이 0≤x≤1을 x축 주위로 회전한 부피는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "π/3"
+        },
+        {
+          "id": "2",
+          "text": "π/4"
+        },
+        {
+          "id": "3",
+          "text": "π/2"
+        },
+        {
+          "id": "4",
+          "text": "π/5"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: π/5. 개념 근거: 교점과 위아래를 확인한 뒤 ∫|f-g|dx로 넓이를 구한다. y를 기준으로 적분하는 타당한 풀이도 인정한다. 위치 x의 단면적이 A(x)이면 부피는 ∫A(x)dx. 회전체는 회전축까지의 거리와 구멍의 유무를 반영하여 단면을 정한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "π/5",
+        "distractors": [
+          "π/3",
+          "π/4",
+          "π/2"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-004",
+      "conceptName": "적분으로 구하는 넓이와 부피",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-05, 12미적Ⅱ-03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-05",
+            "12미적Ⅱ-03-06"
+          ],
+          "achievementStatements": [
+            "곡선으로 둘러싸인 도형의 넓이에 대한 문제를 해결할 수 있다.",
+            "입체도형의 부피에 대한 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-004-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「y=x²와 x축 사이 0≤x≤1을 x축 주위로 회전한 부피는?」의 정답은 'π/3'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: π/5. 개념 근거: 교점과 위아래를 확인한 뒤 ∫|f-g|dx로 넓이를 구한다. y를 기준으로 적분하는 타당한 풀이도 인정한다. 위치 x의 단면적이 A(x)이면 부피는 ∫A(x)dx. 회전체는 회전축까지의 거리와 구멍의 유무를 반영하여 단면을 정한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-004",
+      "conceptName": "적분으로 구하는 넓이와 부피",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-05, 12미적Ⅱ-03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-05",
+            "12미적Ⅱ-03-06"
+          ],
+          "achievementStatements": [
+            "곡선으로 둘러싸인 도형의 넓이에 대한 문제를 해결할 수 있다.",
+            "입체도형의 부피에 대한 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-004-ES-01",
+      "type": "ESSAY",
+      "prompt": "'적분으로 구하는 넓이와 부피'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 교점이나 부호가 바뀌는 구간 누락 / 반지름 대신 지름 사용, 회전축이 바뀌어도 같은 식 사용",
+      "correctAnswer": "교점과 위아래를 확인한 뒤 ∫|f-g|dx로 넓이를 구한다. y를 기준으로 적분하는 타당한 풀이도 인정한다. 위치 x의 단면적이 A(x)이면 부피는 ∫A(x)dx. 회전체는 회전축까지의 거리와 구멍의 유무를 반영하여 단면을 정한다. (대표 오류: 교점이나 부호가 바뀌는 구간 누락 / 반지름 대신 지름 사용, 회전축이 바뀌어도 같은 식 사용)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 곡선 사이의 넓이, 구간 분할, 단면적"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 교점과 위아래를 확인한 뒤 ∫|f-g|dx로 넓이를 구한다. y를 기준으로 적분하는 타당한 풀이도 인정한다. 위치 x의 단면적이 A(x)이면 부피는 ∫A(x)dx. 회전체는 회전축까지의 거리와 구멍의 유무를 반영하여 단면을 정한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 교점이나 부호가 바뀌는 구간 누락 / 반지름 대신 지름 사용, 회전축이 바뀌어도 같은 식 사용"
+        }
+      ],
+      "explanation": "모범 설명: 교점과 위아래를 확인한 뒤 ∫|f-g|dx로 넓이를 구한다. y를 기준으로 적분하는 타당한 풀이도 인정한다. 위치 x의 단면적이 A(x)이면 부피는 ∫A(x)dx. 회전체는 회전축까지의 거리와 구멍의 유무를 반영하여 단면을 정한다.\n주의할 오개념: 교점이나 부호가 바뀌는 구간 누락 / 반지름 대신 지름 사용, 회전축이 바뀌어도 같은 식 사용",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-005",
+      "conceptName": "적분과 운동",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-07"
+          ],
+          "achievementStatements": [
+            "적분을 속도와 거리에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-005-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "r(t)=(3t,4t)의 구간 [0,2] 이동거리는?",
+      "correctAnswer": "10",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "explanation": "정답: 10. 개념 근거: 평면 운동의 이동거리는 ∫√(x'²+y'²)dt. y=f(x)의 곡선 길이는 ∫√(1+f'²)dx로 연결한다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "10",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-005",
+      "conceptName": "적분과 운동",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-07"
+          ],
+          "achievementStatements": [
+            "적분을 속도와 거리에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-005-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "r(t)=(3t,4t)의 구간 [0,2] 이동거리는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "-10"
+        },
+        {
+          "id": "2",
+          "text": "11"
+        },
+        {
+          "id": "3",
+          "text": "10"
+        },
+        {
+          "id": "4",
+          "text": "9"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: 10. 개념 근거: 평면 운동의 이동거리는 ∫√(x'²+y'²)dt. y=f(x)의 곡선 길이는 ∫√(1+f'²)dx로 연결한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "10",
+        "distractors": [
+          "9",
+          "-10",
+          "11"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-005",
+      "conceptName": "적분과 운동",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-07"
+          ],
+          "achievementStatements": [
+            "적분을 속도와 거리에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-005-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「r(t)=(3t,4t)의 구간 [0,2] 이동거리는?」의 정답은 '10'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 10. 개념 근거: 평면 운동의 이동거리는 ∫√(x'²+y'²)dt. y=f(x)의 곡선 길이는 ∫√(1+f'²)dx로 연결한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-CAL2-INT-005",
+      "conceptName": "적분과 운동",
+      "course": "미적분Ⅱ",
+      "unitCode": "MATH-2022-CAL2-INT",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12미적Ⅱ-03-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EB%AF%B8%EC%A0%81%EB%B6%842.json",
+          "conceptCode": "MATH-2022-CAL2-INT-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12미적Ⅱ-03-07"
+          ],
+          "achievementStatements": [
+            "적분을 속도와 거리에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-CAL2-INT-005-ES-01",
+      "type": "ESSAY",
+      "prompt": "'적분과 운동'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 좌표 변화량의 합을 실제 이동거리로 취급",
+      "correctAnswer": "평면 운동의 이동거리는 ∫√(x'²+y'²)dt. y=f(x)의 곡선 길이는 ∫√(1+f'²)dx로 연결한다. (대표 오류: 좌표 변화량의 합을 실제 이동거리로 취급)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 평면 곡선의 길이, 이동거리"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 평면 운동의 이동거리는 ∫√(x'²+y'²)dt. y=f(x)의 곡선 길이는 ∫√(1+f'²)dx로 연결한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 좌표 변화량의 합을 실제 이동거리로 취급"
+        }
+      ],
+      "explanation": "모범 설명: 평면 운동의 이동거리는 ∫√(x'²+y'²)dt. y=f(x)의 곡선 길이는 ∫√(1+f'²)dx로 연결한다.\n주의할 오개념: 좌표 변화량의 합을 실제 이동거리로 취급",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    }
+  ],
+  "revisionNote": "2026-11-16: revised multiple-choice to concept-specific answer distractors and O/X to answer verification; source link corrections. All items remain unapproved.",
+  "mathAudit": {
+    "date": "2026-11-16",
+    "scope": "120 short-answer independent mathematical keys; 120 4-option exact answers; 120 O/X assertions; 120 essay model/criteria topic reviews",
+    "reviewer": "ChatGPT automated + manual math inspection",
+    "humanExpertReviewed": false,
+    "reportedIssues": [],
+    "limitations": "강사/수학교육 전문가 검수 미실시; 외부 NCIC/EBS/KICE 개별 문항 직접 대조 아님; 의미형 동치·서술형 오개념 채점 정확도는 실측 전."
+  }
+}

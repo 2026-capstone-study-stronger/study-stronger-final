@@ -1,0 +1,121 @@
+name: Real v010 grade UI
+on:
+  workflow_dispatch:
+    inputs:
+      allow_test_writes:
+        description: Create synthetic guests and grades in the v010 test environment
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+env:
+  CI: "true"
+  FLUTTER_SUPPRESS_ANALYTICS: "true"
+jobs:
+  chrome:
+    # The completed e5360062 Chrome proof is retained; repeat live AI only by explicit dispatch.
+    if: inputs.allow_test_writes == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flutter
+      - run: flutter pub get --enforce-lockfile
+      - name: Actual Chrome UI calls the HTTPS test API
+        env:
+          LIVE_UI_REPORT: artifacts/chrome-save.json
+          LIVE_UI_IMAGE_PREFIX: chrome
+        run: |
+          mkdir -p artifacts
+          google-chrome --version
+          chromedriver --version
+          chromedriver --port=4444 > "$RUNNER_TEMP/v010-chromedriver.log" 2>&1 &
+          flutter drive --driver=test_driver/live_ui_driver.dart --target=integration_test/live_grades_test.dart -d web-server --browser-name=chrome --headless --web-hostname=localhost --web-port=5173 --dart-define=RUN_LIVE_UI_TESTS=true --dart-define=LIVE_BKT_QUESTION_ID=002d02fd-0a9d-44e2-b760-25a2b53b3997 --dart-define=API_BASE_URL=https://v010.15-134-69-148.sslip.io/api/v1
+      - name: Actual learning, AI, bank, review and recall screens
+        env:
+          LIVE_UI_REPORT: artifacts/chrome-learning.json
+          LIVE_UI_IMAGE_PREFIX: learning
+        run: |
+          python3 .github/scripts/serve_ui_fixture.py > "$RUNNER_TEMP/v010-fixture-server.log" 2>&1 &
+          flutter drive --driver=test_driver/live_ui_driver.dart --target=integration_test/live_learning_test.dart -d web-server --browser-name=chrome --headless --web-hostname=localhost --web-port=5173 --dart-define=RUN_LIVE_UI_TESTS=true --dart-define=API_BASE_URL=https://v010.15-134-69-148.sslip.io/api/v1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v010-real-chrome-ui
+          path: artifacts/
+          retention-days: 7
+  android:
+    if: inputs.allow_test_writes == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flutter
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: flutter pub get --enforce-lockfile
+      - name: Boot an isolated Android emulator on the build runner
+        shell: bash
+        run: |
+          sudo chmod a+rw /dev/kvm
+          export PATH="$ANDROID_SDK_ROOT/emulator:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platform-tools:$PATH"
+          echo "$ANDROID_SDK_ROOT/emulator" >> "$GITHUB_PATH"
+          timeout 600 sdkmanager "platform-tools" "platforms;android-35" "system-images;android-35;google_apis;x86_64" > "$RUNNER_TEMP/v010-sdk-install.log" 2>&1 || { tail -n 35 "$RUNNER_TEMP/v010-sdk-install.log"; exit 1; }
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/v010-avd"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/v010-android"
+          mkdir -p "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME"
+          avdmanager create avd --force --name v010-ui --device pixel_2 --path "$ANDROID_AVD_HOME/v010-ui.avd" --package "system-images;android-35;google_apis;x86_64"
+          test -f "$ANDROID_AVD_HOME/v010-ui.avd/config.ini"
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/v010-ui.avd" > "$ANDROID_AVD_HOME/v010-ui.ini"
+          emulator -list-avds
+          emulator -avd v010-ui -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -memory 1536 -cores 2 > "$RUNNER_TEMP/v010-emulator.log" 2>&1 &
+          timeout 180 adb wait-for-device || { tail -n 60 "$RUNNER_TEMP/v010-emulator.log"; exit 1; }
+          timeout 180 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == "1" ]]; do sleep 2; done' || { tail -n 60 "$RUNNER_TEMP/v010-emulator.log"; exit 1; }
+          adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx1536M -XX:MaxMetaspaceSize=512M -XX:+HeapDumpOnOutOfMemoryError/' android/gradle.properties
+          printf '\norg.gradle.workers.max=2\n' >> android/gradle.properties
+      - name: Enter grades, stop the app, and reopen with the native secure store
+        shell: bash
+        run: bash .github/scripts/live_v010_android.sh
+      - name: Preserve the actual device proof before any packaging work
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v010-real-android-ui
+          path: artifacts/
+          retention-days: 7
+      - name: Stop the completed emulator
+        if: always()
+        run: |
+          "$ANDROID_SDK_ROOT/platform-tools/adb" -s emulator-5554 emu kill || true
+  android-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flutter
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: flutter pub get --enforce-lockfile
+      - name: Build the normal v010 app without an emulator
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx1536M -XX:MaxMetaspaceSize=512M -XX:+HeapDumpOnOutOfMemoryError/' android/gradle.properties
+          printf '\norg.gradle.workers.max=2\n' >> android/gradle.properties
+          timeout --kill-after=30s 1200 flutter build apk --debug -t lib/main_v010.dart --dart-define=API_BASE_URL=https://v010.15-134-69-148.sslip.io/api/v1 2>&1 | tee artifacts/android-build.log
+          cp build/app/outputs/flutter-apk/app-debug.apk artifacts/v010-test-app.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v010-android-app
+          path: artifacts/
+          retention-days: 7

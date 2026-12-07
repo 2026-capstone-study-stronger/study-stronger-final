@@ -1,0 +1,520 @@
+diff --git a/docs/IMPLEMENTATION_STATUS.md b/docs/IMPLEMENTATION_STATUS.md
+index 7199c85..ae8728b 100644
+--- a/docs/IMPLEMENTATION_STATUS.md
++++ b/docs/IMPLEMENTATION_STATUS.md
+@@ -1,3 +1,8 @@
++## 2026-11-29 · 초대 전용 웹 홈 안내
++
++- 홈 상단의 설문조사 버튼은 학생용 Google Forms를 새 탭으로 연다. 홈의 튜토리얼은 풀이 첨부·제출, 기록에서 AI 첨삭 확인, 설문 응답 순서를 안내한다.
++- 두 항목은 초대 전용 웹 진입점에서 활성화한다.
++
+ ## 하단 랭킹 탭
+ 
+ 회원 서비스에서는 `/ratings`의 과목을 선택하고 `/ratings/leaderboard?courseCode=…&limit=20&offset=…`의 `me`와 `items`를 표시한다. 탭에 다시 들어오면 같은 과목의 첫 페이지부터 갱신한다. 서버의 공동 순위를 그대로 사용하고, 예시 모드는 기존 메모리 랭킹을 유지한다.
+diff --git a/docs/PROJECT_CONTEXT.md b/docs/PROJECT_CONTEXT.md
+index 83dcaae..c47cca9 100644
+--- a/docs/PROJECT_CONTEXT.md
++++ b/docs/PROJECT_CONTEXT.md
+@@ -1,3 +1,7 @@
++## 11/29 · 초대 전용 웹 사용자 테스트 안내
++
++초대 전용 웹 홈에서 풀이 첨부·제출, AI 첨삭 확인, 설문 응답 순서를 안내한다. 학생은 튜토리얼을 필요할 때 펼쳐 보고, 사용을 마치면 홈 상단 설문조사 버튼으로 응답한다.
++
+ ## 과목별 회원 랭킹
+ 
+ 서비스 모드의 하단 **랭킹**은 일반 풀기·독립 평가에서 서버가 이미 반영한 과목별 Rating을 비교한다. 0점 변동도 참가 이력이며 미참가 회원에게는 초기 점수를 임의의 순위로 바꾸지 않고 **순위 미산정**을 표시한다. 예시 모드의 랭킹과 참가자 데이터는 서비스에 섞지 않는다.
+diff --git a/lib/app.dart b/lib/app.dart
+index 351092d..e15aee8 100644
+--- a/lib/app.dart
++++ b/lib/app.dart
+@@ -28,11 +28,13 @@ class MyApp extends StatefulWidget {
+     this.onLogout,
+     this.onPreviewUpgrade,
+     this.mathGradesRepository,
++    this.onBetaSurvey,
+   });
+   final AppProfile? profile;
+   final VoidCallback? onLogout;
+   final ValueChanged<String>? onPreviewUpgrade;
+   final MathGradesRepository? mathGradesRepository;
++  final VoidCallback? onBetaSurvey;
+ 
+   /// The app owns and disposes the repository produced by this factory.
+   final StudyRepository Function() createRepository;
+@@ -151,6 +153,7 @@ class _MyAppState extends State<MyApp> {
+       onLogout: widget.onLogout,
+       onPreviewUpgrade: widget.onPreviewUpgrade,
+       mathGradesRepository: widget.mathGradesRepository,
++      onBetaSurvey: widget.onBetaSurvey,
+     ),
+   );
+ }
+diff --git a/lib/data/legacy_api_question_repository.dart b/lib/data/legacy_api_question_repository.dart
+index 1d4fe5d..8b8c45d 100644
+--- a/lib/data/legacy_api_question_repository.dart
++++ b/lib/data/legacy_api_question_repository.dart
+@@ -51,6 +51,14 @@ class LegacyApiQuestionRepository {
+     await client.request('GET', '/questions/${serverId(id)}'),
+   );
+ 
++  Future<ServerPage<ImmediateReviewQuestion>> immediateQuestions({
++    int offset = 0,
++  }) => _page(
++    '/reviews/immediate-questions',
++    ImmediateReviewQuestion.fromJson,
++    offset: offset,
++  );
++
+   Future<ServerQuestionRun> startRun({
+     required String clientRequestId,
+     required List<String> questionIds,
+diff --git a/lib/features/home/b3_home_page.dart b/lib/features/home/b3_home_page.dart
+index ce66fc7..8d93cf2 100644
+--- a/lib/features/home/b3_home_page.dart
++++ b/lib/features/home/b3_home_page.dart
+@@ -22,12 +22,14 @@ class B3HomePage extends StatelessWidget {
+     required this.onInbox,
+     required this.onHistory,
+     required this.unreadCount,
++    this.onBetaSurvey,
+   });
+   final StudyRepository repository;
+   final StudyController study;
+   final AppProfile profile;
+   final VoidCallback onStudy, onUpload, onAccount, onInbox, onHistory;
+   final int unreadCount;
++  final VoidCallback? onBetaSurvey;
+ 
+   @override
+   Widget build(BuildContext context) => Scaffold(
+@@ -62,6 +64,10 @@ class B3HomePage extends StatelessWidget {
+                                 padding: EdgeInsets.zero,
+                                 child: Text(
+                                   '${profile.nickname} 님  ›',
++                                  maxLines: onBetaSurvey == null ? null : 1,
++                                  overflow: onBetaSurvey == null
++                                      ? null
++                                      : TextOverflow.ellipsis,
+                                   style: const TextStyle(
+                                     fontSize: 18,
+                                     fontWeight: FontWeight.w700,
+@@ -70,6 +76,21 @@ class B3HomePage extends StatelessWidget {
+                               ),
+                             ),
+                           ),
++                          if (onBetaSurvey != null)
++                            TextButton.icon(
++                              key: const Key('home-beta-survey'),
++                              onPressed: onBetaSurvey,
++                              style: TextButton.styleFrom(
++                                foregroundColor: AppColors.accent,
++                                backgroundColor: AppColors.selected,
++                                minimumSize: const Size(0, 44),
++                                padding: const EdgeInsets.symmetric(
++                                  horizontal: 10,
++                                ),
++                              ),
++                              icon: const Icon(Icons.open_in_new, size: 16),
++                              label: const Text('설문조사'),
++                            ),
+                           IconButton(
+                             style: IconButton.styleFrom(
+                               minimumSize: const Size(36, 36),
+@@ -162,6 +183,7 @@ class B3HomePage extends StatelessWidget {
+                         ),
+                       ],
+                     ),
++                    if (onBetaSurvey != null) const _BetaTutorial(),
+                     B3Button(
+                       label: study.step == StudyStep.timer ? '공부 이어가기' : '공부하기',
+                       subtitle: '과목을 고르고 타이머로 집중해요',
+@@ -273,3 +295,58 @@ class B3HomePage extends StatelessWidget {
+ 
+   void _review(BuildContext context) => openReview(context, repository);
+ }
++
++class _BetaTutorial extends StatelessWidget {
++  const _BetaTutorial();
++
++  static const _steps = [
++    (
++      '풀이 첨부하기',
++      '홈에서 ‘풀이 올리기’를 눌러요. 과목과 단원을 고른 뒤 ‘사진·PDF 첨부하기’를 누르세요.',
++    ),
++    (
++      '풀이 제출하기',
++      '제목을 적고 문제 번호와 풀이가 잘 보이는 사진이나 PDF를 첨부해요. 이름과 학교 정보가 없는 자료를 넣은 뒤 ‘제출하고 평가받기’를 눌러요.',
++    ),
++    (
++      'AI 첨삭 확인하기',
++      '하단 ‘기록’에서 제출한 풀이를 열어요. ‘읽은 내용 확인’이 표시되면 원본과 비교하고 ‘확인하고 채점 시작하기’를 눌러요. 평가가 끝나면 문항별 첨삭과 힌트를 확인해요.',
++    ),
++    (
++      '사용 경험 알려주기',
++      '사용을 마쳤다면 홈 상단 ‘설문조사’에서 편했던 점이나 막힌 부분을 알려 주세요.',
++    ),
++  ];
++
++  @override
++  Widget build(BuildContext context) => B3Panel(
++    padding: EdgeInsets.zero,
++    child: ExpansionTile(
++      key: const PageStorageKey('home-beta-tutorial'),
++      tilePadding: const EdgeInsets.symmetric(horizontal: 14),
++      childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
++      expandedCrossAxisAlignment: CrossAxisAlignment.start,
++      shape: const Border(),
++      leading: const Icon(Icons.help_outline, color: AppColors.accent),
++      title: const Text(
++        '튜토리얼',
++        style: TextStyle(fontWeight: FontWeight.w700),
++      ),
++      subtitle: const Text('풀이 제출부터 AI 첨삭까지'),
++      children: [
++        for (final (title, description) in _steps)
++          Padding(
++            padding: const EdgeInsets.only(top: 12),
++            child: Column(
++              crossAxisAlignment: CrossAxisAlignment.start,
++              spacing: 3,
++              children: [
++                Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
++                Text(description),
++              ],
++            ),
++          ),
++      ],
++    ),
++  );
++}
+diff --git a/lib/features/practice/server_practice_pages.dart b/lib/features/practice/server_practice_pages.dart
+index d593bec..75da945 100644
+--- a/lib/features/practice/server_practice_pages.dart
++++ b/lib/features/practice/server_practice_pages.dart
+@@ -11,6 +11,22 @@ import '../../widgets/math_text.dart';
+ import 'server_practice_controller.dart';
+ import '../questions/question_asset_view.dart';
+ 
++Future<void> openSubmissionPractice(
++  BuildContext context,
++  ApiQuestionRepository repository, {
++  required String questionId,
++  required String submissionId,
++}) => Navigator.push<void>(
++  context,
++  MaterialPageRoute(
++    builder: (_) => ServerPracticePage(
++      repository: repository,
++      questionId: questionId,
++      sourceSubmissionId: submissionId,
++    ),
++  ),
++);
++
+ class ServerQuestionBankPage extends StatefulWidget {
+   const ServerQuestionBankPage({
+     super.key,
+@@ -121,7 +137,9 @@ class _BankState extends State<ServerQuestionBankPage> {
+             questionId: questionId,
+             run: run,
+             sourceSubmissionId: widget.sourceSubmissionId,
+-            reviewId: _linkedReviewId ?? widget.reviewId,
++            reviewId: widget.sourceSubmissionId == null
++                ? _linkedReviewId ?? widget.reviewId
++                : null,
+           ),
+         ),
+       );
+diff --git a/lib/features/practice/submission_practice_panel.dart b/lib/features/practice/submission_practice_panel.dart
+index 032b24f..02b2258 100644
+--- a/lib/features/practice/submission_practice_panel.dart
++++ b/lib/features/practice/submission_practice_panel.dart
+@@ -41,15 +41,11 @@ class _SubmissionPracticePanelState extends State<SubmissionPracticePanel> {
+     }
+   }
+ 
+-  void _openPractice(String questionId) => Navigator.push<void>(
++  void _openPractice(String questionId) => openSubmissionPractice(
+     context,
+-    MaterialPageRoute(
+-      builder: (_) => ServerPracticePage(
+-        repository: widget.study.questionBank,
+-        questionId: questionId,
+-        sourceSubmissionId: widget.submissionId,
+-      ),
+-    ),
++    widget.study.questionBank,
++    questionId: questionId,
++    submissionId: widget.submissionId,
+   );
+ 
+   void _openReview() => Navigator.push<void>(
+diff --git a/lib/features/review/immediate_review_panel.dart b/lib/features/review/immediate_review_panel.dart
+new file mode 100644
+index 0000000..b05db04
+--- /dev/null
++++ b/lib/features/review/immediate_review_panel.dart
+@@ -0,0 +1,81 @@
++import 'package:flutter/material.dart';
++
++import '../../api/api_failure.dart';
++import '../../data/api_question_repository.dart';
++import '../../models/server_practice.dart';
++import '../../theme/b3_layout.dart';
++import '../../widgets/math_text.dart';
++import '../practice/server_practice_pages.dart';
++
++class ImmediateReviewPanel extends StatefulWidget {
++  const ImmediateReviewPanel({super.key, required this.repository});
++  final ApiQuestionRepository repository;
++
++  @override
++  State<ImmediateReviewPanel> createState() => _ImmediateReviewState();
++}
++
++class _ImmediateReviewState extends State<ImmediateReviewPanel> {
++  final _items = <ImmediateReviewQuestion>[];
++  bool _busy = false, _more = false;
++  String? _error;
++
++  @override
++  void initState() {
++    super.initState();
++    _load();
++  }
++
++  Future<void> _load({bool reset = false}) async {
++    if (_busy) return;
++    setState(() {
++      if (reset) _items.clear();
++      _busy = true;
++      _error = null;
++    });
++    try {
++      final page = await widget.repository.immediateQuestions(offset: _items.length);
++      if (!mounted) return;
++      setState(() {
++        _items.addAll(page.items);
++        _more = page.hasMore;
++      });
++    } on ApiFailure catch (error) {
++      if (mounted) setState(() => _error = error.message);
++    } finally {
++      if (mounted) setState(() => _busy = false);
++    }
++  }
++
++  Future<void> _solve(ImmediateReviewQuestion item) async {
++    await openSubmissionPractice(
++      context,
++      widget.repository,
++      questionId: item.question.id,
++      submissionId: item.sourceSubmissionId,
++    );
++    if (mounted) await _load(reset: true);
++  }
++
++  @override
++  Widget build(BuildContext context) => B3Card(
++    child: b3Stack([
++      b3Section('평가 유사 문항 · 즉시 복습'),
++      b3Caption('지금 풀어도 1·3·7일 복습 일정은 그대로예요.'),
++      for (final item in _items)
++        OutlinedButton(
++          onPressed: _busy ? null : () => _solve(item),
++          child: MathText('${item.question.title} · 바로 풀기'),
++        ),
++      if (_busy) const LinearProgressIndicator(),
++      if (!_busy && _items.isEmpty && _error == null)
++        const Text('아직 풀지 않은 유사 문항이 없어요.'),
++      if (_error != null) Text(_error!),
++      if (!_busy && (_more || _error != null))
++        TextButton(
++          onPressed: _load,
++          child: Text(_error == null ? '유사 문항 더 보기' : '유사 문항 다시 불러오기'),
++        ),
++    ], spacing: 8),
++  );
++}
+diff --git a/lib/features/review/session_review_page.dart b/lib/features/review/session_review_page.dart
+index 2c1e8b4..43bdce3 100644
+--- a/lib/features/review/session_review_page.dart
++++ b/lib/features/review/session_review_page.dart
+@@ -5,6 +5,7 @@ import '../../models/learning_context.dart';
+ import '../../theme/b3_components.dart';
+ import '../../theme/b3_layout.dart';
+ import '../practice/server_practice_pages.dart';
++import 'immediate_review_panel.dart';
+ import 'session_review_controller.dart';
+ 
+ class SessionReviewPage extends StatefulWidget {
+@@ -70,6 +71,10 @@ class _SessionReviewState extends State<SessionReviewPage> {
+               b3Caption('세션 복습은 연습이며 과목별 Rating에 반영하지 않아요.'),
+             ],
+       child: b3Stack([
++        ImmediateReviewPanel(
++          key: ObjectKey(widget.repository),
++          repository: widget.repository.questionBank,
++        ),
+         b3Heading('어떤 학습을 복습할까요?'),
+         if (widget.repository.sessions.isEmpty)
+           const B3Card(
+diff --git a/lib/main_web_beta.dart b/lib/main_web_beta.dart
+index 4cb05ff..7b43cdb 100644
+--- a/lib/main_web_beta.dart
++++ b/lib/main_web_beta.dart
+@@ -12,6 +12,9 @@ import 'models/app_profile.dart';
+ import 'models/math_grades.dart';
+ import 'models/service_auth.dart';
+ 
++const _studentSurveyUrl =
++    'https://docs.google.com/forms/d/e/1FAIpQLSft1aojoUxr6DRH2ry_FQ7wYzbm7m1_6DGo7zMhLlEH57Es3A/viewform';
++
+ /// The beta domain authenticates /api/v1 with its own HttpOnly session cookie.
+ Future<void> main() async {
+   WidgetsFlutterBinding.ensureInitialized();
+@@ -41,6 +44,11 @@ Future<void> main() async {
+         ),
+         createRepository: () => ApiStudyRepository(StudyApi(api)),
+         mathGradesRepository: _BrowserMathGrades(api),
++        onBetaSurvey: () => web.window.open(
++          _studentSurveyUrl,
++          '_blank',
++          'noopener,noreferrer',
++        ),
+         onLogout: () async {
+           try {
+             final response = await transport
+diff --git a/lib/models/server_practice.dart b/lib/models/server_practice.dart
+index edfea1f..7713955 100644
+--- a/lib/models/server_practice.dart
++++ b/lib/models/server_practice.dart
+@@ -81,6 +81,18 @@ class ServerQuestion {
+   }
+ }
+ 
++class ImmediateReviewQuestion {
++  const ImmediateReviewQuestion(this.question, this.sourceSubmissionId);
++  final ServerQuestion question;
++  final String sourceSubmissionId;
++
++  factory ImmediateReviewQuestion.fromJson(Map<String, dynamic> json) =>
++      ImmediateReviewQuestion(
++        ServerQuestion.fromJson(json),
++        serverId(practiceString(json, 'sourceSubmissionId')),
++      );
++}
++
+ class ServerRunItem {
+   const ServerRunItem({
+     required this.id,
+diff --git a/lib/navigation/app_shell.dart b/lib/navigation/app_shell.dart
+index e2878d0..b588e28 100644
+--- a/lib/navigation/app_shell.dart
++++ b/lib/navigation/app_shell.dart
+@@ -30,12 +30,14 @@ class AppShell extends StatefulWidget {
+     this.onLogout,
+     this.onPreviewUpgrade,
+     this.mathGradesRepository,
++    this.onBetaSurvey,
+   });
+   final StudyRepository repository;
+   final AppProfile? profile;
+   final VoidCallback? onLogout;
+   final ValueChanged<String>? onPreviewUpgrade;
+   final MathGradesRepository? mathGradesRepository;
++  final VoidCallback? onBetaSurvey;
+   @override
+   State<AppShell> createState() => _AppShellState();
+ }
+@@ -214,6 +216,7 @@ class _AppShellState extends State<AppShell> {
+                 profile: _profile.value!,
+                 unreadCount: _inbox.unreadCount,
+                 onInbox: _openInbox,
++                onBetaSurvey: widget.onBetaSurvey,
+                 onHistory: _showHistory,
+                 onStudy: () => _openStudy(false),
+                 onUpload: () => _openStudy(true),
+diff --git a/test/question_bank_integration_test.dart b/test/question_bank_integration_test.dart
+index 49c0630..7fce515 100644
+--- a/test/question_bank_integration_test.dart
++++ b/test/question_bank_integration_test.dart
+@@ -103,7 +103,7 @@ void main() {
+                 req.url.path.endsWith('/question-runs')) {
+               final body = jsonDecode(req.body) as Map;
+               expect(body['sourceSubmissionId'], userId);
+-              expect(body['reviewId'], unitId);
++              expect(body.containsKey('reviewId'), isFalse);
+               expect(body['questionIds'], [questionId]);
+               expect(body.containsKey('ratingMode'), isFalse);
+               return response(pinnedRun());
+diff --git a/test/review_navigation_test.dart b/test/review_navigation_test.dart
+index 3ef9a0d..aa8bd30 100644
+--- a/test/review_navigation_test.dart
++++ b/test/review_navigation_test.dart
+@@ -2,6 +2,7 @@ import 'dart:async';
+ import 'dart:convert';
+ 
+ import 'package:flutter/material.dart';
++import 'package:flutter_math_fork/flutter_math.dart';
+ import 'package:flutter_test/flutter_test.dart';
+ import 'package:http/http.dart' as http;
+ import 'package:http/testing.dart';
+@@ -217,6 +218,57 @@ void main() {
+     );
+   }
+ 
++  testWidgets(
++    'immediate review uses the evaluated bank ID without consuming a scheduled review',
++    (tester) async {
++      var graded = false, reads = 0, starts = 0;
++      final repo = fixture((r) async {
++        if (r.url.path.endsWith('/reviews/immediate-questions')) {
++          expect(r.method, 'GET');
++          expect(r.url.queryParameters['offset'], '0');
++          reads++;
++          return json({
++            'items': [
++              if (!graded)
++                {...questionJson(), 'sourceSubmissionId': userId, 'title': '추천 기출'},
++            ],
++            'hasMore': false,
++          });
++        }
++        if (r.url.path.endsWith('/question-runs')) {
++          final body = jsonDecode(r.body) as Map;
++          expect(body['sourceSubmissionId'], userId);
++          expect(body['questionIds'], [questionId]);
++          expect(body.containsKey('reviewId'), isFalse);
++          starts++;
++          return json(runJson());
++        }
++        if (r.url.path.endsWith('/answers')) {
++          expect(jsonDecode(r.body)['answers'], [
++            {'itemId': itemId, 'answer': 'option-five'},
++          ]);
++          graded = true;
++          return json(runJson(completed: true));
++        }
++        return json({'items': [], 'hasMore': false});
++      });
++      repo.sessions.clear(); // Immediate review is not gated by local session history.
++      await show(tester, repo);
++      await press(tester, '문제로 복습하기');
++      expect(starts, 0);
++      await press(tester, '추천 기출 · 바로 풀기');
++      expect(tester.widget<Math>(find.byType(Math)).parseError, isNull);
++      await press(tester, '5');
++      await press(tester, '정답 확인하기');
++      expect(find.text('정답이에요'), findsOneWidget);
++      expect(find.text('2와 3을 더하면 5입니다.'), findsOneWidget);
++      await press(tester, '목록으로 돌아가기');
++      expect(find.text('아직 풀지 않은 유사 문항이 없어요.'), findsOneWidget);
++      expect((reads, starts), (2, 1));
++      expect(tester.takeException(), isNull);
++    },
++  );
++
+   testWidgets(
+     'completed evaluation lists published questions and opens the review list',
+     (tester) async {

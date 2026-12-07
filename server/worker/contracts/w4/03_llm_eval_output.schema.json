@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "llm_eval_output.v0.3",
+  "title": "평가 모델 출력 (eval-v0.3, 내부용)",
+  "description": "모델이 내는 JSON. 서버는 이 스키마로 검증하고, 실패하면 1회 재시도 후 LLM_OUTPUT_INVALID. 점수 평균·등급은 서버가 계산.",
+  "type": "object",
+  "required": [
+    "gradable",
+    "reject_code",
+    "criteria",
+    "errors",
+    "concepts",
+    "feedback",
+    "feedback_text",
+    "next_direction"
+  ],
+  "properties": {
+    "gradable": {
+      "type": "boolean"
+    },
+    "reject_code": {
+      "enum": [
+        null,
+        "NO_PROBLEM_CONTEXT",
+        "NO_HANDWRITING",
+        "OFF_TOPIC",
+        "UNREADABLE"
+      ]
+    },
+    "solved_steps": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "student_final_answer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "criteria": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion_id",
+          "score",
+          "level",
+          "rationale"
+        ],
+        "properties": {
+          "criterion_id": {
+            "enum": [
+              "CONCEPT_UNDERSTANDING",
+              "SOLUTION_PROCESS",
+              "FINAL_ANSWER",
+              "EXPLANATION_ACCURACY"
+            ]
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "level": {
+            "enum": [
+              "충족",
+              "부분충족",
+              "미충족"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "evidence_block_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^p\\d+-b\\d+$"
+            }
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "description",
+          "evidence_block_ids"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "CALCULATION_ERROR",
+              "CONCEPT_ERROR",
+              "REASONING_ERROR",
+              "OTHER"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "item_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "concept_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_block_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^p\\d+-b\\d+$"
+            }
+          }
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "concept_code",
+          "mastery_score",
+          "needs_review",
+          "evidence_text",
+          "priority_order"
+        ],
+        "properties": {
+          "concept_code": {
+            "type": "string",
+            "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+          },
+          "mastery_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "needs_review": {
+            "type": "boolean"
+          },
+          "evidence_text": {
+            "type": "string"
+          },
+          "priority_order": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "required": [
+        "strengths",
+        "error_causes",
+        "concepts",
+        "next_questions"
+      ],
+      "properties": {
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "error_causes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "feedback_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next_direction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "block_ids",
+          "note"
+        ],
+        "properties": {
+          "block_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^p\\d+-b\\d+$"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

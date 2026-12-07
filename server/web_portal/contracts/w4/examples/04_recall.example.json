@@ -1,0 +1,81 @@
+{
+  "recallSetId": "00000001-0000-4000-8000-000000000001",
+  "sessionId": "00000002-0000-4000-8000-000000000002",
+  "basisSubmissionId": "00000003-0000-4000-8000-000000000003",
+  "setNo": 1,
+  "status": "COMPLETED",
+  "questions": [
+    {
+      "questionNo": 1,
+      "conceptId": "MATH-2022-CAL1-INT-003",
+      "prompt": "곡선과 x축 사이의 넓이를 정적분으로 구할 때 꼭 확인해야 할 것 두 가지를 쓰세요.",
+      "expectedPoints": [
+        "교점(적분 구간)",
+        "구간별 f(x)의 부호 또는 |f(x)|"
+      ],
+      "answerText": "x축이랑 만나는 점 구하고 아래쪽이면 마이너스 붙인다",
+      "inputSec": 48
+    },
+    {
+      "questionNo": 2,
+      "conceptId": "MATH-2022-CAL1-INT-002",
+      "prompt": "∫ₐᵇ f(x)dx + ∫ᵇᶜ f(x)dx를 하나의 정적분으로 쓰세요.",
+      "expectedPoints": [
+        "∫ₐᶜ f(x)dx"
+      ],
+      "answerText": "∫a~c f(x)dx",
+      "inputSec": 20
+    },
+    {
+      "questionNo": 3,
+      "conceptId": "MATH-2022-CAL1-DIFF-006",
+      "prompt": "f'(a)=0이면 x=a에서 반드시 극값을 갖나요? 이유와 함께 쓰세요.",
+      "expectedPoints": [
+        "아니다",
+        "부호 변화가 있어야 극값",
+        "반례 x³"
+      ],
+      "answerText": null,
+      "inputSec": null
+    }
+  ],
+  "result": {
+    "answeredCount": 2,
+    "correctCount": 1,
+    "accuracy": 0.5,
+    "perQuestion": [
+      {
+        "questionNo": 1,
+        "verdict": "PARTIAL",
+        "coveredPoints": [
+          "교점",
+          "부호"
+        ],
+        "missingPoints": [],
+        "feedback": "교점과 부호 두 가지를 모두 짚었어요. '아래쪽'을 'f(x)<0인 구간'으로 쓰면 더 정확해요."
+      },
+      {
+        "questionNo": 2,
+        "verdict": "CORRECT",
+        "coveredPoints": [
+          "∫ₐᶜ f(x)dx"
+        ],
+        "missingPoints": [],
+        "feedback": "정확해요."
+      },
+      {
+        "questionNo": 3,
+        "verdict": "BLANK",
+        "coveredPoints": [],
+        "missingPoints": [
+          "부호 변화가 있어야 극값"
+        ],
+        "feedback": "f(x)=x³처럼 f'(0)=0이지만 극값이 없는 예를 떠올려 보세요."
+      }
+    ],
+    "missingConcepts": [
+      "MATH-2022-CAL1-DIFF-006"
+    ],
+    "exp": null
+  }
+}

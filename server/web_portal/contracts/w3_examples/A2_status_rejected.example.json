@@ -1,0 +1,12 @@
+{
+  "submissionId": "…",
+  "status": "REJECTED",
+  "stage": null,
+  "attemptCount": 1,
+  "startedAt": "2026-11-12T11:03:30+00:00",
+  "finishedAt": "2026-11-12T11:03:36+00:00",
+  "error": {
+    "errorCode": "NO_PROBLEM_CONTEXT",
+    "message": "무엇을 푸는 문제인지 알 수 없어요. 문제도 같이 올려 주세요."
+  }
+}

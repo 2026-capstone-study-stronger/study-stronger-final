@@ -1,0 +1,322 @@
+[
+  {
+    "conceptCode": "MATH-2022-ALG-EXPLOG-001",
+    "knowledgeId": "KN-12대수01-01",
+    "standardCode": "12대수01-01",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '거듭제곱근'과 성취기준 '거듭제곱과 거듭제곱근의 뜻을 알고, 그 성질을 이용하여 계산할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-EXPLOG-002",
+    "knowledgeId": "KN-12대수01-02",
+    "standardCode": "12대수01-02",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '지수의 확장과 지수법칙'과 성취기준 '지수가 유리수, 실수까지 확장될 수 있음을 이해하고, 이를 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-EXPLOG-002",
+    "knowledgeId": "KN-12대수01-03",
+    "standardCode": "12대수01-03",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '지수의 확장과 지수법칙'과 성취기준 '지수법칙을 이해하고, 이를 이용하여 식을 간단히 나타낼 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-EXPLOG-003",
+    "knowledgeId": "KN-12대수01-04",
+    "standardCode": "12대수01-04",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '로그의 뜻과 성질'과 성취기준 '로그의 뜻을 알고, 그 성질을 이용하여 계산할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-EXPLOG-005",
+    "knowledgeId": "KN-12대수01-07",
+    "standardCode": "12대수01-07",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '지수함수의 그래프'과 성취기준 '지수함수와 로그함수의 그래프를 그릴 수 있고, 그 성질을 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-EXPLOG-006",
+    "knowledgeId": "KN-12대수01-07",
+    "standardCode": "12대수01-07",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '로그함수의 그래프'과 성취기준 '지수함수와 로그함수의 그래프를 그릴 수 있고, 그 성질을 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-EXPLOG-007",
+    "knowledgeId": "KN-12대수01-08",
+    "standardCode": "12대수01-08",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '지수방정식과 지수부등식'과 성취기준 '지수함수, 로그함수를 활용하여 문제를 해결할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-EXPLOG-008",
+    "knowledgeId": "KN-12대수01-08",
+    "standardCode": "12대수01-08",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '로그방정식과 로그부등식'과 성취기준 '지수함수, 로그함수를 활용하여 문제를 해결할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-SEQ-001",
+    "knowledgeId": "KN-12대수03-02",
+    "standardCode": "12대수03-02",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '등차수열과 합'과 성취기준 '등차수열의 뜻을 알고, 일반항, 첫째항부터 제n항까지의 합을 구할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-SEQ-002",
+    "knowledgeId": "KN-12대수03-03",
+    "standardCode": "12대수03-03",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '등비수열과 합'과 성취기준 '등비수열의 뜻을 알고, 일반항, 첫째항부터 제n항까지의 합을 구할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-SEQ-003",
+    "knowledgeId": "KN-12대수03-04",
+    "standardCode": "12대수03-04",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '합의 기호 시그마'과 성취기준 '∑의 뜻과 성질을 이해하고, 이를 활용하여 문제를 해결할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-SEQ-004",
+    "knowledgeId": "KN-12대수03-06",
+    "standardCode": "12대수03-06",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '수열의 귀납적 정의'과 성취기준 '수열의 귀납적 정의를 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-TRIG-001",
+    "knowledgeId": "KN-12대수02-01",
+    "standardCode": "12대수02-01",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '일반각과 호도법'과 성취기준 '일반각과 호도법의 뜻을 알고, 그 관계를 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-TRIG-002",
+    "knowledgeId": "KN-12대수02-02",
+    "standardCode": "12대수02-02",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '삼각함수의 뜻과 관계'과 성취기준 '삼각함수의 개념을 이해하여 사인함수, 코사인함수, 탄젠트함수의 그래프를 그리고, 그 성질을 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-TRIG-003",
+    "knowledgeId": "KN-12대수02-02",
+    "standardCode": "12대수02-02",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '삼각함수의 그래프'과 성취기준 '삼각함수의 개념을 이해하여 사인함수, 코사인함수, 탄젠트함수의 그래프를 그리고, 그 성질을 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-TRIG-004",
+    "knowledgeId": "KN-12대수02-02",
+    "standardCode": "12대수02-02",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '삼각함수를 포함한 방정식과 부등식'과 성취기준 '삼각함수의 개념을 이해하여 사인함수, 코사인함수, 탄젠트함수의 그래프를 그리고, 그 성질을 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-TRIG-005",
+    "knowledgeId": "KN-12대수02-03",
+    "standardCode": "12대수02-03",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '사인법칙'과 성취기준 '사인법칙과 코사인법칙을 이해하고, 실생활 문제를 해결할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-TRIG-006",
+    "knowledgeId": "KN-12대수02-03",
+    "standardCode": "12대수02-03",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '코사인법칙'과 성취기준 '사인법칙과 코사인법칙을 이해하고, 실생활 문제를 해결할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-ALG-TRIG-007",
+    "knowledgeId": "KN-12대수02-03",
+    "standardCode": "12대수02-03",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '삼각형의 넓이'과 성취기준 '사인법칙과 코사인법칙을 이해하고, 실생활 문제를 해결할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-001",
+    "knowledgeId": "KN-12미적Ⅰ-02-01",
+    "standardCode": "12미적Ⅰ-02-01",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '미분계수'과 성취기준 '미분계수를 이해하고, 이를 구할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-002",
+    "knowledgeId": "KN-12미적Ⅰ-02-02",
+    "standardCode": "12미적Ⅰ-02-02",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '미분가능성과 연속성'과 성취기준 '함수의 미분가능성과 연속성의 관계를 설명하고, 이를 활용할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-003",
+    "knowledgeId": "KN-12미적Ⅰ-02-03",
+    "standardCode": "12미적Ⅰ-02-03",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '다항함수의 도함수'과 성취기준 '함수 y=x^n(n은 양의 정수)의 도함수를 구할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-003",
+    "knowledgeId": "KN-12미적Ⅰ-02-04",
+    "standardCode": "12미적Ⅰ-02-04",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '다항함수의 도함수'과 성취기준 '함수의 실수배, 합, 차, 곱의 미분법을 알고, 다항함수의 도함수를 구할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-004",
+    "knowledgeId": "KN-12미적Ⅰ-02-05",
+    "standardCode": "12미적Ⅰ-02-05",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '접선의 방정식'과 성취기준 '미분계수와 접선의 기울기의 관계를 이해하고, 접선의 방정식을 구할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-005",
+    "knowledgeId": "KN-12미적Ⅰ-02-06",
+    "standardCode": "12미적Ⅰ-02-06",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '평균값 정리'과 성취기준 '함수에 대한 평균값 정리를 설명하고, 이를 활용할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-006",
+    "knowledgeId": "KN-12미적Ⅰ-02-07",
+    "standardCode": "12미적Ⅰ-02-07",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '함수의 증감과 극값'과 성취기준 '함수의 증가와 감소, 극대와 극소를 판정하고 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-007",
+    "knowledgeId": "KN-12미적Ⅰ-02-07",
+    "standardCode": "12미적Ⅰ-02-07",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '함수의 그래프와 최대·최소'과 성취기준 '함수의 증가와 감소, 극대와 극소를 판정하고 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-007",
+    "knowledgeId": "KN-12미적Ⅰ-02-08",
+    "standardCode": "12미적Ⅰ-02-08",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '함수의 그래프와 최대·최소'과 성취기준 '함수의 그래프의 개형을 그릴 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-008",
+    "knowledgeId": "KN-12미적Ⅰ-02-09",
+    "standardCode": "12미적Ⅰ-02-09",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '미분을 이용한 방정식과 부등식'과 성취기준 '방정식과 부등식에 대한 문제를 해결할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-DIFF-009",
+    "knowledgeId": "KN-12미적Ⅰ-02-10",
+    "standardCode": "12미적Ⅰ-02-10",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '직선 운동의 속도와 가속도'과 성취기준 '미분을 속도와 가속도에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-INT-001",
+    "knowledgeId": "KN-12미적Ⅰ-03-01",
+    "standardCode": "12미적Ⅰ-03-01",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '다항함수의 부정적분'과 성취기준 '부정적분의 뜻을 알고, 이를 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-INT-001",
+    "knowledgeId": "KN-12미적Ⅰ-03-02",
+    "standardCode": "12미적Ⅰ-03-02",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '다항함수의 부정적분'과 성취기준 '함수의 실수배, 합, 차의 부정적분을 알고, 다항함수의 부정적분을 구할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-INT-002",
+    "knowledgeId": "KN-12미적Ⅰ-03-03",
+    "standardCode": "12미적Ⅰ-03-03",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '다항함수의 정적분'과 성취기준 '정적분의 개념을 탐구하고, 그 성질을 이해한다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-INT-002",
+    "knowledgeId": "KN-12미적Ⅰ-03-04",
+    "standardCode": "12미적Ⅰ-03-04",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '다항함수의 정적분'과 성취기준 '부정적분과 정적분의 관계를 이해하고, 다항함수의 정적분을 구할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-INT-003",
+    "knowledgeId": "KN-12미적Ⅰ-03-05",
+    "standardCode": "12미적Ⅰ-03-05",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '정적분으로 구하는 넓이'과 성취기준 '곡선으로 둘러싸인 도형의 넓이에 대한 문제를 해결할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-INT-004",
+    "knowledgeId": "KN-12미적Ⅰ-03-06",
+    "standardCode": "12미적Ⅰ-03-06",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '정적분과 직선 운동'과 성취기준 '적분을 속도와 거리에 대한 문제에 활용하고, 그 유용성을 인식할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-LIMIT-001",
+    "knowledgeId": "KN-12미적Ⅰ-01-01",
+    "standardCode": "12미적Ⅰ-01-01",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '함수의 극한'과 성취기준 '함수의 극한의 뜻을 알고, 이를 설명할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-LIMIT-002",
+    "knowledgeId": "KN-12미적Ⅰ-01-02",
+    "standardCode": "12미적Ⅰ-01-02",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '극한의 성질과 계산'과 성취기준 '함수의 극한에 대한 성질을 이해하고, 함수의 극한값을 구할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-LIMIT-003",
+    "knowledgeId": "KN-12미적Ⅰ-01-03",
+    "standardCode": "12미적Ⅰ-01-03",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '함수의 연속'과 성취기준 '함수의 연속을 극한으로 탐구하고 이해한다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  },
+  {
+    "conceptCode": "MATH-2022-CAL1-LIMIT-004",
+    "knowledgeId": "KN-12미적Ⅰ-01-04",
+    "standardCode": "12미적Ⅰ-01-04",
+    "status": "CANDIDATE",
+    "reason": "서비스 개념 '연속함수의 성질'과 성취기준 '연속함수의 성질을 이해하고, 이를 활용하여 문제를 해결할 수 있다.'의 내용 범위를 대조한 제안. 문항별 해당 범위와 2015→2022 내용 대응은 검수 필요.",
+    "provenance": "ASSISTANT_SEMANTIC_PROPOSAL_NOT_HUMAN_APPROVAL"
+  }
+]

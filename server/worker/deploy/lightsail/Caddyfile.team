@@ -1,0 +1,22 @@
+# Team API for the current Lightsail public IPv4 address.
+# FastAPI stays on 127.0.0.1:8000; Caddy manages the public HTTPS certificate.
+15-134-69-148.sslip.io {
+	@api path /api/v1 /api/v1/*
+	handle @api {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	@public path /health /docs /docs/* /redoc /openapi.json
+	handle @public {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	@home path /
+	handle @home {
+		redir * /docs 302
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+}

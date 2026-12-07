@@ -1,0 +1,297 @@
+diff --git a/lib/data/legacy_api_question_repository.dart b/lib/data/legacy_api_question_repository.dart
+index 1d4fe5d..8b8c45d 100644
+--- a/lib/data/legacy_api_question_repository.dart
++++ b/lib/data/legacy_api_question_repository.dart
+@@ -51,6 +51,14 @@ class LegacyApiQuestionRepository {
+     await client.request('GET', '/questions/${serverId(id)}'),
+   );
+ 
++  Future<ServerPage<ImmediateReviewQuestion>> immediateQuestions({
++    int offset = 0,
++  }) => _page(
++    '/reviews/immediate-questions',
++    ImmediateReviewQuestion.fromJson,
++    offset: offset,
++  );
++
+   Future<ServerQuestionRun> startRun({
+     required String clientRequestId,
+     required List<String> questionIds,
+diff --git a/lib/features/practice/server_practice_pages.dart b/lib/features/practice/server_practice_pages.dart
+index d593bec..75da945 100644
+--- a/lib/features/practice/server_practice_pages.dart
++++ b/lib/features/practice/server_practice_pages.dart
+@@ -11,6 +11,22 @@ import '../../widgets/math_text.dart';
+ import 'server_practice_controller.dart';
+ import '../questions/question_asset_view.dart';
+ 
++Future<void> openSubmissionPractice(
++  BuildContext context,
++  ApiQuestionRepository repository, {
++  required String questionId,
++  required String submissionId,
++}) => Navigator.push<void>(
++  context,
++  MaterialPageRoute(
++    builder: (_) => ServerPracticePage(
++      repository: repository,
++      questionId: questionId,
++      sourceSubmissionId: submissionId,
++    ),
++  ),
++);
++
+ class ServerQuestionBankPage extends StatefulWidget {
+   const ServerQuestionBankPage({
+     super.key,
+@@ -121,7 +137,9 @@ class _BankState extends State<ServerQuestionBankPage> {
+             questionId: questionId,
+             run: run,
+             sourceSubmissionId: widget.sourceSubmissionId,
+-            reviewId: _linkedReviewId ?? widget.reviewId,
++            reviewId: widget.sourceSubmissionId == null
++                ? _linkedReviewId ?? widget.reviewId
++                : null,
+           ),
+         ),
+       );
+diff --git a/lib/features/practice/submission_practice_panel.dart b/lib/features/practice/submission_practice_panel.dart
+index 032b24f..02b2258 100644
+--- a/lib/features/practice/submission_practice_panel.dart
++++ b/lib/features/practice/submission_practice_panel.dart
+@@ -41,15 +41,11 @@ class _SubmissionPracticePanelState extends State<SubmissionPracticePanel> {
+     }
+   }
+ 
+-  void _openPractice(String questionId) => Navigator.push<void>(
++  void _openPractice(String questionId) => openSubmissionPractice(
+     context,
+-    MaterialPageRoute(
+-      builder: (_) => ServerPracticePage(
+-        repository: widget.study.questionBank,
+-        questionId: questionId,
+-        sourceSubmissionId: widget.submissionId,
+-      ),
+-    ),
++    widget.study.questionBank,
++    questionId: questionId,
++    submissionId: widget.submissionId,
+   );
+ 
+   void _openReview() => Navigator.push<void>(
+diff --git a/lib/features/review/immediate_review_panel.dart b/lib/features/review/immediate_review_panel.dart
+new file mode 100644
+index 0000000..b05db04
+--- /dev/null
++++ b/lib/features/review/immediate_review_panel.dart
+@@ -0,0 +1,81 @@
++import 'package:flutter/material.dart';
++
++import '../../api/api_failure.dart';
++import '../../data/api_question_repository.dart';
++import '../../models/server_practice.dart';
++import '../../theme/b3_layout.dart';
++import '../../widgets/math_text.dart';
++import '../practice/server_practice_pages.dart';
++
++class ImmediateReviewPanel extends StatefulWidget {
++  const ImmediateReviewPanel({super.key, required this.repository});
++  final ApiQuestionRepository repository;
++
++  @override
++  State<ImmediateReviewPanel> createState() => _ImmediateReviewState();
++}
++
++class _ImmediateReviewState extends State<ImmediateReviewPanel> {
++  final _items = <ImmediateReviewQuestion>[];
++  bool _busy = false, _more = false;
++  String? _error;
++
++  @override
++  void initState() {
++    super.initState();
++    _load();
++  }
++
++  Future<void> _load({bool reset = false}) async {
++    if (_busy) return;
++    setState(() {
++      if (reset) _items.clear();
++      _busy = true;
++      _error = null;
++    });
++    try {
++      final page = await widget.repository.immediateQuestions(offset: _items.length);
++      if (!mounted) return;
++      setState(() {
++        _items.addAll(page.items);
++        _more = page.hasMore;
++      });
++    } on ApiFailure catch (error) {
++      if (mounted) setState(() => _error = error.message);
++    } finally {
++      if (mounted) setState(() => _busy = false);
++    }
++  }
++
++  Future<void> _solve(ImmediateReviewQuestion item) async {
++    await openSubmissionPractice(
++      context,
++      widget.repository,
++      questionId: item.question.id,
++      submissionId: item.sourceSubmissionId,
++    );
++    if (mounted) await _load(reset: true);
++  }
++
++  @override
++  Widget build(BuildContext context) => B3Card(
++    child: b3Stack([
++      b3Section('평가 유사 문항 · 즉시 복습'),
++      b3Caption('지금 풀어도 1·3·7일 복습 일정은 그대로예요.'),
++      for (final item in _items)
++        OutlinedButton(
++          onPressed: _busy ? null : () => _solve(item),
++          child: MathText('${item.question.title} · 바로 풀기'),
++        ),
++      if (_busy) const LinearProgressIndicator(),
++      if (!_busy && _items.isEmpty && _error == null)
++        const Text('아직 풀지 않은 유사 문항이 없어요.'),
++      if (_error != null) Text(_error!),
++      if (!_busy && (_more || _error != null))
++        TextButton(
++          onPressed: _load,
++          child: Text(_error == null ? '유사 문항 더 보기' : '유사 문항 다시 불러오기'),
++        ),
++    ], spacing: 8),
++  );
++}
+diff --git a/lib/features/review/session_review_page.dart b/lib/features/review/session_review_page.dart
+index 2c1e8b4..43bdce3 100644
+--- a/lib/features/review/session_review_page.dart
++++ b/lib/features/review/session_review_page.dart
+@@ -5,6 +5,7 @@ import '../../models/learning_context.dart';
+ import '../../theme/b3_components.dart';
+ import '../../theme/b3_layout.dart';
+ import '../practice/server_practice_pages.dart';
++import 'immediate_review_panel.dart';
+ import 'session_review_controller.dart';
+ 
+ class SessionReviewPage extends StatefulWidget {
+@@ -70,6 +71,10 @@ class _SessionReviewState extends State<SessionReviewPage> {
+               b3Caption('세션 복습은 연습이며 과목별 Rating에 반영하지 않아요.'),
+             ],
+       child: b3Stack([
++        ImmediateReviewPanel(
++          key: ObjectKey(widget.repository),
++          repository: widget.repository.questionBank,
++        ),
+         b3Heading('어떤 학습을 복습할까요?'),
+         if (widget.repository.sessions.isEmpty)
+           const B3Card(
+diff --git a/lib/models/server_practice.dart b/lib/models/server_practice.dart
+index edfea1f..7713955 100644
+--- a/lib/models/server_practice.dart
++++ b/lib/models/server_practice.dart
+@@ -81,6 +81,18 @@ class ServerQuestion {
+   }
+ }
+ 
++class ImmediateReviewQuestion {
++  const ImmediateReviewQuestion(this.question, this.sourceSubmissionId);
++  final ServerQuestion question;
++  final String sourceSubmissionId;
++
++  factory ImmediateReviewQuestion.fromJson(Map<String, dynamic> json) =>
++      ImmediateReviewQuestion(
++        ServerQuestion.fromJson(json),
++        serverId(practiceString(json, 'sourceSubmissionId')),
++      );
++}
++
+ class ServerRunItem {
+   const ServerRunItem({
+     required this.id,
+diff --git a/test/question_bank_integration_test.dart b/test/question_bank_integration_test.dart
+index 49c0630..7fce515 100644
+--- a/test/question_bank_integration_test.dart
++++ b/test/question_bank_integration_test.dart
+@@ -103,7 +103,7 @@ void main() {
+                 req.url.path.endsWith('/question-runs')) {
+               final body = jsonDecode(req.body) as Map;
+               expect(body['sourceSubmissionId'], userId);
+-              expect(body['reviewId'], unitId);
++              expect(body.containsKey('reviewId'), isFalse);
+               expect(body['questionIds'], [questionId]);
+               expect(body.containsKey('ratingMode'), isFalse);
+               return response(pinnedRun());
+diff --git a/test/review_navigation_test.dart b/test/review_navigation_test.dart
+index 3ef9a0d..aa8bd30 100644
+--- a/test/review_navigation_test.dart
++++ b/test/review_navigation_test.dart
+@@ -2,6 +2,7 @@ import 'dart:async';
+ import 'dart:convert';
+ 
+ import 'package:flutter/material.dart';
++import 'package:flutter_math_fork/flutter_math.dart';
+ import 'package:flutter_test/flutter_test.dart';
+ import 'package:http/http.dart' as http;
+ import 'package:http/testing.dart';
+@@ -217,6 +218,57 @@ void main() {
+     );
+   }
+ 
++  testWidgets(
++    'immediate review uses the evaluated bank ID without consuming a scheduled review',
++    (tester) async {
++      var graded = false, reads = 0, starts = 0;
++      final repo = fixture((r) async {
++        if (r.url.path.endsWith('/reviews/immediate-questions')) {
++          expect(r.method, 'GET');
++          expect(r.url.queryParameters['offset'], '0');
++          reads++;
++          return json({
++            'items': [
++              if (!graded)
++                {...questionJson(), 'sourceSubmissionId': userId, 'title': '추천 기출'},
++            ],
++            'hasMore': false,
++          });
++        }
++        if (r.url.path.endsWith('/question-runs')) {
++          final body = jsonDecode(r.body) as Map;
++          expect(body['sourceSubmissionId'], userId);
++          expect(body['questionIds'], [questionId]);
++          expect(body.containsKey('reviewId'), isFalse);
++          starts++;
++          return json(runJson());
++        }
++        if (r.url.path.endsWith('/answers')) {
++          expect(jsonDecode(r.body)['answers'], [
++            {'itemId': itemId, 'answer': 'option-five'},
++          ]);
++          graded = true;
++          return json(runJson(completed: true));
++        }
++        return json({'items': [], 'hasMore': false});
++      });
++      repo.sessions.clear(); // Immediate review is not gated by local session history.
++      await show(tester, repo);
++      await press(tester, '문제로 복습하기');
++      expect(starts, 0);
++      await press(tester, '추천 기출 · 바로 풀기');
++      expect(tester.widget<Math>(find.byType(Math)).parseError, isNull);
++      await press(tester, '5');
++      await press(tester, '정답 확인하기');
++      expect(find.text('정답이에요'), findsOneWidget);
++      expect(find.text('2와 3을 더하면 5입니다.'), findsOneWidget);
++      await press(tester, '목록으로 돌아가기');
++      expect(find.text('아직 풀지 않은 유사 문항이 없어요.'), findsOneWidget);
++      expect((reads, starts), (2, 1));
++      expect(tester.takeException(), isNull);
++    },
++  );
++
+   testWidgets(
+     'completed evaluation lists published questions and opens the review list',
+     (tester) async {

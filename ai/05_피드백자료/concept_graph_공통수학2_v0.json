@@ -1,0 +1,183 @@
+{
+ "_설명": "공통수학2 개념 연결 그래프 초안. prereq = 막혔을 때 돌아가 볼 개념(이전), next = 고치고 나면 풀 수 있는 개념(다음·발전). 다른 과목 개념도 들어갈 수 있다. 근거: 2022 개정 교육과정의 과목 위계와 단원 내 성취기준 순서, 승준 패키지 unit_learning_guides.csv '선수학습' 열(패키지 자체 작성 초안 · 공식 출처 아님). 연결 내용은 Claude 초안(교사 검토 전).",
+ "version": "v0.1 (2026-11-12, Claude 초안 · 검토 전)",
+ "nodes": {
+  "MATH-2022-CM2-COORD-001": {
+   "name": "평면의 두 점 사이 거리",
+   "prereq": [],
+   "next": [
+    "MATH-2022-CM2-COORD-002",
+    "MATH-2022-CM2-COORD-004"
+   ]
+  },
+  "MATH-2022-CM2-COORD-002": {
+   "name": "선분의 내분",
+   "prereq": [
+    "MATH-2022-CM2-COORD-001"
+   ],
+   "next": [
+    "MATH-2022-CM2-COORD-003",
+    "MATH-2022-GEO-VECTOR-002"
+   ]
+  },
+  "MATH-2022-CM2-COORD-003": {
+   "name": "직선의 방정식과 위치 관계",
+   "prereq": [
+    "MATH-2022-CM2-COORD-002"
+   ],
+   "next": [
+    "MATH-2022-CM2-COORD-004",
+    "MATH-2022-CM2-COORD-005"
+   ]
+  },
+  "MATH-2022-CM2-COORD-004": {
+   "name": "점과 직선 사이 거리",
+   "prereq": [
+    "MATH-2022-CM2-COORD-001",
+    "MATH-2022-CM2-COORD-003"
+   ],
+   "next": [
+    "MATH-2022-CM2-COORD-005"
+   ]
+  },
+  "MATH-2022-CM2-COORD-005": {
+   "name": "원의 방정식과 직선",
+   "prereq": [
+    "MATH-2022-CM2-COORD-004",
+    "MATH-2022-CM1-EQ-003"
+   ],
+   "next": [
+    "MATH-2022-CM2-COORD-006",
+    "MATH-2022-GEO-CONIC-004"
+   ]
+  },
+  "MATH-2022-CM2-COORD-006": {
+   "name": "평행이동과 대칭이동",
+   "prereq": [
+    "MATH-2022-CM2-COORD-003",
+    "MATH-2022-CM2-COORD-005"
+   ],
+   "next": [
+    "MATH-2022-CM2-FUNC-005",
+    "MATH-2022-ALG-EXPLOG-005"
+   ]
+  },
+  "MATH-2022-CM2-SET-001": {
+   "name": "집합의 표현과 포함 관계",
+   "prereq": [],
+   "next": [
+    "MATH-2022-CM2-SET-002"
+   ]
+  },
+  "MATH-2022-CM2-SET-002": {
+   "name": "집합의 연산",
+   "prereq": [
+    "MATH-2022-CM2-SET-001"
+   ],
+   "next": [
+    "MATH-2022-CM2-SET-003",
+    "MATH-2022-PROB-PROB-002"
+   ]
+  },
+  "MATH-2022-CM2-SET-003": {
+   "name": "명제와 조건",
+   "prereq": [
+    "MATH-2022-CM2-SET-002"
+   ],
+   "next": [
+    "MATH-2022-CM2-SET-004",
+    "MATH-2022-CM2-SET-005"
+   ]
+  },
+  "MATH-2022-CM2-SET-004": {
+   "name": "역과 대우",
+   "prereq": [
+    "MATH-2022-CM2-SET-003"
+   ],
+   "next": [
+    "MATH-2022-CM2-SET-006"
+   ]
+  },
+  "MATH-2022-CM2-SET-005": {
+   "name": "필요조건과 충분조건",
+   "prereq": [
+    "MATH-2022-CM2-SET-003"
+   ],
+   "next": [
+    "MATH-2022-CM2-SET-006"
+   ]
+  },
+  "MATH-2022-CM2-SET-006": {
+   "name": "명제의 증명과 절대부등식",
+   "prereq": [
+    "MATH-2022-CM2-SET-004",
+    "MATH-2022-CM2-SET-005"
+   ],
+   "next": [
+    "MATH-2022-ALG-SEQ-005"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-001": {
+   "name": "함수의 뜻과 대응",
+   "prereq": [
+    "MATH-2022-CM2-SET-001"
+   ],
+   "next": [
+    "MATH-2022-CM2-FUNC-002",
+    "MATH-2022-CM2-FUNC-003"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-002": {
+   "name": "함수의 그래프",
+   "prereq": [
+    "MATH-2022-CM2-FUNC-001"
+   ],
+   "next": [
+    "MATH-2022-CM2-FUNC-003",
+    "MATH-2022-CM2-FUNC-005"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-003": {
+   "name": "합성함수",
+   "prereq": [
+    "MATH-2022-CM2-FUNC-001",
+    "MATH-2022-CM2-FUNC-002"
+   ],
+   "next": [
+    "MATH-2022-CM2-FUNC-004",
+    "MATH-2022-CAL2-DIFF-003"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-004": {
+   "name": "역함수",
+   "prereq": [
+    "MATH-2022-CM2-FUNC-003"
+   ],
+   "next": [
+    "MATH-2022-CM2-FUNC-006",
+    "MATH-2022-ALG-EXPLOG-006"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-005": {
+   "name": "유리함수",
+   "prereq": [
+    "MATH-2022-CM2-FUNC-002",
+    "MATH-2022-CM2-COORD-006"
+   ],
+   "next": [
+    "MATH-2022-CM2-FUNC-006",
+    "MATH-2022-CAL1-LIMIT-001"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-006": {
+   "name": "무리함수",
+   "prereq": [
+    "MATH-2022-CM2-FUNC-004",
+    "MATH-2022-CM2-FUNC-005"
+   ],
+   "next": [
+    "MATH-2022-CAL1-LIMIT-001"
+   ]
+  }
+ }
+}

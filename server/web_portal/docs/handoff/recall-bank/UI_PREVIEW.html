@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공부해야 강해짐 · 능동회상 UI 예시</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4fa;color:#20243d;font:15px/1.65 system-ui,"Noto Sans KR",sans-serif}
+main{max-width:1100px;margin:auto;padding:40px 24px}h1{font-size:30px;letter-spacing:-1.2px;margin:8px 0}
+.eyebrow{color:#6b62c6;font-weight:750;font-size:12px;letter-spacing:2px}.muted{color:#777a8b}.intro{max-width:740px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}button{font:inherit;cursor:pointer;border:0}
+nav button{background:#fff;border:1px solid #e2e3ee;border-radius:24px;padding:9px 19px;color:#676b81}
+nav button[aria-selected=true]{color:white;background:#6658c7;border-color:#6658c7}
+.stage{display:grid;grid-template-columns:410px 1fr;gap:52px;align-items:start}.phone{border:8px solid #23263d;border-radius:36px;background:#fafaff;overflow:hidden;box-shadow:0 20px 60px #25234215}
+.statusbar{height:32px;padding:5px 20px;font-size:11px;font-weight:700;background:white}.appbar{display:flex;align-items:center;justify-content:space-between;padding:20px;background:white;border-bottom:1px solid #eeedf5;font-size:17px;font-weight:750}
+.screen{padding:22px;min-height:650px}.panel[hidden]{display:none}.small{font-size:12px}.notice{color:#967044;font-size:11px;margin:6px 0 22px}
+.tag{display:inline-block;background:#eeeafa;color:#6a55b6;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:750}
+h2{font-size:22px;line-height:1.5;letter-spacing:-.6px}h3{font-size:15px;margin:0 0 8px}.card{background:white;border:1px solid #ecebf3;border-radius:17px;padding:19px;margin:16px 0}
+.chipset{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #dedbea;background:white;color:#5f627c;border-radius:10px;padding:10px 18px}.chip.active{color:#5c4baf;background:#eeebfb;border-color:#9c8ed9}
+.primary{display:block;width:100%;border-radius:12px;background:#6b5ccd;color:white;font-weight:700;padding:14px;margin-top:22px}
+.secondary{display:block;width:100%;background:white;border:1px solid #d8d3e9;color:#6b5ccd;border-radius:12px;padding:12px;margin-top:12px}
+.answer{width:100%;height:155px;resize:vertical;border:1px solid #d9d5ea;border-radius:12px;padding:12px;background:#fdfcff;font:13px/1.8 inherit}
+.progress{height:6px;border-radius:8px;background:#e5e1f6;overflow:hidden;margin:24px 0}.progress:after{content:"";display:block;width:62%;height:100%;background:#8d7cdb;animation:loading 1.5s infinite alternate}
+@keyframes loading{to{width:90%}}@media(prefers-reduced-motion:reduce){.progress:after{animation:none}}
+.wait{text-align:center;padding-top:80px}.orb{width:74px;height:74px;background:#eeeafa;color:#6b5ccd;border-radius:22px;display:grid;place-items:center;margin:0 auto 25px;font-size:32px}
+.score{font-size:31px;font-weight:800;color:#6c59c2}.feedback{font-size:12px;border-left:3px solid #d8cef4;padding-left:12px;margin:20px 0}.feedback strong{display:block;font-size:13px;margin-bottom:6px}.feedback p{margin:5px 0}
+.good{border-color:#9cc9b0}.warn{border-color:#e9ca89}.review{padding:18px;border-radius:14px;background:#fff8e8;color:#906d29}
+.spec{padding-top:10px}.spec h2{margin-top:0}.spec code{display:block;white-space:pre-wrap;word-break:break-word;font-size:12px;background:#e9e8f4;border-radius:12px;padding:16px;line-height:1.8}
+.spec li{margin:12px 0}footer{margin-top:24px;font-size:12px;color:#777b8c}
+@media(max-width:760px){main{padding:24px 14px}.stage{grid-template-columns:minmax(0,410px);justify-content:center;gap:25px}h1{font-size:25px}.phone{width:100%}}
+</style>
+<main>
+<div class="intro"><div class="eyebrow">STUDY STRONGER · TEAM HANDOFF</div><h1>배운 내용을, 내 말로 꺼내는 연습</h1>
+<p class="muted">능동회상 화면과 API 상태를 연결한 팀원용 예시입니다. 모든 내용은 합성 데이터이며, 이 파일은 서버에 답안을 전송하지 않습니다.</p></div>
+<nav role="tablist" aria-label="능동회상 상태 선택">
+<button role="tab" aria-selected="true" data-view="select">1. 유형 선택</button>
+<button role="tab" aria-selected="false" data-view="answer">2. 문제 풀이</button>
+<button role="tab" aria-selected="false" data-view="waiting">3. 채점 대기</button>
+<button role="tab" aria-selected="false" data-view="feedback">4. 피드백</button>
+<button role="tab" aria-selected="false" data-view="review">5. 검토 대기</button>
+</nav>
+<div class="stage"><div class="phone">
+<div class="statusbar">9:41 <span style="float:right">● ▰</span></div>
+<div class="appbar"><span>‹ &nbsp; 기억을 꺼내는 연습</span><span aria-label="기록">◷</span></div>
+<div class="screen">
+<section class="panel" id="select"><span class="tag">학습 마무리</span><h2>얼마나 기억하고<br>있는지 알아볼까요?</h2><p class="muted">자료를 보지 않고, 오늘 배운 개념을 떠올려 보세요.</p><p class="notice">교사 최종 검수 전 테스트 문항입니다.</p>
+<div class="card"><h3>오늘의 회상</h3><p class="small muted">확인된 학습 개념 2개 · 취약 개념 우선</p><div class="chipset">
+<button class="chip active" aria-pressed="true">O/X</button><button class="chip" aria-pressed="false">객관식</button><button class="chip active" aria-pressed="true">단답형</button><button class="chip active" aria-pressed="true">서술형</button></div></div>
+<p class="small muted">모르겠다면 빈 답안으로 제출할 수 있어요.</p><button class="primary" onclick="show('answer')">회상 시작하기</button></section>
+<section class="panel" id="answer" hidden><span class="tag">3문항 중 3번째 · 서술형</span><h2>다항식의 연산</h2><p class="notice">교사 최종 검수 전 테스트 문항입니다.</p><div class="card"><h3>분배법칙과 동류항을 모으는 원리를 설명해 보세요.</h3><p class="small muted">성립 조건과 계산에서 주의할 점도 함께 떠올려 보세요.</p><label class="small" for="answer-text">내 답안</label><textarea class="answer" id="answer-text">동류항은 문자의 부분이 같은 항입니다. 같은 문자 항의 계수를 더합니다.</textarea><p class="small muted">제출 후 답안을 수정할 수 없어요.</p></div><button class="primary" onclick="show('waiting');demoTimer=setTimeout(()=>show('feedback'),1600)">답안 제출</button></section>
+<section class="panel" id="waiting" hidden><div class="wait"><div class="orb">✦</div><h2>답안을 저장했어요</h2><p class="muted">개념과 성립 조건을<br>어떻게 설명했는지 확인하고 있어요.</p><div class="progress"></div><p class="small muted">화면을 닫아도 답안과 기록은 남아요.</p><button class="secondary" onclick="show('feedback')">채점 완료 예시 보기</button></div></section>
+<section class="panel" id="feedback" hidden><span class="tag">채점 완료 · 부분 이해</span><h2>개념은 잘 기억했어요.<br>조건도 연결해 볼까요?</h2><div class="score">1.6 <span class="muted" style="font-size:15px;font-weight:500">/ 4점</span></div><p class="notice">교사 최종 검수 전 테스트 문항입니다.</p>
+<div class="card"><div class="feedback good"><strong>잘 이해한 부분</strong><p>“동류항은 문자의 부분이 같은 항입니다.”</p><p>동류항을 판단하는 핵심을 설명했어요.</p></div><div class="feedback warn"><strong>누락한 부분</strong><p>여러 문자가 있을 때는 각 문자의 지수도 같아야 해요.</p></div><div class="feedback"><strong>잘못 이해한 부분</strong><p>현재 답안에서 확인된 오개념은 없어요.</p></div><div class="feedback"><strong>올바른 개념 설명</strong><p>동류항은 계수를 제외한 문자 부분이 같은 항입니다. 곱셈에서는 각 항을 빠짐없이 분배합니다.</p></div><div class="feedback"><strong>다음 학습 질문</strong><p>xy와 x²y는 왜 동류항이 아닐까요?</p></div></div><button class="secondary" onclick="show('select')">다른 문제 풀기</button></section>
+<section class="panel" id="review" hidden><span class="tag">답안 저장 완료</span><h2>정확한 판정을 위해<br>확인이 필요해요</h2><div class="review"><strong>검토 대기</strong><p style="margin-bottom:0">점수는 아직 확정되지 않았습니다.<br>확인되지 않은 점수를 0점으로 표시하지 않아요.</p></div><div class="card"><h3>내 답안</h3><p class="small">기호의 의미를 두 가지로 해석할 수 있는 답안 예시</p></div><p class="small muted">답안은 안전하게 보관됩니다. 기록에서 확인 상태를 다시 볼 수 있어요.</p><button class="secondary" onclick="show('select')">학습으로 돌아가기</button></section>
+</div></div><aside class="spec"><div class="eyebrow">UI ↔ API</div><h2 id="spec-title">출제 조건 선택</h2><code id="spec-code">GET /recall-bank/config
+GET /recall-bank/sessions/{sessionId}/concepts
+POST /recall-bank/attempts
+
+countsByType: {"OX":1,"SHORT":1,"ESSAY":1}</code><ul id="spec-notes"></ul>
+<p class="small muted">실제 Flutter 예시: recall_bank_page.dart<br>통신 코드: recall_bank_api.dart<br>API 명세: RECALL_BANK.openapi.json</p></aside></div>
+<footer>상단 탭으로 상태를 비교할 수 있습니다. 실제 서버 검증과 UI 합성 예시를 구분하며, 이 화면은 기존 APK에 자동 반영되지 않습니다.</footer>
+</main>
+<script>
+let demoTimer;
+const states={
+select:['출제 조건 선택','GET /recall-bank/config\nGET /recall-bank/sessions/{sessionId}/concepts\nPOST /recall-bank/attempts\n\ncountsByType: {"OX":1,"SHORT":1,"ESSAY":1}',['평가에서 확인된 본인 학습 세션 ID를 사용합니다.','기본 3문항, API는 최대 10문항을 지원합니다.','네 유형을 선택할 수 있고, 난이도는 임의로 표시하지 않습니다.']],
+answer:['정답을 숨긴 문제 풀이','status: READY\nquestions[].questionNo\nquestions[].prompt / choices\n\nPOST /attempts/{id}/answers',['보기는 choices[].id로 제출합니다.','빈 답안은 빈 문자열로, 모든 문항을 한 번에 제출합니다.','통신 재시도에는 동일한 요청 ID와 같은 답안을 재사용합니다.']],
+waiting:['서술형 채점 대기','status: GRADING\nGET /attempts/{id}\n\n2초 간격으로 상태 조회',['답안은 이미 저장됐음을 먼저 안내합니다.','화면을 닫을 때 조회만 중단하고 서버 작업은 보존합니다.','조회 실패가 나도 답안을 다시 생성하지 않습니다.']],
+feedback:['확정된 평가와 5개 피드백','status: COMPLETED\nresult.verdict: PARTIAL\nresult.score: 1.6\nfeedback.wellUnderstood / missing\nfeedback.misunderstood / correctConcept\nfeedback.nextLearningQuestion',['확인된 학생 인용만 표시합니다.','semanticSimilarity를 정답률이나 점수로 표시하지 않습니다.','출처는 Study Stronger 자체 제작과 교육과정 참고를 구분합니다.']],
+review:['점수 미확정 상태','status: NEEDS_REVIEW\nresult.verdict: NEEDS_REVIEW\nresult.score: null\nresult.needsReview: true',['null 점수를 0점으로 바꾸지 않습니다.','확정된 정답·오답처럼 색상이나 통계에 합산하지 않습니다.','다른 계정의 기록은 404, 만료 인증은 401로 처리합니다.']]
+};
+function show(name){clearTimeout(demoTimer);document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==name);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===name)));const s=states[name];document.querySelector('#spec-title').textContent=s[0];document.querySelector('#spec-code').textContent=s[1];const notes=document.querySelector('#spec-notes');notes.replaceChildren(...s[2].map(t=>{const li=document.createElement('li');li.textContent=t;return li}));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const active=b.classList.toggle('active');b.setAttribute('aria-pressed',String(active))}));
+show('select');
+</script></html>

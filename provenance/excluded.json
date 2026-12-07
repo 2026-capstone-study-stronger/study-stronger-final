@@ -1,0 +1,132 @@
+[
+  {
+    "component": "app",
+    "path": "docs/screenshots/api-query-failure-chrome.png",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/bottom-navigation-bar-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/bottom-navigation-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/evaluation-inbox-chrome.png",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/evaluation-summary-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/evaluation-top-popup-preview.png",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/feedback-accordion-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/history-calendar-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/history-day-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/history-grading-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/history-statistics-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/improvement-concepts-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/study-complete-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "app",
+    "path": "docs/screenshots/submission-feedback-chrome.jpg",
+    "reason": "Historical prototype screenshots"
+  },
+  {
+    "component": "api",
+    "path": ".gitmodules",
+    "reason": "Source repository submodule metadata; self-contained final layout"
+  },
+  {
+    "component": "api",
+    "path": "ai_model",
+    "reason": "Git submodule pointer; actual AI source is in /ai"
+  },
+  {
+    "component": "api",
+    "path": "docs/MATH_GRADES_UI_API_HANDOFF_20261116.zip",
+    "reason": "Historical handoff archive; extracted runtime sources retained"
+  },
+  {
+    "component": "api",
+    "path": "docs/RECALL_BANK_UI_API_HANDOFF_20261116.zip",
+    "reason": "Historical handoff archive; extracted runtime sources retained"
+  },
+  {
+    "component": "worker",
+    "path": ".gitmodules",
+    "reason": "Source repository submodule metadata; self-contained final layout"
+  },
+  {
+    "component": "worker",
+    "path": "ai_model",
+    "reason": "Git submodule pointer; actual AI source is in /ai"
+  },
+  {
+    "component": "worker",
+    "path": "docs/MATH_GRADES_UI_API_HANDOFF_20261116.zip",
+    "reason": "Historical handoff archive; extracted runtime sources retained"
+  },
+  {
+    "component": "worker",
+    "path": "docs/RECALL_BANK_UI_API_HANDOFF_20261116.zip",
+    "reason": "Historical handoff archive; extracted runtime sources retained"
+  },
+  {
+    "component": "portal",
+    "path": ".gitmodules",
+    "reason": "Source repository submodule metadata; self-contained final layout"
+  },
+  {
+    "component": "portal",
+    "path": "ai_model",
+    "reason": "Git submodule pointer; actual AI source is in /ai"
+  },
+  {
+    "component": "portal",
+    "path": "docs/MATH_GRADES_UI_API_HANDOFF_20261116.zip",
+    "reason": "Historical handoff archive; extracted runtime sources retained"
+  },
+  {
+    "component": "portal",
+    "path": "docs/RECALL_BANK_UI_API_HANDOFF_20261116.zip",
+    "reason": "Historical handoff archive; extracted runtime sources retained"
+  }
+]

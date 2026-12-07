@@ -1,0 +1,455 @@
+{
+ "_설명": "승준 성취기준·학습가이드 패키지에서 확률과 통계 부분만 뽑아 기존 120개 개념 코드로 묶은 것. 성취기준 문구·쪽은 교육부 고시 원문 대조, 해설·대표오류·L1~L3·공부순서·예시는 패키지 자체 작성 초안(교과 전문가 검토 전). L1~L3는 앱 A/B/C와 대응시키지 않는다.",
+ "datasetVersion": "2022.2026-10-31.v2",
+ "builtBy": "12_코드/feedback/build_concept_reference.py",
+ "status": "DRAFT",
+ "concepts": {
+  "MATH-2022-PROB-COUNT-001": {
+   "name": "중복순열과 같은 것이 있는 순열",
+   "unitCode": "MATH-2022-PROB-COUNT",
+   "standards": [
+    {
+     "standardCode": "12확통01-01",
+     "statement": "중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구하는 방법을 설명할 수 있다.",
+     "pdfPage": "134",
+     "coreConcepts": [
+      "중복순열",
+      "같은 것이 있는 순열"
+     ],
+     "explanation": "n개에서 중복을 허용하여 r개를 순서 있게 고르면 n^r. 전체 n개 중 같은 것이 p,q,…개이면 배열 수는 n!/(p!q!…)이다.",
+     "commonError": "중복 허용 여부와 동일한 대상의 구별 가능성 혼동",
+     "subunits": [
+      {
+       "name": "여러 가지 순열",
+       "goal": "중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구하는 방법을 설명할 수 있다."
+      }
+     ]
+    }
+   ]
+  },
+  "MATH-2022-PROB-COUNT-002": {
+   "name": "중복조합",
+   "unitCode": "MATH-2022-PROB-COUNT",
+   "standards": [
+    {
+     "standardCode": "12확통01-02",
+     "statement": "중복조합을 이해하고, 중복조합의 수를 구하는 방법을 설명할 수 있다.",
+     "pdfPage": "134",
+     "coreConcepts": [
+      "중복조합",
+      "정수해와 중복조합"
+     ],
+     "explanation": "n종류에서 중복을 허용해 r개 고르면 nHr=(n+r-1)Cr. 각 종류의 개수를 비음수 정수 변수로 두어 대응을 설명한다.",
+     "commonError": "최소 한 개 조건을 비음수 조건과 혼동",
+     "subunits": [
+      {
+       "name": "중복조합",
+       "goal": "중복조합을 이해하고, 중복조합의 수를 구하는 방법을 설명할 수 있다."
+      }
+     ]
+    }
+   ]
+  },
+  "MATH-2022-PROB-COUNT-003": {
+   "name": "이항정리",
+   "unitCode": "MATH-2022-PROB-COUNT",
+   "standards": [
+    {
+     "standardCode": "12확통01-03",
+     "statement": "이항정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+     "pdfPage": "134",
+     "coreConcepts": [
+      "이항계수",
+      "이항정리",
+      "일반항의 계수"
+     ],
+     "explanation": "(a+b)^n=Σ_(r=0)^n nCr a^(n-r)b^r, n은 0 이상의 정수이다. 특정 항은 지수 조건을 세워 찾는다.",
+     "commonError": "r번째 항과 r 지수를 혼동, 계수와 항 자체 혼동",
+     "subunits": [
+      {
+       "name": "이항정리",
+       "goal": "이항정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+      }
+     ]
+    }
+   ]
+  },
+  "MATH-2022-PROB-PROB-001": {
+   "name": "확률의 뜻과 기본 성질",
+   "unitCode": "MATH-2022-PROB-PROB",
+   "standards": [
+    {
+     "standardCode": "12확통02-01",
+     "statement": "확률의 개념을 이해하고 기본 성질을 설명할 수 있다.",
+     "pdfPage": "135",
+     "coreConcepts": [
+      "표본공간",
+      "사건",
+      "통계적 확률",
+      "수학적 확률"
+     ],
+     "explanation": "사건은 표본공간의 부분집합이다. 모든 근원사건의 가능성이 같을 때 P(A)=n(A)/n(S). 통계적 확률은 반복 실험의 상대도수와 연결한다.",
+     "commonError": "동일 가능성 확인 없이 경우의 수의 비로 계산",
+     "subunits": [
+      {
+       "name": "확률",
+       "goal": "확률의 개념을 이해하고 기본 성질을 설명할 수 있다."
+      }
+     ]
+    }
+   ]
+  },
+  "MATH-2022-PROB-PROB-002": {
+   "name": "확률의 덧셈과 여사건",
+   "unitCode": "MATH-2022-PROB-PROB",
+   "standards": [
+    {
+     "standardCode": "12확통02-02",
+     "statement": "확률의 덧셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+     "pdfPage": "135",
+     "coreConcepts": [
+      "확률의 덧셈정리",
+      "배반사건"
+     ],
+     "explanation": "P(A∪B)=P(A)+P(B)-P(A∩B). 배반일 때 교집합의 확률은 0이다.",
+     "commonError": "배반하지 않는데 교집합 보정을 생략",
+     "subunits": []
+    },
+    {
+     "standardCode": "12확통02-03",
+     "statement": "여사건의 확률을 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+     "pdfPage": "135",
+     "coreConcepts": [
+      "여사건",
+      "적어도 하나의 확률"
+     ],
+     "explanation": "P(A^c)=1-P(A). 적어도 하나 등 직접 세기 어려운 사건은 여사건으로 전환하되 표본공간은 유지한다.",
+     "commonError": "여사건을 다른 표본공간에서 계산",
+     "subunits": []
+    }
+   ]
+  },
+  "MATH-2022-PROB-PROB-003": {
+   "name": "조건부확률",
+   "unitCode": "MATH-2022-PROB-PROB",
+   "standards": [
+    {
+     "standardCode": "12확통02-04",
+     "statement": "조건부확률을 이해하고, 이를 실생활과 연결하여 문제를 해결할 수 있다.",
+     "pdfPage": "135",
+     "coreConcepts": [
+      "조건부확률",
+      "조건에 따른 표본공간"
+     ],
+     "explanation": "P(B)>0이면 P(A∣B)=P(A∩B)/P(B). 조건 B가 주어지면 비교의 기준이 B 안으로 바뀐다. 조건을 사건의 시간적 순서나 인과관계와 동일시하지 않는다.",
+     "commonError": "P(A∣B)와 P(B∣A)를 바꿈",
+     "subunits": []
+    }
+   ]
+  },
+  "MATH-2022-PROB-PROB-004": {
+   "name": "독립·종속과 확률의 곱셈",
+   "unitCode": "MATH-2022-PROB-PROB",
+   "standards": [
+    {
+     "standardCode": "12확통02-05",
+     "statement": "사건의 독립과 종속을 이해하고, 이를 판단할 수 있다.",
+     "pdfPage": "135",
+     "coreConcepts": [
+      "독립사건",
+      "종속사건",
+      "배반과 독립의 차이"
+     ],
+     "explanation": "독립은 P(A∩B)=P(A)P(B)로 판단한다. 양의 확률인 두 배반사건은 독립이 아니다.",
+     "commonError": "서로 겹치지 않으면 독립이라고 판단",
+     "subunits": [
+      {
+       "name": "사건의 독립과 종속",
+       "goal": "사건의 독립과 종속을 이해하고, 이를 판단할 수 있다."
+      }
+     ]
+    },
+    {
+     "standardCode": "12확통02-06",
+     "statement": "확률의 곱셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+     "pdfPage": "135",
+     "coreConcepts": [
+      "확률의 곱셈정리",
+      "단계별 사건"
+     ],
+     "explanation": "P(A∩B)=P(A)P(B|A). 비복원 추출은 두 번째 단계의 조건과 분모가 달라질 수 있다.",
+     "commonError": "종속인 시행을 독립 곱으로 처리",
+     "subunits": []
+    }
+   ]
+  },
+  "MATH-2022-PROB-STAT-001": {
+   "name": "확률변수와 확률분포",
+   "unitCode": "MATH-2022-PROB-STAT",
+   "standards": [
+    {
+     "standardCode": "12확통03-01",
+     "statement": "확률변수와 확률분포의 뜻을 설명할 수 있다.",
+     "pdfPage": "136",
+     "coreConcepts": [
+      "확률변수",
+      "이산확률분포"
+     ],
+     "explanation": "확률변수는 결과에 수를 대응시키는 함수이다. 이산확률 p_i는 p_i≥0, Σp_i=1을 만족해야 한다.",
+     "commonError": "가능한 값과 그 확률을 혼동, 확률합 검산 누락",
+     "subunits": [
+      {
+       "name": "확률변수와 확률분포",
+       "goal": "확률변수와 확률분포의 뜻을 설명할 수 있다."
+      }
+     ]
+    }
+   ]
+  },
+  "MATH-2022-PROB-STAT-002": {
+   "name": "이산확률변수의 평균과 표준편차",
+   "unitCode": "MATH-2022-PROB-STAT",
+   "standards": [
+    {
+     "standardCode": "12확통03-02",
+     "statement": "이산확률변수의 기댓값(평균)과 표준편차를 구할 수 있다.",
+     "pdfPage": "136",
+     "coreConcepts": [
+      "기댓값",
+      "분산",
+      "표준편차",
+      "확률변수의 선형변환"
+     ],
+     "explanation": "E(X)=Σxp(x), Var(X)=E(X²)-[E(X)]², SD=√Var. Var(aX+b)=a²Var(X), SD(aX+b)=|a|SD(X).",
+     "commonError": "분산을 기댓값처럼 선형 계산",
+     "subunits": [
+      {
+       "name": "이산확률변수의 기댓값과 표준편차",
+       "goal": "이산확률변수의 기댓값(평균)과 표준편차를 구할 수 있다."
+      }
+     ]
+    }
+   ]
+  },
+  "MATH-2022-PROB-STAT-003": {
+   "name": "이항분포",
+   "unitCode": "MATH-2022-PROB-STAT",
+   "standards": [
+    {
+     "standardCode": "12확통03-03",
+     "statement": "이항분포의 뜻과 성질을 이해하고, 평균과 표준편차를 구할 수 있다.",
+     "pdfPage": "136",
+     "coreConcepts": [
+      "베르누이 시행",
+      "이항분포",
+      "이항분포의 평균과 분산"
+     ],
+     "explanation": "독립인 n번의 같은 성공확률 p를 가진 시행에서 X~B(n,p), P(X=k)=nCk p^k(1-p)^(n-k), E=np, Var=np(1-p).",
+     "commonError": "독립성이나 일정한 성공확률을 확인하지 않음",
+     "subunits": [
+      {
+       "name": "이항분포",
+       "goal": "이항분포의 뜻과 성질을 이해하고, 평균과 표준편차를 구할 수 있다."
+      }
+     ]
+    }
+   ]
+  },
+  "MATH-2022-PROB-STAT-004": {
+   "name": "정규분포와 표준정규분포",
+   "unitCode": "MATH-2022-PROB-STAT",
+   "standards": [
+    {
+     "standardCode": "12확통03-04",
+     "statement": "정규분포의 뜻과 성질을 이해하고, 이항분포와의 관계를 설명할 수 있다.",
+     "pdfPage": "136",
+     "coreConcepts": [
+      "정규분포",
+      "표준화",
+      "이항분포의 정규근사"
+     ],
+     "explanation": "X~N(μ,σ²)이면 Z=(X-μ)/σ~N(0,1), σ>0. n이 충분하고 np,n(1-p)가 작지 않을 때 이항분포를 정규분포로 근사한다.",
+     "commonError": "N(μ,σ²)의 두 번째 값을 표준편차로 오인",
+     "subunits": [
+      {
+       "name": "정규분포",
+       "goal": "정규분포의 뜻과 성질을 이해하고, 이항분포와의 관계를 설명할 수 있다."
+      }
+     ]
+    }
+   ]
+  },
+  "MATH-2022-PROB-STAT-005": {
+   "name": "모집단과 표본추출",
+   "unitCode": "MATH-2022-PROB-STAT",
+   "standards": [
+    {
+     "standardCode": "12확통03-05",
+     "statement": "모집단과 표본의 뜻을 알고, 표본추출의 방법을 설명할 수 있다.",
+     "pdfPage": "136",
+     "coreConcepts": [
+      "모집단",
+      "표본",
+      "임의추출",
+      "표본 편향"
+     ],
+     "explanation": "알고 싶은 전체와 실제 관찰 대상을 구분한다. 표본 크기가 커도 선택 방식이 편향되면 대표성이 보장되지 않는다.",
+     "commonError": "큰 표본이면 어떤 추출 방식도 대표성이 있다고 단정",
+     "subunits": [
+      {
+       "name": "모집단과 표본",
+       "goal": "모집단과 표본의 뜻을 알고, 표본추출의 방법을 설명할 수 있다."
+      }
+     ]
+    }
+   ]
+  },
+  "MATH-2022-PROB-STAT-006": {
+   "name": "표본평균과 모평균",
+   "unitCode": "MATH-2022-PROB-STAT",
+   "standards": [
+    {
+     "standardCode": "12확통03-06",
+     "statement": "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다.",
+     "pdfPage": "136",
+     "coreConcepts": [
+      "표본평균의 분포",
+      "표본비율의 분포",
+      "표준오차"
+     ],
+     "explanation": "독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다.",
+     "commonError": "표본의 표준편차와 표본평균의 표준오차 혼동",
+     "subunits": []
+    }
+   ]
+  },
+  "MATH-2022-PROB-STAT-007": {
+   "name": "표본비율과 모비율",
+   "unitCode": "MATH-2022-PROB-STAT",
+   "standards": [
+    {
+     "standardCode": "12확통03-06",
+     "statement": "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다.",
+     "pdfPage": "136",
+     "coreConcepts": [
+      "표본평균의 분포",
+      "표본비율의 분포",
+      "표준오차"
+     ],
+     "explanation": "독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다.",
+     "commonError": "표본의 표준편차와 표본평균의 표준오차 혼동",
+     "subunits": []
+    }
+   ]
+  },
+  "MATH-2022-PROB-STAT-008": {
+   "name": "모평균·모비율의 추정과 해석",
+   "unitCode": "MATH-2022-PROB-STAT",
+   "standards": [
+    {
+     "standardCode": "12확통03-07",
+     "statement": "공학 도구를 이용하여 모평균 및 모비율을 추정하고 그 결과를 해석할 수 있다.",
+     "pdfPage": "136",
+     "coreConcepts": [
+      "신뢰구간",
+      "모평균의 추정",
+      "모비율의 추정",
+      "신뢰수준 해석"
+     ],
+     "explanation": "공학 도구로 추정값과 오차범위를 구하고 대상 모집단과 신뢰수준을 명시한다. 반복 표집으로 만든 구간들의 포함 비율이라는 관점에서 해석한다.",
+     "commonError": "이미 정해진 구간 속 고정 모수에 확률을 직접 부여하는 해석",
+     "subunits": []
+    }
+   ]
+  }
+ },
+ "units": {
+  "MATH-2022-PROB-COUNT": {
+   "prerequisites": "순열·조합, 지수법칙",
+   "goal": "중복과 동일성 조건을 조합적 계산에 반영한다.",
+   "levelGoals": {
+    "L1": "중복순열·같은 것이 있는 순열·중복조합을 구별한다.",
+    "L2": "조건을 정수해·배열·이항전개로 바꾸어 계산한다.",
+    "L3": "일대일 대응과 중복 보정의 원리를 설명한다."
+   },
+   "studySteps": [
+    "작은 예 직접 나열",
+    "같은 대상·같은 결과 기준 명시",
+    "별과 막대 대응",
+    "일반항의 지수 검산"
+   ],
+   "checkArtifact": "선택 모형의 근거와 작은 수 검산이 있는 풀이",
+   "workedExamples": [
+    {
+     "id": "MATH-2022-PROB-COUNT-EX01",
+     "task": "3종류 중 중복을 허용하여 순서 없이 4개를 고르는 방법의 수를 구하라.",
+     "steps": [
+      "x₁+x₂+x₃=4의 음이 아닌 정수해로 바꾼다",
+      "별 4개와 칸막이 2개를 배열한다",
+      "6개 자리 중 칸막이 2개를 고른다"
+     ],
+     "answer": "₆C₂=15가지",
+     "check": "유형 수 3과 선택 수 4가 공식에서 바뀌지 않았는지 확인한다."
+    }
+   ]
+  },
+  "MATH-2022-PROB-PROB": {
+   "prerequisites": "집합, 경우의 수, 비율",
+   "goal": "사건·조건·독립을 구별하여 확률을 계산한다.",
+   "levelGoals": {
+    "L1": "표본공간과 사건을 나타내고 기본 확률을 계산한다.",
+    "L2": "조건부확률·덧셈·곱셈정리를 상황에 맞게 적용한다.",
+    "L3": "배반과 독립의 차이, 조건이 바뀐 분모의 의미를 설명한다."
+   },
+   "studySteps": [
+    "사건을 벤 그림·분할표로 표현",
+    "조건 사건을 새 기준으로 강조",
+    "독립식을 직접 검산",
+    "비복원 예와 비교"
+   ],
+   "checkArtifact": "사건 정의와 조건별 분모가 명확한 확률식",
+   "workedExamples": [
+    {
+     "id": "MATH-2022-PROB-PROB-EX01",
+     "task": "공정한 주사위를 던져 짝수라는 조건에서 4 이상일 확률을 구하라.",
+     "steps": [
+      "조건 사건 B={2,4,6}으로 표본공간을 줄인다",
+      "A∩B={4,6}이다",
+      "P(A∣B)=(2/6)/(3/6)로 계산한다"
+     ],
+     "answer": "2/3",
+     "check": "조건 사건의 확률은 1/2>0이다."
+    }
+   ]
+  },
+  "MATH-2022-PROB-STAT": {
+   "prerequisites": "확률, 평균·분산, 함수",
+   "goal": "확률분포와 표본분포를 구분하고 추정 결과를 해석한다.",
+   "levelGoals": {
+    "L1": "분포표의 합을 점검하고 평균·표준편차를 구한다.",
+    "L2": "이항·정규모형을 적용하고 공학 도구로 신뢰구간을 구한다.",
+    "L3": "모형 가정·표본 편향·신뢰수준의 의미를 설명한다."
+   },
+   "studySteps": [
+    "분포표를 직접 작성",
+    "표준화 전후 그래프 비교",
+    "반복 표집 모의실험",
+    "구간의 모집단·수준·단위 기록"
+   ],
+   "checkArtifact": "분포의 가정, 추정 도구 입력, 구간 해석이 있는 보고",
+   "workedExamples": [
+    {
+     "id": "MATH-2022-PROB-STAT-EX01",
+     "task": "정규모집단에서 독립적으로 뽑은 표본의 크기가 36, 평균이 50이고 모표준편차가 6일 때 모평균의 근사 95% 신뢰구간을 구하라.",
+     "steps": [
+      "임의표본과 정규성 또는 적절한 근사 조건을 확인한다",
+      "표준오차는 6/√36=1이다",
+      "50±1.96×1을 계산한다"
+     ],
+     "answer": "[48.04,51.96]",
+     "check": "이 절차를 반복할 때 구간이 모평균을 포함하는 비율을 약 95%로 해석한다."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,10 @@
+sympy>=1.13
+antlr4-python3-runtime==4.11
+opencv-python-headless>=4.8
+numpy
+jsonschema>=4.18
+pymupdf>=1.24          # PDF 쪽 → 이미지 (11/5 연동, 서버 워커)
+# 서버 라우터(api_router.py)를 쓸 때
+fastapi>=0.115,<1.0
+python-multipart
+httpx

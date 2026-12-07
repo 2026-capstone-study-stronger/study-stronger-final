@@ -1,0 +1,13 @@
+{
+  "sourceKey": "SERVICE-DEMO-ARITHMETIC-1",
+  "version": 1,
+  "sourceType": "AUTHORED",
+  "status": "DRAFT",
+  "sourceMetadata": {"curriculum": "2022", "note": "동작 확인용 자체 작성 예시"},
+  "unitCode": "MATH-2022-ALG-SEQ",
+  "prompt": "등차수열의 첫째항이 2이고 공차가 3일 때 제5항을 구하시오.",
+  "format": "INTEGER",
+  "choices": [],
+  "correctAnswer": "14",
+  "explanation": "a_n=2+3(n-1)이므로 a_5=14이다."
+}

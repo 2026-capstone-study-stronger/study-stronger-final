@@ -1,0 +1,383 @@
+diff --git a/03_JSON_Schema/06_llm_transcription_output.schema.json b/03_JSON_Schema/06_llm_transcription_output.schema.json
+index ea9159a..bc6c1ab 100644
+--- a/03_JSON_Schema/06_llm_transcription_output.schema.json
++++ b/03_JSON_Schema/06_llm_transcription_output.schema.json
+@@ -39,6 +39,19 @@
+        "null"
+       ]
+      },
++     "in_frame": {
++      "enum": [
++       "FULL",
++       "CUT_OFF"
++      ],
++      "description": "규칙 12 (transcribe-v0.2, 11/26): 사진 경계에 걸려 잘린 조각이면 CUT_OFF → 채점 대상에서 뺌"
++     },
++     "cut_reason": {
++      "type": [
++       "string",
++       "null"
++      ]
++     },
+      "printed_blocks": {
+       "type": "array",
+       "items": {
+diff --git "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\263\265\355\206\265\354\210\230\355\225\2311_v0.json" "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\263\265\355\206\265\354\210\230\355\225\2311_v0.json"
+index 94719d4..64e4b44 100644
+--- "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\263\265\355\206\265\354\210\230\355\225\2311_v0.json"
++++ "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\263\265\355\206\265\354\210\230\355\225\2311_v0.json"
+@@ -1,6 +1,6 @@
+ {
+- "_설명": "평가 요소 표 초안 — 공통수학1. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음)이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+- "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음))",
++ "_설명": "평가 요소 표 초안 — 공통수학1. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
++ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+  "status": "DRAFT",
+  "common": {
+   "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+diff --git "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\263\265\355\206\265\354\210\230\355\225\2312_v0.json" "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\263\265\355\206\265\354\210\230\355\225\2312_v0.json"
+index a3b5235..cbe059c 100644
+--- "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\263\265\355\206\265\354\210\230\355\225\2312_v0.json"
++++ "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\263\265\355\206\265\354\210\230\355\225\2312_v0.json"
+@@ -1,6 +1,6 @@
+ {
+- "_설명": "평가 요소 표 초안 — 공통수학2. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음)이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+- "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음))",
++ "_설명": "평가 요소 표 초안 — 공통수학2. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
++ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+  "status": "DRAFT",
+  "common": {
+   "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+diff --git "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\270\260\355\225\230_v0.json" "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\270\260\355\225\230_v0.json"
+index 8031074..0e4d60a 100644
+--- "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\270\260\355\225\230_v0.json"
++++ "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\352\270\260\355\225\230_v0.json"
+@@ -1,6 +1,6 @@
+ {
+- "_설명": "평가 요소 표 초안 — 기하. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음)이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+- "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음))",
++ "_설명": "평가 요소 표 초안 — 기하. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
++ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+  "status": "DRAFT",
+  "common": {
+   "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+diff --git "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\353\214\200\354\210\230_v0.json" "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\353\214\200\354\210\230_v0.json"
+index 6ee3060..bfbe4ee 100644
+--- "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\353\214\200\354\210\230_v0.json"
++++ "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\353\214\200\354\210\230_v0.json"
+@@ -1,6 +1,6 @@
+ {
+- "_설명": "평가 요소 표 초안 — 대수. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음)이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+- "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음))",
++ "_설명": "평가 요소 표 초안 — 대수. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
++ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+  "status": "DRAFT",
+  "common": {
+   "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+diff --git "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\353\257\270\354\240\201\353\266\2042_v0.json" "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\353\257\270\354\240\201\353\266\2042_v0.json"
+index 169d009..980d56b 100644
+--- "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\353\257\270\354\240\201\353\266\2042_v0.json"
++++ "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\353\257\270\354\240\201\353\266\2042_v0.json"
+@@ -1,6 +1,6 @@
+ {
+- "_설명": "평가 요소 표 초안 — 미적분Ⅱ. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음)이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+- "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음))",
++ "_설명": "평가 요소 표 초안 — 미적분Ⅱ. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
++ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+  "status": "DRAFT",
+  "common": {
+   "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+diff --git "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\355\231\225\353\245\240\352\263\274\355\206\265\352\263\204_v0.json" "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\355\231\225\353\245\240\352\263\274\355\206\265\352\263\204_v0.json"
+index 71e5a21..d7111cc 100644
+--- "a/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\355\231\225\353\245\240\352\263\274\355\206\265\352\263\204_v0.json"
++++ "b/04_\352\260\234\353\205\220\354\202\254\354\240\204/\355\217\211\352\260\200\354\232\224\354\206\214\355\221\234_\355\231\225\353\245\240\352\263\274\355\206\265\352\263\204_v0.json"
+@@ -1,6 +1,6 @@
+ {
+- "_설명": "평가 요소 표 초안 — 확률과 통계. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음)이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+- "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 3명 방식 동의(11/26, 항목별 검토는 하지 않음))",
++ "_설명": "평가 요소 표 초안 — 확률과 통계. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
++ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+  "status": "DRAFT",
+  "common": {
+   "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+diff --git "a/12_\354\275\224\353\223\234/pipeline/test_transcription_concurrency.py" "b/12_\354\275\224\353\223\234/pipeline/test_transcription_concurrency.py"
+new file mode 100644
+index 0000000..3fa9651
+--- /dev/null
++++ "b/12_\354\275\224\353\223\234/pipeline/test_transcription_concurrency.py"
+@@ -0,0 +1,123 @@
++"""Chunk scheduling tests using deterministic transcription responses; no API calls."""
++import copy
++import sys
++import threading
++import time
++import unittest
++from contextvars import ContextVar
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import transcribe as transcription
++
++
++class ChunkConcurrencyTests(unittest.TestCase):
++    def preps(self, count):
++        return [{'index': i, 'jpeg': b'image', 'quality_flags': ['LOW_CONTRAST'],
++                 'tokens_before': 100, 'tokens_after': 50} for i in range(count)]
++
++    def output(self, preps, *, continuation=False):
++        start = preps[0]['index']
++        block = {'block_id': 'p1-b1', 'page': 1, 'content': 'x = 1\n\n',
++                 'bbox': [0.1, 0.2, 0.8, 0.9]}
++        result = {'quality_flags': [], 'items': [{'item_label': None if continuation and start else str(start),
++                'printed_blocks': [], 'student_blocks': [block]}]}
++        return result, {'usage': {'input_tokens': 10, 'output_tokens': 20}, 'tries': 1, 'mode': 'mock'}
++
++    def transcribe(self, client, preps, call):
++        with patch.object(transcription, 'SCHEMA', SimpleNamespace(read_text=lambda **k: '{}')), patch.object(
++                transcription, 'make_validator', return_value=lambda output: []), patch.object(
++                transcription, '_transcribe_chunk', side_effect=call):
++            return transcription.transcribe([b'image'] * len(preps), client, preps=preps)
++
++    def test_chunks_overlap_and_continuations_keep_original_page_order_and_bbox(self):
++        barrier = threading.Barrier(2)
++        def call(preps, *args):
++            barrier.wait(timeout=3)
++            if preps[0]['index'] == 0:
++                time.sleep(0.02)
++            return self.output(preps, continuation=True)
++        result, _, info = self.transcribe(SimpleNamespace(transcription_concurrency=2), self.preps(6), call)
++        self.assertEqual(len(result['items']), 1)
++        blocks = result['items'][0]['student_blocks']
++        self.assertEqual([b['page'] for b in blocks], [1, 6])
++        self.assertEqual([b['block_id'] for b in blocks], ['p1-b1', 'p6-b1'])
++        self.assertEqual(blocks[1]['bbox'], [0.1, 0.2, 0.8, 0.9])
++        self.assertEqual(result['quality_flags'], ['LOW_CONTRAST'])
++        self.assertEqual((info['calls'], info['usage']['input_tokens'], info['usage']['output_tokens']), (2, 20, 40))
++
++    def test_parallel_and_serial_outputs_match(self):
++        preps = self.preps(20)
++        call = lambda preps, *args: self.output(preps)
++        serial = self.transcribe(SimpleNamespace(transcription_concurrency=1), copy.deepcopy(preps), call)
++        parallel = self.transcribe(SimpleNamespace(transcription_concurrency=2), copy.deepcopy(preps), call)
++        self.assertEqual(serial, parallel)
++        self.assertEqual(serial[0]['page_count'], 20)
++        self.assertEqual(serial[2]['tokens_image_saved'], 1000)
++
++    def test_job_timing_context_is_forwarded_to_chunk_threads(self):
++        context = ContextVar('test_job_context', default=None)
++        token = context.set('same-job')
++        contexts = []
++        def call(preps, *args):
++            contexts.append(context.get())
++            return self.output(preps)
++        try:
++            self.transcribe(SimpleNamespace(transcription_concurrency=2), self.preps(6), call)
++        finally:
++            context.reset(token)
++        self.assertEqual(contexts, ['same-job', 'same-job'])
++
++    def test_legacy_client_and_single_chunk_run_on_calling_thread(self):
++        for client, count in [(SimpleNamespace(), 6), (SimpleNamespace(transcription_concurrency=2), 5)]:
++            called = []
++            def call(preps, *args):
++                called.append(threading.get_ident())
++                return self.output(preps)
++            self.transcribe(client, self.preps(count), call)
++            self.assertEqual(set(called), {threading.get_ident()})
++
++    def test_concurrency_is_bounded_for_twenty_pages(self):
++        lock = threading.Lock()
++        active = peak = 0
++        def call(preps, *args):
++            nonlocal active, peak
++            with lock:
++                active += 1
++                peak = max(peak, active)
++            time.sleep(0.02)
++            with lock:
++                active -= 1
++            return self.output(preps)
++        self.transcribe(SimpleNamespace(transcription_concurrency=2), self.preps(20), call)
++        self.assertEqual(peak, 2)
++
++    def test_provider_failure_does_not_return_partial_transcription(self):
++        active = 0
++        lock = threading.Lock()
++        def call(preps, *args):
++            nonlocal active
++            with lock:
++                active += 1
++            try:
++                if preps[0]['index'] == 0:
++                    raise RuntimeError('provider unavailable')
++                time.sleep(0.02)
++                return self.output(preps)
++            finally:
++                with lock:
++                    active -= 1
++        with self.assertRaises(RuntimeError):
++            self.transcribe(SimpleNamespace(transcription_concurrency=2), self.preps(20), call)
++        self.assertEqual(active, 0)
++
++    def test_invalid_concurrency_is_rejected(self):
++        for value in (0, 5, True, '2'):
++            with self.subTest(value=value), self.assertRaises(ValueError):
++                self.transcribe(SimpleNamespace(transcription_concurrency=value), self.preps(6), lambda *a: None)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git "a/12_\354\275\224\353\223\234/pipeline/transcribe.py" "b/12_\354\275\224\353\223\234/pipeline/transcribe.py"
+index fbc3f9c..7020db6 100644
+--- "a/12_\354\275\224\353\223\234/pipeline/transcribe.py"
++++ "b/12_\354\275\224\353\223\234/pipeline/transcribe.py"
+@@ -17,8 +17,12 @@ PDF는 preprocess.pdf_to_images()로 쪽마다 JPEG로 바꿔서 넘긴다 (서
+ from __future__ import annotations
+ 
+ import json
++import os
+ import re
+ import sys
++from concurrent.futures import ThreadPoolExecutor
++from contextlib import closing
++from contextvars import copy_context
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+@@ -29,7 +33,7 @@ sys.path.insert(0, str(HERE))
+ 
+ from ai_client import image_block, make_validator  # noqa: E402
+ 
+-PROMPT = ROOT / "02_프롬프트" / "prompt_transcription_v0.1.md"
++PROMPT = ROOT / "02_프롬프트" / f"prompt_transcription_v{os.environ.get('AI_TRANSCRIBE_PROMPT', '0.2')}.md"   # 11/26 v0.2: 잘린 문항(in_frame)
+ SCHEMA = ROOT / "03_JSON_Schema" / "06_llm_transcription_output.schema.json"
+ MAX_IMAGES = 20                     # 서버 제출 한도: 전체 합계 20쪽 (11/5 연동)
+ CHUNK = 5                           # 한 번 호출에 넣는 쪽 수 (출력 16000 토큰 안에 들어가게)
+@@ -143,29 +147,76 @@ def merge_chunks(parts: list[dict]) -> dict:
+             else:
+                 target["printed_blocks"] += it["printed_blocks"]
+                 target["student_blocks"] += it["student_blocks"]
++                if it.get("in_frame", "FULL") == "FULL":     # 다음 장으로 이어진 문항: 한쪽이라도 온전하면 온전한 문항
++                    target["in_frame"], target["cut_reason"] = "FULL", None
+     return out
+ 
+ 
++def split_cut_off(tr: dict) -> dict:
++    """사진 경계에 걸린 조각(in_frame=CUT_OFF, 규칙 12)과 학생 풀이가 없는 인쇄물 문항을 채점 대상(items)에서 빼 excluded_items로 옮긴다 (11/26).
++    모든 문항이 CUT_OFF이면 아무것도 빼지 않는다 (채점할 문항이 하나도 없어지는 것보다 채점하고 확인 필요로 두는 편이 낫다).
++    서버는 items만 채점하므로 서버 코드를 바꾸지 않아도 잘린 조각이 C를 받지 않는다."""
++    def why(it):
++        if it.get("in_frame") == "CUT_OFF":
++            return "CUT_OFF"
++        if not it["student_blocks"]:              # 인쇄된 글만 있고 학생이 쓴 것이 없음 (예: 사진 아래 '대표 기출 문제', 11/26 실측)
++            return "NO_STUDENT_WORK"              # → 채점하면 REJECTED NO_HANDWRITING인데, 서버는 실패 문항이 하나라도 있으면 작업 전체를 실패 처리
++        return None
++    cut = [it for it in tr["items"] if why(it)]
++    keep = [it for it in tr["items"] if not why(it)]
++    tr.setdefault("excluded_items", [])
++    if cut and keep:
++        tr["items"] = keep
++        tr["excluded_items"] += [{"item_label": it.get("item_label"), "reason": why(it),
++                                  "note": it.get("cut_reason") or ("학생이 쓴 풀이가 없음" if why(it) == "NO_STUDENT_WORK" else ""),
++                                  "pages": sorted({b.get("page", 1) for b in it["printed_blocks"] + it["student_blocks"]}) or [1],
++                                  "student_block_count": len(it["student_blocks"])} for it in cut]
++    for it in tr["items"]:
++        it.setdefault("in_frame", "FULL")
++    return tr
++
++
++def _chunk_outputs(preps, client, schema, validate, concurrency):
++    starts = list(range(0, len(preps), CHUNK))
++    if concurrency == 1 or len(starts) == 1:
++        for start in starts:
++            yield start, _transcribe_chunk(preps[start:start + CHUNK], client, schema, validate)
++        return
++    pool = ThreadPoolExecutor(max_workers=min(concurrency, len(starts)), thread_name_prefix='ai-transcribe')
++    try:
++        # Consume results in source order so continuation merging and offsets match.
++        futures = [(start, pool.submit(copy_context().run, _transcribe_chunk, preps[start:start + CHUNK], client, schema, validate))
++                   for start in starts]
++        for start, future in futures:
++            yield start, future.result()
++    finally:
++        pool.shutdown(wait=True, cancel_futures=True)
++
++
+ def transcribe(images, client, preps=None) -> tuple[dict, list[dict], dict]:
+     """사진들 → (전사 JSON, 사진별 전처리 정보, 호출 정보). 5장 넘으면 나눠 부르고 합친다."""
+     if not images:
+         raise ValueError("사진이 없습니다")
+     if len(images) > MAX_IMAGES:
+         raise ValueError(f"사진(쪽)은 최대 {MAX_IMAGES}장입니다")
++    # The caller opts into concurrent provider requests.
++    concurrency = getattr(client, 'transcription_concurrency', 1)
++    if isinstance(concurrency, bool) or not isinstance(concurrency, int) or not 1 <= concurrency <= 4:
++        raise ValueError('transcription_concurrency must be an integer from 1 to 4')
+     preps = preps or [prepare_image(x) for x in images]
+     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+     validate = make_validator(SCHEMA)
+     parts, info = [], {"usage": {}, "calls": 0}
+-    for start in range(0, len(preps), CHUNK):
+-        tr_k, info_k = _transcribe_chunk(preps[start:start + CHUNK], client, schema, validate)
+-        _renumber(tr_k, start)
+-        parts.append(tr_k)
+-        info["calls"] += 1
+-        for k, v in info_k.get("usage", {}).items():
+-            info["usage"][k] = info["usage"].get(k, 0) + v
+-        for k, v in info_k.items():
+-            if k != "usage":
+-                info.setdefault(k, v)
++    with closing(_chunk_outputs(preps, client, schema, validate, concurrency)) as chunks:
++        for start, (tr_k, info_k) in chunks:
++            _renumber(tr_k, start)
++            parts.append(tr_k)
++            info["calls"] += 1
++            for k, v in info_k.get("usage", {}).items():
++                info["usage"][k] = info["usage"].get(k, 0) + v
++            for k, v in info_k.items():
++                if k != "usage":
++                    info.setdefault(k, v)
+     tr = merge_chunks(parts)
+ 
+     # 서버 품질 검사 결과를 합친다
+@@ -183,6 +234,7 @@ def transcribe(images, client, preps=None) -> tuple[dict, list[dict], dict]:
+             if b["role"] == "SELF_MARK" and re.search(r"\[보기[^\]]*(체크|동그라미|표시|V)", b["content"]):
+                 b["role"], b["role_evidence"] = "ATTEMPT", ""
+             b.setdefault("role_evidence", "")
++    split_cut_off(tr)
+     tr["page_count"] = len(preps)
+     info["tokens_image_saved"] = sum(p["tokens_before"] - p["tokens_after"] for p in preps)
+     return tr, [{k: v for k, v in p.items() if k != "jpeg"} for p in preps], info
+diff --git a/README.md b/README.md
+index 60c0d31..b74a139 100644
+--- a/README.md
++++ b/README.md
+@@ -21,7 +21,7 @@ python3 12_코드/pipeline/pipeline.py 사진.jpg --answer 5 --mock
+ 
+ ## 전사 전후 비교: 300건 벤치마크
+ 
+-0.10 OCR은 11월 25일에 사용한 3afb98a의 전사 엔진과 v0.1 프롬프트를 사용합니다. 현재 01 계약과 학생 확인 처리는 이미 저장된 전사·제외 문항을 지원합니다. 아래 벤치마크는 11월 26일 전후 실험의 재현용입니다.
++전사 엔진과 모델 출력 스키마는 `69d8cc6` 기준이며 기본 전사 프롬프트는 v0.2입니다. 아래 벤치마크는 철회된 `77d013fe` 개선안과 비교하는 별도 도구입니다.
+ 
+ 이 벤치마크는 서버나 DB를 시작하지 않고 기존·개선 `worker_adapter.run_transcription`을 **같은 파일, 모델, 페이지 동시성**으로 각각 실행한다. 기존 서버의 1쪽/요청 설정을 재현한다. 문서별 별도 결과를 저장하며, 채점은 기본 실행에서 제외한다. 기본 전송은 **Mock**이다. `.env`나 서비스용 키로 유료 실행이 켜지지 않는다.
+ 
+@@ -113,7 +113,7 @@ for r in ev["results"]:          # 문항마다 1개. 저장 키 = (jobId, itemI
+     else:                          save_failure(r["evaluation"])
+ # 실패 문항만 다시: ai.run_evaluation(…, {"jobId": job_id, "attempt": n + 1}, client, only_items=[실패한 itemIndex])
+ ```
+-- 사진(JPEG/PNG)·PDF 섞어서 최대 20쪽. 5쪽씩 나눠 전사해 합칩니다. 단원 코드(`MATH-2022-CAL1-DIFF` 등)로 그 과정의 개념 목록을 씁니다. 단원이 없으면 미적분Ⅰ로 가정하지 않고 전체 개념 목록으로 평가하며 `appliedRules`에 `UNIT_NOT_SPECIFIED`를 붙입니다.
++- 사진(JPEG/PNG)·PDF 섞어서 최대 20쪽. 라이브러리 기본 묶음은 5쪽이며, `69d8cc6` 서버 설정은 요청당 1쪽·기본 동시 요청 2개로 원본 순서대로 합칩니다. 단원 코드(`MATH-2022-CAL1-DIFF` 등)로 그 과정의 개념 목록을 씁니다. 단원이 없으면 미적분Ⅰ로 가정하지 않고 전체 개념 목록으로 평가하며 `appliedRules`에 `UNIT_NOT_SPECIFIED`를 붙입니다.
+ - 문항은 `itemIndex`(전사 items 안 순서, 0부터 = 서버 `transcription_blocks.item_index`)로 구분합니다. `itemLabel`은 표시용입니다.
+ - `save_*`는 서버의 **워커용 저장 함수**를 뜻합니다. 지금 `prototype_storage`의 함수는 외부 결과 가져오기용이라 실행 중 작업과 충돌합니다 (integration §3 S4).
+ - 결과는 돌려주기 전에 `check_contract()`로 서버와 같은 규칙(스키마 + 쪽·블록·점수 규칙)을 검사합니다. 예시: `03_JSON_Schema/examples/*.example.json`
+@@ -125,7 +125,7 @@ for r in ev["results"]:          # 문항마다 1개. 저장 키 = (jobId, itemI
+ | 폴더 | 내용 |
+ |---|---|
+ | `01_루브릭/` | 루브릭 v1.1 (3단계: 충족 2 · 부분충족 1 · 미충족 0, 합계 4 A · 2~3 B · 0~1 C) |
+-| `02_프롬프트/` | 전사 v0.1, 평가 **v0.5(기본, 10/27 밤 비교에서 채택)** · v0.4(이전판, `AI_EVAL_PROMPT=0.4`) |
++| `02_프롬프트/` | 전사 기본 v0.2, 평가 **v0.5(10/27 밤 비교에서 채택)** · v0.4(이전판, `AI_EVAL_PROMPT=0.4`) |
+ | `03_JSON_Schema/` | 01 전사 응답 · 02 평가 결과 · 03 평가 모델 출력 · 04·05 · 06 전사 모델 출력, `llm_to_api.py`(서버 등급 계산) |
+ | `04_개념사전/` | 2022 개정 고등 수학 개념 코드 120개(DB와 동일), 미적분Ⅰ 평가요소표 |
+ | `12_코드/pipeline/` | **채점 모듈** (API 호출, 전사, 흐름, **서버 워커 어댑터**, 시연용 FastAPI 라우터, 가짜 모드) |

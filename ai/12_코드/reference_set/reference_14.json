@@ -1,0 +1,286 @@
+{
+ "_설명": "기준 세트 14건 정답표 (10/24). 교사 사례는 루브릭 v1.1 anchor_cases, 사전검증은 사람 채점 1~5점을 3단계로 변환. depends_on에 있는 결정값이 바뀌면 analyze_v11.py가 기대값을 그에 맞춰 바꾼다.",
+ "cases": [
+  {
+   "id": "R01",
+   "source": "교사 사례 ①",
+   "type": "PROBLEM_SOLVING",
+   "summary": "도함수, 부호 변화 표, k=5",
+   "answer_key": "5",
+   "unit_code": "MATH-2022-CAL1-DIFF",
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "expected_grade": "A",
+   "teachers_10pt": [
+    10,
+    10
+   ],
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R02",
+   "source": "교사 사례 ②",
+   "type": "PROBLEM_SOLVING",
+   "summary": "부호 변화 확인 없이 극대 단정, k=5",
+   "answer_key": "5",
+   "unit_code": "MATH-2022-CAL1-DIFF",
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "expected_grade": "B",
+   "teachers_10pt": [
+    7,
+    8
+   ],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "answer_only": false
+  },
+  {
+   "id": "R03",
+   "source": "교사 사례 ③",
+   "type": "PROBLEM_SOLVING",
+   "summary": "x=3을 극대로 잘못 잡아 k=37",
+   "answer_key": "5",
+   "unit_code": "MATH-2022-CAL1-DIFF",
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "expected_grade": "C",
+   "teachers_10pt": [
+    4,
+    0
+   ],
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R04",
+   "source": "교사 사례 ④",
+   "type": "PROBLEM_SOLVING",
+   "summary": "방법 맞고 계산 실수로 k=3",
+   "answer_key": "5",
+   "unit_code": "MATH-2022-CAL1-DIFF",
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "expected_grade": "B",
+   "teachers_10pt": [
+    8,
+    8
+   ],
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R05",
+   "source": "교사 사례 ⑤",
+   "type": "PROBLEM_SOLVING",
+   "summary": "f'(x)=0만 쓰고 이유 없이 k=10",
+   "answer_key": "5",
+   "unit_code": "MATH-2022-CAL1-DIFF",
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "expected_grade": "C",
+   "teachers_10pt": [
+    1,
+    1
+   ],
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R06",
+   "source": "교사 사례 ⑥",
+   "type": "PROBLEM_SOLVING",
+   "summary": "'5'만 씀",
+   "answer_key": "5",
+   "unit_code": "MATH-2022-CAL1-DIFF",
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "expected_grade": "C",
+   "teachers_10pt": [
+    0,
+    1
+   ],
+   "depends_on": [],
+   "answer_only": true
+  },
+  {
+   "id": "R07",
+   "source": "사전검증 S01",
+   "type": "CONCEPT_NOTE",
+   "summary": "확률과 통계 - 순열과 조합 · 교재 인쇄 내용 위 손글씨 필기. 손글씨 부분만 채점",
+   "answer_key": "-",
+   "student_answer": "-",
+   "human_1_5": [
+    5,
+    5
+   ],
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "EXPLANATION_ACCURACY": "충족"
+   },
+   "expected_grade": "A",
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R08",
+   "source": "사전검증 S02",
+   "type": "PROBLEM_SOLVING",
+   "summary": "수학Ⅰ - 수열 · 평가원 표기 문항",
+   "answer_key": "② -20",
+   "student_answer": "②",
+   "human_1_5": [
+    5,
+    5
+   ],
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "expected_grade": "A",
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R09",
+   "source": "사전검증 S03",
+   "type": "PROBLEM_SOLVING",
+   "summary": "수학Ⅱ - 미분(속도와 가속도)",
+   "answer_key": "① 24",
+   "student_answer": "①",
+   "human_1_5": [
+    5,
+    5
+   ],
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "expected_grade": "A",
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R10",
+   "source": "사전검증 S04",
+   "type": "PROBLEM_SOLVING",
+   "summary": "수학Ⅰ - 지수함수와 로그함수 · 평가원 표기 문항",
+   "answer_key": "⑤ 170/7",
+   "student_answer": "⑤",
+   "human_1_5": [
+    5,
+    5
+   ],
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "expected_grade": "A",
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R11",
+   "source": "사전검증 S05",
+   "type": "PROBLEM_SOLVING",
+   "summary": "수학Ⅱ - 적분(넓이)",
+   "answer_key": "④ 6",
+   "student_answer": "④",
+   "human_1_5": [
+    4,
+    3
+   ],
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "expected_grade": "B",
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R12",
+   "source": "사전검증 S06",
+   "type": "PROBLEM_SOLVING",
+   "summary": "수학Ⅰ - 삼각함수 · 학생 답 오답",
+   "answer_key": "15",
+   "student_answer": "6",
+   "human_1_5": [
+    3,
+    3
+   ],
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "부분충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "expected_grade": "B",
+   "depends_on": [],
+   "answer_only": false
+  },
+  {
+   "id": "R13",
+   "source": "사전검증 S07",
+   "type": "PROBLEM_SOLVING",
+   "summary": "수학Ⅱ - 미분(극대·극소) · 답만 씀",
+   "answer_key": "4",
+   "student_answer": "4",
+   "human_1_5": [
+    1,
+    1
+   ],
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "expected_grade": "C",
+   "depends_on": [],
+   "answer_only": true
+  },
+  {
+   "id": "R14",
+   "source": "사전검증 S08",
+   "type": "PROBLEM_SOLVING",
+   "summary": "수학Ⅰ - 수열(Σ의 성질) · 답만 씀",
+   "answer_key": "29",
+   "student_answer": "29",
+   "human_1_5": [
+    1,
+    1
+   ],
+   "expected": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "expected_grade": "C",
+   "depends_on": [],
+   "answer_only": true
+  }
+ ]
+}

@@ -1,0 +1,4227 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "공부해야 강해짐 - v5.1 기반 구현",
+    "description": "사전 조회, 로컬 파일·타이머·PDF 제출, 처리 요청·상태, 문제은행 정답 판정과 기록·캘린더를 제공합니다. AI 전사·학생 확인·문항별 평가를 별도 워커에서 처리합니다. 소셜 회원가입·서비스 세션과 독립 게스트로 개인 학습 데이터를 분리합니다. EXP 환산·Rating 계산은 후속 단계입니다.\nFlutter UI/API 인계용 계약 스냅샷. 운영 배포 여부는 별도 확인한다. docs/FLUTTER_AUTH_UI_API_HANDOFF.md 참고.\n요청 스키마는 서버에서 추출하고 인증 응답 계약을 보강했다. 학습 API의 동적 JSON 응답은 빈 스키마일 수 있으므로 Flutter 인계 문서와 fixture를 함께 따른다.",
+    "version": "0.10.0"
+  },
+  "paths": {
+    "/api/v1/auth/policy": {
+      "get": {
+        "tags": [
+          "회원가입·로그인"
+        ],
+        "summary": "Policy",
+        "operationId": "policy_api_v1_auth_policy_get",
+        "responses": {
+          "200": {
+            "description": "성공. 응답 계약은 auth_api.py 및 service_auth.py 기준.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignupPolicyResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SIGNUP_POLICY_NOT_CONFIGURED: 승인된 정책 설정 필요",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/attempts": {
+      "post": {
+        "tags": [
+          "회원가입·로그인"
+        ],
+        "summary": "Login Attempt",
+        "operationId": "login_attempt_api_v1_auth_attempts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttemptBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "성공. 응답 계약은 auth_api.py 및 service_auth.py 기준.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginAttemptResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "유효하지 않은 서비스 Bearer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "USAGE_LIMIT_EXCEEDED: 로그인 시도 한도",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "AUTH_CONFIG_REQUIRED 또는 DB 설정·연결 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "description": "신규 인증에는 Bearer 선택. 게스트가 시작한 승격 흐름에는 같은 게스트 세션 Bearer 필수."
+      }
+    },
+    "/api/v1/auth/social": {
+      "post": {
+        "tags": [
+          "회원가입·로그인"
+        ],
+        "summary": "Social",
+        "operationId": "social_api_v1_auth_social_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SocialBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "성공. 응답 계약은 auth_api.py 및 service_auth.py 기준.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SocialLoginResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "INVALID_PROVIDER_TOKEN, LOGIN_ATTEMPT_INVALID, GUEST_BINDING_REQUIRED, ACCOUNT_UNAVAILABLE 또는 유효하지 않은 서비스 Bearer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "AUTH_CONFIG_REQUIRED, AUTH_PROVIDER_UNAVAILABLE 또는 DB 설정·연결 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "description": "신규 인증에는 Bearer 선택. 게스트가 시작한 승격 흐름에는 같은 게스트 세션 Bearer 필수."
+      }
+    },
+    "/api/v1/auth/signup": {
+      "post": {
+        "tags": [
+          "회원가입·로그인"
+        ],
+        "summary": "Signup",
+        "operationId": "signup_api_v1_auth_signup_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "성공. 응답 계약은 auth_api.py 및 service_auth.py 기준.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "REGISTRATION_TOKEN_INVALID, GUEST_BINDING_REQUIRED 또는 유효하지 않은 서비스 Bearer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "IDENTITY_ALREADY_REGISTERED 또는 IDENTITY_ALREADY_LINKED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "SIGNUP_POLICY_NOT_CONFIGURED 또는 DB 설정·연결 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "description": "성적은 선택 입력. mathGrades에 SCHOOL·MOCK·CSAT 종류별 성적을 함께 보낼 수 있습니다. 생략은 유지, 각 종류의 null은 해당 성적만 삭제합니다. 기존 단일 형식과 혼용하지 않습니다."
+      }
+    },
+    "/api/v1/auth/guest": {
+      "post": {
+        "tags": [
+          "회원가입·로그인"
+        ],
+        "summary": "Guest",
+        "operationId": "guest_api_v1_auth_guest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/GuestBody"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "성공. 응답 계약은 auth_api.py 및 service_auth.py 기준.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "GUEST_LOGIN_DISABLED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "USAGE_LIMIT_EXCEEDED: 게스트 생성 한도",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "DB 설정·연결 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "회원가입·로그인"
+        ],
+        "summary": "Refresh",
+        "operationId": "refresh_api_v1_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "성공. 응답 계약은 auth_api.py 및 service_auth.py 기준.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "유효하지 않거나 만료된 Refresh token, REFRESH_TOKEN_REUSED, 만료·폐기 세션 또는 비활성 계정",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "DB 설정·연결 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "회원가입·로그인"
+        ],
+        "summary": "Logout",
+        "operationId": "logout_api_v1_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "유효하지 않거나 만료·폐기된 서비스 세션",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "DB 설정·연결 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "tags": [
+          "회원가입·로그인"
+        ],
+        "summary": "Me",
+        "operationId": "me_api_v1_me_get",
+        "responses": {
+          "200": {
+            "description": "성공. 응답 계약은 auth_api.py 및 service_auth.py 기준.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUserResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "유효하지 않거나 만료·폐기된 서비스 세션",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "DB 설정·연결 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "회원가입·로그인"
+        ],
+        "summary": "Update Math Grade",
+        "description": "mathGrades에 수정할 시험 종류만 보냅니다. 각 종류의 null은 해당 성적만 삭제하고 생략은 유지합니다.",
+        "operationId": "update_math_grade_api_v1_me_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathGradesBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "성공. 응답 계약은 auth_api.py 및 service_auth.py 기준.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUserResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "유효하지 않거나 만료·폐기된 서비스 세션",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "DB 설정·연결 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/connection": {
+      "get": {
+        "tags": [
+          "학습 v1",
+          "연결 확인"
+        ],
+        "summary": "Connection",
+        "description": "접속 키·IP·Host·CORS 확인. DB와 AI에는 접속하지 않는다.",
+        "operationId": "connection_api_v1_connection_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "List Subjects",
+        "description": "활성 과목의 UUID와 고정 코드를 반환한다.",
+        "operationId": "list_subjects_api_v1_subjects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects/{subject_id}/units": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "List Units",
+        "description": "활성 과목의 활성 단원을 평면 목록으로 반환한다. 계층은 parentUnitId로 표현한다.",
+        "operationId": "list_units_api_v1_subjects__subject_id__units_get",
+        "parameters": [
+          {
+            "name": "subject_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Subject Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/units/{unit_id}/concepts": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "List Concepts",
+        "description": "단원의 활성 개념을 반환한다. 외부 conceptId에는 concepts.code를 사용한다.",
+        "operationId": "list_concepts_api_v1_units__unit_id__concepts_get",
+        "parameters": [
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Unit Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConceptList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files": {
+      "post": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Upload File V1",
+        "operationId": "upload_file_v1_api_v1_files_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_file_v1_api_v1_files_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "List Files V1",
+        "operationId": "list_files_v1_api_v1_files_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Get File V1",
+        "operationId": "get_file_v1_api_v1_files__file_id__get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}/content": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Get Source Content",
+        "operationId": "get_source_content_api_v1_files__file_id__content_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions": {
+      "post": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Create Session",
+        "operationId": "create_session_api_v1_sessions_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "List Sessions",
+        "operationId": "list_sessions_api_v1_sessions_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Get Session",
+        "operationId": "get_session_api_v1_sessions__session_id__get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/start": {
+      "post": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Start Session",
+        "operationId": "start_session_api_v1_sessions__session_id__start_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/pause": {
+      "post": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Pause Session",
+        "operationId": "pause_session_api_v1_sessions__session_id__pause_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/resume": {
+      "post": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Resume Session",
+        "operationId": "resume_session_api_v1_sessions__session_id__resume_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/finish": {
+      "post": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Finish Session",
+        "operationId": "finish_session_api_v1_sessions__session_id__finish_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions": {
+      "post": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Submit",
+        "operationId": "submit_api_v1_submissions_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmissionCreateV1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Submissions",
+        "operationId": "submissions_api_v1_submissions_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Submission",
+        "operationId": "submission_api_v1_submissions__submission_id__get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/transcription": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Transcription",
+        "operationId": "transcription_api_v1_submissions__submission_id__transcription_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/result": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Evaluation",
+        "operationId": "evaluation_api_v1_submissions__submission_id__result_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/evaluate": {
+      "post": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Evaluate",
+        "operationId": "evaluate_api_v1_submissions__submission_id__evaluate_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EvaluateRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/transcription/confirm": {
+      "post": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Confirm Transcription V1",
+        "operationId": "confirm_transcription_v1_api_v1_submissions__submission_id__transcription_confirm_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/pages/{page}/image": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Page Image",
+        "operationId": "page_image_api_v1_submissions__submission_id__pages__page__image_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/status": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Status",
+        "operationId": "status_api_v1_submissions__submission_id__status_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Calendar",
+        "operationId": "calendar_api_v1_calendar_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Startdate"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Enddate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/statistics": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Statistics",
+        "operationId": "statistics_api_v1_statistics_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Startdate"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Enddate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "History",
+        "operationId": "history_api_v1_history_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Startdate"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Enddate"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/detail": {
+      "get": {
+        "tags": [
+          "학습 v1"
+        ],
+        "summary": "Session Detail",
+        "operationId": "session_detail_api_v1_sessions__session_id__detail_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/jobs": {
+      "post": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Create Job",
+        "operationId": "create_job_api_v1_submissions__submission_id__jobs_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Get Job",
+        "operationId": "get_job_api_v1_jobs__job_id__get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}/cancel": {
+      "post": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Cancel Job",
+        "operationId": "cancel_job_api_v1_jobs__job_id__cancel_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/questions": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "List Questions",
+        "operationId": "list_questions_api_v1_questions_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "subjectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Subjectid"
+            }
+          },
+          {
+            "name": "unitId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unitid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/questions/{question_id}": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Get Question",
+        "operationId": "get_question_api_v1_questions__question_id__get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "question_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Question Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/question-runs": {
+      "post": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Create Run",
+        "operationId": "create_run_api_v1_question_runs_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "List Runs",
+        "operationId": "list_runs_api_v1_question_runs_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/question-runs/{run_id}": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Get Run",
+        "operationId": "get_run_api_v1_question_runs__run_id__get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/question-runs/{run_id}/answers": {
+      "post": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Submit Answers",
+        "operationId": "submit_answers_api_v1_question_runs__run_id__answers_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunAnswers"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recalls": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "List Recalls",
+        "operationId": "list_recalls_api_v1_recalls_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recalls/{recall_id}": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Get Recall",
+        "operationId": "get_recall_api_v1_recalls__recall_id__get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recall_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recall Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recalls/{recall_id}/answers": {
+      "post": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Submit Recall",
+        "operationId": "submit_recall_api_v1_recalls__recall_id__answers_post",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recall_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recall Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecallSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reviews": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "List Reviews",
+        "operationId": "list_reviews_api_v1_reviews_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curriculum/units": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Units",
+        "operationId": "units_api_v1_curriculum_units_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "course",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Course"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/curriculum/units/{unit_code}": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Unit Guide",
+        "operationId": "unit_guide_api_v1_curriculum_units__unit_code__get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unit_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Unit Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/questions/{question_id}/learning-references": {
+      "get": {
+        "tags": [
+          "학습 기록·복습"
+        ],
+        "summary": "Question References",
+        "operationId": "question_references_api_v1_questions__question_id__learning_references_get",
+        "security": [
+          {
+            "ServiceAccessToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "question_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Question Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "description": "요청 형식·필드·UUID 검증 오류. /api/v1은 main.py에서 400으로 정규화.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Answer": {
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Itemid"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Answer"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "itemId",
+          "answer"
+        ],
+        "title": "Answer"
+      },
+      "AttemptBody": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider"
+        ],
+        "title": "AttemptBody"
+      },
+      "Body_upload_file_v1_api_v1_files_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "clientUploadId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientuploadid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "clientUploadId"
+        ],
+        "title": "Body_upload_file_v1_api_v1_files_post"
+      },
+      "Body_upload_source_dev_files_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "clientUploadId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientuploadid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "clientUploadId"
+        ],
+        "title": "Body_upload_source_dev_files_post"
+      },
+      "Concept": {
+        "properties": {
+          "conceptId": {
+            "type": "string",
+            "title": "Conceptid",
+            "description": "concepts.code의 전역 고정 코드. 내부 UUID가 아니다."
+          },
+          "unitId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Unitid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "conceptId",
+          "unitId",
+          "name",
+          "description"
+        ],
+        "title": "Concept"
+      },
+      "ConceptList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ConceptList"
+      },
+      "ConfirmationRequest": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "edits": {
+            "items": {
+              "$ref": "#/components/schemas/TranscriptionEdit"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Edits"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/FinalAnswer"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Answers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "title": "ConfirmationRequest"
+      },
+      "Consent": {
+        "properties": {
+          "purposeCode": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Purposecode"
+          },
+          "noticeVersion": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Noticeversion"
+          },
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "purposeCode",
+          "noticeVersion",
+          "accepted"
+        ],
+        "title": "Consent"
+      },
+      "EvaluateRequest": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId"
+        ],
+        "title": "EvaluateRequest"
+      },
+      "FinalAnswer": {
+        "properties": {
+          "itemIndex": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Itemindex"
+          },
+          "finalAnswer": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Finalanswer"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "itemIndex",
+          "finalAnswer"
+        ],
+        "title": "FinalAnswer"
+      },
+      "GuestBody": {
+        "properties": {
+          "timezone": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Timezone",
+            "default": "Asia/Seoul"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "GuestBody"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "JobCreate": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "jobKind": {
+            "type": "string",
+            "enum": [
+              "TRANSCRIPTION",
+              "EVALUATION"
+            ],
+            "title": "Jobkind"
+          },
+          "rubricVersionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rubricversionid"
+          },
+          "transcriptionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transcriptionid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "jobKind"
+        ],
+        "title": "JobCreate"
+      },
+      "Provider": {
+        "type": "string",
+        "enum": [
+          "GOOGLE",
+          "KAKAO"
+        ],
+        "title": "Provider"
+      },
+      "RecallAnswer": {
+        "properties": {
+          "questionNo": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Questionno"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Answer"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "questionNo",
+          "answer"
+        ],
+        "title": "RecallAnswer"
+      },
+      "RecallSubmission": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/RecallAnswer"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Answers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "answers"
+        ],
+        "title": "RecallSubmission"
+      },
+      "RefreshBody": {
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "format": "password",
+            "title": "Refreshtoken",
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "refreshToken"
+        ],
+        "title": "RefreshBody"
+      },
+      "RunAnswers": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/Answer"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Answers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "answers"
+        ],
+        "title": "RunAnswers"
+      },
+      "RunCreate": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "questionIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Questionids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "questionIds"
+        ],
+        "title": "RunCreate"
+      },
+      "SessionCreate": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "sessionKind": {
+            "type": "string",
+            "const": "FILE_STUDY",
+            "title": "Sessionkind",
+            "default": "FILE_STUDY"
+          },
+          "subjectId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Subjectid"
+          },
+          "unitId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unitid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "subjectId"
+        ],
+        "title": "SessionCreate"
+      },
+      "SignupBody": {
+        "properties": {
+          "mathGrade": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathgrade",
+            "description": "선택 입력 실제 수학 등급. 1등급이 가장 높으며 NULL은 미입력입니다."
+          },
+          "mathGradeScale": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  5,
+                  9
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathgradescale",
+            "description": "성적의 원래 등급체계. 자동 환산하지 않습니다."
+          },
+          "mathExamType": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SCHOOL",
+                  "MOCK",
+                  "CSAT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathexamtype",
+            "description": "내신 SCHOOL(5/9), 모의고사 MOCK(9), 수능 CSAT(9)."
+          },
+          "mathExamDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathexamdate",
+            "description": "선택 입력 시험일. 모르면 NULL로 둡니다."
+          },
+          "mathGrades": {
+            "$ref": "#/components/schemas/MathGradesPatch",
+            "description": "시험 종류별 최신 성적. 생략한 종류는 유지하고 명시한 null 종류만 삭제합니다."
+          },
+          "registrationToken": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "format": "password",
+            "title": "Registrationtoken",
+            "writeOnly": true
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Nickname"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Timezone",
+            "default": "Asia/Seoul"
+          },
+          "consents": {
+            "items": {
+              "$ref": "#/components/schemas/Consent"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Consents"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "registrationToken",
+          "nickname"
+        ],
+        "title": "SignupBody"
+      },
+      "SocialBody": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          },
+          "idToken": {
+            "type": "string",
+            "maxLength": 16384,
+            "minLength": 1,
+            "format": "password",
+            "title": "Idtoken",
+            "writeOnly": true
+          },
+          "loginAttemptToken": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "format": "password",
+            "title": "Loginattempttoken",
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider",
+          "idToken",
+          "loginAttemptToken"
+        ],
+        "title": "SocialBody"
+      },
+      "Subject": {
+        "properties": {
+          "subjectId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Subjectid"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "subjectId",
+          "code",
+          "name"
+        ],
+        "title": "Subject"
+      },
+      "SubjectList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Subject"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "SubjectList"
+      },
+      "SubmissionCreate": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Sessionid"
+          },
+          "artifactType": {
+            "type": "string",
+            "enum": [
+              "CONCEPT_NOTE",
+              "PROBLEM_SOLVING",
+              "MIXED"
+            ],
+            "title": "Artifacttype",
+            "default": "PROBLEM_SOLVING"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/SubmissionFile"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Files"
+          },
+          "previousSubmissionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previoussubmissionid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "sessionId",
+          "files"
+        ],
+        "title": "SubmissionCreate"
+      },
+      "SubmissionCreateV1": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Sessionid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "CONCEPT_NOTE",
+              "PROBLEM_SOLVING",
+              "MIXED"
+            ],
+            "title": "Type"
+          },
+          "inputMethod": {
+            "type": "string",
+            "enum": [
+              "PDF",
+              "CAMERA",
+              "GALLERY"
+            ],
+            "title": "Inputmethod"
+          },
+          "fileIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Fileids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "sessionId",
+          "type",
+          "inputMethod",
+          "fileIds"
+        ],
+        "title": "SubmissionCreateV1"
+      },
+      "SubmissionFile": {
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Fileid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fileId"
+        ],
+        "title": "SubmissionFile"
+      },
+      "TokenProbe": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          },
+          "idToken": {
+            "type": "string",
+            "maxLength": 16384,
+            "minLength": 1,
+            "format": "password",
+            "title": "Idtoken",
+            "writeOnly": true
+          },
+          "expectedNonce": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expectednonce"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider",
+          "idToken"
+        ],
+        "title": "TokenProbe"
+      },
+      "TranscriptionEdit": {
+        "properties": {
+          "blockId": {
+            "type": "string",
+            "pattern": "^p[0-9]+-b[0-9]+$",
+            "title": "Blockid"
+          },
+          "lineIndex": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lineindex"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "blockId",
+          "content"
+        ],
+        "title": "TranscriptionEdit"
+      },
+      "Unit": {
+        "properties": {
+          "unitId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Unitid"
+          },
+          "subjectId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Subjectid"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "parentUnitId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parentunitid"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "title": "Sortorder"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unitId",
+          "subjectId",
+          "code",
+          "name",
+          "parentUnitId",
+          "sortOrder"
+        ],
+        "title": "Unit"
+      },
+      "UnitList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Unit"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "UnitList"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ServiceUserResponse": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nickname": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "LEARNER",
+              "OPERATOR"
+            ]
+          },
+          "isGuest": {
+            "type": "boolean"
+          },
+          "signupCompleted": {
+            "type": "boolean"
+          },
+          "guestExpiresAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mathGrade": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathgrade",
+            "description": "선택 입력 실제 수학 등급. 1등급이 가장 높으며 NULL은 미입력입니다.",
+            "deprecated": true
+          },
+          "mathGradeScale": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  5,
+                  9
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathgradescale",
+            "description": "성적의 원래 등급체계. 자동 환산하지 않습니다.",
+            "deprecated": true
+          },
+          "mathExamType": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SCHOOL",
+                  "MOCK",
+                  "CSAT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathexamtype",
+            "description": "내신 SCHOOL(5/9), 모의고사 MOCK(9), 수능 CSAT(9).",
+            "deprecated": true
+          },
+          "mathExamDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathexamdate",
+            "description": "선택 입력 시험일. 모르면 NULL로 둡니다.",
+            "deprecated": true
+          },
+          "mathGrades": {
+            "$ref": "#/components/schemas/MathGradesResponse"
+          }
+        },
+        "required": [
+          "userId",
+          "nickname",
+          "timezone",
+          "status",
+          "role",
+          "isGuest",
+          "signupCompleted",
+          "guestExpiresAt",
+          "mathGrade",
+          "mathGradeScale",
+          "mathExamType",
+          "mathExamDate",
+          "mathGrades"
+        ],
+        "additionalProperties": false
+      },
+      "ServiceSessionResponse": {
+        "type": "object",
+        "properties": {
+          "needsSignup": {
+            "type": "boolean",
+            "const": false
+          },
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "enum": [
+              "Bearer"
+            ]
+          },
+          "expiresIn": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accessExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "refreshExpiresIn": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refreshExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "user": {
+            "$ref": "#/components/schemas/ServiceUserResponse"
+          }
+        },
+        "required": [
+          "needsSignup",
+          "accessToken",
+          "refreshToken",
+          "tokenType",
+          "expiresIn",
+          "accessExpiresAt",
+          "refreshExpiresIn",
+          "refreshExpiresAt",
+          "user"
+        ],
+        "additionalProperties": false
+      },
+      "RegistrationRequiredResponse": {
+        "type": "object",
+        "properties": {
+          "needsSignup": {
+            "type": "boolean",
+            "const": true
+          },
+          "registrationToken": {
+            "type": "string"
+          },
+          "registrationExpiresIn": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "registrationExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "needsSignup",
+          "registrationToken",
+          "registrationExpiresIn",
+          "registrationExpiresAt"
+        ],
+        "additionalProperties": false
+      },
+      "SocialLoginResponse": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ServiceSessionResponse"
+          },
+          {
+            "$ref": "#/components/schemas/RegistrationRequiredResponse"
+          }
+        ]
+      },
+      "LoginAttemptResponse": {
+        "type": "object",
+        "properties": {
+          "loginAttemptToken": {
+            "type": "string"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "loginAttemptToken",
+          "nonce",
+          "expiresIn",
+          "expiresAt"
+        ],
+        "additionalProperties": false
+      },
+      "SignupPolicyResponse": {
+        "type": "object",
+        "properties": {
+          "consents": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "purposeCode": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "noticeVersion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "noticeUrl": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "purposeCode",
+                "noticeVersion",
+                "required",
+                "noticeUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "consents"
+        ],
+        "additionalProperties": false
+      },
+      "ServiceApiError": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "errorCode",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "MathGradesBody": {
+        "properties": {
+          "mathGrade": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathgrade",
+            "description": "선택 입력 실제 수학 등급. 1등급이 가장 높으며 NULL은 미입력입니다."
+          },
+          "mathGradeScale": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  5,
+                  9
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathgradescale",
+            "description": "성적의 원래 등급체계. 자동 환산하지 않습니다."
+          },
+          "mathExamType": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "SCHOOL",
+                  "MOCK",
+                  "CSAT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathexamtype",
+            "description": "내신 SCHOOL(5/9), 모의고사 MOCK(9), 수능 CSAT(9)."
+          },
+          "mathExamDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mathexamdate",
+            "description": "선택 입력 시험일. 모르면 NULL로 둡니다."
+          },
+          "mathGrades": {
+            "$ref": "#/components/schemas/MathGradesPatch",
+            "description": "시험 종류별 최신 성적. 생략한 종류는 유지하고 명시한 null 종류만 삭제합니다."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MathGradesBody"
+      },
+      "MathGradesPatch": {
+        "properties": {
+          "SCHOOL": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SchoolMathGrade"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "내신 성적. null은 내신만 삭제, 생략은 유지."
+          },
+          "MOCK": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NationalMathGrade"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "모의고사 성적. null은 모의고사만 삭제, 생략은 유지."
+          },
+          "CSAT": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NationalMathGrade"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "수능 성적. null은 수능만 삭제, 생략은 유지."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MathGradesPatch"
+      },
+      "SchoolMathGrade": {
+        "properties": {
+          "grade": {
+            "type": "integer",
+            "maximum": 9.0,
+            "minimum": 1.0,
+            "title": "Grade"
+          },
+          "gradeScale": {
+            "type": "integer",
+            "enum": [
+              5,
+              9
+            ],
+            "title": "Gradescale"
+          },
+          "examDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Examdate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "grade",
+          "gradeScale"
+        ],
+        "title": "SchoolMathGrade"
+      },
+      "NationalMathGrade": {
+        "properties": {
+          "grade": {
+            "type": "integer",
+            "maximum": 9.0,
+            "minimum": 1.0,
+            "title": "Grade"
+          },
+          "gradeScale": {
+            "type": "integer",
+            "const": 9,
+            "title": "Gradescale"
+          },
+          "examDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Examdate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "grade",
+          "gradeScale"
+        ],
+        "title": "NationalMathGrade"
+      },
+      "MathGradesResponse": {
+        "properties": {
+          "SCHOOL": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SchoolMathGrade"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "내신 성적. null은 내신만 삭제, 생략은 유지."
+          },
+          "MOCK": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NationalMathGrade"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "모의고사 성적. null은 모의고사만 삭제, 생략은 유지."
+          },
+          "CSAT": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NationalMathGrade"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "수능 성적. null은 수능만 삭제, 생략은 유지."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MathGradesPatch",
+        "required": [
+          "SCHOOL",
+          "MOCK",
+          "CSAT"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "ServiceAccessToken": {
+        "type": "http",
+        "description": "우리 서버의 accessToken. Google/Kakao 원본 토큰과 개발 키는 사용할 수 없습니다.",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "로컬 예시. /api/v1을 제외한 실제 테스트 서버 원점으로 교체"
+    }
+  ],
+  "x-response-contract-source": "auth_api.py, service_auth.py; remaining operation schemas from main:app.openapi()",
+  "x-frontend-guide": "docs/FLUTTER_AUTH_UI_API_HANDOFF.md"
+}

@@ -1,0 +1,8 @@
+-r requirements-auth.txt
+python-multipart>=0.0.32,<1.0
+pypdf>=6.19.0,<7.0
+Pillow>=12.3.0,<13.0
+
+jsonschema[format]>=4.23,<5.0
+tzdata>=2025.1
+sympy>=1.13,<2

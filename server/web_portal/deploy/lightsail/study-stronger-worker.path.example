@@ -1,0 +1,9 @@
+[Unit]
+Description=Start Study Stronger AI worker when private configuration changes
+
+[Path]
+PathChanged=/home/ubuntu/study-stronger-server/.env
+Unit=study-stronger-worker.service
+
+[Install]
+WantedBy=multi-user.target

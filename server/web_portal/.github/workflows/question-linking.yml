@@ -1,0 +1,28 @@
+name: Question delivery and bulk approval
+on:
+  push:
+    branches: ['codex/question-publication-20261115']
+  pull_request:
+    paths: ['ai_model', 'worker_config.py', 'question_bank.py', 'question_delivery.py', 'import_questions.py', 'tools/approve_classified_questions.py', 'tests/test_question_delivery*', 'sql/20261115_question_review_links.sql', 'data/ai_classifications_20261114/**', '.github/workflows/question-linking.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      TEST_DELIVERY_DB_DSN: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-storage.txt httpx
+      - run: python -m unittest discover -s tests -p 'test_question_delivery*.py' -v
+      - run: python -m unittest discover -s tests -p test_question_collection.py -v

@@ -1,0 +1,66 @@
+name: Remove completed server branches
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prune-merged-branches.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prune:
+    if: github.repository == '2026-capstone-study-stronger/study-stronger-server'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete only the reviewed heads already contained in main
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json, os
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          api = 'https://api.github.com/repos/2026-capstone-study-stronger/study-stronger-server'
+          reviewed = {
+              'codex/curriculum-question-import': '1c2be4a76415a3fe932382f33c8815bb9838d237',
+              'feat/detailed-feedback-integration': '7814e3aaebfb100962ad7a2987f647727d5893df',
+              'feat/per-item-evaluation-attempts': 'bcdf2e4bd670668f4d929c7a96e3277a85c31a11',
+              'fix/pdf-evaluation-persistence': 'af617497e89283080218914ba32f93bbb7cba07d',
+          }
+
+          def call(path, method='GET'):
+              request = Request(api + path, method=method, headers={
+                  'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                  'Accept': 'application/vnd.github+json',
+                  'X-GitHub-Api-Version': '2022-11-28',
+              })
+              with urlopen(request, timeout=30) as response:
+                  data = response.read()
+                  return json.loads(data) if data else None
+
+          main = call('/git/ref/heads/main')['object']['sha']
+          messages = []
+          for branch, expected in reviewed.items():
+              try:
+                  head = call('/git/ref/heads/' + branch)['object']['sha']
+              except HTTPError as error:
+                  if error.code != 404:
+                      raise
+                  messages.append('Already absent: ' + branch)
+                  continue
+              if head != expected:
+                  raise RuntimeError('Branch changed; preserved: ' + branch)
+              comparison = call('/compare/' + head + '...' + main)
+              if comparison['merge_base_commit']['sha'] != head or comparison['behind_by'] != 0:
+                  raise RuntimeError('Not fully merged; preserved: ' + branch)
+              if call('/git/ref/heads/' + branch)['object']['sha'] != expected:
+                  raise RuntimeError('Branch moved during verification; preserved: ' + branch)
+              call('/git/refs/heads/' + branch, method='DELETE')
+              messages.append('Deleted merged branch: ' + branch)
+          print('\n'.join(messages))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('\n'.join('- ' + message for message in messages) + '\n')

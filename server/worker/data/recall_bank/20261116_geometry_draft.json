@@ -1,0 +1,3565 @@
+{
+  "datasetVersion": "2026-11-16-draft-v1",
+  "subject": "기하",
+  "scope": "ADVANCED_NOT_CSAT_2028",
+  "createdDate": "2026-11-16",
+  "totalConcepts": 11,
+  "totalQuestions": 44,
+  "status": "DRAFT_NOT_APPROVED",
+  "warning": "수학 교사 검수 및 표기·정답 동치 확인 후 승인. DB나 앱에 자동 배포하지 않음.",
+  "questions": [
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-001",
+      "conceptName": "포물선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-01"
+          ],
+          "achievementStatements": [
+            "포물선의 뜻을 알고, 포물선을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-001-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "y²=8x인 포물선의 초점 좌표는?",
+      "correctAnswer": "(2,0)",
+      "acceptedAnswers": [
+        "(2,0)"
+      ],
+      "explanation": "정답: (2,0). 개념 근거: 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. p≠0인 y²=4px의 초점은 (p,0), 준선은 x=-p이다. 축 방향과 평행이동을 확인한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "(2,0)",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-001",
+      "conceptName": "포물선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-01"
+          ],
+          "achievementStatements": [
+            "포물선의 뜻을 알고, 포물선을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-001-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "y²=8x인 포물선의 초점 좌표는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "(2,0)"
+        },
+        {
+          "id": "2",
+          "text": "(4,0)"
+        },
+        {
+          "id": "3",
+          "text": "(-2,0)"
+        },
+        {
+          "id": "4",
+          "text": "(0,2)"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: (2,0). 개념 근거: 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. p≠0인 y²=4px의 초점은 (p,0), 준선은 x=-p이다. 축 방향과 평행이동을 확인한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "(2,0)",
+        "distractors": [
+          "(4,0)",
+          "(-2,0)",
+          "(0,2)"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-001",
+      "conceptName": "포물선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-01"
+          ],
+          "achievementStatements": [
+            "포물선의 뜻을 알고, 포물선을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-001-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「y²=8x인 포물선의 초점 좌표는?」의 정답은 '(2,0)'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: (2,0). 개념 근거: 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. p≠0인 y²=4px의 초점은 (p,0), 준선은 x=-p이다. 축 방향과 평행이동을 확인한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-001",
+      "conceptName": "포물선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-01"
+          ],
+          "achievementStatements": [
+            "포물선의 뜻을 알고, 포물선을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-001-ES-01",
+      "type": "ESSAY",
+      "prompt": "'포물선'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 4p와 p 혼동, 준선의 부호 오류",
+      "correctAnswer": "준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. p≠0인 y²=4px의 초점은 (p,0), 준선은 x=-p이다. 축 방향과 평행이동을 확인한다. (대표 오류: 4p와 p 혼동, 준선의 부호 오류)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 포물선의 정의, 초점과 준선, 포물선의 방정식"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. p≠0인 y²=4px의 초점은 (p,0), 준선은 x=-p이다. 축 방향과 평행이동을 확인한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 4p와 p 혼동, 준선의 부호 오류"
+        }
+      ],
+      "explanation": "모범 설명: 준선 위에 있지 않은 초점과 준선까지의 거리가 같은 점들의 자취이다. p≠0인 y²=4px의 초점은 (p,0), 준선은 x=-p이다. 축 방향과 평행이동을 확인한다.\n주의할 오개념: 4p와 p 혼동, 준선의 부호 오류",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-002",
+      "conceptName": "타원",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-02"
+          ],
+          "achievementStatements": [
+            "타원의 뜻을 알고, 타원을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-002-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "x²/25+y²/9=1인 타원에서 초점의 x좌표 절댓값은?",
+      "correctAnswer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "정답: 4. 개념 근거: 두 초점까지 거리의 합이 일정한 자취이다. x²/a²+y²/b²=1, a>b>0이면 c²=a²-b², 초점 (±c,0)이다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "4",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-002",
+      "conceptName": "타원",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-02"
+          ],
+          "achievementStatements": [
+            "타원의 뜻을 알고, 타원을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-002-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "x²/25+y²/9=1인 타원에서 초점의 x좌표 절댓값은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "5"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "-4"
+        },
+        {
+          "id": "4",
+          "text": "4"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: 4. 개념 근거: 두 초점까지 거리의 합이 일정한 자취이다. x²/a²+y²/b²=1, a>b>0이면 c²=a²-b², 초점 (±c,0)이다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "4",
+        "distractors": [
+          "5",
+          "3",
+          "-4"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-002",
+      "conceptName": "타원",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-02"
+          ],
+          "achievementStatements": [
+            "타원의 뜻을 알고, 타원을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-002-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「x²/25+y²/9=1인 타원에서 초점의 x좌표 절댓값은?」의 정답은 '5'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 4. 개념 근거: 두 초점까지 거리의 합이 일정한 자취이다. x²/a²+y²/b²=1, a>b>0이면 c²=a²-b², 초점 (±c,0)이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-002",
+      "conceptName": "타원",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-02"
+          ],
+          "achievementStatements": [
+            "타원의 뜻을 알고, 타원을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-002-ES-01",
+      "type": "ESSAY",
+      "prompt": "'타원'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: c²=a²+b²로 잘못 계산",
+      "correctAnswer": "두 초점까지 거리의 합이 일정한 자취이다. x²/a²+y²/b²=1, a>b>0이면 c²=a²-b², 초점 (±c,0)이다. (대표 오류: c²=a²+b²로 잘못 계산)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 타원의 정의, 타원의 표준형, 타원의 초점"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 두 초점까지 거리의 합이 일정한 자취이다. x²/a²+y²/b²=1, a>b>0이면 c²=a²-b², 초점 (±c,0)이다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: c²=a²+b²로 잘못 계산"
+        }
+      ],
+      "explanation": "모범 설명: 두 초점까지 거리의 합이 일정한 자취이다. x²/a²+y²/b²=1, a>b>0이면 c²=a²-b², 초점 (±c,0)이다.\n주의할 오개념: c²=a²+b²로 잘못 계산",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-003",
+      "conceptName": "쌍곡선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-03"
+          ],
+          "achievementStatements": [
+            "쌍곡선의 뜻을 알고, 쌍곡선을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-003-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "x²/9-y²/16=1인 쌍곡선에서 c는?",
+      "correctAnswer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "정답: 5. 개념 근거: 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. a,b>0인 x²/a²-y²/b²=1에서 c²=a²+b², 점근선은 y=±(b/a)x이다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "5",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-003",
+      "conceptName": "쌍곡선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-03"
+          ],
+          "achievementStatements": [
+            "쌍곡선의 뜻을 알고, 쌍곡선을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-003-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "x²/9-y²/16=1인 쌍곡선에서 c는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "-5"
+        },
+        {
+          "id": "2",
+          "text": "6"
+        },
+        {
+          "id": "3",
+          "text": "5"
+        },
+        {
+          "id": "4",
+          "text": "4"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: 5. 개념 근거: 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. a,b>0인 x²/a²-y²/b²=1에서 c²=a²+b², 점근선은 y=±(b/a)x이다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "5",
+        "distractors": [
+          "4",
+          "-5",
+          "6"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-003",
+      "conceptName": "쌍곡선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-03"
+          ],
+          "achievementStatements": [
+            "쌍곡선의 뜻을 알고, 쌍곡선을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-003-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「x²/9-y²/16=1인 쌍곡선에서 c는?」의 정답은 '5'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 5. 개념 근거: 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. a,b>0인 x²/a²-y²/b²=1에서 c²=a²+b², 점근선은 y=±(b/a)x이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-003",
+      "conceptName": "쌍곡선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-03"
+          ],
+          "achievementStatements": [
+            "쌍곡선의 뜻을 알고, 쌍곡선을 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-003-ES-01",
+      "type": "ESSAY",
+      "prompt": "'쌍곡선'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 타원의 초점 관계와 혼동, 두 갈래 중 하나만 그림",
+      "correctAnswer": "서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. a,b>0인 x²/a²-y²/b²=1에서 c²=a²+b², 점근선은 y=±(b/a)x이다. (대표 오류: 타원의 초점 관계와 혼동, 두 갈래 중 하나만 그림)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 쌍곡선의 정의, 쌍곡선의 점근선"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. a,b>0인 x²/a²-y²/b²=1에서 c²=a²+b², 점근선은 y=±(b/a)x이다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 타원의 초점 관계와 혼동, 두 갈래 중 하나만 그림"
+        }
+      ],
+      "explanation": "모범 설명: 서로 다른 두 초점까지 거리 차의 절댓값이 양의 상수이고 그 상수가 초점 사이 거리보다 작은 자취이다. a,b>0인 x²/a²-y²/b²=1에서 c²=a²+b², 점근선은 y=±(b/a)x이다.\n주의할 오개념: 타원의 초점 관계와 혼동, 두 갈래 중 하나만 그림",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-004",
+      "conceptName": "이차곡선의 접선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-04"
+          ],
+          "achievementStatements": [
+            "이차곡선의 접선의 방정식을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-004-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "포물선 x²=4y의 점 (2,1)에서 접선의 방정식은?",
+      "correctAnswer": "y=x-1",
+      "acceptedAnswers": [
+        "y=x-1"
+      ],
+      "explanation": "정답: y=x-1. x²=4y에서 y=x²/4, dy/dx=x/2. x=2에서 기울기 1, 점 (2,1)을 지나므로 y−1=x−2, 즉 y=x−1. 이전 원의 접선 문제를 실제 이차곡선인 포물선 접선 문제로 변경.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "y=x-1",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "x²=4y에서 y=x²/4, dy/dx=x/2. x=2에서 기울기 1, 점 (2,1)을 지나므로 y−1=x−2, 즉 y=x−1. 이전 원의 접선 문제를 실제 이차곡선인 포물선 접선 문제로 변경."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-004",
+      "conceptName": "이차곡선의 접선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-04"
+          ],
+          "achievementStatements": [
+            "이차곡선의 접선의 방정식을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-004-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "포물선 x²=4y의 점 (2,1)에서 접선의 방정식은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "y=x+1"
+        },
+        {
+          "id": "2",
+          "text": "y=x-1"
+        },
+        {
+          "id": "3",
+          "text": "y=2x-3"
+        },
+        {
+          "id": "4",
+          "text": "y=-x+3"
+        }
+      ],
+      "correctAnswer": "2",
+      "explanation": "정답: y=x-1. x²=4y에서 y=x²/4, dy/dx=x/2. x=2에서 기울기 1, 점 (2,1)을 지나므로 y−1=x−2, 즉 y=x−1. 이전 원의 접선 문제를 실제 이차곡선인 포물선 접선 문제로 변경. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "y=x-1",
+        "distractors": [
+          "y=2x-3",
+          "y=-x+3",
+          "y=x+1"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-004",
+      "conceptName": "이차곡선의 접선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-04"
+          ],
+          "achievementStatements": [
+            "이차곡선의 접선의 방정식을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-004-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「포물선 x²=4y의 점 (2,1)에서 접선의 방정식은?」의 정답은 'y=2x-3'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: y=x-1. x²=4y에서 y=x²/4, dy/dx=x/2. x=2에서 기울기 1, 점 (2,1)을 지나므로 y−1=x−2, 즉 y=x−1. 이전 원의 접선 문제를 실제 이차곡선인 포물선 접선 문제로 변경.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-CONIC-004",
+      "conceptName": "이차곡선의 접선",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-CONIC",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하01-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-CONIC-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하01-04"
+          ],
+          "achievementStatements": [
+            "이차곡선의 접선의 방정식을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-CONIC-004-ES-01",
+      "type": "ESSAY",
+      "prompt": "'이차곡선의 접선'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 곡선 위에 없는 점에 접점 공식을 적용하거나 포물선의 접선과 원의 접선 공식을 혼동",
+      "correctAnswer": "포물선 x²=4py 위의 점 (x₀,y₀)에서 접선은 xx₀=2p(y+y₀)이다. 미분할 경우 dy/dx=x/(2p)로 접선의 기울기를 구해 점기울기형으로 작성할 수 있다. 지정된 점이 포물선 위에 있는지 먼저 확인해야 한다. 오류: 곡선 위에 없는 점에 접점 공식을 적용하거나 포물선의 접선과 원의 접선 공식을 혼동",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "이차곡선의 접선의 정확한 수학적 개념과 정의를 제시"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "포물선 x²=4py 위의 점 (x₀,y₀)에서 접선은 xx₀=2p(y+y₀)이다. 미분할 경우 dy/dx=x/(2p)로 접선의 기울기를 구해 점기울기형으로 작성할 수 있다. 지정된 점이 포물선 위에 있는지 먼저 확인해야 한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오류를 정확히 파악하고 교정: 곡선 위에 없는 점에 접점 공식을 적용하거나 포물선의 접선과 원의 접선 공식을 혼동"
+        }
+      ],
+      "explanation": "모범 해설: 포물선 x²=4py 위의 점 (x₀,y₀)에서 접선은 xx₀=2p(y+y₀)이다. 미분할 경우 dy/dx=x/(2p)로 접선의 기울기를 구해 점기울기형으로 작성할 수 있다. 지정된 점이 포물선 위에 있는지 먼저 확인해야 한다.\n오개념 주의: 곡선 위에 없는 점에 접점 공식을 적용하거나 포물선의 접선과 원의 접선 공식을 혼동",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-001",
+      "conceptName": "공간에서의 위치 관계",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-01"
+          ],
+          "achievementStatements": [
+            "직선과 직선, 직선과 평면, 평면과 평면의 위치 관계에 대한 간단한 증명을 할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-001-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "공간의 두 직선이 만나지 않고 평행하지 않을 때 위치관계는?",
+      "correctAnswer": "꼬인 위치",
+      "acceptedAnswers": [
+        "꼬인 위치"
+      ],
+      "explanation": "정답: 꼬인 위치. 개념 근거: 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 직선이 평면에 수직임을 보일 때 평면 안 서로 만나는 두 직선에 대한 수직을 확인한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "꼬인 위치",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-001",
+      "conceptName": "공간에서의 위치 관계",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-01"
+          ],
+          "achievementStatements": [
+            "직선과 직선, 직선과 평면, 평면과 평면의 위치 관계에 대한 간단한 증명을 할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-001-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "공간의 두 직선이 만나지 않고 평행하지 않을 때 위치관계는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "꼬인 위치"
+        },
+        {
+          "id": "2",
+          "text": "평행"
+        },
+        {
+          "id": "3",
+          "text": "수직"
+        },
+        {
+          "id": "4",
+          "text": "일치"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: 꼬인 위치. 개념 근거: 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 직선이 평면에 수직임을 보일 때 평면 안 서로 만나는 두 직선에 대한 수직을 확인한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "꼬인 위치",
+        "distractors": [
+          "평행",
+          "수직",
+          "일치"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-001",
+      "conceptName": "공간에서의 위치 관계",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-01"
+          ],
+          "achievementStatements": [
+            "직선과 직선, 직선과 평면, 평면과 평면의 위치 관계에 대한 간단한 증명을 할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-001-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「공간의 두 직선이 만나지 않고 평행하지 않을 때 위치관계는?」의 정답은 '꼬인 위치'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 꼬인 위치. 개념 근거: 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 직선이 평면에 수직임을 보일 때 평면 안 서로 만나는 두 직선에 대한 수직을 확인한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-001",
+      "conceptName": "공간에서의 위치 관계",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-01"
+          ],
+          "achievementStatements": [
+            "직선과 직선, 직선과 평면, 평면과 평면의 위치 관계에 대한 간단한 증명을 할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-001-ES-01",
+      "type": "ESSAY",
+      "prompt": "'공간에서의 위치 관계'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 그림에서 수직처럼 보인다는 이유만으로 단정",
+      "correctAnswer": "공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 직선이 평면에 수직임을 보일 때 평면 안 서로 만나는 두 직선에 대한 수직을 확인한다. (대표 오류: 그림에서 수직처럼 보인다는 이유만으로 단정)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 공간의 평행과 수직, 꼬인 위치, 직선과 평면의 수직 조건"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 직선이 평면에 수직임을 보일 때 평면 안 서로 만나는 두 직선에 대한 수직을 확인한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 그림에서 수직처럼 보인다는 이유만으로 단정"
+        }
+      ],
+      "explanation": "모범 설명: 공간에서 만나지 않는 두 직선은 평행 또는 꼬인 위치이다. 직선이 평면에 수직임을 보일 때 평면 안 서로 만나는 두 직선에 대한 수직을 확인한다.\n주의할 오개념: 그림에서 수직처럼 보인다는 이유만으로 단정",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-002",
+      "conceptName": "삼수선 정리와 정사영",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-02, 12기하02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-02",
+            "12기하02-03"
+          ],
+          "achievementStatements": [
+            "삼수선 정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+            "도형의 정사영의 뜻을 알고, 도형과 정사영의 관계를 탐구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-002-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "면적 10인 도형의 평면이 정사영 평면과 60°를 이룰 때 정사영 넓이는?",
+      "correctAnswer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "정답: 5. 개념 근거: 공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 정리를 적용하는 각 점과 수직 관계를 도식에 표시한다. 직교 투영으로 생기는 도형을 구한다. 도형이 놓인 평면과 투영 평면 사이 각을 0≤θ≤π/2로 정하면 정사영 넓이는 원래 넓이×cosθ이다. 평행하면 넓이가 같고 수직이면 정사영 넓이는 0이다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "5",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-002",
+      "conceptName": "삼수선 정리와 정사영",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-02, 12기하02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-02",
+            "12기하02-03"
+          ],
+          "achievementStatements": [
+            "삼수선 정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+            "도형의 정사영의 뜻을 알고, 도형과 정사영의 관계를 탐구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-002-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "면적 10인 도형의 평면이 정사영 평면과 60°를 이룰 때 정사영 넓이는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "6"
+        },
+        {
+          "id": "2",
+          "text": "4"
+        },
+        {
+          "id": "3",
+          "text": "-5"
+        },
+        {
+          "id": "4",
+          "text": "5"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: 5. 개념 근거: 공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 정리를 적용하는 각 점과 수직 관계를 도식에 표시한다. 직교 투영으로 생기는 도형을 구한다. 도형이 놓인 평면과 투영 평면 사이 각을 0≤θ≤π/2로 정하면 정사영 넓이는 원래 넓이×cosθ이다. 평행하면 넓이가 같고 수직이면 정사영 넓이는 0이다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "5",
+        "distractors": [
+          "6",
+          "4",
+          "-5"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-002",
+      "conceptName": "삼수선 정리와 정사영",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-02, 12기하02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-02",
+            "12기하02-03"
+          ],
+          "achievementStatements": [
+            "삼수선 정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+            "도형의 정사영의 뜻을 알고, 도형과 정사영의 관계를 탐구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-002-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「면적 10인 도형의 평면이 정사영 평면과 60°를 이룰 때 정사영 넓이는?」의 정답은 '6'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 5. 개념 근거: 공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 정리를 적용하는 각 점과 수직 관계를 도식에 표시한다. 직교 투영으로 생기는 도형을 구한다. 도형이 놓인 평면과 투영 평면 사이 각을 0≤θ≤π/2로 정하면 정사영 넓이는 원래 넓이×cosθ이다. 평행하면 넓이가 같고 수직이면 정사영 넓이는 0이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-002",
+      "conceptName": "삼수선 정리와 정사영",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-02, 12기하02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-02",
+            "12기하02-03"
+          ],
+          "achievementStatements": [
+            "삼수선 정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+            "도형의 정사영의 뜻을 알고, 도형과 정사영의 관계를 탐구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-002-ES-01",
+      "type": "ESSAY",
+      "prompt": "'삼수선 정리와 정사영'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 서로 다른 수선의 발을 같은 점으로 처리 / 선분과 평면의 각을 평면 사이 각 대신 사용",
+      "correctAnswer": "공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 정리를 적용하는 각 점과 수직 관계를 도식에 표시한다. 직교 투영으로 생기는 도형을 구한다. 도형이 놓인 평면과 투영 평면 사이 각을 0≤θ≤π/2로 정하면 정사영 넓이는 원래 넓이×cosθ이다. 평행하면 넓이가 같고 수직이면 정사영 넓이는 0이다. (대표 오류: 서로 다른 수선의 발을 같은 점으로 처리 / 선분과 평면의 각을 평면 사이 각 대신 사용)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 삼수선 정리, 수선의 발, 정사영"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 정리를 적용하는 각 점과 수직 관계를 도식에 표시한다. 직교 투영으로 생기는 도형을 구한다. 도형이 놓인 평면과 투영 평면 사이 각을 0≤θ≤π/2로 정하면 정사영 넓이는 원래 넓이×cosθ이다. 평행하면 넓이가 같고 수직이면 정사영 넓이는 0이다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 서로 다른 수선의 발을 같은 점으로 처리 / 선분과 평면의 각을 평면 사이 각 대신 사용"
+        }
+      ],
+      "explanation": "모범 설명: 공간의 점, 그 점의 평면 위 정사영, 평면 안 직선의 수선을 연결한다. 정리를 적용하는 각 점과 수직 관계를 도식에 표시한다. 직교 투영으로 생기는 도형을 구한다. 도형이 놓인 평면과 투영 평면 사이 각을 0≤θ≤π/2로 정하면 정사영 넓이는 원래 넓이×cosθ이다. 평행하면 넓이가 같고 수직이면 정사영 넓이는 0이다.\n주의할 오개념: 서로 다른 수선의 발을 같은 점으로 처리 / 선분과 평면의 각을 평면 사이 각 대신 사용",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-003",
+      "conceptName": "공간좌표와 구의 방정식",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-04, 12기하02-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-04",
+            "12기하02-05"
+          ],
+          "achievementStatements": [
+            "좌표공간에서 두 점 사이의 거리와 선분의 내분점의 좌표를 구할 수 있다.",
+            "구를 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-003-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "중심 (1,2,3), 반지름 2인 구의 표준형 방정식 우변은?",
+      "correctAnswer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "정답: 4. 개념 근거: 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 반지름 r>0인 구는 (x-a)²+(y-b)²+(z-c)²=r²이다. 중심과 평면 사이 거리 d가 r보다 작으면 반지름 √(r²-d²)의 원으로 만나고, d=r이면 한 점에서 접하며, d>r이면 만나지 않는다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "4",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-003",
+      "conceptName": "공간좌표와 구의 방정식",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-04, 12기하02-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-04",
+            "12기하02-05"
+          ],
+          "achievementStatements": [
+            "좌표공간에서 두 점 사이의 거리와 선분의 내분점의 좌표를 구할 수 있다.",
+            "구를 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-003-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "중심 (1,2,3), 반지름 2인 구의 표준형 방정식 우변은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "-4"
+        },
+        {
+          "id": "2",
+          "text": "5"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        },
+        {
+          "id": "4",
+          "text": "3"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: 4. 개념 근거: 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 반지름 r>0인 구는 (x-a)²+(y-b)²+(z-c)²=r²이다. 중심과 평면 사이 거리 d가 r보다 작으면 반지름 √(r²-d²)의 원으로 만나고, d=r이면 한 점에서 접하며, d>r이면 만나지 않는다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "4",
+        "distractors": [
+          "3",
+          "-4",
+          "5"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-003",
+      "conceptName": "공간좌표와 구의 방정식",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-04, 12기하02-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-04",
+            "12기하02-05"
+          ],
+          "achievementStatements": [
+            "좌표공간에서 두 점 사이의 거리와 선분의 내분점의 좌표를 구할 수 있다.",
+            "구를 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-003-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「중심 (1,2,3), 반지름 2인 구의 표준형 방정식 우변은?」의 정답은 '4'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 4. 개념 근거: 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 반지름 r>0인 구는 (x-a)²+(y-b)²+(z-c)²=r²이다. 중심과 평면 사이 거리 d가 r보다 작으면 반지름 √(r²-d²)의 원으로 만나고, d=r이면 한 점에서 접하며, d>r이면 만나지 않는다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-SPACE-003",
+      "conceptName": "공간좌표와 구의 방정식",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-SPACE",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하02-04, 12기하02-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-SPACE-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하02-04",
+            "12기하02-05"
+          ],
+          "achievementStatements": [
+            "좌표공간에서 두 점 사이의 거리와 선분의 내분점의 좌표를 구할 수 있다.",
+            "구를 방정식으로 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-SPACE-003-ES-01",
+      "type": "ESSAY",
+      "prompt": "'공간좌표와 구의 방정식'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: z좌표 누락, 좌표축에 따라 서로 다른 내분비 적용 / 구의 반지름과 단면 원의 반지름 혼동",
+      "correctAnswer": "거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 반지름 r>0인 구는 (x-a)²+(y-b)²+(z-c)²=r²이다. 중심과 평면 사이 거리 d가 r보다 작으면 반지름 √(r²-d²)의 원으로 만나고, d=r이면 한 점에서 접하며, d>r이면 만나지 않는다. (대표 오류: z좌표 누락, 좌표축에 따라 서로 다른 내분비 적용 / 구의 반지름과 단면 원의 반지름 혼동)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 공간좌표, 공간의 두 점 사이 거리, 공간 내분점"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 반지름 r>0인 구는 (x-a)²+(y-b)²+(z-c)²=r²이다. 중심과 평면 사이 거리 d가 r보다 작으면 반지름 √(r²-d²)의 원으로 만나고, d=r이면 한 점에서 접하며, d>r이면 만나지 않는다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: z좌표 누락, 좌표축에 따라 서로 다른 내분비 적용 / 구의 반지름과 단면 원의 반지름 혼동"
+        }
+      ],
+      "explanation": "모범 설명: 거리=√[(x2-x1)²+(y2-y1)²+(z2-z1)²]. 내분점은 각 좌표에 같은 가중평균을 적용한다. 반지름 r>0인 구는 (x-a)²+(y-b)²+(z-c)²=r²이다. 중심과 평면 사이 거리 d가 r보다 작으면 반지름 √(r²-d²)의 원으로 만나고, d=r이면 한 점에서 접하며, d>r이면 만나지 않는다.\n주의할 오개념: z좌표 누락, 좌표축에 따라 서로 다른 내분비 적용 / 구의 반지름과 단면 원의 반지름 혼동",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-001",
+      "conceptName": "평면·공간벡터와 연산",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-01"
+          ],
+          "achievementStatements": [
+            "벡터의 뜻을 알고, 벡터의 덧셈, 뺄셈, 실수배를 할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-001-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "벡터 (1,2)+(3,4)는?",
+      "correctAnswer": "(4,6)",
+      "acceptedAnswers": [
+        "(4,6)"
+      ],
+      "explanation": "정답: (4,6). 개념 근거: 벡터는 크기와 방향을 갖는다. 합은 삼각형·평행사변형 법칙으로, 차는 반대 벡터의 합으로 나타낸다. 영벡터의 방향은 정하지 않는다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "(4,6)",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-001",
+      "conceptName": "평면·공간벡터와 연산",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-01"
+          ],
+          "achievementStatements": [
+            "벡터의 뜻을 알고, 벡터의 덧셈, 뺄셈, 실수배를 할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-001-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "벡터 (1,2)+(3,4)는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "(2,2)"
+        },
+        {
+          "id": "2",
+          "text": "(4,6)"
+        },
+        {
+          "id": "3",
+          "text": "(4,8)"
+        },
+        {
+          "id": "4",
+          "text": "(3,4)"
+        }
+      ],
+      "correctAnswer": "2",
+      "explanation": "정답: (4,6). 개념 근거: 벡터는 크기와 방향을 갖는다. 합은 삼각형·평행사변형 법칙으로, 차는 반대 벡터의 합으로 나타낸다. 영벡터의 방향은 정하지 않는다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "(4,6)",
+        "distractors": [
+          "(4,8)",
+          "(3,4)",
+          "(2,2)"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-001",
+      "conceptName": "평면·공간벡터와 연산",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-01"
+          ],
+          "achievementStatements": [
+            "벡터의 뜻을 알고, 벡터의 덧셈, 뺄셈, 실수배를 할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-001-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「벡터 (1,2)+(3,4)는?」의 정답은 '(4,8)'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: (4,6). 개념 근거: 벡터는 크기와 방향을 갖는다. 합은 삼각형·평행사변형 법칙으로, 차는 반대 벡터의 합으로 나타낸다. 영벡터의 방향은 정하지 않는다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-001",
+      "conceptName": "평면·공간벡터와 연산",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-01"
+          ],
+          "achievementStatements": [
+            "벡터의 뜻을 알고, 벡터의 덧셈, 뺄셈, 실수배를 할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-001-ES-01",
+      "type": "ESSAY",
+      "prompt": "'평면·공간벡터와 연산'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 시작점이 다르면 같은 벡터가 아니라고 판단",
+      "correctAnswer": "벡터는 크기와 방향을 갖는다. 합은 삼각형·평행사변형 법칙으로, 차는 반대 벡터의 합으로 나타낸다. 영벡터의 방향은 정하지 않는다. (대표 오류: 시작점이 다르면 같은 벡터가 아니라고 판단)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 벡터의 크기와 방향, 영벡터, 벡터 연산"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 벡터는 크기와 방향을 갖는다. 합은 삼각형·평행사변형 법칙으로, 차는 반대 벡터의 합으로 나타낸다. 영벡터의 방향은 정하지 않는다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 시작점이 다르면 같은 벡터가 아니라고 판단"
+        }
+      ],
+      "explanation": "모범 설명: 벡터는 크기와 방향을 갖는다. 합은 삼각형·평행사변형 법칙으로, 차는 반대 벡터의 합으로 나타낸다. 영벡터의 방향은 정하지 않는다.\n주의할 오개념: 시작점이 다르면 같은 벡터가 아니라고 판단",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-002",
+      "conceptName": "위치벡터와 좌표 표현",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-02"
+          ],
+          "achievementStatements": [
+            "위치벡터의 뜻을 알고, 벡터와 좌표를 대응시켜 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-002-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "A=(1,2,3), B=(4,6,3)일 때 벡터 AB는?",
+      "correctAnswer": "(3,4,0)",
+      "acceptedAnswers": [
+        "(3,4,0)"
+      ],
+      "explanation": "정답: (3,4,0). 개념 근거: AB=OB-OA로 나타내고 좌표별로 연산한다. 벡터의 성분과 점의 좌표는 역할이 다르지만 원점을 정하면 대응된다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "(3,4,0)",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-002",
+      "conceptName": "위치벡터와 좌표 표현",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-02"
+          ],
+          "achievementStatements": [
+            "위치벡터의 뜻을 알고, 벡터와 좌표를 대응시켜 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-002-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "A=(1,2,3), B=(4,6,3)일 때 벡터 AB는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "(3,4,0)"
+        },
+        {
+          "id": "2",
+          "text": "(-3,-4,0)"
+        },
+        {
+          "id": "3",
+          "text": "(4,6,3)"
+        },
+        {
+          "id": "4",
+          "text": "(3,4,3)"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: (3,4,0). 개념 근거: AB=OB-OA로 나타내고 좌표별로 연산한다. 벡터의 성분과 점의 좌표는 역할이 다르지만 원점을 정하면 대응된다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "(3,4,0)",
+        "distractors": [
+          "(-3,-4,0)",
+          "(4,6,3)",
+          "(3,4,3)"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-002",
+      "conceptName": "위치벡터와 좌표 표현",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-02"
+          ],
+          "achievementStatements": [
+            "위치벡터의 뜻을 알고, 벡터와 좌표를 대응시켜 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-002-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「A=(1,2,3), B=(4,6,3)일 때 벡터 AB는?」의 정답은 '(3,4,0)'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: (3,4,0). 개념 근거: AB=OB-OA로 나타내고 좌표별로 연산한다. 벡터의 성분과 점의 좌표는 역할이 다르지만 원점을 정하면 대응된다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-002",
+      "conceptName": "위치벡터와 좌표 표현",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-02"
+          ],
+          "achievementStatements": [
+            "위치벡터의 뜻을 알고, 벡터와 좌표를 대응시켜 표현할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-002-ES-01",
+      "type": "ESSAY",
+      "prompt": "'위치벡터와 좌표 표현'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: AB=OA-OB로 방향 반대",
+      "correctAnswer": "AB=OB-OA로 나타내고 좌표별로 연산한다. 벡터의 성분과 점의 좌표는 역할이 다르지만 원점을 정하면 대응된다. (대표 오류: AB=OA-OB로 방향 반대)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 위치벡터, 좌표와 벡터, 내분점의 벡터 표현"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: AB=OB-OA로 나타내고 좌표별로 연산한다. 벡터의 성분과 점의 좌표는 역할이 다르지만 원점을 정하면 대응된다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: AB=OA-OB로 방향 반대"
+        }
+      ],
+      "explanation": "모범 설명: AB=OB-OA로 나타내고 좌표별로 연산한다. 벡터의 성분과 점의 좌표는 역할이 다르지만 원점을 정하면 대응된다.\n주의할 오개념: AB=OA-OB로 방향 반대",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-003",
+      "conceptName": "벡터의 내적",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-03"
+          ],
+          "achievementStatements": [
+            "내적의 뜻을 알고, 두 벡터의 내적을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-003-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "벡터 (1,2)·(3,4)의 값은?",
+      "correctAnswer": "11",
+      "acceptedAnswers": [
+        "11"
+      ],
+      "explanation": "정답: 11. 개념 근거: a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 코시-슈바르츠로 값 범위를 확인할 수 있다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "11",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-003",
+      "conceptName": "벡터의 내적",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-03"
+          ],
+          "achievementStatements": [
+            "내적의 뜻을 알고, 두 벡터의 내적을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-003-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "벡터 (1,2)·(3,4)의 값은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "12"
+        },
+        {
+          "id": "2",
+          "text": "10"
+        },
+        {
+          "id": "3",
+          "text": "-11"
+        },
+        {
+          "id": "4",
+          "text": "11"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: 11. 개념 근거: a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 코시-슈바르츠로 값 범위를 확인할 수 있다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "11",
+        "distractors": [
+          "12",
+          "10",
+          "-11"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-003",
+      "conceptName": "벡터의 내적",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-03"
+          ],
+          "achievementStatements": [
+            "내적의 뜻을 알고, 두 벡터의 내적을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-003-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「벡터 (1,2)·(3,4)의 값은?」의 정답은 '12'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 11. 개념 근거: a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 코시-슈바르츠로 값 범위를 확인할 수 있다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-003",
+      "conceptName": "벡터의 내적",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-03"
+          ],
+          "achievementStatements": [
+            "내적의 뜻을 알고, 두 벡터의 내적을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-003-ES-01",
+      "type": "ESSAY",
+      "prompt": "'벡터의 내적'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 내적을 벡터로 출력, 영벡터와의 각을 계산",
+      "correctAnswer": "a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 코시-슈바르츠로 값 범위를 확인할 수 있다. (대표 오류: 내적을 벡터로 출력, 영벡터와의 각을 계산)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 내적, 벡터 사이의 각, 수직 조건"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 코시-슈바르츠로 값 범위를 확인할 수 있다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 내적을 벡터로 출력, 영벡터와의 각을 계산"
+        }
+      ],
+      "explanation": "모범 설명: a·b=|a||b|cosθ=Σa_i b_i. 두 벡터가 0이 아닐 때 내적 0은 수직을 뜻한다. 코시-슈바르츠로 값 범위를 확인할 수 있다.\n주의할 오개념: 내적을 벡터로 출력, 영벡터와의 각을 계산",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-004",
+      "conceptName": "벡터로 표현하는 직선·평면·구",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-04, 12기하03-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-04",
+            "12기하03-05"
+          ],
+          "achievementStatements": [
+            "벡터를 이용하여 직선의 방정식을 구할 수 있다.",
+            "좌표공간에서 벡터를 이용하여 평면의 방정식과 구의 방정식을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-004-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "(1,0,0)을 지나고 방향벡터 (0,1,0)인 직선의 벡터 매개변수식은?",
+      "correctAnswer": "r=(1,0,0)+t(0,1,0)",
+      "acceptedAnswers": [
+        "r=(1,0,0)+t(0,1,0)"
+      ],
+      "explanation": "정답: r=(1,0,0)+t(0,1,0). 개념 근거: 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 성분의 분모가 0인 경우를 고려하여 매개변수형으로 표현할 수 있다. 점 a와 법선 n≠0인 평면은 n·(r-a)=0, 중심 c와 반지름 R인 구는 (r-c)·(r-c)=R²이다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "r=(1,0,0)+t(0,1,0)",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-004",
+      "conceptName": "벡터로 표현하는 직선·평면·구",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-04, 12기하03-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-04",
+            "12기하03-05"
+          ],
+          "achievementStatements": [
+            "벡터를 이용하여 직선의 방정식을 구할 수 있다.",
+            "좌표공간에서 벡터를 이용하여 평면의 방정식과 구의 방정식을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-004-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "(1,0,0)을 지나고 방향벡터 (0,1,0)인 직선의 벡터 매개변수식은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "r=(1,0,0)+t(0,0,1)"
+        },
+        {
+          "id": "2",
+          "text": "r=(1,0,0)+t(1,0,0)"
+        },
+        {
+          "id": "3",
+          "text": "r=(1,0,0)+t(0,1,0)"
+        },
+        {
+          "id": "4",
+          "text": "r=(0,1,0)+t(0,1,0)"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: r=(1,0,0)+t(0,1,0). 개념 근거: 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 성분의 분모가 0인 경우를 고려하여 매개변수형으로 표현할 수 있다. 점 a와 법선 n≠0인 평면은 n·(r-a)=0, 중심 c와 반지름 R인 구는 (r-c)·(r-c)=R²이다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "r=(1,0,0)+t(0,1,0)",
+        "distractors": [
+          "r=(0,1,0)+t(0,1,0)",
+          "r=(1,0,0)+t(0,0,1)",
+          "r=(1,0,0)+t(1,0,0)"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-004",
+      "conceptName": "벡터로 표현하는 직선·평면·구",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-04, 12기하03-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-04",
+            "12기하03-05"
+          ],
+          "achievementStatements": [
+            "벡터를 이용하여 직선의 방정식을 구할 수 있다.",
+            "좌표공간에서 벡터를 이용하여 평면의 방정식과 구의 방정식을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-004-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「(1,0,0)을 지나고 방향벡터 (0,1,0)인 직선의 벡터 매개변수식은?」의 정답은 'r=(1,0,0)+t(0,1,0)'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: r=(1,0,0)+t(0,1,0). 개념 근거: 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 성분의 분모가 0인 경우를 고려하여 매개변수형으로 표현할 수 있다. 점 a와 법선 n≠0인 평면은 n·(r-a)=0, 중심 c와 반지름 R인 구는 (r-c)·(r-c)=R²이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-GEO-VECTOR-004",
+      "conceptName": "벡터로 표현하는 직선·평면·구",
+      "course": "기하",
+      "unitCode": "MATH-2022-GEO-VECTOR",
+      "csatScope": "ADVANCED_NOT_CSAT_2028",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12기하03-04, 12기하03-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%EA%B8%B0%ED%95%98.json",
+          "conceptCode": "MATH-2022-GEO-VECTOR-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12기하03-04",
+            "12기하03-05"
+          ],
+          "achievementStatements": [
+            "벡터를 이용하여 직선의 방정식을 구할 수 있다.",
+            "좌표공간에서 벡터를 이용하여 평면의 방정식과 구의 방정식을 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-GEO-VECTOR-004-ES-01",
+      "type": "ESSAY",
+      "prompt": "'벡터로 표현하는 직선·평면·구'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 방향벡터와 법선벡터 혼동 / 법선 방향을 평면 위 진행 방향으로 해석",
+      "correctAnswer": "점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 성분의 분모가 0인 경우를 고려하여 매개변수형으로 표현할 수 있다. 점 a와 법선 n≠0인 평면은 n·(r-a)=0, 중심 c와 반지름 R인 구는 (r-c)·(r-c)=R²이다. (대표 오류: 방향벡터와 법선벡터 혼동 / 법선 방향을 평면 위 진행 방향으로 해석)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 직선의 벡터방정식, 방향벡터, 매개변수"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 성분의 분모가 0인 경우를 고려하여 매개변수형으로 표현할 수 있다. 점 a와 법선 n≠0인 평면은 n·(r-a)=0, 중심 c와 반지름 R인 구는 (r-c)·(r-c)=R²이다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 방향벡터와 법선벡터 혼동 / 법선 방향을 평면 위 진행 방향으로 해석"
+        }
+      ],
+      "explanation": "모범 설명: 점 a를 지나고 방향벡터 v≠0인 직선은 r=a+tv이다. 성분의 분모가 0인 경우를 고려하여 매개변수형으로 표현할 수 있다. 점 a와 법선 n≠0인 평면은 n·(r-a)=0, 중심 c와 반지름 R인 구는 (r-c)·(r-c)=R²이다.\n주의할 오개념: 방향벡터와 법선벡터 혼동 / 법선 방향을 평면 위 진행 방향으로 해석",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    }
+  ],
+  "revisionNote": "2026-11-16: revised multiple-choice to concept-specific answer distractors and O/X to answer verification; source link corrections. All items remain unapproved.",
+  "mathAudit": {
+    "date": "2026-11-16",
+    "scope": "120 short-answer independent mathematical keys; 120 4-option exact answers; 120 O/X assertions; 120 essay model/criteria topic reviews",
+    "reviewer": "ChatGPT automated + manual math inspection",
+    "humanExpertReviewed": false,
+    "reportedIssues": [
+      {
+        "id": "MATH-2022-GEO-CONIC-004-SA-01",
+        "kind": "REPLACED_PROBLEM",
+        "reason": "x²=4y에서 y=x²/4, dy/dx=x/2. x=2에서 기울기 1, 점 (2,1)을 지나므로 y−1=x−2, 즉 y=x−1. 이전 원의 접선 문제를 실제 이차곡선인 포물선 접선 문제로 변경."
+      },
+      {
+        "id": "MATH-2022-GEO-CONIC-004-ES-01",
+        "kind": "RUBRIC_ALIGNMENT_FIXED",
+        "reason": "곡선 위에 없는 점에 접점 공식을 적용하거나 포물선의 접선과 원의 접선 공식을 혼동"
+      }
+    ],
+    "limitations": "강사/수학교육 전문가 검수 미실시; 외부 NCIC/EBS/KICE 개별 문항 직접 대조 아님; 의미형 동치·서술형 오개념 채점 정확도는 실측 전."
+  }
+}

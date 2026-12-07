@@ -1,0 +1,226 @@
+{
+ "_설명": "공통수학1 개념 연결 그래프 초안. prereq = 막혔을 때 돌아가 볼 개념(이전), next = 고치고 나면 풀 수 있는 개념(다음·발전). 다른 과목 개념도 들어갈 수 있다. 근거: 2022 개정 교육과정의 과목 위계와 단원 내 성취기준 순서, 승준 패키지 unit_learning_guides.csv '선수학습' 열(패키지 자체 작성 초안 · 공식 출처 아님). 연결 내용은 Claude 초안(교사 검토 전).",
+ "version": "v0.1 (2026-11-12, Claude 초안 · 검토 전)",
+ "nodes": {
+  "MATH-2022-CM1-POLY-001": {
+   "name": "다항식의 연산",
+   "prereq": [],
+   "next": [
+    "MATH-2022-CM1-POLY-002",
+    "MATH-2022-CM1-POLY-005"
+   ]
+  },
+  "MATH-2022-CM1-POLY-002": {
+   "name": "항등식과 계수 결정",
+   "prereq": [
+    "MATH-2022-CM1-POLY-001"
+   ],
+   "next": [
+    "MATH-2022-CM1-POLY-003"
+   ]
+  },
+  "MATH-2022-CM1-POLY-003": {
+   "name": "나머지정리",
+   "prereq": [
+    "MATH-2022-CM1-POLY-002"
+   ],
+   "next": [
+    "MATH-2022-CM1-POLY-004"
+   ]
+  },
+  "MATH-2022-CM1-POLY-004": {
+   "name": "인수정리",
+   "prereq": [
+    "MATH-2022-CM1-POLY-003"
+   ],
+   "next": [
+    "MATH-2022-CM1-POLY-005",
+    "MATH-2022-CM1-EQ-007"
+   ]
+  },
+  "MATH-2022-CM1-POLY-005": {
+   "name": "인수분해",
+   "prereq": [
+    "MATH-2022-CM1-POLY-001",
+    "MATH-2022-CM1-POLY-004"
+   ],
+   "next": [
+    "MATH-2022-CM1-EQ-002",
+    "MATH-2022-CAL1-LIMIT-002"
+   ]
+  },
+  "MATH-2022-CM1-EQ-001": {
+   "name": "복소수의 뜻과 연산",
+   "prereq": [],
+   "next": [
+    "MATH-2022-CM1-EQ-002",
+    "MATH-2022-CM1-EQ-003"
+   ]
+  },
+  "MATH-2022-CM1-EQ-002": {
+   "name": "이차방정식의 풀이",
+   "prereq": [
+    "MATH-2022-CM1-POLY-005",
+    "MATH-2022-CM1-EQ-001"
+   ],
+   "next": [
+    "MATH-2022-CM1-EQ-003",
+    "MATH-2022-CM1-EQ-004"
+   ]
+  },
+  "MATH-2022-CM1-EQ-003": {
+   "name": "판별식",
+   "prereq": [
+    "MATH-2022-CM1-EQ-002"
+   ],
+   "next": [
+    "MATH-2022-CM1-EQ-005",
+    "MATH-2022-CM1-EQ-011"
+   ]
+  },
+  "MATH-2022-CM1-EQ-004": {
+   "name": "근과 계수의 관계",
+   "prereq": [
+    "MATH-2022-CM1-EQ-002"
+   ],
+   "next": [
+    "MATH-2022-CM1-EQ-007"
+   ]
+  },
+  "MATH-2022-CM1-EQ-005": {
+   "name": "이차방정식과 이차함수의 관계",
+   "prereq": [
+    "MATH-2022-CM1-EQ-003"
+   ],
+   "next": [
+    "MATH-2022-CM1-EQ-006",
+    "MATH-2022-CM1-EQ-011"
+   ]
+  },
+  "MATH-2022-CM1-EQ-006": {
+   "name": "이차함수의 최대와 최소",
+   "prereq": [
+    "MATH-2022-CM1-EQ-005"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-007"
+   ]
+  },
+  "MATH-2022-CM1-EQ-007": {
+   "name": "삼차방정식과 사차방정식",
+   "prereq": [
+    "MATH-2022-CM1-POLY-004",
+    "MATH-2022-CM1-EQ-004"
+   ],
+   "next": [
+    "MATH-2022-CM1-EQ-008"
+   ]
+  },
+  "MATH-2022-CM1-EQ-008": {
+   "name": "연립이차방정식",
+   "prereq": [
+    "MATH-2022-CM1-EQ-002",
+    "MATH-2022-CM1-EQ-007"
+   ],
+   "next": [
+    "MATH-2022-CM1-EQ-012"
+   ]
+  },
+  "MATH-2022-CM1-EQ-009": {
+   "name": "연립일차부등식",
+   "prereq": [],
+   "next": [
+    "MATH-2022-CM1-EQ-010",
+    "MATH-2022-CM1-EQ-012"
+   ]
+  },
+  "MATH-2022-CM1-EQ-010": {
+   "name": "절댓값을 포함한 일차부등식",
+   "prereq": [
+    "MATH-2022-CM1-EQ-009"
+   ],
+   "next": [
+    "MATH-2022-CM1-EQ-011"
+   ]
+  },
+  "MATH-2022-CM1-EQ-011": {
+   "name": "이차부등식",
+   "prereq": [
+    "MATH-2022-CM1-EQ-005",
+    "MATH-2022-CM1-EQ-003"
+   ],
+   "next": [
+    "MATH-2022-CM1-EQ-012"
+   ]
+  },
+  "MATH-2022-CM1-EQ-012": {
+   "name": "연립이차부등식",
+   "prereq": [
+    "MATH-2022-CM1-EQ-009",
+    "MATH-2022-CM1-EQ-011"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-008"
+   ]
+  },
+  "MATH-2022-CM1-COUNT-001": {
+   "name": "합의 법칙과 곱의 법칙",
+   "prereq": [],
+   "next": [
+    "MATH-2022-CM1-COUNT-002"
+   ]
+  },
+  "MATH-2022-CM1-COUNT-002": {
+   "name": "순열",
+   "prereq": [
+    "MATH-2022-CM1-COUNT-001"
+   ],
+   "next": [
+    "MATH-2022-CM1-COUNT-003",
+    "MATH-2022-PROB-COUNT-001"
+   ]
+  },
+  "MATH-2022-CM1-COUNT-003": {
+   "name": "조합",
+   "prereq": [
+    "MATH-2022-CM1-COUNT-002"
+   ],
+   "next": [
+    "MATH-2022-PROB-COUNT-002",
+    "MATH-2022-PROB-COUNT-003"
+   ]
+  },
+  "MATH-2022-CM1-MATRIX-001": {
+   "name": "행렬의 뜻과 표현",
+   "prereq": [],
+   "next": [
+    "MATH-2022-CM1-MATRIX-002"
+   ]
+  },
+  "MATH-2022-CM1-MATRIX-002": {
+   "name": "행렬의 덧셈과 뺄셈",
+   "prereq": [
+    "MATH-2022-CM1-MATRIX-001"
+   ],
+   "next": [
+    "MATH-2022-CM1-MATRIX-003"
+   ]
+  },
+  "MATH-2022-CM1-MATRIX-003": {
+   "name": "행렬의 실수배",
+   "prereq": [
+    "MATH-2022-CM1-MATRIX-002"
+   ],
+   "next": [
+    "MATH-2022-CM1-MATRIX-004"
+   ]
+  },
+  "MATH-2022-CM1-MATRIX-004": {
+   "name": "행렬의 곱셈",
+   "prereq": [
+    "MATH-2022-CM1-MATRIX-003"
+   ],
+   "next": []
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "summary": {
+  "headline": "x=3에서 극대라고 했는데, f'(x)의 부호를 보면 x=3은 극소예요.",
+  "nextAction": "증감표를 그려 x=-1, x=3 앞뒤 부호를 적어 보세요."
+ },
+ "strengthNote": "f'(x)=3(x-3)(x+1)로 인수분해해 극값 후보 x=-1, 3을 바로 찾았어요.",
+ "diagnoses": [
+  {
+   "errorType": "CONCEPT_ERROR",
+   "blockId": "p1-b3",
+   "studentQuote": "$x=3$에서 극대",
+   "misconceptionId": "MC-DIF-10",
+   "explanation": "x=3 앞에서는 f'(x)<0, 뒤에서는 f'(x)>0이라 감소하다 증가해요. 이건 극소예요."
+  }
+ ],
+ "hints": [
+  "p1-b3 블록에서 x=3을 극대라고 정한 근거를 다시 보세요.",
+  "f'(x)의 부호가 +에서 -로 바뀌면 극대일까요, 극소일까요?",
+  "x=0을 f'(x)=3(x-3)(x+1)에 넣어 부호를 확인해 보세요."
+ ],
+ "modelFeedback": {
+  "quoteBlockId": "p1-b3",
+  "quote": "$x=3$에서 극대",
+  "misconceptionId": "MC-DIF-10",
+  "explanation": "f'(0)=-9<0, f'(4)=15>0이므로 x=3에서 감소→증가, 극소예요. 극대는 증가→감소인 x=-1이에요.",
+  "fixedLines": [
+   {
+    "blockId": "p1-b4",
+    "original": "$f(3)=27-27-27+k=k-27$",
+    "fixed": "$f(-1)=-1-3+9+k=5+k$"
+   }
+  ],
+  "selfExplainPrompt": "x=-1이 극대인 이유를 f'(x)의 부호로 설명해 보세요."
+ },
+ "visual": {
+  "kind": "sign_table",
+  "expr": "x^3-3x^2-9x+k",
+  "variable": "x",
+  "range": null
+ }
+}

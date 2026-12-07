@@ -1,0 +1,35 @@
+name: Invite-only web checks
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web-accounts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare PostgreSQL binaries
+        run: |
+          if ! test -x "$(pg_config --bindir 2>/dev/null)/initdb"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y postgresql
+          fi
+          pg_config --bindir
+      - name: Install test dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Verify invites, sessions and account isolation
+        run: python tests/run_account_isolation.py --web-beta-only --report /tmp/web-beta-checks.txt
+      - name: Keep verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-beta-checks
+          path: /tmp/web-beta-checks.txt
+          if-no-files-found: ignore

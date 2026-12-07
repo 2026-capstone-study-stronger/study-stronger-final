@@ -1,0 +1,4 @@
+[
+  {"sourceKey":"test-only:integer-addition","sourceType":"TEST_FIXTURE","subjectCode":"MATH","unitCode":"MATH-2022-CM1-POLY","format":"INTEGER","prompt":"[연동 테스트용] 2 + 3의 값을 구하시오.","correctAnswer":"5","explanation":"2와 3을 더하면 5이다."},
+  {"sourceKey":"test-only:linear-equation","sourceType":"TEST_FIXTURE","subjectCode":"MATH","unitCode":"MATH-2022-CM1-EQ","format":"CHOICE","prompt":"[연동 테스트용] x + 2 = 5를 만족하는 x는?","choices":[{"id":"1","text":"1"},{"id":"2","text":"2"},{"id":"3","text":"3"}],"correctAnswer":"3","explanation":"양변에서 2를 빼면 x = 3이다."}
+]

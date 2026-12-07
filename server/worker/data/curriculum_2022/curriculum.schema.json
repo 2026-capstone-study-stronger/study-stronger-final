@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "2022 Korean high-school mathematics reference package",
+  "type": "object",
+  "required": [
+    "metadata",
+    "sources",
+    "courses",
+    "units",
+    "chapters",
+    "subunits",
+    "standards",
+    "knowledge_groups",
+    "concepts",
+    "knowledge_subunits",
+    "concept_knowledge",
+    "unit_guides",
+    "worked_examples",
+    "legacy_mapping_candidates"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "dataset_id",
+        "dataset_version",
+        "counts"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "title",
+          "url"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "courses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "course_key",
+          "name",
+          "category"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "unit_code",
+          "course_key",
+          "name"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "chapter_id",
+          "unit_code",
+          "name"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "subunits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "subunit_id",
+          "chapter_id",
+          "unit_code",
+          "name",
+          "learning_objectives",
+          "levels",
+          "study_steps"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "standards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "standard_code",
+          "unit_code",
+          "statement",
+          "statement_raw",
+          "source_id",
+          "pdf_page",
+          "official_level_reference"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "knowledge_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "knowledge_id",
+          "unit_code",
+          "standard_code",
+          "concept_codes",
+          "core_explanation",
+          "common_error"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "concept_code",
+          "unit_code",
+          "name"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "knowledge_subunits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "knowledge_id",
+          "subunit_id"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "concept_knowledge": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "concept_code",
+          "knowledge_id"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "unit_guides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "unit_code",
+          "learning_objective",
+          "levels",
+          "study_steps",
+          "completion_evidence"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "worked_examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "example_id",
+          "unit_code",
+          "task",
+          "solution_steps",
+          "answer",
+          "verification"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    },
+    "legacy_mapping_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "legacy_concept_code",
+          "unit_code",
+          "candidate_knowledge",
+          "semantic_mapping_status"
+        ],
+        "description": "보다 자세한 선택 필드는 curriculum.json의 실제 레코드와 README에 정의되어 있다."
+      }
+    }
+  }
+}

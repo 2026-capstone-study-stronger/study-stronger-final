@@ -1,0 +1,28 @@
+name: Recall math audit and essay AI tests
+
+on:
+  push:
+    branches:
+      - review/recall-math-and-essay-ai-20261116
+  pull_request:
+    paths:
+      - '06_능동회상_문항사전/**'
+      - '12_코드/recall_essay/**'
+      - '02_프롬프트/prompt_recall_essay_v0.1.md'
+      - '03_JSON_Schema/09_recall_essay_ai.schema.json'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install schema validator
+        run: python -m pip install 'jsonschema>=4.0,<5'
+      - name: Verify 480 questions and independent answer key
+        run: python "12_코드/recall_essay/verify_bank.py"
+      - name: Test safe essay AI scoring (offline mock)
+        run: python -m unittest discover -s "12_코드/recall_essay" -p 'test_evaluator.py' -v

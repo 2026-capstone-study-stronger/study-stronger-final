@@ -1,0 +1,9 @@
+﻿courseKey,courseName,existingQuestions,newDraftQuestions,totalQuestions
+CM1,공통수학1,0,29,29
+CM2,공통수학2,0,76,76
+ALG,대수,452,162,614
+CAL1,미적분Ⅰ,450,168,618
+PROB,확률과 통계,0,311,311
+CAL2,미적분Ⅱ,0,297,297
+GEO,기하,0,218,218
+UNMAPPED,교육과정 대응 보류,0,4,4

@@ -1,0 +1,204 @@
+{
+  "dateSeoul": "2026-11-16",
+  "serverTests": {
+    "total": 250,
+    "passed": 250,
+    "skipped": 0,
+    "suites": {
+      "accounts": {
+        "tests": 33,
+        "seconds": 17.868,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_ai_pipeline": {
+        "tests": 19,
+        "seconds": 7.865,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_auth": {
+        "tests": 12,
+        "seconds": 0.337,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_branch_cleanup": {
+        "tests": 5,
+        "seconds": 0.053,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_catalog": {
+        "tests": 6,
+        "seconds": 0.214,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_curriculum_mapper": {
+        "tests": 22,
+        "seconds": 2.727,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_feedback_contracts": {
+        "tests": 6,
+        "seconds": 0.074,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_integration_access": {
+        "tests": 16,
+        "seconds": 0.532,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_kice_collection": {
+        "tests": 13,
+        "seconds": 0.152,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_learning_features": {
+        "tests": 15,
+        "seconds": 1.792,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_local_study": {
+        "tests": 7,
+        "seconds": 0.356,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_prototype_storage": {
+        "tests": 18,
+        "seconds": 2.027,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_question_collection": {
+        "tests": 13,
+        "seconds": 2.213,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_question_delivery": {
+        "tests": 7,
+        "seconds": 0.001,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_question_delivery_api": {
+        "tests": 5,
+        "seconds": 0.157,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_question_delivery_db": {
+        "tests": 5,
+        "seconds": 2.026,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_question_delivery_inputs": {
+        "tests": 4,
+        "seconds": 0.26,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_recall_bank": {
+        "tests": 18,
+        "seconds": 15.229,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_study_integration": {
+        "tests": 16,
+        "seconds": 3.103,
+        "passed": true,
+        "skipped": 0
+      },
+      "test_worker_evaluation_storage": {
+        "tests": 10,
+        "seconds": 0.772,
+        "passed": true,
+        "skipped": 0
+      }
+    },
+    "dataScope": "DISPOSABLE_POSTGRESQL_SYNTHETIC_ACCOUNTS_ONLY"
+  },
+  "upstreamEssayTests": {
+    "total": 8,
+    "passed": 8
+  },
+  "liveHttps": {
+    "baseUrl": "https://v010.15-134-69-148.sslip.io/api/v1",
+    "catalogCount": 480,
+    "byType": {
+      "ESSAY": 120,
+      "CHOICE": 120,
+      "SHORT": 120,
+      "OX": 120
+    },
+    "essayResults": [
+      {
+        "case": "MODEL_ANSWER",
+        "verdict": "CORRECT",
+        "score": 4.0,
+        "model": "claude-sonnet-5-5",
+        "feedbackKeys": [
+          "notice",
+          "missing",
+          "misunderstood",
+          "correctConcept",
+          "wellUnderstood",
+          "nextLearningQuestion"
+        ]
+      },
+      {
+        "case": "PARTIAL_EXPLANATION",
+        "verdict": "PARTIAL",
+        "score": 1.6,
+        "model": "claude-sonnet-5-5"
+      },
+      {
+        "case": "INCORRECT_EXPLANATION",
+        "verdict": "INCORRECT",
+        "score": 0.0,
+        "model": "claude-sonnet-5-5"
+      }
+    ],
+    "checks": {
+      "questionKeysHidden": true,
+      "provenance": true,
+      "allFourTypesSubmitted": true,
+      "objectiveAndShortCorrect": true,
+      "ownerIsolation": true,
+      "idempotency": true,
+      "sixLogicalEvents": true,
+      "bktNotApplied": true,
+      "unauthenticated401": true,
+      "revokedToken401": true
+    },
+    "storedCounts": {
+      "questions": 480,
+      "assigned_difficulty": 0,
+      "production_public": 0
+    },
+    "productionCheck": {
+      "database": "study_rpg",
+      "recallBankInstalled": false
+    }
+  },
+  "uiExampleValidation": {
+    "htmlStateStructure": "PASS",
+    "flutterBuild": "NOT_RUN_SDK_UNAVAILABLE",
+    "realDevice": "NOT_RUN"
+  },
+  "privacy": {
+    "rawLogsIncluded": false,
+    "accountIdentifiersIncluded": false,
+    "credentialsIncluded": false
+  }
+}

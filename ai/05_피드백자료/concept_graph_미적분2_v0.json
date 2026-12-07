@@ -1,0 +1,160 @@
+{
+ "_설명": "미적분Ⅱ 개념 연결 그래프 초안. prereq = 막혔을 때 돌아가 볼 개념(이전), next = 고치고 나면 풀 수 있는 개념(다음·발전). 다른 과목 개념도 들어갈 수 있다. 근거: 2022 개정 교육과정의 과목 위계와 단원 내 성취기준 순서, 승준 패키지 unit_learning_guides.csv '선수학습' 열(패키지 자체 작성 초안 · 공식 출처 아님). 연결 내용은 Claude 초안(교사 검토 전).",
+ "version": "v0.1 (2026-11-12, Claude 초안 · 검토 전)",
+ "nodes": {
+  "MATH-2022-CAL2-LIMIT-001": {
+   "name": "수열의 수렴과 극한 계산",
+   "prereq": [
+    "MATH-2022-ALG-SEQ-004",
+    "MATH-2022-CAL1-LIMIT-002"
+   ],
+   "next": [
+    "MATH-2022-CAL2-LIMIT-002",
+    "MATH-2022-CAL2-LIMIT-003"
+   ]
+  },
+  "MATH-2022-CAL2-LIMIT-002": {
+   "name": "등비수열의 극한",
+   "prereq": [
+    "MATH-2022-CAL2-LIMIT-001",
+    "MATH-2022-ALG-SEQ-002"
+   ],
+   "next": [
+    "MATH-2022-CAL2-LIMIT-003"
+   ]
+  },
+  "MATH-2022-CAL2-LIMIT-003": {
+   "name": "급수의 수렴과 등비급수",
+   "prereq": [
+    "MATH-2022-CAL2-LIMIT-002",
+    "MATH-2022-ALG-SEQ-003"
+   ],
+   "next": [
+    "MATH-2022-CAL2-INT-003"
+   ]
+  },
+  "MATH-2022-CAL2-DIFF-001": {
+   "name": "지수·로그함수의 극한과 미분",
+   "prereq": [
+    "MATH-2022-ALG-EXPLOG-006",
+    "MATH-2022-CAL1-DIFF-003"
+   ],
+   "next": [
+    "MATH-2022-CAL2-DIFF-003",
+    "MATH-2022-CAL2-INT-001"
+   ]
+  },
+  "MATH-2022-CAL2-DIFF-002": {
+   "name": "삼각함수의 덧셈과 극한·미분",
+   "prereq": [
+    "MATH-2022-ALG-TRIG-003",
+    "MATH-2022-CAL1-LIMIT-002"
+   ],
+   "next": [
+    "MATH-2022-CAL2-DIFF-003",
+    "MATH-2022-CAL2-INT-001"
+   ]
+  },
+  "MATH-2022-CAL2-DIFF-003": {
+   "name": "몫과 합성함수의 미분",
+   "prereq": [
+    "MATH-2022-CAL2-DIFF-001",
+    "MATH-2022-CAL2-DIFF-002",
+    "MATH-2022-CM2-FUNC-003"
+   ],
+   "next": [
+    "MATH-2022-CAL2-DIFF-004",
+    "MATH-2022-CAL2-DIFF-005"
+   ]
+  },
+  "MATH-2022-CAL2-DIFF-004": {
+   "name": "매개변수·음함수·역함수의 미분",
+   "prereq": [
+    "MATH-2022-CAL2-DIFF-003",
+    "MATH-2022-CM2-FUNC-004"
+   ],
+   "next": [
+    "MATH-2022-CAL2-DIFF-006",
+    "MATH-2022-CAL2-DIFF-007"
+   ]
+  },
+  "MATH-2022-CAL2-DIFF-005": {
+   "name": "이계도함수와 그래프",
+   "prereq": [
+    "MATH-2022-CAL2-DIFF-003",
+    "MATH-2022-CAL1-DIFF-006"
+   ],
+   "next": [
+    "MATH-2022-CAL2-DIFF-006"
+   ]
+  },
+  "MATH-2022-CAL2-DIFF-006": {
+   "name": "접선과 방정식·부등식의 활용",
+   "prereq": [
+    "MATH-2022-CAL2-DIFF-004",
+    "MATH-2022-CAL2-DIFF-005",
+    "MATH-2022-CAL1-DIFF-008"
+   ],
+   "next": []
+  },
+  "MATH-2022-CAL2-DIFF-007": {
+   "name": "미분과 운동",
+   "prereq": [
+    "MATH-2022-CAL2-DIFF-004",
+    "MATH-2022-CAL1-DIFF-009"
+   ],
+   "next": [
+    "MATH-2022-CAL2-INT-005"
+   ]
+  },
+  "MATH-2022-CAL2-INT-001": {
+   "name": "여러 함수의 부정적분과 정적분",
+   "prereq": [
+    "MATH-2022-CAL2-DIFF-001",
+    "MATH-2022-CAL2-DIFF-002",
+    "MATH-2022-CAL1-INT-002"
+   ],
+   "next": [
+    "MATH-2022-CAL2-INT-002"
+   ]
+  },
+  "MATH-2022-CAL2-INT-002": {
+   "name": "치환적분과 부분적분",
+   "prereq": [
+    "MATH-2022-CAL2-INT-001",
+    "MATH-2022-CAL2-DIFF-003"
+   ],
+   "next": [
+    "MATH-2022-CAL2-INT-003",
+    "MATH-2022-CAL2-INT-004"
+   ]
+  },
+  "MATH-2022-CAL2-INT-003": {
+   "name": "정적분과 급수의 관계",
+   "prereq": [
+    "MATH-2022-CAL2-LIMIT-003",
+    "MATH-2022-CAL2-INT-001"
+   ],
+   "next": [
+    "MATH-2022-CAL2-INT-004"
+   ]
+  },
+  "MATH-2022-CAL2-INT-004": {
+   "name": "적분으로 구하는 넓이와 부피",
+   "prereq": [
+    "MATH-2022-CAL2-INT-002",
+    "MATH-2022-CAL1-INT-003"
+   ],
+   "next": []
+  },
+  "MATH-2022-CAL2-INT-005": {
+   "name": "적분과 운동",
+   "prereq": [
+    "MATH-2022-CAL2-INT-002",
+    "MATH-2022-CAL2-DIFF-007",
+    "MATH-2022-CAL1-INT-004"
+   ],
+   "next": []
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "submissionId": "22222222-2222-4222-8222-222222222222",
+  "evaluationId": "55555555-5555-4555-8555-555555555555",
+  "status": "COMPLETED",
+  "completedAt": "2026-11-12T11:03:41+00:00",
+  "visibility": "VISIBLE",
+  "evaluation": {
+    "score": 3.0,
+    "scoreScale": "SCORE_1_5",
+    "grade": "B",
+    "normalizedScore": 0.5,
+    "criteria": [
+      {
+        "criterionId": "CONCEPT_UNDERSTANDING",
+        "label": "개념 이해도",
+        "score": 3,
+        "scoreScale": "SCORE_1_5",
+        "grade": "B",
+        "normalizedScore": 0.5,
+        "rationale": "넓이를 정적분으로 나타내 A=2B 식을 세우는 개념 선택은 맞지만, x≥0 구간의 x절편 Q를 x<0 식의 근(-1+√7)으로 잘못 잡았고 x>Q에서 f(x)<0이라는 부호 확인도 드러나지 않았습니다."
+      },
+      {
+        "criterionId": "SOLUTION_PROCESS",
+        "label": "풀이 과정",
+        "score": 3,
+        "scoreScale": "SCORE_1_5",
+        "grade": "B",
+        "normalizedScore": 0.5,
+        "rationale": "근 구하기, 정적분 계산, k에 대한 방정식 인수분해까지 주요 단계는 있으나 A=2B 식을 세워 상수항이 소거되는 과정이 생략되어 있고 Q값 오류가 섞여 있습니다."
+      }
+    ],
+    "errors": [
+      {
+        "type": "CONCEPT_ERROR",
+        "description": "x≥0에서의 식 -x²+2x+6=0의 근은 1+√7인데, x<0에서의 식의 근 -1+√7을 점 Q의 x좌표로 사용해 적분 구간을 잘못 정했습니다.",
+        "itemLabel": "13",
+        "conceptId": "MATH-2022-CAL1-INT-003",
+        "evidenceBlockIds": [
+          "p1-b6",
+          "p1-b9",
+          "p1-b10"
+        ]
+      },
+      {
+        "type": "REASONING_ERROR",
+        "description": "B의 적분 결과에 있던 √7 포함 상수항이 다음 줄에서 근거 없이 사라졌고, A=2B 식을 세우는 과정과 B 구간에서 f(x)<0이라 부호를 바꿔야 한다는 근거가 적혀 있지 않습니다.",
+        "itemLabel": "13",
+        "conceptId": "MATH-2022-CAL1-INT-003",
+        "evidenceBlockIds": [
+          "p1-b9"
+        ]
+      }
+    ],
+    "weakConcepts": [
+      {
+        "conceptId": "MATH-2022-CAL1-INT-003",
+        "name": "정적분으로 구하는 넓이",
+        "reason": "구간별로 정의된 함수에서 해당 구간의 식으로 교점을 구하고 각 구간의 부호를 확인해 넓이를 세우는 과정이 불안정합니다."
+      }
+    ],
+    "feedback": "넓이를 정적분으로 나타내 k에 대한 삼차방정식으로 정리하고 k=6까지 찾아낸 흐름이 아주 좋아요! 다만 점 Q는 x≥0일 때의 식 -x²+2x+6=0에서 구해야 하므로 1+√7이 되고, A=2B 식을 세울 때 B 쪽은 f(x)<0이라 부호를 바꾼다는 점을 꼭 적어 주세요.",
+    "nextDirection": "구간별로 정의된 함수에서 각 구간의 식으로 x절편을 구하고, 부호를 확인한 뒤 ∫|f(x)|dx로 넓이를 세우는 문제를 연습해 보세요.",
+    "isProvisional": false,
+    "method": "llm",
+    "evaluatorVersion": "eval-v0.2-draft",
+    "rubricVersion": "0.1",
+    "transcriptionId": "77777777-7777-4777-8777-777777777777",
+    "transcriptionVersion": 1
+  },
+  "reward": {
+    "_설명": "필드와 값은 승준 님 EXP 설계 후 확정. 화면에는 totalExp 표시",
+    "status": "GRANTED",
+    "sourceType": "SUBMISSION",
+    "totalExp": null
+  }
+}

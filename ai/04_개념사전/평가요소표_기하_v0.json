@@ -1,0 +1,305 @@
+{
+ "_설명": "평가 요소 표 초안 — 기하. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+ "status": "DRAFT",
+ "common": {
+  "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+   "단순 사칙 계산",
+   "인수분해·전개의 중간 과정 (단, 인수분해 후 해 제시는 필요)",
+   "문제 조건 옮겨 쓰기",
+   "교과서 기본 공식"
+  ],
+  "생략 시 감점(★, 교사 A 2-9)": [
+   "부호 변화 확인",
+   "조건·범위 확인",
+   "경우 나눔의 근거",
+   "결론으로 넘어가는 이유"
+  ],
+  "근거 인정 규칙(교사 A·B 2-8)": [
+   "교육과정 안 성질 → 충족",
+   "교육과정 밖이지만 맞는 성질 → 결과 인정, 근거만 부분충족",
+   "틀림·근거 없음 → 미충족",
+   "애매하면 부분충족 + '확인 필요' (교사 A 8-6)"
+  ]
+ },
+ "rows": [
+  {
+   "concept_code": "MATH-2022-GEO-CONIC-001",
+   "concept_name": "포물선",
+   "standards": [
+    "12기하01-01"
+   ],
+   "elements": [
+    "★ 초점·준선의 정의(거리가 같은 점)로 식을 세움",
+    "y²=4px / x²=4py에서 p로 초점·준선 결정",
+    "평행이동 반영",
+    "요구한 값"
+   ],
+   "as_sub_concept_check": "방정식·초점·준선",
+   "allowed_omission": "식 전개",
+   "outside_method": "—",
+   "common_error": "y²=4px에서 초점을 (4p,0)으로 / 준선 부호 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하01-01] 포물선의 뜻을 알고, 포물선을 방정식으로 표현할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.164)"
+    ],
+    "packageDraftCommonError": [
+     "4p와 p 혼동, 준선의 부호 오류"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-CONIC-002",
+   "concept_name": "타원",
+   "standards": [
+    "12기하01-02"
+   ],
+   "elements": [
+    "★ 두 초점까지 거리의 합=장축의 길이 2a",
+    "★ 타원은 c²=a²−b² (a>b>0)",
+    "초점·꼭짓점·방정식"
+   ],
+   "as_sub_concept_check": "방정식·초점",
+   "allowed_omission": "식 전개",
+   "outside_method": "—",
+   "common_error": "타원에서 c²=a²+b²로 / 거리의 합을 2b로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하01-02] 타원의 뜻을 알고, 타원을 방정식으로 표현할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.164)"
+    ],
+    "packageDraftCommonError": [
+     "c²=a²+b²로 잘못 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-CONIC-003",
+   "concept_name": "쌍곡선",
+   "standards": [
+    "12기하01-03"
+   ],
+   "elements": [
+    "★ 두 초점까지 거리의 차의 절댓값=주축의 길이 2a",
+    "★ 쌍곡선은 c²=a²+b²",
+    "점근선 y=±(b/a)x",
+    "요구한 값"
+   ],
+   "as_sub_concept_check": "방정식·초점·점근선",
+   "allowed_omission": "식 전개",
+   "outside_method": "—",
+   "common_error": "쌍곡선에서 c²=a²−b²로 / 점근선 기울기 a/b로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하01-03] 쌍곡선의 뜻을 알고, 쌍곡선을 방정식으로 표현할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.164)"
+    ],
+    "packageDraftCommonError": [
+     "타원의 초점 관계와 혼동, 두 갈래 중 하나만 그림"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-CONIC-004",
+   "concept_name": "이차곡선의 접선",
+   "standards": [
+    "12기하01-04"
+   ],
+   "elements": [
+    "접점·기울기 조건 확인 (곡선 위의 점인지)",
+    "★ 기울기 m인 접선은 판별식 D=0 또는 공식 사용, 곡선 밖의 점은 접점을 미지수로",
+    "접선의 방정식"
+   ],
+   "as_sub_concept_check": "접선의 방정식",
+   "allowed_omission": "판별식 계산",
+   "outside_method": "—",
+   "common_error": "곡선 밖의 점에 접점 공식 적용 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하01-04] 이차곡선의 접선의 방정식을 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.164)"
+    ],
+    "packageDraftCommonError": [
+     "곡선 위에 있지 않은 점을 접점 공식에 대입"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-SPACE-001",
+   "concept_name": "공간에서의 위치 관계",
+   "standards": [
+    "12기하02-01"
+   ],
+   "elements": [
+    "직선·평면의 위치 관계 분류 (꼬인 위치 포함)",
+    "★ 직선⊥평면은 평면 위 교차하는 두 직선과 수직임을 근거로",
+    "결론"
+   ],
+   "as_sub_concept_check": "위치 관계·증명",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "한 직선과만 수직이라 평면과 수직이라 단정 / 꼬인 위치 누락 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하02-01] 직선과 직선, 직선과 평면, 평면과 평면의 위치 관계에 대한 간단한 증명을 할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.165)"
+    ],
+    "packageDraftCommonError": [
+     "그림에서 수직처럼 보인다는 이유만으로 단정"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-SPACE-002",
+   "concept_name": "삼수선 정리와 정사영",
+   "standards": [
+    "12기하02-02",
+    "12기하02-03"
+   ],
+   "elements": [
+    "★ 삼수선 정리 적용 시 수직 조건 두 개를 명시",
+    "★ 정사영의 넓이 S′=S cosθ (θ는 두 평면이 이루는 각)",
+    "요구한 값"
+   ],
+   "as_sub_concept_check": "거리·넓이·각",
+   "allowed_omission": "삼각비 계산",
+   "outside_method": "—",
+   "common_error": "수직 조건 생략 / 정사영 넓이에 sin 사용 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하02-02] 삼수선 정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.165)",
+     "[12기하02-03] 도형의 정사영의 뜻을 알고, 도형과 정사영의 관계를 탐구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.165)"
+    ],
+    "packageDraftCommonError": [
+     "서로 다른 수선의 발을 같은 점으로 처리",
+     "선분과 평면의 각을 평면 사이 각 대신 사용"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-SPACE-003",
+   "concept_name": "공간좌표와 구의 방정식",
+   "standards": [
+    "12기하02-04",
+    "12기하02-05"
+   ],
+   "elements": [
+    "두 점 사이 거리 (z좌표 포함)",
+    "내분점 좌표 (m:n 순서)",
+    "★ 구의 방정식에서 완전제곱으로 중심·반지름, 반지름²>0 확인",
+    "값"
+   ],
+   "as_sub_concept_check": "거리·좌표·중심·반지름",
+   "allowed_omission": "완전제곱 전개",
+   "outside_method": "—",
+   "common_error": "z좌표 누락 / 반지름을 r² 그대로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하02-04] 좌표공간에서 두 점 사이의 거리와 선분의 내분점의 좌표를 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.165)",
+     "[12기하02-05] 구를 방정식으로 표현할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.165)"
+    ],
+    "packageDraftCommonError": [
+     "z좌표 누락, 좌표축에 따라 서로 다른 내분비 적용",
+     "구의 반지름과 단면 원의 반지름 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-VECTOR-001",
+   "concept_name": "평면·공간벡터와 연산",
+   "standards": [
+    "12기하03-01"
+   ],
+   "elements": [
+    "벡터의 크기·방향 구분 (같은 벡터=크기·방향 같음)",
+    "★ 덧셈(삼각형·평행사변형), 뺄셈 AB→=OB→−OA→ 순서",
+    "결과 벡터"
+   ],
+   "as_sub_concept_check": "벡터 식",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "AB→=OA→−OB→로 뒤집음 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하03-01] 벡터의 뜻을 알고, 벡터의 덧셈, 뺄셈, 실수배를 할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.166)"
+    ],
+    "packageDraftCommonError": [
+     "시작점이 다르면 같은 벡터가 아니라고 판단"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-VECTOR-002",
+   "concept_name": "위치벡터와 좌표 표현",
+   "standards": [
+    "12기하03-02"
+   ],
+   "elements": [
+    "위치벡터를 성분으로 표현",
+    "★ 내분점 위치벡터 (m b→+n a→)/(m+n)",
+    "★ 크기 |a→|=√(성분 제곱합)",
+    "값"
+   ],
+   "as_sub_concept_check": "성분·크기",
+   "allowed_omission": "성분 계산",
+   "outside_method": "—",
+   "common_error": "내분점 계수 m, n 위치 바꿈 / 크기를 성분 합으로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하03-02] 위치벡터의 뜻을 알고, 벡터와 좌표를 대응시켜 표현할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.166)"
+    ],
+    "packageDraftCommonError": [
+     "AB=OA-OB로 방향 반대"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-VECTOR-003",
+   "concept_name": "벡터의 내적",
+   "standards": [
+    "12기하03-03"
+   ],
+   "elements": [
+    "★ 내적은 스칼라: a→·b→=|a→||b→|cosθ = 성분곱의 합",
+    "수직 ⇔ 내적 0 (영벡터 아닌 경우)",
+    "각·크기 계산"
+   ],
+   "as_sub_concept_check": "내적·각",
+   "allowed_omission": "성분 계산",
+   "outside_method": "—",
+   "common_error": "내적을 벡터로 / |a→+b→|=|a→|+|b→|로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하03-03] 내적의 뜻을 알고, 두 벡터의 내적을 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.166)"
+    ],
+    "packageDraftCommonError": [
+     "내적을 벡터로 출력, 영벡터와의 각을 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-GEO-VECTOR-004",
+   "concept_name": "벡터로 표현하는 직선·평면·구",
+   "standards": [
+    "12기하03-04",
+    "12기하03-05"
+   ],
+   "elements": [
+    "★ 직선: 지나는 점과 방향벡터 (평면: 지나는 점과 법선벡터)",
+    "평면의 방정식 a(x−x₁)+b(y−y₁)+c(z−z₁)=0",
+    "구: |p→−c→|=r",
+    "방정식"
+   ],
+   "as_sub_concept_check": "방정식",
+   "allowed_omission": "전개",
+   "outside_method": "—",
+   "common_error": "방향벡터와 법선벡터 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12기하03-04] 벡터를 이용하여 직선의 방정식을 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.166)",
+     "[12기하03-05] 좌표공간에서 벡터를 이용하여 평면의 방정식과 구의 방정식을 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.166)"
+    ],
+    "packageDraftCommonError": [
+     "방향벡터와 법선벡터 혼동",
+     "법선 방향을 평면 위 진행 방향으로 해석"
+    ]
+   }
+  }
+ ]
+}

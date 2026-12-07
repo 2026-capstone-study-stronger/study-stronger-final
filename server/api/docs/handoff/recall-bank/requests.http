@@ -1,0 +1,56 @@
+@baseUrl = https://v010.15-134-69-148.sslip.io/api/v1
+@accessToken = REPLACE_WITH_SERVICE_ACCESS_TOKEN
+@sessionId = REPLACE_WITH_EVALUATED_SESSION_UUID
+@recallAttemptId = REPLACE_WITH_RECALL_ATTEMPT_UUID
+@questionId = REPLACE_WITH_QUESTION_ID
+@createRequestId = 40ab58b6-d5bc-4cb7-b08a-65c930202d32
+
+### 1. 기능 확인: 기존 앱의 회원/게스트 서비스 토큰 사용
+GET {{baseUrl}}/recall-bank/config
+Authorization: Bearer {{accessToken}}
+
+### 2. 해당 세션의 학습 개념
+GET {{baseUrl}}/recall-bank/sessions/{{sessionId}}/concepts
+Authorization: Bearer {{accessToken}}
+
+### 3. 네 유형 출제. 같은 요청 재시도에는 같은 createRequestId 사용
+POST {{baseUrl}}/recall-bank/attempts
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "clientRequestId": "{{createRequestId}}",
+  "sessionId": "{{sessionId}}",
+  "countsByType": {"OX": 1, "CHOICE": 1, "SHORT": 1, "ESSAY": 1},
+  "prioritizeWeak": true
+}
+
+### 4. 문항 순서는 응답의 questionNo 기준. 아래는 형식 예시이며 실제 번호·보기 ID로 교체
+POST {{baseUrl}}/recall-bank/attempts/{{recallAttemptId}}/answers
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "answers": [
+    {"questionNo": 1, "answer": "2"},
+    {"questionNo": 2, "answer": "학생이 직접 쓴 설명"},
+    {"questionNo": 3, "answer": "O"},
+    {"questionNo": 4, "answer": "0.5"}
+  ]
+}
+
+### 5. GRADING이면 2~3초 후 다시 조회. NEEDS_REVIEW는 미확정 점수
+GET {{baseUrl}}/recall-bank/attempts/{{recallAttemptId}}
+Authorization: Bearer {{accessToken}}
+
+### 6. 이 세션의 사용자 기록
+GET {{baseUrl}}/recall-bank/attempts?sessionId={{sessionId}}
+Authorization: Bearer {{accessToken}}
+
+### 7. 출처
+GET {{baseUrl}}/recall-bank/questions/{{questionId}}/provenance
+Authorization: Bearer {{accessToken}}
+
+### 8. 사용자별 개념 관측. BKT 계산·학습도 갱신은 하지 않음
+GET {{baseUrl}}/recall-bank/observations
+Authorization: Bearer {{accessToken}}

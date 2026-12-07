@@ -1,0 +1,229 @@
+{
+  "status": "ISOLATED_VALIDATION_PASSED",
+  "sourceBase": "d8ee499e48c2f8a7845e976742339101ba419c29",
+  "originalPullRequestHead": "19c04bad6c3aac4d0eb44ae266afe324bf022358",
+  "aiRevision": "5f6d1ee29bfd189c7998e5eeb071b2b9f16c795a",
+  "regression": {
+    "completedAt": "2026-11-17T03:35:42.958830+09:00",
+    "isolatedDatabase": true,
+    "migrations": [
+      "013",
+      "014",
+      "015",
+      "016",
+      "017",
+      "018",
+      "20261115_question_review_links",
+      "20261116_recall_bank",
+      "20261116_separate_math_grades"
+    ],
+    "total": 333,
+    "passed": true,
+    "skipped": 0,
+    "suites": [
+      {
+        "suite": "accounts",
+        "tests": 46,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_ai_pipeline",
+        "tests": 21,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_auth",
+        "tests": 12,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_branch_cleanup",
+        "tests": 5,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_catalog",
+        "tests": 6,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_curriculum_mapper",
+        "tests": 22,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_feedback_contracts",
+        "tests": 6,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_integration_access",
+        "tests": 17,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_kice_collection",
+        "tests": 13,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_learner_model",
+        "tests": 24,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_learning_features",
+        "tests": 15,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_learning_link",
+        "tests": 32,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_local_study",
+        "tests": 7,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_prototype_storage",
+        "tests": 18,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_collection",
+        "tests": 13,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_delivery",
+        "tests": 7,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_delivery_api",
+        "tests": 5,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_delivery_db",
+        "tests": 5,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_delivery_inputs",
+        "tests": 4,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_discovery",
+        "tests": 2,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_recall_bank",
+        "tests": 18,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_review_difficulty",
+        "tests": 6,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_service_recall_materials",
+        "tests": 3,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_study_integration",
+        "tests": 16,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_worker_evaluation_storage",
+        "tests": 10,
+        "skipped": 0,
+        "passed": true
+      }
+    ]
+  },
+  "learningRecallBktBoundary": {
+    "completedAt": "2026-11-17T03:38:44.166009+09:00",
+    "isolatedDatabase": true,
+    "migrations": [
+      "013",
+      "014",
+      "015",
+      "016",
+      "017",
+      "018",
+      "20261115_question_review_links",
+      "20261116_recall_bank",
+      "20261116_separate_math_grades"
+    ],
+    "total": 80,
+    "passed": true,
+    "skipped": 0,
+    "suites": [
+      {
+        "suite": "test_learner_model",
+        "tests": 24,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_learning_link",
+        "tests": 32,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_recall_bank",
+        "tests": 18,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_review_difficulty",
+        "tests": 6,
+        "skipped": 0,
+        "passed": true
+      }
+    ]
+  },
+  "schemaTables": 35,
+  "independentExamGrades": true,
+  "profileAndPriorAtomic": true,
+  "existingObservationsPreserved": true,
+  "newRecallBktStatus": "NOT_APPLIED",
+  "unreviewedRecallProductionPublication": false,
+  "liveProviderVerification": false,
+  "productionDeployment": false,
+  "schemaReference": "Clean isolated migrations; live comparison is a separate deployment check."
+}

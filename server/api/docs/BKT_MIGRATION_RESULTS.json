@@ -1,0 +1,11 @@
+{
+  "database": "study_rpg_v010",
+  "port": 5433,
+  "migrations": [
+    "017_learner_model.sql",
+    "018_learner_observation_context.sql"
+  ],
+  "legacyTablesPreserved": 81,
+  "legacyDataUnchanged": true,
+  "schemaAuditPassed": true
+}

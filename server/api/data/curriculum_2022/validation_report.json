@@ -1,0 +1,179 @@
+{
+  "dataset_version": "2022.2026-10-31.v2",
+  "counts": {
+    "courses": 20,
+    "major_units": 70,
+    "chapters": 130,
+    "subunits": 357,
+    "official_standards": 359,
+    "knowledge_groups": 359,
+    "concept_terms": 963,
+    "unit_guides": 70,
+    "worked_examples": 70,
+    "legacy_concepts": 120
+  },
+  "checks": {
+    "official_standard_to_knowledge_one_to_one": true,
+    "all_70_units_have_guides_and_examples": true,
+    "all_359_standards_have_official_level_page_references": true,
+    "display_statements_have_no_private_use_glyphs": true,
+    "sqlite_foreign_keys": "ok",
+    "sqlite_integrity": "ok",
+    "all_sqlite_table_counts_match_json": true,
+    "existing_120_concept_codes_preserved": true
+  },
+  "limits": [
+    "PostgreSQL seed는 운영 DB에서 실행하지 않음.",
+    "자체 작성 수학 해설·수준·예시의 교과 전문가 전수 검토는 미완료.",
+    "기존 120개 개념과의 이름 유사도 매핑은 후보이며 의미 검증 전."
+  ],
+  "integration_checks": {
+    "curriculum_json_schema": "passed",
+    "api_output_schema_and_rejection_fixture": "passed; structural fixtures only, no API inference executed",
+    "official_standard_sequences_per_unit": "70 unit sequences complete",
+    "all_standard_text_endings_glyphs_source_pages": "359 passed",
+    "concept_subunit_unit_links_and_learning_fields": "passed",
+    "sqlite_actual_lookup_and_integrity": "passed",
+    "postgresql_seed_structure": "14 tables and every expected row present; transaction and schema isolation checked; PostgreSQL execution not performed",
+    "lookup_exact_selection_truncation_and_fail_closed": "passed",
+    "workbook": "7 rendered sheets; 121 intended cell changes; formula, table, column and pane definitions preserved; exported caches have no cell errors",
+    "all_sqlite_payloads_match_json": true,
+    "markdown_csv_jsonl_json_synchronization": "all 359 knowledge groups and all 70 examples checked",
+    "postgresql_syntax": "3901 statements parsed with PostgreSQL grammar; PostgreSQL execution not performed"
+  },
+  "deep_audit": {
+    "unchanged_official_standards_concept_codes_and_counts": true,
+    "official_359_raw_text_and_level_page_crosscheck": "359/359 matched original PDF text or consecutive left-column cells",
+    "delimiter_and_curriculum_regressions": "passed",
+    "all_70_examples_have_same_unit_official_standard_links": true,
+    "independent_quantitative_examples": {
+      "count": 63,
+      "unit_keys": [
+        "CM1.POLY",
+        "CM1.EQ",
+        "CM1.COUNT",
+        "CM1.MATRIX",
+        "CM2.COORD",
+        "CM2.SET",
+        "CM2.FUNC",
+        "ALG.EXPLOG",
+        "ALG.TRIG",
+        "ALG.SEQ",
+        "CAL1.LIMIT",
+        "CAL1.DIFF",
+        "CAL1.INT",
+        "PROB.COUNT",
+        "PROB.PROB",
+        "PROB.STAT",
+        "CAL2.LIMIT",
+        "CAL2.DIFF",
+        "CAL2.INT",
+        "GEO.CONIC",
+        "GEO.SPACE",
+        "GEO.VECTOR",
+        "BM1.POLY",
+        "BM1.EQ",
+        "BM1.COUNT",
+        "BM1.MATRIX",
+        "BM2.COORD",
+        "BM2.SET",
+        "BM2.FUNC",
+        "ECON.NUM",
+        "ECON.FUNC",
+        "ECON.MATRIX",
+        "ECON.DIFF",
+        "AI.BIGDATA",
+        "AI.TEXT",
+        "AI.IMAGE",
+        "AI.OPT",
+        "JOB.NUM",
+        "JOB.REL",
+        "JOB.GEO",
+        "JOB.DATA",
+        "CULT.ART",
+        "CULT.LIFE",
+        "CULT.SOC",
+        "CULT.ENV",
+        "PSTAT.ANALYSIS",
+        "RESEARCH.METHOD",
+        "PMATH.CALC",
+        "PMATH.GEO",
+        "PMATH.STAT",
+        "DIS.COUNT",
+        "DIS.REC",
+        "DIS.BOOL",
+        "DIS.GRAPH",
+        "HALG.VECTOR",
+        "HALG.LINEAR",
+        "HALG.EIGEN",
+        "HCAL.APPLY",
+        "HCAL.POLAR",
+        "HCAL.SERIES",
+        "HCAL.ODE",
+        "HGEO.CURVE",
+        "HGEO.SURFACE"
+      ],
+      "methods": [
+        "enumeration",
+        "NumPy linear algebra",
+        "SciPy quadrature",
+        "normal and t distribution quantiles",
+        "counterexamples and boundaries"
+      ]
+    },
+    "api_grounding_adversarial_cases": {
+      "accepted_valid": 1,
+      "rejected_invalid": 10,
+      "cases": [
+        "unknown_standard",
+        "wrong_concept",
+        "invented_quote",
+        "grade_without_policy",
+        "wrong_version",
+        "level_without_evidence",
+        "unknown_reference",
+        "wrong_location",
+        "unreadable_with_level",
+        "school_grade"
+      ]
+    }
+  },
+  "audit_content_changes": 31,
+  "audit_findings": [
+    {
+      "type": "delimiter_corruption",
+      "count": 3,
+      "standard_codes": [
+        "12대수01-01",
+        "12확통02-04",
+        "12고대01-07"
+      ],
+      "fixed": true
+    },
+    {
+      "type": "missing_conditions_and_wording",
+      "fixed": true,
+      "examples": [
+        "sphere-plane tangent/disjoint cases",
+        "projection boundary angles",
+        "same literal part for like terms",
+        "matrix expression terminology"
+      ]
+    },
+    {
+      "type": "curriculum_alignment",
+      "fixed": true,
+      "examples": [
+        "CAL1 integral introduction",
+        "BM2 coordinate example",
+        "CULT life/social examples",
+        "PSTAT inferential statistics example"
+      ]
+    },
+    {
+      "type": "api_response_grounding",
+      "fixed": true,
+      "negative_cases_rejected": 10
+    }
+  ]
+}

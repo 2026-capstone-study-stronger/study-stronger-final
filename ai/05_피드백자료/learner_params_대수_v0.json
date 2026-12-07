@@ -1,0 +1,270 @@
+{
+ "_설명": "학생 모델(BKT) 개념별 기본값 초안. pInit=처음 학생이 이미 알 확률, pLearn=한 번 풀 때 배울 확률, pSlip=알아도 틀릴 확률, pGuess=몰라도 맞힐 확률. difficultyOffset=등급으로 처음 값을 정할 때 이 개념의 정답률 보정(예: -0.1이면 평균보다 10%p 어려움, null이면 보정 없음). strategies=이 개념에 쓸 수 있는 설명 방식 순서 (GRAPH는 y=f(x) 증감표·그래프가 되는 개념만, PREREQ는 개념 연결 그래프에 선행 개념이 있을 때만). 지금은 모든 개념 같은 확률값(팀 합의 전). 사용자가 쌓이면 전체 채점 기록(익명 집계)으로 다시 추정한다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 팀 논의 전. 미적분Ⅰ 값은 11/05 대경 초안과 같음)",
+ "halfLifeDays": 30,
+ "concepts": {
+  "MATH-2022-ALG-EXPLOG-001": {
+   "name": "거듭제곱근",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-002": {
+   "name": "지수의 확장과 지수법칙",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-003": {
+   "name": "로그의 뜻과 성질",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-004": {
+   "name": "상용로그",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-005": {
+   "name": "지수함수의 그래프",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-006": {
+   "name": "로그함수의 그래프",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-007": {
+   "name": "지수방정식과 지수부등식",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-008": {
+   "name": "로그방정식과 로그부등식",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-001": {
+   "name": "일반각과 호도법",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-002": {
+   "name": "삼각함수의 뜻과 관계",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-003": {
+   "name": "삼각함수의 그래프",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-004": {
+   "name": "삼각함수를 포함한 방정식과 부등식",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-005": {
+   "name": "사인법칙",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-006": {
+   "name": "코사인법칙",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-007": {
+   "name": "삼각형의 넓이",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-SEQ-001": {
+   "name": "등차수열과 합",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-SEQ-002": {
+   "name": "등비수열과 합",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-SEQ-003": {
+   "name": "합의 기호 시그마",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-SEQ-004": {
+   "name": "수열의 귀납적 정의",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-ALG-SEQ-005": {
+   "name": "수학적 귀납법",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  }
+ }
+}

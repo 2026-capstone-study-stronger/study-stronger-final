@@ -1,0 +1,15 @@
+# api.example.com을 실제 DNS가 연결된 도메인으로 바꾼다.
+# FastAPI는 같은 서버의 127.0.0.1:8000에서 실행한다.
+api.example.com {
+    @api path /api/v1 /api/v1/*
+    handle @api {
+        reverse_proxy 127.0.0.1:8000
+    }
+    @public path /health /docs /docs/* /redoc /openapi.json
+    handle @public {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        respond "Not found" 404
+    }
+}

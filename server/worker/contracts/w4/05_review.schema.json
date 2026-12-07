@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "review.v1",
+  "title": "복습 세트 (객관식 2~3문항, 문제은행)",
+  "description": "assessment_runs(purpose=REVIEW, mode=PRACTICE) + assessment_items(grading_route=RULE_DIRECT). 문항은 문제은행(question_versions)에서만, AI 생성 문항은 rating_eligible=false.",
+  "type": "object",
+  "required": [
+    "reviewId",
+    "runId",
+    "dueDate",
+    "cycleNo",
+    "items"
+  ],
+  "properties": {
+    "reviewId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "review_tasks.id (대표 일정)"
+    },
+    "runId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "dueDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "cycleNo": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1·3·7일 간격의 회차"
+    },
+    "origin": {
+      "enum": [
+        "EVAL_WEAK",
+        "RECALL_MISSING",
+        "STUDIED_TODAY"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "itemId",
+          "questionVersionId",
+          "conceptId",
+          "stem",
+          "choices"
+        ],
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "questionVersionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conceptId": {
+            "type": "string",
+            "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+          },
+          "stem": {
+            "type": "string",
+            "description": "Markdown + LaTeX"
+          },
+          "choices": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            }
+          },
+          "sourceType": {
+            "enum": [
+              "KICE",
+              "EDU_OFFICE",
+              "OTHER_PAST",
+              "AI_GENERATED"
+            ]
+          },
+          "difficulty": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "정답률 기반 D, 없으면 null"
+          }
+        }
+      }
+    },
+    "submission": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "clientRequestId",
+        "answers"
+      ],
+      "properties": {
+        "clientRequestId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "itemId",
+              "choice"
+            ],
+            "properties": {
+              "itemId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "choice": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "answerSec": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "results",
+        "correctCount",
+        "nextDueDate"
+      ],
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "itemId",
+              "isCorrect",
+              "correctChoice"
+            ],
+            "properties": {
+              "itemId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "isCorrect": {
+                "type": "boolean"
+              },
+              "correctChoice": {
+                "type": "integer"
+              },
+              "explanation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "nextDueDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "exp": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "복습 EXP = 2N + 2C + B"
+        }
+      }
+    }
+  }
+}

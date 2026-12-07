@@ -1,0 +1,4 @@
+{
+  "errorCode": "INVALID_REQUEST",
+  "message": "요청 필드·UUID·날짜·형식을 확인하세요."
+}

@@ -1,0 +1,35 @@
+{
+  "_설명": "사진 2장 + PDF 3쪽을 한 번에 제출한 경우. page는 제출 전체에서 1부터 이어지는 번호, pageInFile은 파일 안의 쪽 번호",
+  "pages": [
+    {
+      "page": 1,
+      "fileId": "…61",
+      "pageInFile": 1,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "page": 2,
+      "fileId": "…62",
+      "pageInFile": 1,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "page": 3,
+      "fileId": "…63",
+      "pageInFile": 1,
+      "mimeType": "application/pdf"
+    },
+    {
+      "page": 4,
+      "fileId": "…63",
+      "pageInFile": 2,
+      "mimeType": "application/pdf"
+    },
+    {
+      "page": 5,
+      "fileId": "…63",
+      "pageInFile": 3,
+      "mimeType": "application/pdf"
+    }
+  ]
+}

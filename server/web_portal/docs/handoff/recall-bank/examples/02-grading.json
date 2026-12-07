@@ -1,0 +1,208 @@
+{
+  "recallAttemptId": "11111111-1111-4111-8111-111111111111",
+  "sessionId": "22222222-2222-4222-8222-222222222222",
+  "status": "GRADING",
+  "createdAt": "2026-11-16T08:00:00Z",
+  "answeredAt": "2026-11-16T08:01:00Z",
+  "bktStatus": "NOT_APPLIED",
+  "questions": [
+    {
+      "questionId": "MATH-2022-CM1-POLY-001-MC-01",
+      "questionVersionId": "33333333-3333-4333-8333-000000000001",
+      "questionVersion": 1,
+      "course": "공통수학1",
+      "unitCode": "MATH-2022-CM1-POLY",
+      "conceptCode": "MATH-2022-CM1-POLY-001",
+      "questionType": "CHOICE",
+      "prompt": "(x+1)(x+2)에서 x의 계수는?",
+      "choices": [
+        {
+          "id": "1",
+          "text": "2"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "4"
+        },
+        {
+          "id": "4",
+          "text": "5"
+        }
+      ],
+      "difficulty": null,
+      "difficultySource": null,
+      "reviewStatus": "SELF_REVIEWED_TEACHER_PENDING",
+      "teacherReviewed": false,
+      "sourceUrl": "/api/v1/recall-bank/questions/MATH-2022-CM1-POLY-001-MC-01/provenance",
+      "questionNo": 1,
+      "itemId": "44444444-4444-4444-8444-000000000001",
+      "priorUserCount": 0,
+      "priorSessionCount": 0,
+      "answer": "2",
+      "answeredAt": "2026-11-16T08:01:00Z",
+      "gradingStatus": "COMPLETED",
+      "result": {
+        "verdict": "CORRECT",
+        "score": 1,
+        "maxScore": 1,
+        "semanticSimilarity": null,
+        "needsReview": false,
+        "gradingMethod": "EXACT_CHOICE_ID",
+        "gradingModel": null,
+        "rubricVersion": "RECALL_RULES_V1",
+        "gradingConfidence": 1,
+        "feedback": {
+          "wellUnderstood": [],
+          "missing": [],
+          "misunderstood": [],
+          "correctConcept": {
+            "modelAnswer": "2",
+            "explanation": "(x+1)(x+2)=x²+3x+2입니다."
+          },
+          "nextLearningQuestion": "xy와 x²y는 왜 동류항이 아닐까요?",
+          "notice": "교사 최종 검수 전 테스트 문항입니다."
+        },
+        "bktEligible": false,
+        "eventKey": "recall:44444444-4444-4444-8444-000000000001:MATH-2022-CM1-POLY-001",
+        "gradingRevision": 1
+      },
+      "gradingRevision": 1
+    },
+    {
+      "questionId": "MATH-2022-CM1-POLY-001-ES-01",
+      "questionVersionId": "33333333-3333-4333-8333-000000000002",
+      "questionVersion": 1,
+      "course": "공통수학1",
+      "unitCode": "MATH-2022-CM1-POLY",
+      "conceptCode": "MATH-2022-CM1-POLY-001",
+      "questionType": "ESSAY",
+      "prompt": "분배법칙과 동류항을 모으는 원리를 설명해 보세요.",
+      "choices": [],
+      "difficulty": null,
+      "difficultySource": null,
+      "reviewStatus": "SELF_REVIEWED_TEACHER_PENDING",
+      "teacherReviewed": false,
+      "sourceUrl": "/api/v1/recall-bank/questions/MATH-2022-CM1-POLY-001-ES-01/provenance",
+      "questionNo": 2,
+      "itemId": "44444444-4444-4444-8444-000000000002",
+      "priorUserCount": 0,
+      "priorSessionCount": 0,
+      "answer": "동류항은 문자의 부분이 같은 항입니다.",
+      "answeredAt": "2026-11-16T08:01:00Z",
+      "gradingStatus": "RUNNING",
+      "result": null,
+      "gradingRevision": 0
+    },
+    {
+      "questionId": "MATH-2022-CM1-POLY-001-TF-01",
+      "questionVersionId": "33333333-3333-4333-8333-000000000003",
+      "questionVersion": 1,
+      "course": "공통수학1",
+      "unitCode": "MATH-2022-CM1-POLY",
+      "conceptCode": "MATH-2022-CM1-POLY-001",
+      "questionType": "OX",
+      "prompt": "다항식 (x+1)(x+2)에서 x의 계수는 3이다. 참이면 O, 거짓이면 X를 고르세요.",
+      "choices": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "difficulty": null,
+      "difficultySource": null,
+      "reviewStatus": "SELF_REVIEWED_TEACHER_PENDING",
+      "teacherReviewed": false,
+      "sourceUrl": "/api/v1/recall-bank/questions/MATH-2022-CM1-POLY-001-TF-01/provenance",
+      "questionNo": 3,
+      "itemId": "44444444-4444-4444-8444-000000000003",
+      "priorUserCount": 0,
+      "priorSessionCount": 0,
+      "answer": "O",
+      "answeredAt": "2026-11-16T08:01:00Z",
+      "gradingStatus": "COMPLETED",
+      "result": {
+        "verdict": "CORRECT",
+        "score": 1,
+        "maxScore": 1,
+        "semanticSimilarity": null,
+        "needsReview": false,
+        "gradingMethod": "EXACT_CHOICE_ID",
+        "gradingModel": null,
+        "rubricVersion": "RECALL_RULES_V1",
+        "gradingConfidence": 1,
+        "feedback": {
+          "wellUnderstood": [],
+          "missing": [],
+          "misunderstood": [],
+          "correctConcept": {
+            "modelAnswer": "O",
+            "explanation": "(x+1)(x+2)=x²+3x+2입니다."
+          },
+          "nextLearningQuestion": "xy와 x²y는 왜 동류항이 아닐까요?",
+          "notice": "교사 최종 검수 전 테스트 문항입니다."
+        },
+        "bktEligible": false,
+        "eventKey": "recall:44444444-4444-4444-8444-000000000003:MATH-2022-CM1-POLY-001",
+        "gradingRevision": 1
+      },
+      "gradingRevision": 1
+    },
+    {
+      "questionId": "MATH-2022-CM1-POLY-001-SA-01",
+      "questionVersionId": "33333333-3333-4333-8333-000000000004",
+      "questionVersion": 1,
+      "course": "공통수학1",
+      "unitCode": "MATH-2022-CM1-POLY",
+      "conceptCode": "MATH-2022-CM1-POLY-001",
+      "questionType": "SHORT",
+      "prompt": "(x+1)(x+2)에서 x의 계수는?",
+      "choices": [],
+      "difficulty": null,
+      "difficultySource": null,
+      "reviewStatus": "SELF_REVIEWED_TEACHER_PENDING",
+      "teacherReviewed": false,
+      "sourceUrl": "/api/v1/recall-bank/questions/MATH-2022-CM1-POLY-001-SA-01/provenance",
+      "questionNo": 4,
+      "itemId": "44444444-4444-4444-8444-000000000004",
+      "priorUserCount": 0,
+      "priorSessionCount": 0,
+      "answer": "3",
+      "answeredAt": "2026-11-16T08:01:00Z",
+      "gradingStatus": "COMPLETED",
+      "result": {
+        "verdict": "CORRECT",
+        "score": 1,
+        "maxScore": 1,
+        "semanticSimilarity": null,
+        "needsReview": false,
+        "gradingMethod": "BOUNDED_MATH_RULES",
+        "gradingModel": null,
+        "rubricVersion": "RECALL_RULES_V1",
+        "gradingConfidence": 1,
+        "feedback": {
+          "wellUnderstood": [],
+          "missing": [],
+          "misunderstood": [],
+          "correctConcept": {
+            "modelAnswer": "3",
+            "explanation": "(x+1)(x+2)=x²+3x+2입니다."
+          },
+          "nextLearningQuestion": "xy와 x²y는 왜 동류항이 아닐까요?",
+          "notice": "교사 최종 검수 전 테스트 문항입니다."
+        },
+        "bktEligible": false,
+        "eventKey": "recall:44444444-4444-4444-8444-000000000004:MATH-2022-CM1-POLY-001",
+        "gradingRevision": 1
+      },
+      "gradingRevision": 1
+    }
+  ]
+}

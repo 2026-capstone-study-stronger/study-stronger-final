@@ -1,0 +1,392 @@
+{
+ "_설명": "평가 요소 표 초안 — 확률과 통계. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+ "status": "DRAFT",
+ "common": {
+  "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+   "단순 사칙 계산",
+   "인수분해·전개의 중간 과정 (단, 인수분해 후 해 제시는 필요)",
+   "문제 조건 옮겨 쓰기",
+   "교과서 기본 공식"
+  ],
+  "생략 시 감점(★, 교사 A 2-9)": [
+   "부호 변화 확인",
+   "조건·범위 확인",
+   "경우 나눔의 근거",
+   "결론으로 넘어가는 이유"
+  ],
+  "근거 인정 규칙(교사 A·B 2-8)": [
+   "교육과정 안 성질 → 충족",
+   "교육과정 밖이지만 맞는 성질 → 결과 인정, 근거만 부분충족",
+   "틀림·근거 없음 → 미충족",
+   "애매하면 부분충족 + '확인 필요' (교사 A 8-6)"
+  ]
+ },
+ "rows": [
+  {
+   "concept_code": "MATH-2022-PROB-COUNT-001",
+   "concept_name": "중복순열과 같은 것이 있는 순열",
+   "standards": [
+    "12확통01-01"
+   ],
+   "elements": [
+    "★ 중복 허용 여부와 대상의 구별 여부(같은 것이 있는지)를 근거로 공식 선택",
+    "중복순열 nʳ(무엇이 무엇을 고르는지 n, r 대응) 또는 n!/(p!q!…)",
+    "경우의 수"
+   ],
+   "as_sub_concept_check": "경우의 수",
+   "allowed_omission": "거듭제곱·계승 계산",
+   "outside_method": "—",
+   "common_error": "nʳ과 rⁿ 혼동 / 같은 것을 구별해 셈 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통01-01] 중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구하는 방법을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.134)"
+    ],
+    "packageDraftCommonError": [
+     "중복 허용 여부와 동일한 대상의 구별 가능성 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-COUNT-002",
+   "concept_name": "중복조합",
+   "standards": [
+    "12확통01-02"
+   ],
+   "elements": [
+    "★ 중복조합 상황(구별 없는 대상을 중복 허용해 고름)임을 근거로 ₙHᵣ=ₙ₊ᵣ₋₁Cᵣ 사용",
+    "★ '적어도 하나' 조건은 먼저 하나씩 나눠 준 뒤 변수 변환",
+    "경우의 수"
+   ],
+   "as_sub_concept_check": "경우의 수",
+   "allowed_omission": "조합 계산",
+   "outside_method": "—",
+   "common_error": "양의 정수해와 음이 아닌 정수해 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통01-02] 중복조합을 이해하고, 중복조합의 수를 구하는 방법을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.134)"
+    ],
+    "packageDraftCommonError": [
+     "최소 한 개 조건을 비음수 조건과 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-COUNT-003",
+   "concept_name": "이항정리",
+   "standards": [
+    "12확통01-03"
+   ],
+   "elements": [
+    "일반항 ₙCᵣ aⁿ⁻ʳ bʳ",
+    "★ 구하는 차수에 맞는 r을 정하고 계수(상수 부분의 거듭제곱 포함)까지 계산",
+    "계수 또는 값"
+   ],
+   "as_sub_concept_check": "계수",
+   "allowed_omission": "거듭제곱 계산",
+   "outside_method": "직접 전개 → 방법 무관, 충족",
+   "common_error": "이항계수만 쓰고 상수 부분의 거듭제곱 누락 / r번째 항과 지수 r 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통01-03] 이항정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.134)"
+    ],
+    "packageDraftCommonError": [
+     "r번째 항과 r 지수를 혼동, 계수와 항 자체 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-PROB-001",
+   "concept_name": "확률의 뜻과 기본 성질",
+   "standards": [
+    "12확통02-01"
+   ],
+   "elements": [
+    "★ 표본공간의 근원사건이 같은 정도로 일어남을 확인(또는 그렇게 되도록 구별)",
+    "사건의 경우의 수 / 표본공간의 경우의 수",
+    "확률"
+   ],
+   "as_sub_concept_check": "확률",
+   "allowed_omission": "분수 계산",
+   "outside_method": "—",
+   "common_error": "동일 가능성 확인 없이 경우의 수의 비로 계산 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통02-01] 확률의 개념을 이해하고 기본 성질을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.135)"
+    ],
+    "packageDraftCommonError": [
+     "동일 가능성 확인 없이 경우의 수의 비로 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-PROB-002",
+   "concept_name": "확률의 덧셈과 여사건",
+   "standards": [
+    "12확통02-02",
+    "12확통02-03"
+   ],
+   "elements": [
+    "★ 두 사건이 배반인지 확인하고 아니면 P(A∩B)를 뺌",
+    "★ (여사건) '적어도' 등은 같은 표본공간에서 1−P(Aᶜ)",
+    "확률"
+   ],
+   "as_sub_concept_check": "확률",
+   "allowed_omission": "분수 계산",
+   "outside_method": "—",
+   "common_error": "배반이 아닌데 교집합 보정 생략 / 여사건을 다른 표본공간에서 계산 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통02-02] 확률의 덧셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.135)",
+     "[12확통02-03] 여사건의 확률을 이해하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.135)"
+    ],
+    "packageDraftCommonError": [
+     "배반하지 않는데 교집합 보정을 생략",
+     "여사건을 다른 표본공간에서 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-PROB-003",
+   "concept_name": "조건부확률",
+   "standards": [
+    "12확통02-04"
+   ],
+   "elements": [
+    "★ 조건이 되는 사건(분모)을 확정해 P(A|B)=P(A∩B)/P(B)로 식을 세움",
+    "필요하면 표·나무그림으로 전체 확률 계산",
+    "확률"
+   ],
+   "as_sub_concept_check": "조건부확률",
+   "allowed_omission": "분수 계산",
+   "outside_method": "—",
+   "common_error": "P(A|B)와 P(B|A)를 바꿈 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통02-04] 조건부확률을 이해하고, 이를 실생활과 연결하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.135)"
+    ],
+    "packageDraftCommonError": [
+     "P(A∣B)와 P(B∣A)를 바꿈"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-PROB-004",
+   "concept_name": "독립·종속과 확률의 곱셈",
+   "standards": [
+    "12확통02-05",
+    "12확통02-06"
+   ],
+   "elements": [
+    "★ 독립 판정은 P(A∩B)=P(A)P(B)로 확인 (배반과 구분)",
+    "★ 시행이 종속(비복원 등)이면 조건부확률로 곱셈정리 적용",
+    "확률"
+   ],
+   "as_sub_concept_check": "독립 여부·확률",
+   "allowed_omission": "분수 계산",
+   "outside_method": "—",
+   "common_error": "배반이면 독립으로 판단 / 종속 시행을 독립 곱으로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통02-05] 사건의 독립과 종속을 이해하고, 이를 판단할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.135)",
+     "[12확통02-06] 확률의 곱셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.135)"
+    ],
+    "packageDraftCommonError": [
+     "서로 겹치지 않으면 독립이라고 판단",
+     "종속인 시행을 독립 곱으로 처리"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-STAT-001",
+   "concept_name": "확률변수와 확률분포",
+   "standards": [
+    "12확통03-01"
+   ],
+   "elements": [
+    "확률변수가 가질 수 있는 값과 각 확률을 표로 정리",
+    "★ 확률의 합이 1임을 확인(미지수 결정에 사용)",
+    "확률분포·요구한 확률"
+   ],
+   "as_sub_concept_check": "확률분포",
+   "allowed_omission": "분수 계산",
+   "outside_method": "—",
+   "common_error": "값과 확률 혼동 / 확률 합 검산 누락 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통03-01] 확률변수와 확률분포의 뜻을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.136)"
+    ],
+    "packageDraftCommonError": [
+     "가능한 값과 그 확률을 혼동, 확률합 검산 누락"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-STAT-002",
+   "concept_name": "이산확률변수의 평균과 표준편차",
+   "standards": [
+    "12확통03-02"
+   ],
+   "elements": [
+    "E(X)=Σxp, V(X)=E(X²)−{E(X)}²",
+    "★ aX+b의 평균·분산·표준편차 성질(V(aX+b)=a²V(X)) 적용",
+    "값"
+   ],
+   "as_sub_concept_check": "평균·분산·표준편차",
+   "allowed_omission": "곱의 합 계산",
+   "outside_method": "—",
+   "common_error": "분산을 기댓값처럼 선형 계산 / 분산과 표준편차 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통03-02] 이산확률변수의 기댓값(평균)과 표준편차를 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.136)"
+    ],
+    "packageDraftCommonError": [
+     "분산을 기댓값처럼 선형 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-STAT-003",
+   "concept_name": "이항분포",
+   "standards": [
+    "12확통03-03"
+   ],
+   "elements": [
+    "★ 독립 시행·일정한 성공확률 p를 확인해 B(n, p)로 둠",
+    "P(X=r)=ₙCᵣpʳ(1−p)ⁿ⁻ʳ, E=np, V=np(1−p)",
+    "값"
+   ],
+   "as_sub_concept_check": "확률·평균·분산",
+   "allowed_omission": "계산",
+   "outside_method": "—",
+   "common_error": "이항분포 조건 미확인 / V=np로 계산 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통03-03] 이항분포의 뜻과 성질을 이해하고, 평균과 표준편차를 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.136)"
+    ],
+    "packageDraftCommonError": [
+     "독립성이나 일정한 성공확률을 확인하지 않음"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-STAT-004",
+   "concept_name": "정규분포와 표준정규분포",
+   "standards": [
+    "12확통03-04"
+   ],
+   "elements": [
+    "★ N(m, σ²)의 둘째 값이 분산임을 반영해 Z=(X−m)/σ로 표준화",
+    "표준정규분포표·대칭성으로 확률 계산",
+    "확률 또는 값"
+   ],
+   "as_sub_concept_check": "확률",
+   "allowed_omission": "표 읽기",
+   "outside_method": "—",
+   "common_error": "둘째 값을 표준편차로 오인 / 대칭성 오적용 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통03-04] 정규분포의 뜻과 성질을 이해하고, 이항분포와의 관계를 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.136)"
+    ],
+    "packageDraftCommonError": [
+     "N(μ,σ²)의 두 번째 값을 표준편차로 오인"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-STAT-005",
+   "concept_name": "모집단과 표본추출",
+   "standards": [
+    "12확통03-05"
+   ],
+   "elements": [
+    "★ 표본추출 방법이 모집단을 대표하는지(임의추출 여부) 판단 근거",
+    "모집단·표본·전수조사·표본조사 구분"
+   ],
+   "as_sub_concept_check": "표본 판단",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "큰 표본이면 대표성이 있다고 단정 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통03-05] 모집단과 표본의 뜻을 알고, 표본추출의 방법을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.136)"
+    ],
+    "packageDraftCommonError": [
+     "큰 표본이면 어떤 추출 방식도 대표성이 있다고 단정"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-STAT-006",
+   "concept_name": "표본평균과 모평균",
+   "standards": [
+    "12확통03-06"
+   ],
+   "elements": [
+    "E(X̄)=m",
+    "★ V(X̄)=σ²/n, σ(X̄)=σ/√n (표본의 표준편차와 구분)",
+    "확률·값"
+   ],
+   "as_sub_concept_check": "표본평균의 분포",
+   "allowed_omission": "계산",
+   "outside_method": "—",
+   "common_error": "표본평균의 표준편차를 σ로 / σ/n으로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통03-06] 표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.136)"
+    ],
+    "packageDraftCommonError": [
+     "표본의 표준편차와 표본평균의 표준오차 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-STAT-007",
+   "concept_name": "표본비율과 모비율",
+   "standards": [
+    "12확통03-06"
+   ],
+   "elements": [
+    "E(p̂)=p",
+    "★ V(p̂)=p(1−p)/n",
+    "확률·값"
+   ],
+   "as_sub_concept_check": "표본비율의 분포",
+   "allowed_omission": "계산",
+   "outside_method": "—",
+   "common_error": "표본비율의 분산을 p(1−p)로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통03-06] 표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.136)"
+    ],
+    "packageDraftCommonError": [
+     "표본의 표준편차와 표본평균의 표준오차 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-PROB-STAT-008",
+   "concept_name": "모평균·모비율의 추정과 해석",
+   "standards": [
+    "12확통03-07"
+   ],
+   "elements": [
+    "신뢰구간 x̄ ± k·σ/√n (또는 p̂ ± k√(p̂q̂/n))",
+    "★ 신뢰도의 뜻(같은 방법을 반복할 때 구간이 모평균을 포함하는 비율)으로 해석",
+    "구간·길이·필요한 n"
+   ],
+   "as_sub_concept_check": "신뢰구간",
+   "allowed_omission": "계산",
+   "outside_method": "—",
+   "common_error": "구간 속 모수에 확률을 부여하는 해석 / 표본 크기와 구간 길이 관계 오해 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[12확통03-07] 공학 도구를 이용하여 모평균 및 모비율을 추정하고 그 결과를 해석할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.136)"
+    ],
+    "packageDraftCommonError": [
+     "이미 정해진 구간 속 고정 모수에 확률을 직접 부여하는 해석"
+    ]
+   }
+  }
+ ]
+}

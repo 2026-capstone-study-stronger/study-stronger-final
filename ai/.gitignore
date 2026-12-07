@@ -1,0 +1,30 @@
+# 비밀 (절대 올리지 않음)
+.env
+.env.*
+!.env.example
+*.key
+
+# 실제 학생 자료 (사진·실제 풀이 전사·실측 결과)
+*.jpg
+*.jpeg
+*.png
+*.pdf
+12_코드/reference_set/inputs/R0[7-9].json
+12_코드/reference_set/inputs/R1[0-4].json
+12_코드/line_check/out/
+12_코드/preprocess/out_imgs/
+12_코드/preprocess/base.json
+12_코드/preprocess/calib.json
+12_코드/preprocess/holdout.json
+
+# 실행 결과
+12_코드/run_eval/results/
+results/
+*.log
+
+# 파이썬·OS
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

@@ -1,0 +1,176 @@
+{
+ "_설명": "미적분Ⅰ 개념 연결 그래프 초안. prereq = 막혔을 때 돌아가 볼 개념(이전), next = 고치고 나면 풀 수 있는 개념(다음·발전). 다른 과목 개념도 prereq에 들어갈 수 있다.",
+ "version": "v0 (2026-11-01, 대경 초안 · 승준 검토 전)",
+ "nodes": {
+  "MATH-2022-CAL1-LIMIT-001": {
+   "name": "함수의 극한",
+   "prereq": [
+    "MATH-2022-CM2-FUNC-001"
+   ],
+   "next": [
+    "MATH-2022-CAL1-LIMIT-002",
+    "MATH-2022-CAL1-LIMIT-003"
+   ]
+  },
+  "MATH-2022-CAL1-LIMIT-002": {
+   "name": "극한의 성질과 계산",
+   "prereq": [
+    "MATH-2022-CAL1-LIMIT-001",
+    "MATH-2022-CM1-POLY-005"
+   ],
+   "next": [
+    "MATH-2022-CAL1-LIMIT-003",
+    "MATH-2022-CAL1-DIFF-001"
+   ]
+  },
+  "MATH-2022-CAL1-LIMIT-003": {
+   "name": "함수의 연속",
+   "prereq": [
+    "MATH-2022-CAL1-LIMIT-001",
+    "MATH-2022-CAL1-LIMIT-002"
+   ],
+   "next": [
+    "MATH-2022-CAL1-LIMIT-004",
+    "MATH-2022-CAL1-DIFF-002"
+   ]
+  },
+  "MATH-2022-CAL1-LIMIT-004": {
+   "name": "연속함수의 성질",
+   "prereq": [
+    "MATH-2022-CAL1-LIMIT-003"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-005",
+    "MATH-2022-CAL1-DIFF-007"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-001": {
+   "name": "미분계수",
+   "prereq": [
+    "MATH-2022-CAL1-LIMIT-002"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-002",
+    "MATH-2022-CAL1-DIFF-003",
+    "MATH-2022-CAL1-DIFF-004"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-002": {
+   "name": "미분가능성과 연속성",
+   "prereq": [
+    "MATH-2022-CAL1-DIFF-001",
+    "MATH-2022-CAL1-LIMIT-003"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-005"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-003": {
+   "name": "다항함수의 도함수",
+   "prereq": [
+    "MATH-2022-CAL1-DIFF-001"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-004",
+    "MATH-2022-CAL1-DIFF-006"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-004": {
+   "name": "접선의 방정식",
+   "prereq": [
+    "MATH-2022-CAL1-DIFF-003",
+    "MATH-2022-CM2-COORD-003"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-008"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-005": {
+   "name": "평균값 정리",
+   "prereq": [
+    "MATH-2022-CAL1-DIFF-002",
+    "MATH-2022-CAL1-LIMIT-004"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-006"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-006": {
+   "name": "함수의 증감과 극값",
+   "prereq": [
+    "MATH-2022-CAL1-DIFF-003",
+    "MATH-2022-CM1-POLY-005",
+    "MATH-2022-CM1-EQ-011"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-007",
+    "MATH-2022-CAL1-DIFF-008"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-007": {
+   "name": "함수의 그래프와 최대·최소",
+   "prereq": [
+    "MATH-2022-CAL1-DIFF-006"
+   ],
+   "next": [
+    "MATH-2022-CAL1-DIFF-008"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-008": {
+   "name": "미분을 이용한 방정식과 부등식",
+   "prereq": [
+    "MATH-2022-CAL1-DIFF-006",
+    "MATH-2022-CAL1-DIFF-007",
+    "MATH-2022-CM1-EQ-007"
+   ],
+   "next": [
+    "MATH-2022-CAL1-INT-003"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-009": {
+   "name": "직선 운동의 속도와 가속도",
+   "prereq": [
+    "MATH-2022-CAL1-DIFF-003",
+    "MATH-2022-CAL1-DIFF-006"
+   ],
+   "next": [
+    "MATH-2022-CAL1-INT-004"
+   ]
+  },
+  "MATH-2022-CAL1-INT-001": {
+   "name": "다항함수의 부정적분",
+   "prereq": [
+    "MATH-2022-CAL1-DIFF-003"
+   ],
+   "next": [
+    "MATH-2022-CAL1-INT-002"
+   ]
+  },
+  "MATH-2022-CAL1-INT-002": {
+   "name": "다항함수의 정적분",
+   "prereq": [
+    "MATH-2022-CAL1-INT-001"
+   ],
+   "next": [
+    "MATH-2022-CAL1-INT-003",
+    "MATH-2022-CAL1-INT-004"
+   ]
+  },
+  "MATH-2022-CAL1-INT-003": {
+   "name": "정적분으로 구하는 넓이",
+   "prereq": [
+    "MATH-2022-CAL1-INT-002",
+    "MATH-2022-CAL1-DIFF-008"
+   ],
+   "next": []
+  },
+  "MATH-2022-CAL1-INT-004": {
+   "name": "정적분과 직선 운동",
+   "prereq": [
+    "MATH-2022-CAL1-INT-002",
+    "MATH-2022-CAL1-DIFF-009"
+   ],
+   "next": []
+  }
+ }
+}

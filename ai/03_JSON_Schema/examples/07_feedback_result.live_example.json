@@ -1,0 +1,271 @@
+{
+ "contractVersion": "FEEDBACK_20261101",
+ "itemIndex": 0,
+ "grade": "C",
+ "summary": {
+  "headline": "극대가 되는 x를 정할 때 f'(x)의 부호 변화를 확인하지 않았습니다.",
+  "strength": "p1-b2에서 f'(x)=3x^2-6x-9를 3(x-3)(x+1)로 인수분해해 x=-1, x=3을 정확히 찾았습니다.",
+  "nextAction": "f'(x)=3(x-3)(x+1)의 부호를 구간별로 적어 증감표를 만들어 보세요.",
+  "levelEstimate": null
+ },
+ "marks": [
+  {
+   "blockId": "p1-b3",
+   "kind": "ERROR",
+   "label": "개념 오류"
+  }
+ ],
+ "diagnoses": [
+  {
+   "errorType": "CONCEPT_ERROR",
+   "errorTypeLabel": "개념 오류",
+   "blockId": "p1-b3",
+   "studentQuote": "$x=3$에서 극대",
+   "misconception": {
+    "id": "MC-DIF-10",
+    "name": "극대·극소를 뒤바꿈",
+    "studentBelief": "f'의 부호가 +에서 -로 바뀌면 극소다"
+   },
+   "explanation": "f'(x)=3(x-3)(x+1)에서 x=0이면 f'(0)=-9로 음수이고 x=4이면 f'(4)=15로 양수입니다. x=3 주변에서 부호가 -에서 +로 바뀌므로 x=3은 극대가 아닙니다."
+  }
+ ],
+ "hints": [
+  {
+   "level": 1,
+   "text": "p1-b3에서 x=3을 극대라고 정한 근거를 다시 살펴보세요.",
+   "collapsed": false
+  },
+  {
+   "level": 2,
+   "text": "극대와 극소는 f'(x)의 부호가 어느 방향으로 바뀔 때 생기나요?",
+   "collapsed": true
+  },
+  {
+   "level": 3,
+   "text": "x<-1, -1<x<3, x>3 구간에서 f'(x)=3(x-3)(x+1)의 부호를 각각 적어 보세요.",
+   "collapsed": true
+  }
+ ],
+ "modelFeedback": {
+  "quoteBlockId": "p1-b3",
+  "quote": "$x=3$에서 극대",
+  "misconception": {
+   "id": "MC-DIF-10",
+   "name": "극대·극소를 뒤바꿈",
+   "studentBelief": "f'의 부호가 +에서 -로 바뀌면 극소다"
+  },
+  "explanation": "x=3 왼쪽에서는 f'(x)<0이고 오른쪽에서는 f'(x)>0입니다. 부호가 -에서 +로 바뀌므로 극소입니다. 극대가 되는 x는 f'의 부호가 +에서 -로 바뀌는 점입니다.",
+  "refutation": {
+   "text": "f(x)=x³-3x 는 f'(-2)=9>0, f'(0)=-3<0 이므로 x=-1에서 증가→감소, 극대다. f(-1)=2 > f(1)=-2.",
+   "verified": true
+  },
+  "principle": "증가하다 감소하면 극대(꼭대기), 감소하다 증가하면 극소(골짜기)다.",
+  "fixedLines": [
+   {
+    "blockId": "p1-b3",
+    "original": "$x=3$에서 극대",
+    "fixed": "$x=3$에서 극소",
+    "verified": null
+   }
+  ],
+  "selfExplainPrompt": "f'(x)의 부호가 바뀌는 방향과 극대·극소는 어떤 관계인지 자기 말로 설명해 보세요.",
+  "habit": "증감표 화살표(↗↘)를 그리고 꼭대기·골짜기로 읽는다.",
+  "reviewPoint": "함수의 증감과 극값"
+ },
+ "conceptCard": {
+  "conceptCode": "MATH-2022-CAL1-DIFF-006",
+  "name": "함수의 증감과 극값",
+  "standardCode": "12미적Ⅰ-02-07",
+  "standardText": "함수의 증가와 감소, 극대와 극소를 판정하고 설명할 수 있다.",
+  "explanation": "f'의 부호로 증감을 판단한다. +→-는 극대, -→+는 극소의 충분한 판정 근거이다. f'(a)=0만으로 극값을 단정할 수 없다.",
+  "commonError": "도함수의 영점을 모두 극값으로 처리",
+  "studySteps": [
+   "평균변화율을 접선으로 연결",
+   "미분법 검산",
+   "부호표·그래프 작성",
+   "접점·구간 끝점·운동 방향 비교"
+  ],
+  "levelGoals": {
+   "L1": "미분계수의 정의와 기본 미분을 계산한다.",
+   "L2": "접선·증감·극값·최대최소·운동 문제를 스스로 푼다.",
+   "L3": "영점과 부호 변화의 차이, 경계와 정리의 조건을 설명한다."
+  },
+  "checkArtifact": "도함수와 판정 근거가 함께 있는 증감표 또는 그래프",
+  "workedExample": {
+   "id": "MATH-2022-CAL1-DIFF-EX01",
+   "task": "f(x)=x³-3x의 극값을 구하라.",
+   "steps": [
+    "f'(x)=3(x-1)(x+1)을 구한다",
+    "도함수 부호는 x<-1에서 +, -1<x<1에서 -, x>1에서 +이다",
+    "증감 변화를 이용해 함수값을 계산한다"
+   ],
+   "answer": "극댓값 2(x=-1), 극솟값 -2(x=1)",
+   "check": "f'=0만 쓰지 않고 부호가 바뀌는 방향을 근거로 남긴다."
+  },
+  "source": {
+   "datasetVersion": "2022.2026-10-31.v2",
+   "status": "DRAFT"
+  }
+ },
+ "visuals": [
+  {
+   "kind": "sign_table",
+   "variable": "x",
+   "expr": "k + x^{3} - 3 x^{2} - 9 x",
+   "derivative": "3 \\left(x - 3\\right) \\left(x + 1\\right)",
+   "criticalPoints": [
+    {
+     "x": "-1",
+     "xValue": -1.0,
+     "fValue": "k + 5",
+     "type": "극대"
+    },
+    {
+     "x": "3",
+     "xValue": 3.0,
+     "fValue": "k - 27",
+     "type": "극소"
+    }
+   ],
+   "intervals": [
+    {
+     "from": null,
+     "to": "-1",
+     "sign": "+",
+     "trend": "증가"
+    },
+    {
+     "from": "-1",
+     "to": "3",
+     "sign": "-",
+     "trend": "감소"
+    },
+    {
+     "from": "3",
+     "to": null,
+     "sign": "+",
+     "trend": "증가"
+    }
+   ],
+   "computedBy": "sympy"
+  }
+ ],
+ "similarQuestions": [
+  {
+   "sourceKey": "TEAM-2026-11-CAL-1",
+   "title": "팀 예시 문항 1번",
+   "typeCode": "DIF_EXTREMUM_PARAM",
+   "band": "약 5등급 이하",
+   "correctRate": 0.62,
+   "rateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+   "reason": "같은 착각(극대·극소를 뒤바꿈)을 다시 확인하는 문제"
+  },
+  {
+   "sourceKey": "TEAM-2026-11-CAL-2",
+   "title": "팀 예시 문항 2번",
+   "typeCode": "DIF_EXTREMUM_PARAM",
+   "band": "약 5등급 이하",
+   "correctRate": 0.48,
+   "rateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+   "reason": "같은 착각(극대·극소를 뒤바꿈)을 다시 확인하는 문제"
+  },
+  {
+   "sourceKey": "TEAM-2026-11-CAL-3",
+   "title": "팀 예시 문항 3번",
+   "typeCode": "DIF_GRAPH_SHAPE",
+   "band": "약 5등급 이하",
+   "correctRate": 0.81,
+   "rateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+   "reason": "같은 착각(극대·극소를 뒤바꿈)을 다시 확인하는 문제"
+  }
+ ],
+ "nextSteps": {
+  "prereq": [
+   {
+    "conceptCode": "MATH-2022-CAL1-DIFF-003",
+    "name": "다항함수의 도함수",
+    "question": {
+     "sourceKey": "TEAM-2026-11-CAL-11",
+     "title": "팀 예시 문항 11번",
+     "typeCode": "DIF_DERIVATIVE_CALC",
+     "band": "약 5등급 이하",
+     "correctRate": 0.85,
+     "rateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+     "reason": "이전 개념 확인 (쉬운 문제)"
+    }
+   },
+   {
+    "conceptCode": "MATH-2022-CM1-POLY-005",
+    "name": "인수분해",
+    "question": null
+   },
+   {
+    "conceptCode": "MATH-2022-CM1-EQ-011",
+    "name": "이차부등식",
+    "question": null
+   }
+  ],
+  "next": [
+   {
+    "conceptCode": "MATH-2022-CAL1-DIFF-007",
+    "name": "함수의 그래프와 최대·최소",
+    "question": {
+     "sourceKey": "TEAM-2026-11-CAL-7",
+     "title": "팀 예시 문항 7번",
+     "typeCode": "DIF_MAX_MIN",
+     "band": "약 5등급 이하",
+     "correctRate": 0.52,
+     "rateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+     "reason": "고치고 나면 풀 수 있는 발전 문제"
+    }
+   },
+   {
+    "conceptCode": "MATH-2022-CAL1-DIFF-008",
+    "name": "미분을 이용한 방정식과 부등식",
+    "question": {
+     "sourceKey": "TEAM-2026-11-CAL-6",
+     "title": "팀 예시 문항 6번",
+     "typeCode": "DIF_ROOT_COUNT",
+     "band": "약 4등급",
+     "correctRate": 0.37,
+     "rateSource": "시험용 가짜 값 (팀 예시 문항이라 실제 정답률 없음)",
+     "reason": "고치고 나면 풀 수 있는 발전 문제"
+    }
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "C1_EVIDENCE",
+   "passed": true,
+   "detail": "모든 진단이 학생 줄을 가리킴"
+  },
+  {
+   "id": "C2_CONSISTENT",
+   "passed": true,
+   "detail": "채점 결과와 일치"
+  },
+  {
+   "id": "C3_FIXED_LINES",
+   "passed": true,
+   "detail": "검산 통과 0줄, 검산 대상 아님 1줄"
+  },
+  {
+   "id": "C4_MISCONCEPTION",
+   "passed": true,
+   "detail": "오개념 ID 모두 사전·개념과 일치"
+  },
+  {
+   "id": "C5_NO_INVENTED_SOURCE",
+   "passed": true,
+   "detail": "AI 글에 출처·정답률·등급 없음"
+  },
+  {
+   "id": "C6_HINT_NO_ANSWER",
+   "passed": true,
+   "detail": "힌트에 정답 없음"
+  }
+ ],
+ "needsReview": false,
+ "flags": []
+}

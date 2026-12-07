@@ -1,0 +1,519 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "evaluation_result.ai_20261027",
+ "title": "평가 결과 (GET /submissions/{id}/evaluation)",
+ "description": "DB v5.1 evaluation_jobs + evaluation_results + evaluation_result_concepts를 묶은 응답. 화면 1쪽(결과): grade, exp / 2쪽(피드백): criteria, feedbackDetail, weakConcepts.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "submissionId",
+  "evaluationId",
+  "status",
+  "evaluation"
+ ],
+ "properties": {
+  "submissionId": {
+   "type": "string",
+   "format": "uuid"
+  },
+  "evaluationId": {
+   "type": "string",
+   "format": "uuid"
+  },
+  "status": {
+   "enum": [
+    "QUEUED",
+    "RUNNING",
+    "COMPLETED",
+    "REJECTED",
+    "FAILED"
+   ],
+   "description": "job 상태를 화면용으로 줄임. REJECTED = 채점 불가(reject_code)"
+  },
+  "completedAt": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "error": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "errorCode": {
+     "enum": [
+      "NO_PROBLEM_CONTEXT",
+      "NO_HANDWRITING",
+      "OFF_TOPIC",
+      "UNREADABLE",
+      "LLM_OUTPUT_INVALID",
+      "PROVIDER_ERROR"
+     ]
+    },
+    "message": {
+     "type": "string"
+    }
+   },
+   "description": "REJECTED/FAILED일 때. UNREADABLE·NO_HANDWRITING·OFF_TOPIC·NO_PROBLEM_CONTEXT = 채점 불가(REJECTED), LLM_OUTPUT_INVALID·PROVIDER_ERROR = 실패(FAILED, 다시 시도 가능)"
+  },
+  "evaluation": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "resultStatus",
+    "score",
+    "scoreScale",
+    "grade",
+    "normalizedScore",
+    "criteria",
+    "errors",
+    "weakConcepts",
+    "feedback",
+    "feedbackDetail",
+    "nextDirection",
+    "method",
+    "evaluatorVersion",
+    "rubricVersion",
+    "transcriptionVersion"
+   ],
+   "properties": {
+    "itemIndex": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "10/27 팀 리뷰 반영. 문항 내부 번호 = 전사 items 안 순서(0부터) = 서버 transcription_blocks.item_index. 결과 구분·저장 키는 이것 (itemLabel은 표시용, 없거나 겹칠 수 있음)"
+    },
+    "itemLabel": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "11/5 연동 추가. 결과가 어느 문항 것인지 (문항별 결과 1개, 결정 D2). DB evaluation_results.item_label"
+    },
+    "resultStatus": {
+     "enum": [
+      "VALID",
+      "NEEDS_REVIEW",
+      "INVALID"
+     ],
+     "description": "evaluation_results.status"
+    },
+    "score": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 5,
+     "description": "LEVEL_3: 개념 이해 + 핵심 풀이 근거 합계(0~4). SCORE_1_5(구판): 평균"
+    },
+    "scoreScale": {
+     "enum": [
+      "LEVEL_3",
+      "SCORE_1_5"
+     ]
+    },
+    "grade": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ]
+    },
+    "gradeCapped": {
+     "type": "boolean",
+     "description": "최종 답 오답으로 A→B 상한이 적용됐는지"
+    },
+    "normalizedScore": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "EXP용 점수 (LEVEL_3: 합계 ÷ 4). 안건 ⑱"
+    },
+    "criteria": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "criterionId",
+       "label",
+       "score",
+       "level",
+       "grade",
+       "rationale"
+      ],
+      "properties": {
+       "criterionId": {
+        "enum": [
+         "CONCEPT_UNDERSTANDING",
+         "SOLUTION_PROCESS",
+         "FINAL_ANSWER",
+         "EXPLANATION_ACCURACY"
+        ]
+       },
+       "label": {
+        "type": "string"
+       },
+       "score": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5,
+        "description": "LEVEL_3: 충족 2 · 부분충족 1 · 미충족 0"
+       },
+       "level": {
+        "enum": [
+         "충족",
+         "부분충족",
+         "미충족"
+        ]
+       },
+       "grade": {
+        "enum": [
+         "A",
+         "B",
+         "C"
+        ]
+       },
+       "inOverall": {
+        "type": "boolean"
+       },
+       "rationale": {
+        "type": "string"
+       },
+       "evidenceBlockIds": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^p\\d+-b\\d+$"
+        }
+       }
+      }
+     }
+    },
+    "errors": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "type",
+       "description"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "CALCULATION_ERROR",
+         "CONCEPT_ERROR",
+         "REASONING_ERROR",
+         "NOTATION",
+         "OTHER"
+        ]
+       },
+       "description": {
+        "type": "string"
+       },
+       "itemLabel": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "conceptId": {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "evidenceBlockIds": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^p\\d+-b\\d+$"
+        }
+       },
+       "omissionKind": {
+        "enum": [
+         "CHOICE_REASON",
+         "CONDITION_CHECK",
+         "CASE_MISSING",
+         "JUDGMENT_BASIS",
+         "KEY_STEP",
+         "UNFINISHED",
+         "CONCLUSION_SENTENCE",
+         "ROUTINE_STEP",
+         "SUBSTITUTION_SHOWN",
+         "FORMULA_FORM",
+         "NOTATION_ONLY",
+         null
+        ],
+        "description": "11/26: 생략 종류 (03 omission_kind)"
+       },
+       "advisory": {
+        "type": "boolean",
+        "description": "11/26: true면 등급에 반영하지 않은 '보완 권장' (표현상 생략). 화면에서 오류가 아니라 보완 권장으로 표시"
+       }
+      }
+     }
+    },
+    "weakConcepts": {
+     "type": "array",
+     "maxItems": 2,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "conceptId",
+       "name",
+       "reason",
+       "priority"
+      ],
+      "properties": {
+       "conceptId": {
+        "type": "string",
+        "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+       },
+       "name": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       },
+       "priority": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "masteryScore": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "feedback": {
+     "type": "string",
+     "description": "feedback_text. 결과 화면 첫 줄"
+    },
+    "feedbackDetail": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "strengths",
+      "errorCauses",
+      "concepts",
+      "nextQuestions"
+     ],
+     "properties": {
+      "strengths": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "errorCauses": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "concepts": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "nextQuestions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "evaluation_results.feedback jsonb (4요소)"
+    },
+    "recommendedQuestionIds": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "description": "서버가 weakConcepts로 문제은행에서 고른 문항. LLM이 만들지 않음"
+    },
+    "nextDirection": {
+     "type": "string"
+    },
+    "uncertainty": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "blockIds": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^p\\d+-b\\d+$"
+        }
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "isProvisional": {
+     "type": "boolean"
+    },
+    "method": {
+     "enum": [
+      "llm",
+      "rule"
+     ]
+    },
+    "evaluatorVersion": {
+     "type": "string"
+    },
+    "rubricVersion": {
+     "type": "string"
+    },
+    "modelIdentifier": {
+     "type": "string"
+    },
+    "transcriptionId": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "transcriptionVersion": {
+     "type": "integer"
+    },
+    "feedbackSummary": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "strength",
+      "improvement",
+      "nextAction"
+     ],
+     "properties": {
+      "strength": {
+       "type": "string"
+      },
+      "improvement": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "nextAction": {
+       "type": "string"
+      }
+     },
+     "description": "결과 화면: 잘한 점·개선할 점·다음 행동 각 한 문장 (좋은 풀이는 improvement=null)"
+    },
+    "appliedRules": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "서버가 적용한 규칙 (FINAL_ANSWER_CAP, METHOD_SCOPE_CAP, METHOD_SCOPE_REJECT, ANSWER_ONLY, NO_ANSWER_KEY=정답 미입력 → 최종 답은 AI가 직접 풀어 판정, 오답이면 FINAL_ANSWER_CAP + 확인 필요(최종 답 판독 불확실이면 상한 보류))"
+    },
+    "reviewReasons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "NEEDS_REVIEW 사유"
+    },
+    "methodScope": {
+     "enum": [
+      "IN_CURRICULUM",
+      "PRIOR_COURSE",
+      "OUT_OF_CURRICULUM",
+      "AREA_FORMULA",
+      null
+     ]
+    },
+    "mainConceptId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "difficulty": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "basis"
+     ],
+     "properties": {
+      "value": {
+       "enum": [
+        "EASY",
+        "MEDIUM",
+        "HARD"
+       ]
+      },
+      "basis": {
+       "enum": [
+        "AI_ESTIMATE",
+        "REAL"
+       ]
+      },
+      "correctRate": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "description": "문항 난이도 (11/16). AI_ESTIMATE=채점 AI 추정, REAL=정답표·문제은행의 실제 정답률. 학생 모델(BKT)이 관찰의 무게를 정할 때 쓴다. 화면 표시용 아님."
+    }
+   }
+  },
+  "reward": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "승준 님 EXP 설계 확정 후 채움. EXP 산출물 = 5 + 3×S",
+   "properties": {
+    "status": {
+     "enum": [
+      "PENDING",
+      "GRANTED",
+      "FAILED",
+      "NOT_APPLIED"
+     ]
+    },
+    "totalExp": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "reasonCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  }
+ }
+}

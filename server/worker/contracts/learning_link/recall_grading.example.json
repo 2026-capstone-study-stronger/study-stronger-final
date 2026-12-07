@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "questionNo": 1,
+      "verdict": "CORRECT",
+      "feedback": "테스트 예시: 동치인 표현으로 정의·성질·조건을 설명했습니다.",
+      "coveredCriteria": [
+        "MEANING",
+        "PROPERTIES",
+        "CONDITIONS"
+      ],
+      "missingCriteria": []
+    },
+    {
+      "questionNo": 2,
+      "verdict": "PARTIAL",
+      "feedback": "테스트 예시: 사용할 개념과 조건은 설명했으나 다음 풀이 순서의 근거를 보완하세요.",
+      "coveredCriteria": [
+        "CONDITIONS",
+        "CONCEPT_CHOICE"
+      ],
+      "missingCriteria": [
+        "PLAN"
+      ]
+    }
+  ]
+}

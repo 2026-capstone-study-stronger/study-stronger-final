@@ -1,0 +1,32 @@
+{
+ "T1_역할근거있음": {
+  "decision": "AUTO",
+  "final_answer": "5",
+  "answer_only_correction": false
+ },
+ "T2_역할정보없음": {
+  "decision": "ASK",
+  "final_answer": "5",
+  "answer_only_correction": false
+ },
+ "T3_근거없음": {
+  "decision": "ASK",
+  "final_answer": "5",
+  "answer_only_correction": false
+ },
+ "T4_답만고침": {
+  "decision": "AUTO",
+  "final_answer": "5",
+  "answer_only_correction": true
+ },
+ "T5_보통제출": {
+  "decision": "AUTO",
+  "final_answer": "5",
+  "answer_only_correction": false
+ },
+ "T6_자기채점만": {
+  "decision": "AUTO",
+  "final_answer": "37",
+  "answer_only_correction": false
+ }
+}

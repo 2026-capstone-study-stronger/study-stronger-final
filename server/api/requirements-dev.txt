@@ -1,0 +1,3 @@
+-r requirements-storage.txt
+httpx>=0.27,<1.0
+PyMuPDF>=1.24,<2

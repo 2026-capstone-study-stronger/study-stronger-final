@@ -1,0 +1,75 @@
+{
+  "version": "bkt-evidence-review-20261116",
+  "evidence": {
+    "report": "20261116 answer-verify-v0.1 review candidates",
+    "sha256": "3c982ea270459fe8ece5b2e3a1bd9c6febc66dd0d1b6c9e5ca5b2c3915805b65"
+  },
+  "items": {
+    "KICE-2023-09-COMMON-1": {
+      "reason": "IMAGE_REVIEW"
+    },
+    "KICE-2023-11-COMMON-1": {
+      "reason": "IMAGE_REVIEW"
+    },
+    "KICE-2025-06-COMMON-1": {
+      "reason": "IMAGE_REVIEW"
+    },
+    "KICE-2027-09-COMMON-1": {
+      "reason": "IMAGE_REVIEW"
+    },
+    "SEOUL-2023-10-COMMON-15": {
+      "reason": "IMAGE_REVIEW"
+    },
+    "SEOUL-2024-10-COMMON-1": {
+      "reason": "IMAGE_REVIEW"
+    },
+    "GYEONGGI-2025-04-COMMON-16": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "INCHEON-2021-07-COMMON-11": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "SEOUL-2026-03-COMMON-20": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2021-11-GA-23": {
+      "reason": "IMAGE_REVIEW"
+    },
+    "KICE-2017-09-GA-29": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2017-11-GA-29": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2017-11-NA-30": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2018-06-GA-27": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2018-09-NA-29": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2019-06-NA-16": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2021-06-GA-27": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2021-09-NA-11": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2021-11-NA-30": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2022-11-CAL2-28": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2023-11-CAL2-29": {
+      "reason": "ANSWER_KEY_REVIEW"
+    },
+    "KICE-2025-09-CAL2-30": {
+      "reason": "ANSWER_KEY_REVIEW"
+    }
+  }
+}

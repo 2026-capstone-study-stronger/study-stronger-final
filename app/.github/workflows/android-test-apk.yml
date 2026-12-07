@@ -1,0 +1,87 @@
+name: Android test APK
+on:
+  pull_request:
+    paths:
+      - android/**
+      - lib/**
+      - pubspec.yaml
+      - pubspec.lock
+      - .github/workflows/android-test-apk.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: "true"
+    steps:
+      - name: Reserve packaging space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/system-images
+          df -h .
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flutter
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: flutter pub get --enforce-lockfile
+      - name: Package the parallel-install test app
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def replace(path, old, new):
+              file = Path(path)
+              text = file.read_text()
+              assert text.count(old) == 1, path
+              file.write_text(text.replace(old, new))
+
+          replace('android/app/build.gradle.kts', 'applicationId = "com.example.study_stronger"',
+                  'applicationId = "com.example.study_stronger.evaluationpdf"')
+          replace('android/app/src/main/AndroidManifest.xml', 'android:label="공부해야 강해짐"',
+                  'android:label="공강 평가·PDF 확인"')
+          PY
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx1536M -XX:MaxMetaspaceSize=512M/' android/gradle.properties
+          printf '\norg.gradle.workers.max=2\n' >> android/gradle.properties
+          flutter build apk --debug --target-platform android-arm64 -t lib/main_v010.dart \
+            --dart-define-from-file=config/v010.example.json --dart-define=TEXTBOOK_MAPPING_ENABLED=true 2>&1 | tee artifacts/android-build.log
+      - name: Check the PDF share target and signer's certificate
+        shell: bash
+        run: |
+          apk_path=build/app/outputs/flutter-apk/app-debug.apk
+          manifest_tool=$(find "$ANDROID_SDK_ROOT/cmdline-tools" -name apkanalyzer | sort -V | tail -1)
+          signer_tool=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner | sort -V | tail -1)
+          "$manifest_tool" manifest print "$apk_path" > artifacts/AndroidManifest.xml
+          python3 - <<'PY'
+          from xml.etree import ElementTree as ET
+
+          manifest = ET.parse('artifacts/AndroidManifest.xml').getroot()
+          android = '{http://schemas.android.com/apk/res/android}'
+          assert manifest.attrib['package'] == 'com.example.study_stronger.evaluationpdf'
+          assert manifest.get(android + 'versionName') == '0.10.4'
+          share_actions = set()
+          for activity in manifest.findall('./application/activity'):
+              if activity.get(android + 'exported') != 'true':
+                  continue
+              for receiver in activity.findall('intent-filter'):
+                  if any(data.get(android + 'mimeType') == 'application/pdf' for data in receiver.findall('data')):
+                      assert any(category.get(android + 'name') == 'android.intent.category.DEFAULT'
+                                 for category in receiver.findall('category'))
+                      share_actions.update(action.get(android + 'name') for action in receiver.findall('action'))
+          assert {'android.intent.action.SEND', 'android.intent.action.SEND_MULTIPLE'} <= share_actions
+          PY
+          "$signer_tool" verify --print-certs "$apk_path" > artifacts/apk-signer.txt
+          cp "$apk_path" artifacts/study-stronger-evaluation-pdf-0.10.4.apk
+          cd artifacts
+          sha256sum study-stronger-evaluation-pdf-0.10.4.apk > apk-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: study-stronger-evaluation-pdf-android
+          path: artifacts/
+          retention-days: 14

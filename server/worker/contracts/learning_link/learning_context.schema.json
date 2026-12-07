@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "learning_context.v1",
+  "$defs": {
+    "LearningEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "fileId": {
+          "format": "uuid",
+          "title": "Fileid",
+          "type": "string"
+        },
+        "page": {
+          "description": "Submission-wide page number",
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "pageInFile": {
+          "minimum": 1,
+          "title": "Pageinfile",
+          "type": "integer"
+        },
+        "blockId": {
+          "pattern": "^p[0-9]+-b[0-9]+$",
+          "title": "Blockid",
+          "type": "string"
+        },
+        "itemIndex": {
+          "minimum": 0,
+          "title": "Itemindex",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "fileId",
+        "page",
+        "pageInFile",
+        "blockId",
+        "itemIndex"
+      ],
+      "title": "LearningEvidence",
+      "type": "object"
+    },
+    "LearningItem": {
+      "additionalProperties": false,
+      "properties": {
+        "subjectCode": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Subjectcode",
+          "type": "string"
+        },
+        "majorUnitCode": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Majorunitcode",
+          "type": "string"
+        },
+        "unitCode": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Unitcode",
+          "type": "string"
+        },
+        "conceptNamespace": {
+          "enum": [
+            "SERVICE",
+            "REFERENCE_STAGING"
+          ],
+          "title": "Conceptnamespace",
+          "type": "string"
+        },
+        "conceptCode": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Conceptcode",
+          "type": "string"
+        },
+        "observation": {
+          "enum": [
+            "STUDENT_WORK",
+            "PRINTED_PROBLEM"
+          ],
+          "title": "Observation",
+          "type": "string"
+        },
+        "importance": {
+          "enum": [
+            "CORE",
+            "SUPPORTING"
+          ],
+          "title": "Importance",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "rationale": {
+          "maxLength": 6000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/LearningEvidence"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "knowledgeIds": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Knowledgeids",
+          "type": "array"
+        },
+        "referenceChapterId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Referencechapterid"
+        },
+        "referenceSubunitId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Referencesubunitid"
+        },
+        "uncertainties": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Uncertainties",
+          "type": "array"
+        }
+      },
+      "required": [
+        "subjectCode",
+        "majorUnitCode",
+        "unitCode",
+        "conceptNamespace",
+        "conceptCode",
+        "observation",
+        "importance",
+        "confidence",
+        "rationale",
+        "evidence"
+      ],
+      "title": "LearningItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "learning-context-v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "datasetVersion": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Datasetversion",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/LearningItem"
+      },
+      "maxItems": 200,
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "datasetVersion",
+    "items"
+  ],
+  "title": "LearningClassification",
+  "type": "object"
+}

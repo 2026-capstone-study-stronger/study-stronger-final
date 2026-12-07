@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF 저장·제출과 학습 세션</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#213247;background:#f2f5f9}body{margin:0}main{max-width:1000px;margin:auto;padding:28px 20px 64px}h1{font-size:27px;margin:0 0 6px}h2{font-size:19px;margin:0 0 16px}p{margin:8px 0}section{background:white;border:1px solid #dce4ed;border-radius:14px;padding:22px;margin-top:20px}button,select,input{font:inherit}button{border:1px solid #c4cfdd;border-radius:8px;background:#fff;padding:9px 14px;color:#213247;cursor:pointer}button.primary{background:#285bd6;color:white;border-color:#285bd6}button:disabled{opacity:.45;cursor:default}select,input[type=file]{padding:8px;border:1px solid #c4cfdd;border-radius:7px;max-width:100%}label{display:block;margin:10px 0 4px}small,.muted{color:#607187}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.file{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e8edf3;padding:12px 0}.file .text{flex:1;min-width:0;overflow-wrap:anywhere}.file input{width:18px;height:18px;flex-shrink:0}.badge{display:inline-block;border-radius:5px;background:#edf2fc;padding:2px 7px;font-size:13px}#message{min-height:24px;padding:10px 0;white-space:pre-wrap}#message.error{color:#a32d30}#clock{font-size:36px;font-variant-numeric:tabular-nums;margin:12px 0}.history{border-top:1px solid #e8edf3;padding:12px 0;overflow-wrap:anywhere}dialog{border:1px solid #c4cfdd;border-radius:12px;padding:16px;width:min(900px,90vw)}dialog::backdrop{background:#18273d99}#preview iframe{width:100%;height:70vh;border:0}#preview img{max-width:100%;max-height:70vh}a{color:#285bd6}select{width:min(100%,620px)}@media(max-width:600px){main{padding:18px 12px}section{padding:16px}.file{flex-wrap:wrap}.file .text{min-width:70%}}
+</style>
+</head>
+<body><main>
+<h1>PDF 저장·제출과 학습 세션</h1>
+<p class="muted">파일을 보관하고, 공부한 세션에 PDF를 제출하세요. 저장한 PDF는 다시 업로드하지 않고 재사용할 수 있어요.</p>
+<p><span class="badge">로컬 개발 화면</span> <span class="badge">AI 채점 연결 대기</span></p>
+<p id="message" role="status" aria-live="polite">저장된 기록을 불러오는 중입니다.</p>
+<section><h2>1. 파일 보관함</h2>
+<p class="muted">PDF·PNG·JPEG를 저장할 수 있어요. 현재 채점 제출은 PDF 전체 문서만 지원해요.</p>
+<label for="upload">새 파일</label><input id="upload" type="file" accept="application/pdf,image/png,image/jpeg">
+<div class="row"><button id="save" class="primary">저장하기</button><button id="refresh">목록 새로고침</button><small id="limits"></small></div>
+<p class="muted">제출할 PDF를 선택하세요. 여러 PDF를 선택하면 보관함에 표시된 순서로 제출해요.</p>
+<div id="files"></div><button id="moreFiles" hidden>파일 더 보기</button>
+</section>
+<section><h2>2. 학습 세션</h2>
+<label for="unit">수학 단원</label><select id="unit"><option value="">단원 미확인</option></select>
+<div class="row"><button id="create" class="primary">새 학습 세션 만들기</button></div>
+<label for="sessions">저장된 학습 세션</label><select id="sessions"><option value="">세션을 선택하세요</option></select>
+<div class="row"><button id="open">세션 열기</button><button id="moreSessions" hidden>세션 더 보기</button></div>
+<p id="sessionInfo" class="muted">세션을 만들거나 이전 기록을 열어 주세요.</p><div id="clock">00:00:00</div>
+<div class="row"><button id="start" disabled>시작</button><button id="pause" disabled>일시정지</button><button id="resume" disabled>재개</button><button id="finish" disabled>타이머 종료</button></div>
+<p class="muted">공부를 멈출 때 일시정지나 종료를 누르세요. 창을 닫아도 진행 중 타이머는 계속돼요. PDF 제출은 타이머와 별도로 할 수 있어요.</p>
+</section>
+<section><h2>3. PDF 제출과 기록</h2>
+<label for="artifact">제출 내용</label><select id="artifact"><option value="PROBLEM_SOLVING">문제 풀이</option><option value="CONCEPT_NOTE">개념 정리</option><option value="MIXED">풀이와 개념 정리</option></select>
+<div class="row"><button id="submit" class="primary" disabled>선택한 PDF 제출하기</button></div>
+<p class="muted">제출 기록은 실제로 저장됩니다. AI 서버가 연결되기 전에는 점수나 피드백이 나오지 않아요.</p>
+<div id="history">세션을 선택하면 제출 기록을 볼 수 있어요.</div><button id="moreHistory" hidden>제출 기록 더 보기</button>
+</section>
+<dialog id="preview"><button id="closePreview">닫기</button><div id="previewContent"></div></dialog>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+let subjectId=null, units=new Map(), files=[], sessions=[], current=null, version=0, busy=false, polling=false, blobUrl=null;
+let uploadAttempt=null, sessionAttempt=null, submissionAttempt=null;
+let historyOffset=0, historySession=null;
+const selected=new Set();
+const stateName={CREATED:'아직 시작 전',IN_PROGRESS:'공부 중',PAUSED:'일시정지',FINISHED:'타이머 종료'};
+function message(text,error=false){el('message').textContent=text;el('message').classList.toggle('error',error);}
+function errorMessage(body){const d=body.detail||body;return d.message||'요청을 처리하지 못했어요. 입력과 서버 상태를 확인하세요.';}
+async function api(path,options={}){
+ const headers={'X-Study-Local':'1',...(options.headers||{})};
+ if(options.body&&!(options.body instanceof FormData))headers['Content-Type']='application/json';
+ const r=await fetch(path,{...options,headers});
+ if(!r.ok){let b={};try{b=await r.json();}catch{}throw new Error(errorMessage(b));}
+ return r.json();
+}
+function controls(){
+ document.querySelectorAll('button,select,input').forEach(n=>{n.disabled=busy;});
+ document.querySelectorAll('.file input').forEach(n=>{n.disabled=busy||n.dataset.pdf!=='true';});
+ if(!busy){const s=current?.timerStatus;el('start').disabled=s!=='CREATED';el('pause').disabled=s!=='IN_PROGRESS';el('resume').disabled=s!=='PAUSED';el('finish').disabled=!['IN_PROGRESS','PAUSED'].includes(s);el('submit').disabled=!current||selected.size===0;el('create').disabled=!subjectId;}
+}
+async function work(fn){if(busy)return;busy=true;version++;controls();try{await fn();}catch(e){message(e.message,true);}finally{busy=false;controls();}}
+function time(seconds){return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');}
+function showSession(s,syncPickers=true){current=s;if(syncPickers){el('sessions').value=s.sessionId;el('unit').value=s.unitId||'';}el('clock').textContent=time(s.activeSeconds);el('sessionInfo').textContent=`${units.get(s.unitId)||'단원 미확인'} · ${stateName[s.timerStatus]} · ${new Date(s.createdAt).toLocaleString()}`;controls();}
+function option(value,label){const n=document.createElement('option');n.value=value;n.textContent=label;return n;}
+async function loadSessions(append=false){
+ const r=await api(`/dev/sessions?offset=${append?sessions.length:0}`);sessions=append?sessions.concat(r.items):r.items;
+ const picked=current?.sessionId||el('sessions').value;el('sessions').replaceChildren(option('','세션을 선택하세요'));
+ sessions.forEach(s=>el('sessions').append(option(s.sessionId,`${new Date(s.createdAt).toLocaleString()} · ${units.get(s.unitId)||'단원 미확인'} · ${stateName[s.timerStatus]}`)));
+ el('sessions').value=picked;el('moreSessions').hidden=!r.hasMore;
+}
+function fileLabel(f){return `${f.assetKind==='SOURCE_PDF'?'PDF':'이미지'} · ${f.pageCount?f.pageCount+'페이지 · ':''}${Math.ceil(f.byteSize/1024)} KB · ${new Date(f.createdAt).toLocaleString()} · ${f.fileId.slice(0,8)}`;}
+function drawFiles(){
+ el('files').replaceChildren();if(!files.length)el('files').textContent='저장한 파일이 없습니다.';
+ files.forEach(f=>{
+  const row=document.createElement('div');row.className='file';
+  const check=document.createElement('input');check.type='checkbox';check.dataset.pdf=String(f.assetKind==='SOURCE_PDF');check.checked=selected.has(f.fileId);check.disabled=busy||f.assetKind!=='SOURCE_PDF';check.setAttribute('aria-label',fileLabel(f));
+  check.onchange=()=>{if(check.checked)selected.add(f.fileId);else selected.delete(f.fileId);submissionAttempt=null;controls();};
+  const text=document.createElement('span');text.className='text';text.textContent=fileLabel(f);
+  const view=document.createElement('button');view.textContent='보기';view.onclick=()=>work(()=>previewFile(f,false));
+  const down=document.createElement('button');down.textContent='다운로드';down.onclick=()=>work(()=>previewFile(f,true));
+  row.append(check,text,view,down);el('files').append(row);
+ });controls();
+}
+async function loadFiles(append=false){const r=await api(`/dev/files?offset=${append?files.length:0}`);files=append?files.concat(r.items):r.items;el('moreFiles').hidden=!r.hasMore;drawFiles();}
+async function previewFile(f,download){
+ const r=await fetch(f.contentUrl,{headers:{'X-Study-Local':'1'}});
+ if(!r.ok){let b={};try{b=await r.json();}catch{}throw new Error(errorMessage(b));}
+ const url=URL.createObjectURL(await r.blob());
+ if(download){const a=document.createElement('a');a.href=url;a.download=f.fileId+(f.mimeType==='application/pdf'?'.pdf':f.mimeType==='image/png'?'.png':'.jpg');a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);return;}
+ if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=url;
+ const viewer=document.createElement(f.mimeType==='application/pdf'?'iframe':'img');viewer.src=url;viewer.title='저장한 원본';viewer.alt='저장한 이미지';el('previewContent').replaceChildren(viewer);el('preview').showModal();
+}
+async function loadHistory(append=false){
+ if(!current)return;const id=current.sessionId;const r=await api(`/dev/submissions?sessionId=${id}&offset=${append?historyOffset:0}`);
+ if(current?.sessionId!==id)return;
+ if(!append){el('history').replaceChildren();historyOffset=0;historySession=id;}
+ if(historySession!==id)return;
+ if(!r.items.length&&!append)el('history').textContent='아직 제출한 PDF가 없습니다.';
+ r.items.forEach(s=>{
+  const row=document.createElement('div');row.className='history';
+  const text=document.createElement('p');text.textContent=`${new Date(s.submittedAt).toLocaleString()} · PDF ${s.files.length}개 · 제출 저장 완료 · AI 채점 연결 대기`;
+  const key=document.createElement('small');key.textContent=`제출 ID: ${s.submissionId}`;row.append(text,key);
+  s.files.forEach(f=>{const btn=document.createElement('button');btn.textContent=`제출 원본 ${f.fileOrder} 보기`;btn.onclick=()=>work(()=>previewFile(f,false));row.append(document.createElement('br'),btn);});
+  el('history').append(row);
+ });historyOffset+=r.items.length;el('moreHistory').hidden=!r.hasMore;
+}
+function attempt(previous,payload){const fingerprint=JSON.stringify(payload);return previous?.fingerprint===fingerprint?previous:{fingerprint,id:crypto.randomUUID()};}
+el('save').onclick=()=>work(async()=>{
+ const file=el('upload').files[0];if(!file)throw new Error('저장할 파일을 선택하세요.');
+ const key={name:file.name,size:file.size,lastModified:file.lastModified};uploadAttempt=attempt(uploadAttempt,key);
+ const body=new FormData();body.append('file',file);body.append('clientUploadId',uploadAttempt.id);
+ const r=await api('/dev/files',{method:'POST',body});uploadAttempt=null;el('upload').value='';await loadFiles();
+ message(r.reused?'이전에 저장된 같은 파일을 확인했어요.':'파일을 저장했어요. 보관함에서 PDF를 선택하세요.');
+});
+el('upload').onchange=()=>{uploadAttempt=null;};
+el('refresh').onclick=()=>work(async()=>{await loadFiles();await loadSessions();if(current)await loadHistory();message('저장된 기록을 새로 불러왔어요.');});
+el('moreFiles').onclick=()=>work(()=>loadFiles(true));el('moreSessions').onclick=()=>work(()=>loadSessions(true));el('moreHistory').onclick=()=>work(()=>loadHistory(true));
+el('create').onclick=()=>work(async()=>{
+ const payload={subjectId,unitId:el('unit').value||null};sessionAttempt=attempt(sessionAttempt,payload);
+ const r=await api('/dev/sessions',{method:'POST',body:JSON.stringify({...payload,clientRequestId:sessionAttempt.id})});sessionAttempt=null;submissionAttempt=null;
+ await loadSessions();showSession(r);await loadHistory();message('새 학습 세션을 만들었어요. 시작하거나 PDF를 바로 제출할 수 있어요.');
+});
+el('open').onclick=()=>work(async()=>{const id=el('sessions').value;if(!id)throw new Error('열 세션을 선택하세요.');const r=await api('/dev/sessions/'+id);showSession(r);submissionAttempt=null;await loadHistory();message('저장된 학습 세션을 열었어요.');});
+for(const action of ['start','pause','resume','finish'])el(action).onclick=()=>work(async()=>{showSession(await api(`/dev/sessions/${current.sessionId}/${action}`,{method:'POST'}));await loadSessions();message('타이머 상태를 저장했어요.');});
+el('submit').onclick=()=>work(async()=>{
+ const picked=files.filter(f=>selected.has(f.fileId)&&f.assetKind==='SOURCE_PDF');if(!picked.length)throw new Error('보관함에서 PDF를 선택하세요.');
+ // 화면에서 보이지 않는 선택 파일도 files에 남아 있어야 하며, 사라진 선택은 조용히 누락하지 않는다.
+ if(picked.length!==selected.size)throw new Error('선택한 PDF가 목록에 모두 보이도록 파일 더 보기를 누르거나 선택을 다시 확인하세요.');
+ const payload={sessionId:current.sessionId,artifactType:el('artifact').value,files:picked.map(f=>({fileId:f.fileId}))};submissionAttempt=attempt(submissionAttempt,payload);
+ const r=await api('/dev/submissions',{method:'POST',body:JSON.stringify({...payload,clientRequestId:submissionAttempt.id})});submissionAttempt=null;selected.clear();drawFiles();await loadHistory();
+ message(`PDF 제출을 저장했어요. AI 채점 연결 대기 중이에요. 제출 ID: ${r.submissionId}`);
+});
+el('sessions').onchange=()=>{version++;};
+el('artifact').onchange=()=>{submissionAttempt=null;};
+el('closePreview').onclick=()=>el('preview').close();el('preview').onclose=()=>{el('previewContent').replaceChildren();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=null;};
+async function poll(){
+ if(!current||busy||polling||document.hidden)return;polling=true;const id=current.sessionId,v=version;
+ try{const r=await api('/dev/sessions/'+id);if(!busy&&version===v&&current?.sessionId===id)showSession(r,false);}catch(e){if(!busy&&version===v)message(e.message,true);}finally{polling=false;}
+}
+setInterval(poll,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+work(async()=>{
+ const c=await api('/dev/study/config');el('limits').textContent=`파일당 ${Math.floor(c.maxUploadBytes/1024/1024)} MiB · PDF ${c.maxPdfPages}페이지`;
+ const s=await api('/dev/catalog/subjects');subjectId=s.items.find(x=>x.code==='MATH')?.subjectId;
+ if(!subjectId)throw new Error('수학 사전 데이터를 먼저 설치하세요.');
+ const u=await api(`/dev/catalog/subjects/${subjectId}/units`);u.items.forEach(x=>{units.set(x.unitId,x.name);el('unit').append(option(x.unitId,x.name));});
+ await loadFiles();await loadSessions();message('파일과 학습 세션을 불러왔어요.');
+});
+</script></body></html>

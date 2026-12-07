@@ -1,0 +1,27 @@
+name: 채점 모듈 시험 (키 없이)
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      AI_MOCK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: 스키마 예시 검증
+        run: python3 03_JSON_Schema/validate_all.py
+      - name: 등급 계산 (교사 사례 + 서버 규칙)
+        run: python3 12_코드/grading/test_llm_to_api.py
+      - name: 최종 풀이 판단 (인공 사례)
+        run: python3 12_코드/final_select/run_tests.py
+      - name: 변형 시험 생성 (SymPy 정답 확인)
+        run: python3 12_코드/variant_tests/make_variants.py
+      - name: 채점 흐름 (가짜 모드, API 포함)
+        run: python3 12_코드/pipeline/test_pipeline.py
+      - name: 서버 연동 어댑터 (계약·PDF·실패 처리)
+        run: python3 12_코드/pipeline/test_worker_adapter.py

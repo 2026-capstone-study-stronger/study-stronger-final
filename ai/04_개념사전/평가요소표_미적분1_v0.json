@@ -1,0 +1,293 @@
+{
+ "rows": [
+  {
+   "concept_code": "MATH-2022-CAL1-LIMIT-001",
+   "concept_name": "함수의 극한",
+   "standards": [
+    "12미적Ⅰ-01-01"
+   ],
+   "elements": [
+    "좌극한·우극한 값을 각각 확정 (그래프·식 어느 쪽이든)",
+    "★ 두 값을 비교해 극한의 존재 여부와 값을 결론"
+   ],
+   "as_sub_concept_check": "극한값",
+   "allowed_omission": "그래프에서 값 읽기",
+   "outside_method": "—",
+   "common_error": "좌·우 한쪽만 보고 극한값 단정 → CONCEPT_ERROR"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-LIMIT-002",
+   "concept_name": "극한의 성질과 계산",
+   "standards": [
+    "12미적Ⅰ-01-02"
+   ],
+   "elements": [
+    "부정형(0/0, ∞/∞ 등)을 해소한 식 (인수분해·유리화·최고차항 나누기 등 방법 무관)",
+    "★ (미정계수 문제) '분모→0이면 분자→0' 같은 조건을 근거로 식을 세움",
+    "극한값 또는 미정계수 값"
+   ],
+   "as_sub_concept_check": "극한값",
+   "allowed_omission": "인수분해·유리화의 전개 중간 과정",
+   "outside_method": "로피탈 정리 → 결과 인정, 근거 부분충족",
+   "common_error": "부정형인데 바로 대입 → CONCEPT_ERROR"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-LIMIT-003",
+   "concept_name": "함수의 연속",
+   "standards": [
+    "12미적Ⅰ-01-03"
+   ],
+   "elements": [
+    "★ 해당 점에서 함숫값·극한값(좌=우)·두 값의 일치를 확인",
+    "연속 조건으로 미지수 결정"
+   ],
+   "as_sub_concept_check": "연속인 점·미지수 값",
+   "allowed_omission": "다항함수 구간이 연속이라는 사실",
+   "outside_method": "—",
+   "common_error": "함숫값만 맞추고 좌·우극한 확인 생략 → 풀이 부분충족"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-LIMIT-004",
+   "concept_name": "연속함수의 성질",
+   "standards": [
+    "12미적Ⅰ-01-04"
+   ],
+   "elements": [
+    "★ 정리를 쓸 조건(닫힌 구간에서 연속) 확인",
+    "사잇값 정리: 양 끝 함숫값의 부호(또는 값) 비교 → 실근 존재 결론 / 최대·최소 정리: 존재 결론"
+   ],
+   "as_sub_concept_check": "실근 존재 여부",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "연속 조건 확인 없이 정리 사용 → 풀이 부분충족"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-001",
+   "concept_name": "미분계수",
+   "standards": [
+    "12미적Ⅰ-02-01"
+   ],
+   "elements": [
+    "★ 주어진 극한식을 f'(a)의 정의 꼴로 바꾼 근거 (계수 맞추기 포함)",
+    "f'(a) 값"
+   ],
+   "as_sub_concept_check": "f'(a) 값",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "h 계수를 안 맞춤(2h인데 f'(a)로 씀) → CONCEPT_ERROR"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-002",
+   "concept_name": "미분가능성과 연속성",
+   "standards": [
+    "12미적Ⅰ-02-02"
+   ],
+   "elements": [
+    "★ 경계점에서 연속 확인",
+    "★ 경계점에서 좌·우 미분계수 일치 확인",
+    "두 조건으로 미지수 결정"
+   ],
+   "as_sub_concept_check": "미분가능 여부·미지수",
+   "allowed_omission": "각 조각(다항식)이 미분가능하다는 사실",
+   "outside_method": "—",
+   "common_error": "연속 조건 누락 → REASONING_ERROR (규칙 CASE_OMISSION: 풀이에서 감점)"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-003",
+   "concept_name": "다항함수의 도함수",
+   "standards": [
+    "12미적Ⅰ-02-03",
+    "12미적Ⅰ-02-04"
+   ],
+   "elements": [
+    "도함수 식 (공식·곱의 미분법·전개 후 미분 등 방법 무관)"
+   ],
+   "as_sub_concept_check": "f'(x) 식",
+   "allowed_omission": "전개 중간 과정, 기본 공식",
+   "outside_method": "—",
+   "common_error": "곱의 미분을 (fg)'=f'g'로 → CONCEPT_ERROR"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-004",
+   "concept_name": "접선의 방정식",
+   "standards": [
+    "12미적Ⅰ-02-05"
+   ],
+   "elements": [
+    "★ 접점 확정 (주어지지 않으면 (t, f(t))로 놓음)",
+    "기울기 = f'(접점)으로 식 세움",
+    "★ 조건(지나는 점·기울기)으로 접점을 정하는 방정식의 해 제시 (인수분해 후 해는 생략 불가, 교사 B 2-9)",
+    "접선의 방정식"
+   ],
+   "as_sub_concept_check": "접선 식·접점",
+   "allowed_omission": "방정식 전개 과정",
+   "outside_method": "판별식 D=0(공통수학1 방법) → 교사 B: '만점이 아닐 수 있음' (팀 결정 필요)",
+   "common_error": "곡선 밖의 점을 접점으로 씀 → CONCEPT_ERROR"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-005",
+   "concept_name": "평균값 정리",
+   "standards": [
+    "12미적Ⅰ-02-06"
+   ],
+   "elements": [
+    "★ 적용 조건(닫힌 구간 연속, 열린 구간 미분가능) 확인",
+    "f'(c) = (f(b)−f(a))/(b−a) 식",
+    "★ c가 열린 구간 안에 있는지 확인 후 결론"
+   ],
+   "as_sub_concept_check": "c 값",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "구간 밖 c를 답으로 → 풀이 부분충족"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-006",
+   "concept_name": "함수의 증감과 극값",
+   "standards": [
+    "12미적Ⅰ-02-07"
+   ],
+   "elements": [
+    "f'(x)와 극값 후보(f'(x)=0의 해)",
+    "★ 극대·극소 판정 근거 (부호 변화: 증감표, f' 그래프, 삼차함수 개형 등 방법 무관)",
+    "조건(극댓값 등)으로 식을 세움"
+   ],
+   "as_sub_concept_check": "극값 위치·극값",
+   "allowed_omission": "f'(x) 인수분해 중간 과정",
+   "outside_method": "이계도함수 판정(미적분Ⅱ) → 결과 인정, 근거 부분충족 (교사 B 2-8 '현재 교육과정')",
+   "common_error": "f'(a)=0만으로 극값 단정 / 극대·극소 뒤바꿈 → CONCEPT_ERROR"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-007",
+   "concept_name": "함수의 그래프와 최대·최소",
+   "standards": [
+    "12미적Ⅰ-02-08"
+   ],
+   "elements": [
+    "증감(극값) 파악으로 개형 확정",
+    "★ 닫힌 구간이면 양 끝 함숫값까지 비교",
+    "최댓값·최솟값 결론"
+   ],
+   "as_sub_concept_check": "최댓값·최솟값",
+   "allowed_omission": "함숫값 대입 계산",
+   "outside_method": "—",
+   "common_error": "구간 끝값 비교 누락 → REASONING_ERROR (규칙 CASE_OMISSION)"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-008",
+   "concept_name": "미분을 이용한 방정식과 부등식",
+   "standards": [
+    "12미적Ⅰ-02-09"
+   ],
+   "elements": [
+    "방정식: f(x)=k 꼴로 분리하거나 g(x)=f(x)−k로 놓음 / 부등식: h(x)=f(x)−g(x)로 놓음",
+    "★ 극값·개형 확정 (근거 포함)",
+    "★ 교점 개수 조건을 k 범위로 바꿈(경계 포함 여부) / 구간에서 최솟값 ≥ 0 근거"
+   ],
+   "as_sub_concept_check": "실근 개수·k 범위",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "경계값(접할 때) 포함 여부 누락 → REASONING_ERROR (규칙 CASE_OMISSION)"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-009",
+   "concept_name": "직선 운동의 속도와 가속도",
+   "standards": [
+    "12미적Ⅰ-02-10"
+   ],
+   "elements": [
+    "v(t)=x'(t), a(t)=v'(t) 식",
+    "★ 조건 시각 확정 (운동 방향 바뀜 = v 부호 변화, 정지 = v=0 등)",
+    "요구한 값"
+   ],
+   "as_sub_concept_check": "v·a 식, 시각",
+   "allowed_omission": "다항식 미분 계산",
+   "outside_method": "—",
+   "common_error": "v=0만으로 방향 전환 단정 → 풀이 부분충족"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-INT-001",
+   "concept_name": "다항함수의 부정적분",
+   "standards": [
+    "12미적Ⅰ-03-01",
+    "12미적Ⅰ-03-02"
+   ],
+   "elements": [
+    "부정적분 식 (적분상수 포함)",
+    "★ 조건(함숫값 등)으로 적분상수 결정"
+   ],
+   "as_sub_concept_check": "F(x) 식",
+   "allowed_omission": "기본 공식",
+   "outside_method": "—",
+   "common_error": "적분상수 누락 → 상수를 정해야 하는 문제면 풀이 미충족, 아니면 NOTATION"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-INT-002",
+   "concept_name": "다항함수의 정적분",
+   "standards": [
+    "12미적Ⅰ-03-03",
+    "12미적Ⅰ-03-04"
+   ],
+   "elements": [
+    "원시함수 F(x)",
+    "F(b)−F(a) 값",
+    "★ (정적분으로 정의된 함수) 양변 미분, x=a 대입 조건 사용 / (대칭 이용) 우함수·기함수임을 밝힘"
+   ],
+   "as_sub_concept_check": "정적분 값",
+   "allowed_omission": "대입 후 사칙 계산",
+   "outside_method": "—",
+   "common_error": "대칭을 밝히지 않고 2배 → 근거 부분충족 (교사 A 2-8)"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-INT-003",
+   "concept_name": "정적분으로 구하는 넓이",
+   "standards": [
+    "12미적Ⅰ-03-05"
+   ],
+   "elements": [
+    "교점(적분 구간) 확정",
+    "★ 구간별 위·아래(부호) 확인 후 절댓값 처리",
+    "넓이 식과 값"
+   ],
+   "as_sub_concept_check": "넓이 값",
+   "allowed_omission": "정적분 계산 중간 과정",
+   "outside_method": "넓이 공식(이차함수 1/6 공식 등) → 학교마다 다름, 잠정 근거 부분충족 (팀 결정 필요)",
+   "common_error": "x축 아래 넓이를 음수로 더함 → CONCEPT_ERROR"
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-INT-004",
+   "concept_name": "정적분과 직선 운동",
+   "standards": [
+    "12미적Ⅰ-03-06"
+   ],
+   "elements": [
+    "★ 위치 변화량과 움직인 거리 구분 (거리면 |v|, v 부호가 바뀌는 시각으로 구간 나눔)",
+    "적분 값",
+    "위치 = 처음 위치 + 위치 변화량"
+   ],
+   "as_sub_concept_check": "변위·거리 값",
+   "allowed_omission": "정적분 계산",
+   "outside_method": "—",
+   "common_error": "거리 문제에서 |v| 없이 적분 → CONCEPT_ERROR"
+  }
+ ],
+ "common": {
+  "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+   "단순 사칙 계산",
+   "인수분해·전개의 중간 과정 (단, 인수분해 후 해 제시는 필요)",
+   "문제 조건 옮겨 쓰기",
+   "교과서 기본 공식"
+  ],
+  "생략 시 감점(★, 교사 A 2-9)": [
+   "부호 변화 확인",
+   "조건·범위 확인",
+   "경우 나눔의 근거",
+   "결론으로 넘어가는 이유"
+  ],
+  "근거 인정 규칙(교사 A·B 2-8)": [
+   "교육과정 안 성질 → 충족",
+   "교육과정 밖이지만 맞는 성질 → 결과 인정, 근거만 부분충족",
+   "틀림·근거 없음 → 미충족",
+   "애매하면 부분충족 + '확인 필요' (교사 A 8-6)"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "docs/MATH_GRADES_UI_API_HANDOFF.md": "2a853812e2ad3465bc6a8669bc1dd6f0525328ca763bd0c1eee73c9ede6c176e",
+  "docs/OPTIONAL_MATH_GRADE.md": "830f03eb2e6d5057e5cac4eba8e8e7c2d1ed760aa6c64fcf7f63e1031210f039",
+  "docs/api/STUDY_API_V1.openapi.json": "cc989b0ba1a53eee54d7d47c736c956a2718801173713262ec279ae2402d2473",
+  "docs/MATH_GRADES_TEST_RESULTS.txt": "56b96280c42d3d7dc50f9a0d02ea1f7a15966ac385f2b2cd362c97efef4e4e66",
+  "flutter_example/study_api.dart": "4576d46933a4ce33bb778905c34e9762b326791485370bd38dcaebbd930b89da",
+  "flutter_example/math_grades_form.dart": "7b1192a0a97849fc1ad7dd4040d2e47ae0e32b8e613de121636e114ff7d7cf42",
+  "sql/20261116_separate_math_grades.sql": "54dd3f8db03dc7e4dc3bce7baccc769549aa49ecda07c95be134b9a8e2d59cf8",
+  "docs/examples/math_grades/01-save-both.request.json": "039eca9d5fe67abd29404a38671280bdcad30697306a42eb64d7eb0bf606b22d",
+  "docs/examples/math_grades/02-update-mock.request.json": "fc3b0efc0412c6cf2910f771a0cb87edbc5cf7eb40553f06c4be2fa1086a6f95",
+  "docs/examples/math_grades/03-delete-school.request.json": "3c7afcc2bb757d0ddeb9608e8ff2cd59ed291ab2591289ad6f80cf114fe37856",
+  "docs/examples/math_grades/04-no-change.request.json": "3868405c129fc93b6fa96830a484065bdb195c953647984081bfb84a7ad58ce0",
+  "docs/examples/math_grades/05-both.response.json": "a00e55527795f877b96b4bcb59987f4fadb77993fa519fe537044cee88541f7d",
+  "docs/examples/math_grades/06-school-deleted.response.json": "0a8bec585de6563acaa3bcb2c8a02546ef08b08b8ad781755a86a5ab435847b9",
+  "docs/examples/math_grades/07-empty.response.json": "737faa703f6bf0b3094079123deed7dcf7be51532ae2f368198b3d70a97930c0",
+  "docs/examples/math_grades/08-invalid.request.json": "05b1961b7cfced75829ea7da816cdda3b42c6e1c94503aa63a99601a037fb00a",
+  "docs/examples/math_grades/09-error.response.json": "42038efe620c112262bd62959e43f19931f991d52f8872dd1f00653d7eef9559",
+  "docs/examples/math_grades/README.md": "2917693a0b21176c93a1a1ce7792c5036594c746fcb15449ee648770a216dddc"
+}

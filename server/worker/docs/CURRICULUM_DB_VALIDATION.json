@@ -1,0 +1,238 @@
+{
+  "sourcePrototype": "2026-capstone-study-stronger/study-stronger-prototype@4a783f5ac6404ed03b7a2df44b89f1e55a2320ba",
+  "serverRuntimeBase": "c4ceaab",
+  "postgresql": "18.6",
+  "rehearsal": {
+    "questions": 902,
+    "sourceStatuses": {
+      "DRAFT": 836,
+      "ACTIVE": 66
+    },
+    "assetPaths": 1295,
+    "uniqueStoredAssets": 1295,
+    "assetLinks": 3876,
+    "conceptLinks": 1283,
+    "transcriptionPending": 897,
+    "sqliteMatched": true,
+    "curriculum": {
+      "courses": 20,
+      "units": 70,
+      "standards": 359,
+      "knowledge_groups": 359,
+      "concepts": 963,
+      "unit_guides": 70
+    },
+    "mapping": {
+      "questions": 902,
+      "jobs": {
+        "NEEDS_REVIEW": 902
+      },
+      "referenceLinks": {
+        "CATALOG_EDGE": 964,
+        "CANDIDATE": 40
+      },
+      "policyVersion": "question-concept-mapping-1.0"
+    },
+    "preserved": {
+      "tables": 43,
+      "rows": 155
+    },
+    "preservedStorageFiles": 3,
+    "schema": {
+      "applied": [
+        "011_question_collection.sql",
+        "012_curriculum_mapping.sql",
+        "seed_postgresql.sql"
+      ],
+      "catalog": {
+        "datasetVersion": "2022.2026-10-31.v2",
+        "reused": false
+      }
+    },
+    "database": "collection_rehearsal_20261104",
+    "backup": "/home/ubuntu/study-stronger-server/backups/collection_rehearsal_20261104",
+    "operation": "apply",
+    "checkedAt": "2026-11-04T09:03:31.702979+00:00"
+  },
+  "rehearsalRetry": {
+    "questions": 902,
+    "sourceStatuses": {
+      "DRAFT": 836,
+      "ACTIVE": 66
+    },
+    "assetPaths": 1295,
+    "uniqueStoredAssets": 1295,
+    "assetLinks": 3876,
+    "conceptLinks": 1283,
+    "transcriptionPending": 897,
+    "sqliteMatched": true,
+    "curriculum": {
+      "courses": 20,
+      "units": 70,
+      "standards": 359,
+      "knowledge_groups": 359,
+      "concepts": 963,
+      "unit_guides": 70
+    },
+    "mapping": {
+      "questions": 902,
+      "jobs": {
+        "NEEDS_REVIEW": 902
+      },
+      "referenceLinks": {
+        "CATALOG_EDGE": 964,
+        "CANDIDATE": 40
+      },
+      "policyVersion": "question-concept-mapping-1.0"
+    },
+    "preserved": {
+      "tables": 43,
+      "rows": 155
+    },
+    "preservedStorageFiles": 3,
+    "schema": {
+      "applied": [],
+      "catalog": {
+        "datasetVersion": "2022.2026-10-31.v2",
+        "reused": true
+      }
+    },
+    "database": "collection_rehearsal_20261104",
+    "backup": "/home/ubuntu/study-stronger-server/backups/collection_rehearsal_20261104",
+    "operation": "apply",
+    "checkedAt": "2026-11-04T09:05:21.661573+00:00"
+  },
+  "tests": {
+    "passed": 91,
+    "skipped": 57,
+    "total": 148,
+    "scope": "unit and isolated PostgreSQL collection tests"
+  },
+  "aiAttachments": {
+    "feedbackExamples": 42,
+    "schemaValid": 42,
+    "hasSubmissionOrJobIds": 0,
+    "schemaSource": "study-stronger-ai@6d3cea1:03_JSON_Schema/07_feedback_result.schema.json",
+    "importedAsStudentRecords": 0
+  },
+  "attachments": [
+    {
+      "name": "AI파트-20261103T181613Z-1-001.zip",
+      "bytes": 168445,
+      "sha256": "d29bc3d909f370c46fb99c7a22322991e4e84bd9ef6aa3daa6e5e13070d546ac"
+    },
+    {
+      "name": "question_collection_902_validation_db.zip",
+      "bytes": 1358059,
+      "sha256": "ece81d02cb1eb98abfda37920a8e3350bd2cdbc54540440aa2dea5052b28dd4f"
+    },
+    {
+      "name": "고등수학_문항개념_자동연결시스템_v1 (1).zip",
+      "bytes": 1794440,
+      "sha256": "1a264ac467a5dfa20efd28adf3090aa841449cdfa65a8e3075453240ceae217d"
+    },
+    {
+      "name": "고등수학_전범위_성취기준_목표_학습가이드-20261103T181552Z-1-001.zip",
+      "bytes": 1667769,
+      "sha256": "032bd9cca2edad95fc30d61c20648f57f32d2c75585cd0b16a11471c9809367c"
+    },
+    {
+      "name": "기출 수집본_인지환_20261101-20261103T181556Z-1-001.zip",
+      "bytes": 186437921,
+      "sha256": "b6b6151e0da9be8ce782a4259e99919bb1b1404a5934011a9b5287a8b2619657"
+    }
+  ],
+  "productionApplied": true,
+  "production": {
+    "questions": 902,
+    "sourceStatuses": {
+      "DRAFT": 836,
+      "ACTIVE": 66
+    },
+    "assetPaths": 1295,
+    "uniqueStoredAssets": 1295,
+    "assetLinks": 3876,
+    "conceptLinks": 1283,
+    "transcriptionPending": 897,
+    "sqliteMatched": true,
+    "curriculum": {
+      "courses": 20,
+      "units": 70,
+      "standards": 359,
+      "knowledge_groups": 359,
+      "concepts": 963,
+      "unit_guides": 70
+    },
+    "mapping": {
+      "questions": 902,
+      "jobs": {
+        "NEEDS_REVIEW": 902
+      },
+      "referenceLinks": {
+        "CATALOG_EDGE": 964,
+        "CANDIDATE": 40
+      },
+      "policyVersion": "question-concept-mapping-1.0"
+    },
+    "preserved": {
+      "tables": 43,
+      "rows": 155
+    },
+    "preservedStorageFiles": 3,
+    "database": "study_rpg",
+    "backup": "/home/ubuntu/study-stronger-server/backups/collection_live_20261104T091423Z",
+    "operation": "verify",
+    "checkedAt": "2026-11-04T09:15:05.146576+00:00"
+  },
+  "http": {
+    "httpChecks": [
+      {
+        "path": "/health",
+        "status": 200
+      },
+      {
+        "path": "/health/db",
+        "status": 200
+      },
+      {
+        "path": "/dev/curriculum/units",
+        "status": 200,
+        "units": 70
+      },
+      {
+        "path": "/dev/curriculum/units/MATH-2022-CAL1-DIFF",
+        "status": 200,
+        "standards": 10
+      },
+      {
+        "path": "/dev/questions",
+        "status": 200,
+        "deliverableQuestions": 0
+      },
+      {
+        "path": "/dev/questions/{questionId}",
+        "status": 404
+      },
+      {
+        "path": "/dev/files/{fileId}/content",
+        "status": 404
+      },
+      {
+        "path": "/api/v1/subjects",
+        "status": 200
+      }
+    ],
+    "allPassed": true
+  },
+  "schemaApplied": {
+    "applied": [
+      "011_question_collection.sql",
+      "012_curriculum_mapping.sql",
+      "seed_postgresql.sql"
+    ],
+    "catalog": {
+      "datasetVersion": "2022.2026-10-31.v2",
+      "reused": false
+    }
+  }
+}

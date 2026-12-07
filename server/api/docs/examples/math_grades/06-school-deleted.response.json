@@ -1,0 +1,23 @@
+{
+  "userId": "00000000-0000-4000-8000-000000000001",
+  "nickname": "성적 연동 예시",
+  "timezone": "Asia/Seoul",
+  "status": "ACTIVE",
+  "role": "LEARNER",
+  "isGuest": false,
+  "signupCompleted": true,
+  "guestExpiresAt": null,
+  "mathGrade": 4,
+  "mathGradeScale": 9,
+  "mathExamType": "MOCK",
+  "mathExamDate": "2026-09-02",
+  "mathGrades": {
+    "SCHOOL": null,
+    "MOCK": {
+      "grade": 4,
+      "gradeScale": 9,
+      "examDate": "2026-09-02"
+    },
+    "CSAT": null
+  }
+}

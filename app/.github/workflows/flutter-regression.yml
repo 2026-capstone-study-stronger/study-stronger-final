@@ -1,0 +1,61 @@
+name: Flutter regression
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      FLUTTER_SUPPRESS_ANALYTICS: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the Flutter revision recorded by this app
+        shell: bash
+        run: |
+          git init "$RUNNER_TEMP/flutter"
+          git -C "$RUNNER_TEMP/flutter" remote add origin https://github.com/flutter/flutter.git
+          git -C "$RUNNER_TEMP/flutter" fetch --depth 1 origin refs/tags/3.47.8:refs/tags/3.47.8
+          git -C "$RUNNER_TEMP/flutter" checkout --detach refs/tags/3.47.8
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 737ba8f885dc774b53b442759999a312c9461e4e
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" --version
+      - name: Restore the committed dependencies
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze
+        run: flutter analyze
+      - name: Unit and widget regression
+        run: flutter test --concurrency=2 --reporter expanded
+      - name: Build the service app for web
+        run: >-
+          flutter build web --release -t lib/main_v010.dart --base-href=/app/
+          --dart-define-from-file=config/v010.example.json
+          --dart-define=TEXTBOOK_MAPPING_ENABLED=true
+      - name: Keep the runnable service web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: v010-web-build
+          path: build/web
+          retention-days: 7
+  web-beta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flutter
+      - run: flutter pub get --enforce-lockfile
+      - name: Build the invite-only 0.10 app
+        run: >-
+          flutter build web --release --base-href=/app/ --no-web-resources-cdn
+          --no-wasm-dry-run --csp -O2 -t lib/main_web_beta.dart
+          --dart-define=TEXTBOOK_MAPPING_ENABLED=true -o build/web-beta
+      - uses: actions/upload-artifact@v4
+        with:
+          name: invite-web-beta
+          path: build/web-beta
+          retention-days: 14

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "learning-context-v1",
+  "datasetVersion": "2022.2026-10-31.v2",
+  "items": [
+    {
+      "subjectCode": "MATH",
+      "majorUnitCode": "MATH-2022-CM1",
+      "unitCode": "MATH-2022-CM1-POLY",
+      "conceptNamespace": "SERVICE",
+      "conceptCode": "MATH-2022-CM1-POLY-001",
+      "observation": "STUDENT_WORK",
+      "importance": "CORE",
+      "confidence": 0.9,
+      "rationale": "학생이 동류항을 모아 다항식을 계산한 과정이 관찰됨.",
+      "evidence": [
+        {
+          "fileId": "44444444-4444-4444-8444-444444444444",
+          "page": 1,
+          "pageInFile": 1,
+          "blockId": "p1-b2",
+          "itemIndex": 0
+        }
+      ],
+      "knowledgeIds": [],
+      "uncertainties": []
+    },
+    {
+      "subjectCode": "MATH",
+      "majorUnitCode": "MATH-2022-CM1",
+      "unitCode": "MATH-2022-CM1-POLY",
+      "conceptNamespace": "REFERENCE_STAGING",
+      "conceptCode": "MATH-2022-CM1-POLY-101",
+      "referenceChapterId": "MATH-2022-CM1-POLY-CH01",
+      "referenceSubunitId": "MATH-2022-CM1-POLY-CH01-S01",
+      "observation": "PRINTED_PROBLEM",
+      "importance": "CORE",
+      "confidence": 0.85,
+      "rationale": "인쇄된 문제의 용어이며 학생 학습의 증거로 사용하지 않음.",
+      "evidence": [
+        {
+          "fileId": "44444444-4444-4444-8444-444444444444",
+          "page": 1,
+          "pageInFile": 1,
+          "blockId": "p1-b1",
+          "itemIndex": 0
+        }
+      ],
+      "knowledgeIds": [
+        "KN-10공수1-01-01"
+      ],
+      "uncertainties": []
+    }
+  ]
+}

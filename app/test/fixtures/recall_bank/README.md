@@ -1,0 +1,1 @@
+These four synthetic responses are the team's 2026-11-16 recall-bank API handoff examples, not student records or live AI output from the app. They cover READY, GRADING, COMPLETED, and NEEDS_REVIEW. The new contract is distinct from legacy /recalls. Null scores remain unknown; these fixtures do not establish BKT, XP, Rating, or difficulty policies.

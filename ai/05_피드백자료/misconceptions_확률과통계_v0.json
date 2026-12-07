@@ -1,0 +1,485 @@
+{
+ "_설명": "오개념 사전 (확률과 통계) 초안. 형식·규칙은 misconceptions_미적분1_v0.json과 같다. counterexample.claims는 SymPy 식이며 모두 참인지 검사한다. 성취기준 코드 연결만 교육부 고시 원문 근거다. 착각·반례·원리·습관 문장은 Claude 초안이고(교사 검토 전), 참고로 적은 승준 패키지 대표오류도 패키지 자체 작성 초안이라 공식 출처가 아니다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전)",
+ "status": "DRAFT",
+ "fields": {
+  "id": "MC-<단원>-<번호>",
+  "conceptCode": "개념 코드",
+  "errorType": "이 착각이 채점에서 어떤 오류 유형으로 잡히는지",
+  "studentBelief": "학생이 믿는 틀린 규칙 (한 문장)",
+  "counterexample.text": "반례 설명",
+  "counterexample.claims": "반례가 참임을 보이는 SymPy 식 (모두 True여야 함)",
+  "principle": "원리 한 문장",
+  "habit": "습관 문장",
+  "reviewPoint": "다시 볼 교과서 내용",
+  "signals": "풀이에서 이 착각을 의심할 단서 (AI 참고용)",
+  "status": "DRAFT/CHECKED",
+  "standardCode": "2022 개정 성취기준 코드 (승준 패키지와 연결)",
+  "source": "어디서 온 항목인지"
+ },
+ "items": [
+  {
+   "id": "MC-PRB-01",
+   "conceptCode": "MATH-2022-PROB-COUNT-001",
+   "standardCode": "12확통01-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "중복순열의 n과 r을 바꿈",
+   "studentBelief": "편지 3통을 우체통 2개에 넣는 방법은 3²=9가지다",
+   "counterexample": {
+    "text": "편지마다 우체통 2개 중 하나를 고르므로 2³=8가지다.",
+    "claims": [
+     "Eq(2**3, 8)",
+     "Ne(Integer(2)**3, 3**2)"
+    ]
+   },
+   "principle": "중복순열 nʳ은 '고르는 횟수 r번, 매번 n가지'다. 무엇이 무엇을 고르는지 정한다.",
+   "habit": "'○○마다 몇 가지씩'으로 문장을 바꿔 n, r을 정한다.",
+   "reviewPoint": "확률과 통계 · 중복순열",
+   "signals": [
+    "중복순열",
+    "nʳ",
+    "우체통"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통01-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '중복 허용 여부와 동일한 대상의 구별 가능성 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-02",
+   "conceptCode": "MATH-2022-PROB-COUNT-001",
+   "standardCode": "12확통01-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "같은 것을 구별해 셈",
+   "studentBelief": "A, A, B를 나열하는 방법은 3!=6가지다",
+   "counterexample": {
+    "text": "두 A는 구별되지 않아 AAB, ABA, BAA 3가지다: 3!/2!=3.",
+    "claims": [
+     "Eq(factorial(3)/factorial(2), 3)"
+    ]
+   },
+   "principle": "같은 것이 p개, q개 있으면 n!/(p!q!)로 나눈다.",
+   "habit": "같은 문자가 있으면 몇 개씩인지 먼저 센다.",
+   "reviewPoint": "확률과 통계 · 같은 것이 있는 순열",
+   "signals": [
+    "같은 것",
+    "n!/p!",
+    "나열"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통01-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '중복 허용 여부와 동일한 대상의 구별 가능성 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-03",
+   "conceptCode": "MATH-2022-PROB-COUNT-002",
+   "standardCode": "12확통01-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "양의 정수해와 음이 아닌 정수해 혼동",
+   "studentBelief": "x+y+z=5의 양의 정수해 개수도 ₃H₅=21이다",
+   "counterexample": {
+    "text": "음이 아닌 정수해는 ₃H₅=₇C₅=21이지만, 양의 정수해는 하나씩 먼저 주고 x′+y′+z′=2로 바꿔 ₃H₂=₄C₂=6이다.",
+    "claims": [
+     "Eq(binomial(7, 5), 21)",
+     "Eq(binomial(4, 2), 6)"
+    ]
+   },
+   "principle": "중복조합 ₙHᵣ은 0개도 허용하는 경우다. '적어도 하나'면 먼저 하나씩 나눠 준다.",
+   "habit": "변수 범위(≥0인지 ≥1인지)를 먼저 적는다.",
+   "reviewPoint": "확률과 통계 · 중복조합",
+   "signals": [
+    "중복조합",
+    "양의 정수해",
+    "H"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통01-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '최소 한 개 조건을 비음수 조건과 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-04",
+   "conceptCode": "MATH-2022-PROB-COUNT-003",
+   "standardCode": "12확통01-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "이항정리에서 상수 부분 누락",
+   "studentBelief": "(x+2)⁵의 x³ 계수는 ₅C₃=10이다",
+   "counterexample": {
+    "text": "일반항 ₅Cᵣx⁵⁻ʳ2ʳ에서 x³은 r=2라 계수는 ₅C₂·2²=40이다.",
+    "claims": [
+     "Eq(Poly(expand((x+2)**5), x).coeff_monomial(x**3), 40)"
+    ]
+   },
+   "principle": "이항정리의 일반항은 ₙCᵣaⁿ⁻ʳbʳ이고 b의 거듭제곱도 계수에 들어간다.",
+   "habit": "일반항을 먼저 쓰고 차수에 맞는 r을 정한다.",
+   "reviewPoint": "확률과 통계 · 이항정리",
+   "signals": [
+    "이항정리",
+    "계수",
+    "일반항"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통01-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'r번째 항과 r 지수를 혼동, 계수와 항 자체 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-05",
+   "conceptCode": "MATH-2022-PROB-PROB-001",
+   "standardCode": "12확통02-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "같은 정도로 일어나지 않는 결과로 확률 계산",
+   "studentBelief": "동전 2개에서 앞면이 1개일 확률은 1/3이다(0개, 1개, 2개 중 하나)",
+   "counterexample": {
+    "text": "앞앞, 앞뒤, 뒤앞, 뒤뒤 4가지가 같은 정도로 일어나므로 앞면 1개는 2/4=1/2이다.",
+    "claims": [
+     "Eq(Rational(2, 4), Rational(1, 2))"
+    ]
+   },
+   "principle": "수학적 확률은 근원사건이 같은 정도로 일어날 때만 경우의 수의 비로 구한다.",
+   "habit": "동전·주사위는 서로 구별해서 표본공간을 쓴다.",
+   "reviewPoint": "확률과 통계 · 확률의 뜻",
+   "signals": [
+    "동일",
+    "표본공간",
+    "경우의 수"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통02-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '동일 가능성 확인 없이 경우의 수의 비로 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-06",
+   "conceptCode": "MATH-2022-PROB-PROB-002",
+   "standardCode": "12확통02-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "배반이 아닌 사건의 확률을 그대로 더함",
+   "studentBelief": "P(A∪B)=P(A)+P(B)",
+   "counterexample": {
+    "text": "주사위에서 짝수 또는 3의 배수가 나올 확률은 3/6+2/6=5/6이 아니라 6을 한 번만 세어 4/6=2/3이다.",
+    "claims": [
+     "Eq(Rational(len([i for i in range(1, 7) if i % 2 == 0 or i % 3 == 0]), 6), Rational(2, 3))"
+    ]
+   },
+   "principle": "P(A∪B)=P(A)+P(B)−P(A∩B). 배반일 때만 교집합이 0이다.",
+   "habit": "더하기 전에 두 사건이 동시에 일어날 수 있는지 확인한다.",
+   "reviewPoint": "확률과 통계 · 확률의 덧셈정리",
+   "signals": [
+    "또는",
+    "덧셈정리",
+    "배반"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '배반하지 않는데 교집합 보정을 생략'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-07",
+   "conceptCode": "MATH-2022-PROB-PROB-002",
+   "standardCode": "12확통02-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "여사건을 다른 표본공간에서 계산",
+   "studentBelief": "주사위 2개에서 6이 적어도 한 번 나올 확률은 1−5/6이다",
+   "counterexample": {
+    "text": "두 번 모두 6이 아닐 확률은 (5/6)²이라 답은 1−25/36=11/36이다.",
+    "claims": [
+     "Eq(1-Rational(5, 6)**2, Rational(11, 36))"
+    ]
+   },
+   "principle": "여사건 확률은 같은 시행(같은 표본공간)에서 '하나도 없는 경우'를 계산한다.",
+   "habit": "'적어도'를 보면 여사건을 문장으로 적고 같은 횟수로 계산한다.",
+   "reviewPoint": "확률과 통계 · 여사건의 확률",
+   "signals": [
+    "적어도",
+    "여사건",
+    "1-P"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통02-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '여사건을 다른 표본공간에서 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-08",
+   "conceptCode": "MATH-2022-PROB-PROB-003",
+   "standardCode": "12확통02-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "P(A|B)와 P(B|A)를 바꿈",
+   "studentBelief": "검사가 양성일 때 병이 있을 확률은 병이 있을 때 양성일 확률(90%)과 같다",
+   "counterexample": {
+    "text": "유병률 1%, 병이 있을 때 양성 90%, 없을 때 양성 10%이면 P(병|양성)=0.009/(0.009+0.099)=1/12이다.",
+    "claims": [
+     "Eq(Rational(9, 1000)/(Rational(9, 1000)+Rational(99, 1000)), Rational(1, 12))"
+    ]
+   },
+   "principle": "P(A|B)는 B가 일어났을 때 A의 확률이다. 조건(분모)이 무엇인지 정해야 한다.",
+   "habit": "조건부확률은 '~일 때'의 사건을 분모로 표시한다.",
+   "reviewPoint": "확률과 통계 · 조건부확률",
+   "signals": [
+    "조건부확률",
+    "~일 때",
+    "P(A|B)"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통02-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'P(A∣B)와 P(B∣A)를 바꿈'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-09",
+   "conceptCode": "MATH-2022-PROB-PROB-004",
+   "standardCode": "12확통02-05",
+   "errorType": "CONCEPT_ERROR",
+   "name": "배반사건을 독립으로 판단",
+   "studentBelief": "겹치지 않는 두 사건은 서로 독립이다",
+   "counterexample": {
+    "text": "주사위에서 A={1, 2}, B={3, 4}는 배반이라 P(A∩B)=0이지만 P(A)P(B)=1/9라 독립이 아니다(종속).",
+    "claims": [
+     "Eq(Rational(1, 3)*Rational(1, 3), Rational(1, 9))"
+    ]
+   },
+   "principle": "독립은 P(A∩B)=P(A)P(B)일 때다. 확률이 양수인 배반사건은 종속이다.",
+   "habit": "독립을 말할 때 곱셈 등식을 계산해 확인한다.",
+   "reviewPoint": "확률과 통계 · 사건의 독립과 종속",
+   "signals": [
+    "독립",
+    "배반",
+    "P(A∩B)"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통02-05 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '서로 겹치지 않으면 독립이라고 판단'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-10",
+   "conceptCode": "MATH-2022-PROB-PROB-004",
+   "standardCode": "12확통02-06",
+   "errorType": "CONCEPT_ERROR",
+   "name": "비복원 추출을 독립 곱으로",
+   "studentBelief": "빨간 공 3개, 파란 공 2개에서 꺼낸 공을 다시 넣지 않고 두 번 다 빨간 공일 확률은 (3/5)²",
+   "counterexample": {
+    "text": "두 번째에는 빨간 공 2개, 전체 4개가 남아 3/5×2/4=3/10이다.",
+    "claims": [
+     "Eq(Rational(3, 5)*Rational(2, 4), Rational(3, 10))",
+     "Eq(Rational(3, 5)**2, Rational(9, 25))"
+    ]
+   },
+   "principle": "앞의 결과가 뒤의 확률을 바꾸면 종속이고, 곱셈정리 P(A∩B)=P(A)P(B|A)를 쓴다.",
+   "habit": "꺼낸 뒤 남은 개수를 매번 적는다.",
+   "reviewPoint": "확률과 통계 · 확률의 곱셈정리",
+   "signals": [
+    "비복원",
+    "다시 넣지 않고",
+    "곱셈정리"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통02-06 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '종속인 시행을 독립 곱으로 처리'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-11",
+   "conceptCode": "MATH-2022-PROB-STAT-001",
+   "standardCode": "12확통03-01",
+   "errorType": "REASONING_ERROR",
+   "name": "확률의 합이 1인지 확인 누락",
+   "studentBelief": "P(X=x)=kx (x=1, 2, 3)에서 k는 아무 값이나 된다",
+   "counterexample": {
+    "text": "확률의 합이 1이어야 하므로 k(1+2+3)=1, k=1/6이다.",
+    "claims": [
+     "Eq(solve(k*(1+2+3)-1, k)[0], Rational(1, 6))"
+    ]
+   },
+   "principle": "확률분포의 확률은 모두 0 이상이고 합이 1이다.",
+   "habit": "확률분포 표를 만들면 마지막 칸에 합=1을 적는다.",
+   "reviewPoint": "확률과 통계 · 확률분포",
+   "signals": [
+    "확률분포",
+    "합",
+    "1"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통03-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '가능한 값과 그 확률을 혼동, 확률합 검산 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-12",
+   "conceptCode": "MATH-2022-PROB-STAT-002",
+   "standardCode": "12확통03-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "분산을 기댓값처럼 선형 계산",
+   "studentBelief": "V(2X+3)=2V(X)+3",
+   "counterexample": {
+    "text": "X가 0, 1을 각각 1/2 확률로 가지면 V(X)=1/4이고, V(2X+3)=4·1/4=1이다(2·1/4+3이 아니다).",
+    "claims": [
+     "Eq(Rational(1, 2)*(0-Rational(1, 2))**2+Rational(1, 2)*(1-Rational(1, 2))**2, Rational(1, 4))",
+     "Eq(4*Rational(1, 4), 1)"
+    ]
+   },
+   "principle": "V(aX+b)=a²V(X), σ(aX+b)=|a|σ(X). 더한 상수는 흩어짐을 바꾸지 않는다.",
+   "habit": "평균·분산·표준편차 성질을 한 줄씩 따로 적는다.",
+   "reviewPoint": "확률과 통계 · 이산확률변수의 평균과 분산",
+   "signals": [
+    "V(aX+b)",
+    "분산",
+    "a²"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통03-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '분산을 기댓값처럼 선형 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-13",
+   "conceptCode": "MATH-2022-PROB-STAT-003",
+   "standardCode": "12확통03-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "이항분포의 분산을 np로",
+   "studentBelief": "B(n, p)의 분산은 np다",
+   "counterexample": {
+    "text": "B(10, 1/2)의 분산은 np(1−p)=10·1/2·1/2=5/2다. np=5는 평균이다.",
+    "claims": [
+     "Eq(10*Rational(1, 2)*(1-Rational(1, 2)), Rational(5, 2))"
+    ]
+   },
+   "principle": "B(n, p)에서 E(X)=np, V(X)=np(1−p).",
+   "habit": "평균과 분산 공식을 나란히 적어 비교한다.",
+   "reviewPoint": "확률과 통계 · 이항분포",
+   "signals": [
+    "이항분포",
+    "np(1-p)",
+    "분산"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통03-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '독립성이나 일정한 성공확률을 확인하지 않음'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-14",
+   "conceptCode": "MATH-2022-PROB-STAT-004",
+   "standardCode": "12확통03-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "N(m, σ²)의 둘째 값을 표준편차로",
+   "studentBelief": "N(50, 16)의 표준편차는 16이다",
+   "counterexample": {
+    "text": "N(50, 16)은 분산이 16이라 σ=4다. X=58은 Z=(58−50)/4=2다.",
+    "claims": [
+     "Eq((58-50)/sqrt(16), 2)"
+    ]
+   },
+   "principle": "N(m, σ²)의 둘째 자리는 분산이다. 표준화할 때는 σ로 나눈다.",
+   "habit": "정규분포 기호를 보면 σ를 따로 적어 둔다.",
+   "reviewPoint": "확률과 통계 · 정규분포",
+   "signals": [
+    "N(m, σ²)",
+    "표준화",
+    "σ"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통03-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'N(μ,σ²)의 두 번째 값을 표준편차로 오인'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-15",
+   "conceptCode": "MATH-2022-PROB-STAT-005",
+   "standardCode": "12확통03-05",
+   "errorType": "CONCEPT_ERROR",
+   "name": "표본이 크면 대표성이 있다고 단정",
+   "studentBelief": "표본 수만 크면 어떤 방법으로 뽑아도 모집단을 대표한다",
+   "counterexample": {
+    "text": "1~10 중 평균은 11/2인데 작은 수 쪽(1~5)에서만 뽑으면 아무리 많이 뽑아도 평균이 3 근처에 머문다.",
+    "claims": [
+     "Eq(Rational(sum(range(1, 6)), 5), 3)",
+     "Eq(Rational(sum(range(1, 11)), 10), Rational(11, 2))"
+    ]
+   },
+   "principle": "표본의 대표성은 크기보다 추출 방법(임의추출)이 정한다.",
+   "habit": "표본을 볼 때 '누가 뽑힐 수 없었나'를 먼저 묻는다.",
+   "reviewPoint": "확률과 통계 · 모집단과 표본",
+   "signals": [
+    "표본",
+    "임의추출",
+    "대표성"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통03-05 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '큰 표본이면 어떤 추출 방식도 대표성이 있다고 단정'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-16",
+   "conceptCode": "MATH-2022-PROB-STAT-006",
+   "standardCode": "12확통03-06",
+   "errorType": "CONCEPT_ERROR",
+   "name": "표본평균의 표준편차를 σ로",
+   "studentBelief": "σ=10인 모집단에서 크기 25 표본평균의 표준편차는 10이다",
+   "counterexample": {
+    "text": "σ(X̄)=σ/√n=10/5=2다.",
+    "claims": [
+     "Eq(10/sqrt(25), 2)"
+    ]
+   },
+   "principle": "표본평균의 분산은 σ²/n, 표준편차는 σ/√n이다.",
+   "habit": "X̄가 나오면 σ를 √n으로 나눴는지 확인한다.",
+   "reviewPoint": "확률과 통계 · 표본평균의 분포",
+   "signals": [
+    "표본평균",
+    "σ/√n",
+    "표준편차"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통03-06 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '표본의 표준편차와 표본평균의 표준오차 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-17",
+   "conceptCode": "MATH-2022-PROB-STAT-007",
+   "standardCode": "12확통03-06",
+   "errorType": "CONCEPT_ERROR",
+   "name": "표본비율의 분산을 p(1−p)로",
+   "studentBelief": "표본비율 p̂의 분산은 p(1−p)다",
+   "counterexample": {
+    "text": "p=1/2, n=100이면 V(p̂)=p(1−p)/n=1/400이라 표준편차는 1/20이다.",
+    "claims": [
+     "Eq(sqrt(Rational(1, 2)*Rational(1, 2)/100), Rational(1, 20))"
+    ]
+   },
+   "principle": "표본비율 p̂의 평균은 p, 분산은 p(1−p)/n이다.",
+   "habit": "표본비율 공식에 n이 들어갔는지 확인한다.",
+   "reviewPoint": "확률과 통계 · 표본비율의 분포",
+   "signals": [
+    "표본비율",
+    "p(1-p)/n",
+    "분산"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통03-06 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '표본의 표준편차와 표본평균의 표준오차 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-18",
+   "conceptCode": "MATH-2022-PROB-STAT-008",
+   "standardCode": "12확통03-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "표본 크기와 신뢰구간 길이의 관계 오해",
+   "studentBelief": "표본을 4배로 늘려도 신뢰구간 길이는 같다",
+   "counterexample": {
+    "text": "신뢰도 95%, σ=10에서 n=100이면 길이 2·1.96·10/10=3.92, n=400이면 1.96으로 절반이 된다.",
+    "claims": [
+     "Eq(2*Rational(196, 100)*10/sqrt(100), Rational(392, 100))",
+     "Eq(2*Rational(196, 100)*10/sqrt(400), Rational(196, 100))"
+    ]
+   },
+   "principle": "신뢰구간 길이는 σ/√n에 비례한다. 표본을 4배로 하면 길이는 절반이다.",
+   "habit": "구간 길이 식에서 n이 어디 있는지 먼저 찾는다.",
+   "reviewPoint": "확률과 통계 · 모평균의 추정",
+   "signals": [
+    "신뢰구간",
+    "길이",
+    "√n"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통03-07 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '이미 정해진 구간 속 고정 모수에 확률을 직접 부여하는 해석'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-PRB-19",
+   "conceptCode": "MATH-2022-PROB-STAT-008",
+   "standardCode": "12확통03-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "구한 신뢰구간에 모평균이 있을 확률을 95%로 해석",
+   "studentBelief": "구한 구간 [a, b]에 모평균이 있을 확률은 0.95다",
+   "counterexample": {
+    "text": "모평균은 정해진 값이라 한 번 구한 구간에 있거나 없거나다. 95%는 같은 방법으로 구간을 여러 번 만들 때 모평균을 포함하는 구간의 비율이다. 1.96은 표준정규분포에서 P(|Z|≤1.96)≈0.95가 되는 값이다.",
+    "claims": [
+     "Gt(N(erf(Rational(196, 100)/sqrt(2))), 0.949)",
+     "Lt(N(erf(Rational(196, 100)/sqrt(2))), 0.951)"
+    ]
+   },
+   "principle": "신뢰도는 구간을 만드는 방법의 성질이다. 구한 구간 하나에 확률을 붙이지 않는다.",
+   "habit": "해석 문장에 '같은 방법으로 반복하면'을 넣어 쓴다.",
+   "reviewPoint": "확률과 통계 · 모평균의 추정과 해석",
+   "signals": [
+    "신뢰도",
+    "95%",
+    "해석"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12확통03-07 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '이미 정해진 구간 속 고정 모수에 확률을 직접 부여하는 해석'",
+   "status": "DRAFT"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "_설명": "대수 개념 연결 그래프 초안. prereq = 막혔을 때 돌아가 볼 개념(이전), next = 고치고 나면 풀 수 있는 개념(다음·발전). 다른 과목 개념도 들어갈 수 있다. 근거: 2022 개정 교육과정의 과목 위계와 단원 내 성취기준 순서, 승준 패키지 unit_learning_guides.csv '선수학습' 열(패키지 자체 작성 초안 · 공식 출처 아님). 연결 내용은 Claude 초안(교사 검토 전).",
+ "version": "v0.1 (2026-11-12, Claude 초안 · 검토 전)",
+ "nodes": {
+  "MATH-2022-ALG-EXPLOG-001": {
+   "name": "거듭제곱근",
+   "prereq": [],
+   "next": [
+    "MATH-2022-ALG-EXPLOG-002"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-002": {
+   "name": "지수의 확장과 지수법칙",
+   "prereq": [
+    "MATH-2022-ALG-EXPLOG-001"
+   ],
+   "next": [
+    "MATH-2022-ALG-EXPLOG-003",
+    "MATH-2022-ALG-EXPLOG-005"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-003": {
+   "name": "로그의 뜻과 성질",
+   "prereq": [
+    "MATH-2022-ALG-EXPLOG-002"
+   ],
+   "next": [
+    "MATH-2022-ALG-EXPLOG-004",
+    "MATH-2022-ALG-EXPLOG-006"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-004": {
+   "name": "상용로그",
+   "prereq": [
+    "MATH-2022-ALG-EXPLOG-003"
+   ],
+   "next": []
+  },
+  "MATH-2022-ALG-EXPLOG-005": {
+   "name": "지수함수의 그래프",
+   "prereq": [
+    "MATH-2022-ALG-EXPLOG-002",
+    "MATH-2022-CM2-COORD-006"
+   ],
+   "next": [
+    "MATH-2022-ALG-EXPLOG-006",
+    "MATH-2022-ALG-EXPLOG-007"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-006": {
+   "name": "로그함수의 그래프",
+   "prereq": [
+    "MATH-2022-ALG-EXPLOG-003",
+    "MATH-2022-ALG-EXPLOG-005",
+    "MATH-2022-CM2-FUNC-004"
+   ],
+   "next": [
+    "MATH-2022-ALG-EXPLOG-008",
+    "MATH-2022-CAL2-DIFF-001"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-007": {
+   "name": "지수방정식과 지수부등식",
+   "prereq": [
+    "MATH-2022-ALG-EXPLOG-005",
+    "MATH-2022-CM1-EQ-011"
+   ],
+   "next": [
+    "MATH-2022-ALG-EXPLOG-008"
+   ]
+  },
+  "MATH-2022-ALG-EXPLOG-008": {
+   "name": "로그방정식과 로그부등식",
+   "prereq": [
+    "MATH-2022-ALG-EXPLOG-006",
+    "MATH-2022-ALG-EXPLOG-007"
+   ],
+   "next": [
+    "MATH-2022-CAL2-DIFF-001"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-001": {
+   "name": "일반각과 호도법",
+   "prereq": [],
+   "next": [
+    "MATH-2022-ALG-TRIG-002"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-002": {
+   "name": "삼각함수의 뜻과 관계",
+   "prereq": [
+    "MATH-2022-ALG-TRIG-001"
+   ],
+   "next": [
+    "MATH-2022-ALG-TRIG-003",
+    "MATH-2022-ALG-TRIG-005"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-003": {
+   "name": "삼각함수의 그래프",
+   "prereq": [
+    "MATH-2022-ALG-TRIG-002",
+    "MATH-2022-CM2-COORD-006"
+   ],
+   "next": [
+    "MATH-2022-ALG-TRIG-004",
+    "MATH-2022-CAL2-DIFF-002"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-004": {
+   "name": "삼각함수를 포함한 방정식과 부등식",
+   "prereq": [
+    "MATH-2022-ALG-TRIG-003"
+   ],
+   "next": [
+    "MATH-2022-CAL2-DIFF-002"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-005": {
+   "name": "사인법칙",
+   "prereq": [
+    "MATH-2022-ALG-TRIG-002"
+   ],
+   "next": [
+    "MATH-2022-ALG-TRIG-006",
+    "MATH-2022-ALG-TRIG-007"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-006": {
+   "name": "코사인법칙",
+   "prereq": [
+    "MATH-2022-ALG-TRIG-002",
+    "MATH-2022-ALG-TRIG-005"
+   ],
+   "next": [
+    "MATH-2022-ALG-TRIG-007",
+    "MATH-2022-GEO-VECTOR-003"
+   ]
+  },
+  "MATH-2022-ALG-TRIG-007": {
+   "name": "삼각형의 넓이",
+   "prereq": [
+    "MATH-2022-ALG-TRIG-005",
+    "MATH-2022-ALG-TRIG-006"
+   ],
+   "next": []
+  },
+  "MATH-2022-ALG-SEQ-001": {
+   "name": "등차수열과 합",
+   "prereq": [],
+   "next": [
+    "MATH-2022-ALG-SEQ-002",
+    "MATH-2022-ALG-SEQ-003"
+   ]
+  },
+  "MATH-2022-ALG-SEQ-002": {
+   "name": "등비수열과 합",
+   "prereq": [
+    "MATH-2022-ALG-SEQ-001",
+    "MATH-2022-ALG-EXPLOG-002"
+   ],
+   "next": [
+    "MATH-2022-ALG-SEQ-003",
+    "MATH-2022-CAL2-LIMIT-002"
+   ]
+  },
+  "MATH-2022-ALG-SEQ-003": {
+   "name": "합의 기호 시그마",
+   "prereq": [
+    "MATH-2022-ALG-SEQ-001",
+    "MATH-2022-ALG-SEQ-002"
+   ],
+   "next": [
+    "MATH-2022-ALG-SEQ-004",
+    "MATH-2022-CAL2-LIMIT-003"
+   ]
+  },
+  "MATH-2022-ALG-SEQ-004": {
+   "name": "수열의 귀납적 정의",
+   "prereq": [
+    "MATH-2022-ALG-SEQ-001",
+    "MATH-2022-ALG-SEQ-002"
+   ],
+   "next": [
+    "MATH-2022-ALG-SEQ-005",
+    "MATH-2022-CAL2-LIMIT-001"
+   ]
+  },
+  "MATH-2022-ALG-SEQ-005": {
+   "name": "수학적 귀납법",
+   "prereq": [
+    "MATH-2022-ALG-SEQ-004",
+    "MATH-2022-CM2-SET-006"
+   ],
+   "next": []
+  }
+ }
+}

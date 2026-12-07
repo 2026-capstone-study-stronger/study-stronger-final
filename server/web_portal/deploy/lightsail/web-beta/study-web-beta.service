@@ -1,0 +1,24 @@
+[Unit]
+Description=Study Stronger invite-only web authentication
+After=network.target study-v010-db.service
+Wants=study-v010-db.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/study-web-beta/current
+EnvironmentFile=/etc/study-web-beta/runtime.env
+LoadCredential=session-key:/etc/study-web-beta/session-key
+Environment=WEB_BETA_KEY_FILE=%d/session-key
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/study-web-beta/venv/bin/python -m uvicorn web_beta:app --host 127.0.0.1 --port 8013 --no-proxy-headers --no-access-log
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

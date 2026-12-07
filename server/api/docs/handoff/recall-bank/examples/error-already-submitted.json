@@ -1,0 +1,4 @@
+{
+  "errorCode": "RECALL_ALREADY_SUBMITTED",
+  "message": "이미 확정된 답안입니다."
+}

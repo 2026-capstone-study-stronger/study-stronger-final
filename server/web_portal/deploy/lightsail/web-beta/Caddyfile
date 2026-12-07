@@ -1,0 +1,80 @@
+# Import this file alongside the existing production and v010 sites.
+{$STUDY_WEB_BETA_HOST:beta.15-134-69-148.sslip.io} {
+	encode zstd gzip
+	header {
+		Cache-Control "no-store"
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+	}
+
+	@portal path / /beta-assets/portal.css /beta-assets/portal.js /beta-auth/session /beta-auth/signup /beta-auth/login /beta-auth/logout
+	handle @portal {
+		header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+		request_body {
+			max_size 8KB
+		}
+		reverse_proxy 127.0.0.1:8013 {
+			header_up X-Study-Beta-Peer {remote_host}
+			header_up -Authorization
+		}
+	}
+
+	@nativeAuth path /api/v1/auth /api/v1/auth/*
+	handle @nativeAuth {
+		respond 404
+	}
+
+	@api path /api/v1 /api/v1/*
+	handle @api {
+		route {
+			forward_auth 127.0.0.1:8013 {
+				uri /_authorize/api
+				header_up -Authorization
+				copy_headers Authorization
+			}
+			@recall path /api/v1/recall-bank /api/v1/recall-bank/*
+			reverse_proxy @recall 127.0.0.1:8012 {
+				header_up Host {$STUDY_TEST_API_HOST:v010.15-134-69-148.sslip.io}
+				header_up -Cookie
+				header_up -Origin
+				header_up -X-Study-Token
+				header_up -X-Study-Local
+				header_down -Set-Cookie
+				header_down -Authorization
+			}
+			reverse_proxy 127.0.0.1:8010 {
+				header_up Host {$STUDY_TEST_API_HOST:v010.15-134-69-148.sslip.io}
+				header_up -Cookie
+				header_up -Origin
+				header_up -X-Study-Token
+				header_up -X-Study-Local
+				header_down -Set-Cookie
+				header_down -Authorization
+			}
+		}
+	}
+
+	handle /app {
+		redir /app/ 308
+	}
+
+	handle_path /app/* {
+		route {
+			forward_auth 127.0.0.1:8013 {
+				uri /_authorize/app
+				header_up -Authorization
+			}
+			header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+			root * /var/www/study-web-beta/current
+			file_server
+		}
+	}
+
+	handle {
+		respond 404
+	}
+}

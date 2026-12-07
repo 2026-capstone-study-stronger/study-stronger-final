@@ -1,0 +1,337 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "llm_eval_output.ai_20261027",
+ "title": "평가 모델 출력 (eval-v0.4, 루브릭 v1.1, 내부용)",
+ "description": "모델이 내는 JSON. 서버는 이 스키마로 검증하고, 실패하면 1회 재시도 후 LLM_OUTPUT_INVALID. 모델은 항목별 수준(충족·부분충족·미충족)만 내고, 합계·등급·상한·EXP용 점수는 서버(llm_to_api.py)가 계산한다. v0.3(1~5점)과 달리 score가 없다.",
+ "type": "object",
+ "required": [
+  "gradable",
+  "reject_code",
+  "criteria",
+  "errors",
+  "concepts",
+  "feedback",
+  "feedback_summary"
+ ],
+ "properties": {
+  "gradable": {
+   "type": "boolean"
+  },
+  "reject_code": {
+   "enum": [
+    null,
+    "NO_PROBLEM_CONTEXT",
+    "NO_HANDWRITING",
+    "OFF_TOPIC",
+    "UNREADABLE"
+   ]
+  },
+  "solved_steps": {
+   "type": "object",
+   "properties": {
+    "answer": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "student_final_answer": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "criteria": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "required": [
+     "criterion_id",
+     "level",
+     "rationale"
+    ],
+    "properties": {
+     "criterion_id": {
+      "enum": [
+       "CONCEPT_UNDERSTANDING",
+       "SOLUTION_PROCESS",
+       "FINAL_ANSWER",
+       "EXPLANATION_ACCURACY"
+      ]
+     },
+     "level": {
+      "enum": [
+       "충족",
+       "부분충족",
+       "미충족"
+      ],
+      "description": "FINAL_ANSWER는 충족(정답)·미충족(오답·답 없음)만"
+     },
+     "rationale": {
+      "type": "string"
+     },
+     "evidence_block_ids": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^p\\d+-b\\d+$"
+      }
+     }
+    }
+   },
+   "description": "문제풀이: 개념 이해·핵심 풀이 근거·최종 답 3개 / 개념 노트: 개념 이해·설명 정확성 2개"
+  },
+  "errors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "type",
+     "description",
+     "evidence_block_ids"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "CALCULATION_ERROR",
+       "CONCEPT_ERROR",
+       "REASONING_ERROR",
+       "NOTATION",
+       "OTHER"
+      ]
+     },
+     "description": {
+      "type": "string"
+     },
+     "item_label": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "concept_code": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "evidence_block_ids": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^p\\d+-b\\d+$"
+      }
+     }
+    }
+   }
+  },
+  "concepts": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "required": [
+     "concept_code",
+     "mastery_score",
+     "needs_review",
+     "evidence_text",
+     "priority_order"
+    ],
+    "properties": {
+     "concept_code": {
+      "type": "string",
+      "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+     },
+     "mastery_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "needs_review": {
+      "type": "boolean"
+     },
+     "evidence_text": {
+      "type": "string"
+     },
+     "priority_order": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "feedback": {
+   "type": "object",
+   "required": [
+    "strengths",
+    "error_causes",
+    "concepts",
+    "next_questions"
+   ],
+   "properties": {
+    "strengths": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "error_causes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "concepts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "next_questions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "feedback_text": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "v0.4부터 서버가 feedback_summary로 만든다 (모델 출력 선택)"
+  },
+  "next_direction": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "v0.4부터 feedback_summary.next_action 사용 (선택)"
+  },
+  "uncertainty": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "block_ids",
+     "note"
+    ],
+    "properties": {
+     "block_ids": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^p\\d+-b\\d+$"
+      }
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "main_concept_code": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$",
+   "description": "채점 흐름 1단계: 문항의 주 개념"
+  },
+  "element_checks": {
+   "type": "array",
+   "description": "채점 흐름 2~4단계: 주 개념의 평가 요소별 확인 결과",
+   "items": {
+    "type": "object",
+    "required": [
+     "element",
+     "status"
+    ],
+    "properties": {
+     "element": {
+      "type": "string"
+     },
+     "core": {
+      "type": "boolean",
+      "description": "★ 핵심 근거 요소인지"
+     },
+     "status": {
+      "enum": [
+       "확인",
+       "부분",
+       "없음"
+      ]
+     },
+     "evidence_block_ids": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^p\\d+-b\\d+$"
+      }
+     }
+    }
+   }
+  },
+  "method_scope": {
+   "enum": [
+    "IN_CURRICULUM",
+    "PRIOR_COURSE",
+    "OUT_OF_CURRICULUM",
+    "AREA_FORMULA"
+   ],
+   "description": "학생 풀이 방법의 범위 (서버가 협의 결정에 따라 상한 적용)"
+  },
+  "answer_only": {
+   "type": "boolean",
+   "description": "풀이 없이 답만 있음"
+  },
+  "feedback_summary": {
+   "type": "object",
+   "required": [
+    "strength",
+    "improvement",
+    "next_action"
+   ],
+   "description": "결과 화면 첫 부분 (지환 님 제안 10/23): 각 한 문장. 좋은 풀이는 improvement=null",
+   "properties": {
+    "strength": {
+     "type": "string"
+    },
+    "improvement": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "next_action": {
+     "type": "string"
+    }
+   }
+  },
+  "difficulty_estimate": {
+   "enum": [
+    "EASY",
+    "MEDIUM",
+    "HARD",
+    null
+   ],
+   "description": "채점 흐름 1단계: 문항 자체의 난이도 AI 추정 (11/16, 학생 모델 BKT용). 정답률이 아니다."
+  }
+ }
+}

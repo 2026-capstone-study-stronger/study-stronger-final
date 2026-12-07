@@ -1,0 +1,359 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "question_bank.v0.3",
+ "title": "기출 입력 문항 (파일 하나 = 이 객체들의 배열)",
+ "description": "위 12개는 서버 import_questions.py(QuestionImport)와 같은 이름·규칙. 아래 '추가 제안' 7개는 서버 DB attribute 추가 예정(승준). 추가 전에는 to_server_import.py가 추가 필드를 떼고 서버 형식만 내보낸다.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "sourceKey",
+  "version",
+  "sourceType",
+  "sourceMetadata",
+  "subjectCode",
+  "unitCode",
+  "conceptCodes",
+  "format",
+  "prompt",
+  "choices",
+  "correctAnswer",
+  "explanation",
+  "examSource",
+  "correctRate",
+  "correctRateSource",
+  "typeCode",
+  "misconceptionIds",
+  "assets",
+  "review",
+  "typeNameRaw",
+  "aiDifficultyEstimate",
+  "status"
+ ],
+ "properties": {
+  "sourceKey": {
+   "type": "string",
+   "maxLength": 160,
+   "pattern": "^(KICE|SEOUL|GYEONGGI|BUSAN|INCHEON|DAEGU|DAEJEON|GWANGJU|OTHER|TEAM)-[0-9]{4}-(0[1-9]|1[0-2])-(COMMON|CAL|PROB|GEO|ALL)-[0-9]{1,2}$",
+   "description": "시행처-학년도-월-영역-번호 (서버는 160자 이하 아무 문자열, 팀 규칙으로 이 꼴)"
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "sourceType": {
+   "enum": [
+    "OFFICIAL",
+    "AUTHORED",
+    "AI_PREGENERATED",
+    "TEST_FIXTURE"
+   ],
+   "description": "기출은 OFFICIAL, 팀이 만든 문항은 AUTHORED"
+  },
+  "sourceMetadata": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "org",
+    "exam",
+    "schoolYear",
+    "month",
+    "grade",
+    "section",
+    "number",
+    "curriculum"
+   ],
+   "description": "서버는 자유 객체로 저장. 한 번 등록하면 바꿀 수 없으므로(바뀌면 관리자 검토) 검수 상태처럼 바뀌는 값은 넣지 않는다",
+   "properties": {
+    "org": {
+     "type": "string"
+    },
+    "exam": {
+     "type": "string"
+    },
+    "schoolYear": {
+     "type": "integer",
+     "minimum": 2000,
+     "maximum": 2035,
+     "description": "학년도"
+    },
+    "month": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    },
+    "grade": {
+     "enum": [
+      "고1",
+      "고2",
+      "고3"
+     ]
+    },
+    "section": {
+     "enum": [
+      "공통",
+      "미적분",
+      "확률과 통계",
+      "기하",
+      "가형",
+      "나형",
+      "기타"
+     ]
+    },
+    "number": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 30
+    },
+    "points": {
+     "enum": [
+      2,
+      3,
+      4,
+      null
+     ]
+    },
+    "curriculum": {
+     "enum": [
+      "2009",
+      "2015",
+      "2022"
+     ]
+    }
+   }
+  },
+  "subjectCode": {
+   "const": "MATH"
+  },
+  "unitCode": {
+   "type": "string",
+   "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z]+$"
+  },
+  "conceptCodes": {
+   "type": "array",
+   "minItems": 1,
+   "uniqueItems": true,
+   "maxItems": 100,
+   "items": {
+    "type": "string",
+    "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z]+-[0-9]{3}$"
+   }
+  },
+  "format": {
+   "enum": [
+    "CHOICE",
+    "INTEGER"
+   ]
+  },
+  "prompt": {
+   "type": "string",
+   "minLength": 5,
+   "maxLength": 50000,
+   "description": "문제 글. 수식은 LaTeX($...$)"
+  },
+  "choices": {
+   "type": "array",
+   "maxItems": 20,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "description": "CHOICE: [{id:'1',text:'...'}…] 5개, INTEGER: []"
+  },
+  "correctAnswer": {
+   "type": "string",
+   "pattern": "^[+-]?[0-9]{1,128}$",
+   "description": "CHOICE는 보기 id, INTEGER는 정수"
+  },
+  "explanation": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 50000
+  },
+  "examSource": {
+   "enum": [
+    "KICE",
+    "EDU_OFFICE",
+    "OTHER_PAST",
+    null
+   ],
+   "description": "[추가 제안] DB questions.exam_source 칸은 이미 있음, 입력만 연결"
+  },
+  "correctRate": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0,
+   "maximum": 1,
+   "description": "[추가 제안] 실제 정답률만. 23.4% → 0.234. 모르면 null (AI 추정은 aiDifficultyEstimate로). null이면 등급 수준 표시·Rating 반영 보류"
+  },
+  "correctRateSource": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "[추가 제안] 정답률 출처 (예: EBSi 오답률 통계)"
+  },
+  "correctRateSourceUrl": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "[추가 제안·선택]"
+  },
+  "typeCode": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "[추가 제안] type_codes_미적분1.json 의 코드. 유형 목록이 팀 합의 전이라 모르면 null (typeNameRaw는 꼭 보존)"
+  },
+  "misconceptionIds": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^MC-[A-Z0-9]+-[0-9]{2}$"
+   },
+   "description": "[추가 제안] 오개념 사전 ID (모르면 빈 배열, 대경이 채움)"
+  },
+  "assets": {
+   "type": "array",
+   "description": "[추가 제안] 문제·해설 이미지. 서버 file_assets(QUESTION_ASSET)로 저장",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "role",
+     "file",
+     "sha256"
+    ],
+    "properties": {
+     "role": {
+      "enum": [
+       "PROMPT",
+       "EXPLANATION",
+       "CHOICES"
+      ]
+     },
+     "file": {
+      "type": "string",
+      "pattern": "^images/[^/]+\\.png$"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "review": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "extractedBy",
+    "checkedBy",
+    "checked"
+   ],
+   "description": "[추가 제안] 검수 기록",
+   "properties": {
+    "extractedBy": {
+     "type": "string"
+    },
+    "checkedBy": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "checked": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "prompt",
+      "answer",
+      "explanation",
+      "classification"
+     ],
+     "properties": {
+      "prompt": {
+       "type": "boolean"
+      },
+      "answer": {
+       "type": "boolean"
+      },
+      "explanation": {
+       "type": "boolean"
+      },
+      "classification": {
+       "type": "boolean"
+      }
+     },
+     "description": "문제 글·정답·해설·분류(단원·개념·유형) 확인 여부"
+    },
+    "notes": {
+     "type": "string"
+    }
+   }
+  },
+  "typeNameRaw": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "[추가 제안] 수집할 때 붙어 있던 유형명 원문 그대로 (바꾸거나 합치지 않음)"
+  },
+  "aiDifficultyEstimate": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "level",
+    "scale",
+    "by"
+   ],
+   "properties": {
+    "level": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5
+    },
+    "scale": {
+     "type": "string"
+    },
+    "by": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "description": "[추가 제안] AI가 추정한 난이도. 실제 정답률(correctRate)과 섞지 않는다. 등급 표시·Rating에 쓰지 않음"
+  },
+  "status": {
+   "enum": [
+    "DRAFT",
+    "ACTIVE"
+   ],
+   "description": "[서버 questions.status] DRAFT=검수 대기, ACTIVE=문제·정답·해설·분류 4가지 확인 완료. 반려도 DRAFT로 두고 notes에 사유"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "quality_flags": [],
+ "items": [
+  {
+   "item_label": "1",
+   "printed_blocks": [
+    {
+     "block_id": "p1-b1",
+     "page": 1,
+     "content": "함수 $f(x)=x^3+ax^2+bx$가 $x=1$에서 극솟값 $-2$를 가질 때, 상수 $a$, $b$에 대하여 $a+b$의 값을 구하시오."
+    }
+   ],
+   "student_blocks": [
+    {
+     "block_id": "p1-b2",
+     "page": 1,
+     "content": "$f'(x)=3x^2+2ax+b$\n$f'(1)=3+2a+b=0$\n$f(1)=1+a+b=-2$",
+     "low_confidence": false
+    },
+    {
+     "block_id": "p1-b3",
+     "page": 1,
+     "content": "두 식을 빼면 $2+a=2$\n$a=0$, $b=-3$",
+     "low_confidence": false
+    },
+    {
+     "block_id": "p1-b4",
+     "page": 1,
+     "content": "$f'(x)=3x^2-3$\n$=3(x-1)(x+1)$\n[$x=1$ 앞뒤에서 $f'(x)$의 부호가 $-$에서 $+$로 바뀌므로 $x=1$에서 극소, 조건을 만족]\n$a+b=0+(-3)$\n$=-3$",
+     "low_confidence": false
+    }
+   ]
+  }
+ ]
+}

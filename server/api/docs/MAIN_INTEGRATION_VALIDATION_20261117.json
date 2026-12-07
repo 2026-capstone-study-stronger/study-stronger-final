@@ -1,0 +1,231 @@
+{
+  "status": "PASSED",
+  "serverBase": "d80cd6e30063a08d12ba182eb2ccca8d43f8cd22",
+  "aiRevision": "3afb98a898622dc9ee4eb43898c89cc976118a44",
+  "serverRegression": {
+    "completedAt": "2026-11-17T04:02:18.061323+09:00",
+    "isolatedDatabase": true,
+    "migrations": [
+      "013",
+      "014",
+      "015",
+      "016",
+      "017",
+      "018",
+      "20261115_question_review_links",
+      "20261116_recall_bank",
+      "20261116_separate_math_grades"
+    ],
+    "total": 333,
+    "passed": true,
+    "skipped": 0,
+    "suites": [
+      {
+        "suite": "accounts",
+        "tests": 46,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_ai_pipeline",
+        "tests": 21,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_auth",
+        "tests": 12,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_branch_cleanup",
+        "tests": 5,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_catalog",
+        "tests": 6,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_curriculum_mapper",
+        "tests": 22,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_feedback_contracts",
+        "tests": 6,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_integration_access",
+        "tests": 17,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_kice_collection",
+        "tests": 13,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_learner_model",
+        "tests": 24,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_learning_features",
+        "tests": 15,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_learning_link",
+        "tests": 32,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_local_study",
+        "tests": 7,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_prototype_storage",
+        "tests": 18,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_collection",
+        "tests": 13,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_delivery",
+        "tests": 7,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_delivery_api",
+        "tests": 5,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_delivery_db",
+        "tests": 5,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_delivery_inputs",
+        "tests": 4,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_question_discovery",
+        "tests": 2,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_recall_bank",
+        "tests": 18,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_review_difficulty",
+        "tests": 6,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_service_recall_materials",
+        "tests": 3,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_study_integration",
+        "tests": 16,
+        "skipped": 0,
+        "passed": true
+      },
+      {
+        "suite": "test_worker_evaluation_storage",
+        "tests": 10,
+        "skipped": 0,
+        "passed": true
+      }
+    ]
+  },
+  "aiRegressionSuites": [
+    {
+      "suite": "schemas",
+      "exit": 0
+    },
+    {
+      "suite": "grading",
+      "exit": 0
+    },
+    {
+      "suite": "selection",
+      "exit": 0
+    },
+    {
+      "suite": "variants",
+      "exit": 0
+    },
+    {
+      "suite": "pipeline",
+      "exit": 0
+    },
+    {
+      "suite": "adapter",
+      "exit": 0
+    },
+    {
+      "suite": "learner",
+      "exit": 0
+    },
+    {
+      "suite": "recall-bank",
+      "exit": 0
+    },
+    {
+      "suite": "essay",
+      "exit": 0
+    }
+  ],
+  "aiSourceAudit": {
+    "commit": "3afb98a898622dc9ee4eb43898c89cc976118a44",
+    "trackedFiles": 266,
+    "matchesValidatedComposition": true,
+    "blobMismatches": []
+  },
+  "appValidation": {
+    "main": "e4bef2da386f63083afcb0f25eb6aacb53beddd1",
+    "ciRun": 43915956150,
+    "passed": 246,
+    "skippedLiveOptIn": 4,
+    "analyze": "PASS",
+    "webBuild": "PASS"
+  },
+  "externalAIIncludedInIsolatedRegression": false,
+  "unreviewedRecallProductionPublication": false,
+  "newRecallBktStatus": "NOT_APPLIED",
+  "productionDeployment": false
+}

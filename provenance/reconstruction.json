@@ -1,0 +1,151 @@
+{
+  "components": {
+    "app": {
+      "base": "4b730af8df349580b66d3f371595c099d97d39c7",
+      "tree": "6799169dc26da919186b763ef43c49881f9a6787",
+      "patches": [
+        "01-app-beta.patch",
+        "02-app-android.patch"
+      ]
+    },
+    "api": {
+      "base": "786ab320c493895f11e4edc2120e9b3b1a3ce47a",
+      "tree": "3912c93c668ddebee93b3c6c8366da34ba77b394",
+      "patches": [
+        "03-server-api.patch"
+      ]
+    },
+    "worker": {
+      "base": "a8714b3de4f015b08d2f724095de2bbbc45a915f",
+      "tree": "bcf922b81eb9efda4a7ad183f6e9e22986bd7be3",
+      "patches": [
+        "04-server-worker.patch"
+      ]
+    },
+    "ai": {
+      "base": "95666bc4316929305cef07c729f687878981d5f4",
+      "tree": "a239c4b8d505d91699578056d4eecb133f95e8e2",
+      "patches": [
+        "05-ai-runtime.patch"
+      ]
+    },
+    "portal": {
+      "base": "bfabb01ead63638aa81bd8a70027bc57dce5db2d",
+      "tree": "c4febb0f610381d1b60c054e4890d0dbe15f3b7b",
+      "patches": []
+    }
+  },
+  "checks": [
+    {
+      "check": "app base tree",
+      "matched": true,
+      "sha": "38e594dbc0bcc997bc6d19787e458f2f9155551a"
+    },
+    {
+      "check": "beta web tree",
+      "matched": true,
+      "sha": "8d8fb6e02cd4af15ed0dc5a8f7e452623e334812"
+    },
+    {
+      "check": "Android tree",
+      "matched": true,
+      "sha": "6799169dc26da919186b763ef43c49881f9a6787"
+    },
+    {
+      "check": "api/question_bank.py",
+      "matched": true,
+      "sha": "22a86f6414b6ea25c56e5c72d2e96e573b31f22c"
+    },
+    {
+      "check": "api/question_discovery.py",
+      "matched": true,
+      "sha": "accb285a7f0a9a3df85fb02ecb41ba4043990268"
+    },
+    {
+      "check": "api/rating.py",
+      "matched": true,
+      "sha": "0f566cdefa1d21f9dc334350c04124fc07643956"
+    },
+    {
+      "check": "api/recommendations.py",
+      "matched": true,
+      "sha": "d918f971c89858376716d7aae4c488f7fda1ba54"
+    },
+    {
+      "check": "api/sql/024_adaptive_recommendations.sql",
+      "matched": true,
+      "sha": "b8fa6abae518d903a67db78d33cbd33bf5464e8e"
+    },
+    {
+      "check": "worker/learner_model.py",
+      "matched": true,
+      "sha": "b1159f828cf86cbf060c876dacad4beda750d0a3"
+    },
+    {
+      "check": "worker/tests/test_ai_pipeline.py",
+      "matched": true,
+      "sha": "92c1ca3bb0b383e2b7ed73bf29baf34a96c18f78"
+    },
+    {
+      "check": "worker/worker.py",
+      "matched": true,
+      "sha": "65bbe7d79e2086b161498ed7c1ee3dd73aca5366"
+    },
+    {
+      "check": "worker/worker_config.py",
+      "matched": true,
+      "sha": "e96d9f109a4aefee9294ca09028c1f5a2656a4bb"
+    },
+    {
+      "check": "ai/03_JSON_Schema/06_llm_transcription_output.schema.json",
+      "matched": true,
+      "sha": "bc6c1ab26d5f99ebf6598d89257bab12e655439e"
+    },
+    {
+      "check": "ai/04_개념사전/평가요소표_공통수학1_v0.json",
+      "matched": true,
+      "sha": "64e4b441d1fb80e49470b41daebd70cc99fb6b84"
+    },
+    {
+      "check": "ai/04_개념사전/평가요소표_공통수학2_v0.json",
+      "matched": true,
+      "sha": "cbe059c7fc1f2fab2acc3d6b1b2990fbb9269358"
+    },
+    {
+      "check": "ai/04_개념사전/평가요소표_기하_v0.json",
+      "matched": true,
+      "sha": "0e4d60ae05aa848b2b7239f030bff2fddbc3fdbc"
+    },
+    {
+      "check": "ai/04_개념사전/평가요소표_대수_v0.json",
+      "matched": true,
+      "sha": "bfbe4ee1fa03689106f61227c59165552bedab7b"
+    },
+    {
+      "check": "ai/04_개념사전/평가요소표_미적분2_v0.json",
+      "matched": true,
+      "sha": "980d56ba346ea968fe7094e298f442070cebc6c8"
+    },
+    {
+      "check": "ai/04_개념사전/평가요소표_확률과통계_v0.json",
+      "matched": true,
+      "sha": "d7111cce33e4828d86986691306721d0e712db2b"
+    },
+    {
+      "check": "ai/12_코드/pipeline/transcribe.py",
+      "matched": true,
+      "sha": "7020db651f055a8b68a6273a2b96f189e787b7c9"
+    },
+    {
+      "check": "ai/README.md",
+      "matched": true,
+      "sha": "b74a139049812126267a7b55a9933086a9b0e53a"
+    },
+    {
+      "check": "ai/12_코드/pipeline/test_transcription_concurrency.py",
+      "matched": true,
+      "sha": "3fa9651fc3a97605d5d951c746a4f34fb23db6c4"
+    }
+  ],
+  "handoff_zip_sha256": "349f7781a25c900493a6280d1542fb7d51a08c4598b50e135cda1377ab83d1c2"
+}

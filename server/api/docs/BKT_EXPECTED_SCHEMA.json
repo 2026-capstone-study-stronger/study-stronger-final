@@ -1,0 +1,6240 @@
+{
+  "public.feedback_results": {
+    "columns": [
+      {
+        "attname": "ai_mode",
+        "type": "character varying(8)",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "contract_version",
+        "type": "character varying(32)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "error_code",
+        "type": "character varying(32)",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "evaluation_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "item_index",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "needs_review",
+        "type": "boolean",
+        "attnotnull": true,
+        "default_expr": "false"
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "payload",
+        "type": "jsonb",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "payload_sha256",
+        "type": "character(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "status",
+        "type": "character varying(16)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "version",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": "1"
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((((status)::text = 'FAILED'::text) AND ((error_code)::text = 'FEEDBACK_UNAVAILABLE'::text)) OR (((status)::text <> 'FAILED'::text) AND (error_code IS NULL))))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((((status)::text = 'COMPLETED'::text) = (ai_mode IS NOT NULL)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((((status)::text = 'COMPLETED'::text) = (payload IS NOT NULL)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((((status)::text = 'COMPLETED'::text) OR ((NOT needs_review) AND (ai_mode IS NULL))))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((ai_mode)::text = ANY (ARRAY['mock'::text, 'live'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((contract_version)::text = 'FEEDBACK_20261101'::text))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((payload IS NULL) OR ((jsonb_typeof(payload) = 'object'::text) AND (payload ?& ARRAY['contractVersion'::text, 'itemIndex'::text, 'needsReview'::text]) AND (jsonb_typeof((payload -> 'contractVersion'::text)) = 'string'::text) AND (jsonb_typeof((payload -> 'itemIndex'::text)) = 'number'::text) AND (jsonb_typeof((payload -> 'needsReview'::text)) = 'boolean'::text) AND ((payload ->> 'contractVersion'::text) = 'FEEDBACK_20261101'::text) AND ((payload ->> 'itemIndex'::text) = (item_index)::text) AND ((payload ->> 'needsReview'::text) = (needs_review)::text))))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((status)::text = ANY (ARRAY['COMPLETED'::text, 'SKIPPED'::text, 'FAILED'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((item_index >= 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((payload_sha256 ~ '^[0-9a-f]{64}$'::text))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((version >= 1))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, evaluation_id, item_index) REFERENCES evaluation_results(owner_id, id, item_index)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL contract_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL evaluation_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL item_index"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL needs_review"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL payload_sha256"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL status"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL version"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, evaluation_id, version)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "ai_mode",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "contract_version",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "error_code",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "evaluation_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "item_index",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "needs_review",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "payload",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "payload_sha256",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "status",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "version",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learner_accounts": {
+    "columns": [
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "profile_fingerprint",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "revision",
+        "type": "bigint",
+        "attnotnull": true,
+        "default_expr": "0"
+      },
+      {
+        "attname": "updated_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((revision >= 0))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL revision"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL updated_at"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (owner_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "profile_fingerprint",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "revision",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "updated_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": false
+    }
+  },
+  "public.learner_assessment_contexts": {
+    "columns": [
+      {
+        "attname": "answer_format",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "completeness",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "difficulty_snapshot",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": "'{}'::jsonb"
+      },
+      {
+        "attname": "item_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "n_choices",
+        "type": "integer",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "primary_concept",
+        "type": "character varying(64)",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "provenance",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "required_concept_sets",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((n_choices >= 2) AND (n_choices <= 100)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((completeness = ANY (ARRAY['COMPLETE'::text, 'PARTIAL'::text, 'UNKNOWN'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, item_id) REFERENCES assessment_items(owner_id, id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL completeness"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL difficulty_snapshot"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL item_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL provenance"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL required_concept_sets"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (item_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "answer_format",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "completeness",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "difficulty_snapshot",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "n_choices",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "primary_concept",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "provenance",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "required_concept_sets",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learner_concept_params": {
+    "columns": [
+      {
+        "attname": "concept_code",
+        "type": "character varying(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "difficulty_offset",
+        "type": "double precision",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "p_guess",
+        "type": "double precision",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "p_init",
+        "type": "double precision",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "p_learn",
+        "type": "double precision",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "p_slip",
+        "type": "double precision",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "params_version",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "strategies",
+        "type": "text[]",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((p_guess > (0)::double precision) AND (p_guess < (1)::double precision)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((p_init >= (0)::double precision) AND (p_init <= (1)::double precision)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((p_learn >= (0)::double precision) AND (p_learn <= (1)::double precision)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((p_slip + p_guess) < (1)::double precision))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((p_slip > (0)::double precision) AND (p_slip < (1)::double precision)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((cardinality(strategies) > 0))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (concept_code) REFERENCES concepts(code)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL concept_code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL p_guess"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL p_init"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL p_learn"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL p_slip"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL params_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL strategies"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (concept_code)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "concept_code",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "difficulty_offset",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "p_guess",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "p_init",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "p_learn",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "p_slip",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "params_version",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "strategies",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learner_concept_state": {
+    "columns": [
+      {
+        "attname": "concept_code",
+        "type": "character varying(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "mastery",
+        "type": "double precision",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "observations",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "observed_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "slips",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "source",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((mastery >= (0)::double precision) AND (mastery <= (1)::double precision)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((observations >= 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((slips >= 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((source = ANY (ARRAY['DEFAULT'::text, 'SELF_REPORT'::text, 'DIAGNOSTIC'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (concept_code) REFERENCES learner_concept_params(concept_code)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES learner_accounts(owner_id) ON DELETE CASCADE"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL concept_code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL mastery"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL observations"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL observed_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL slips"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL source"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (owner_id, concept_code)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "concept_code",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "mastery",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "observations",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "observed_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "slips",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "source",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": true
+    }
+  },
+  "public.learner_misconception_events": {
+    "columns": [
+      {
+        "attname": "concept_code",
+        "type": "character varying(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "feedback_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "misconception_id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "outcome",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "strategy",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "visual_missing",
+        "type": "boolean",
+        "attnotnull": true,
+        "default_expr": "false"
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((outcome = ANY (ARRAY['IMPROVED'::text, 'PARTIAL'::text, 'NOT_YET'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((strategy = ANY (ARRAY['REFUTATION'::text, 'GRAPH'::text, 'PREREQ'::text, 'WORKED_STEPS'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (concept_code) REFERENCES learner_concept_params(concept_code)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES learner_accounts(owner_id) ON DELETE CASCADE"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, feedback_id) REFERENCES feedback_results(owner_id, id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL concept_code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL feedback_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL misconception_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL strategy"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL visual_missing"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, feedback_id, misconception_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "concept_code",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "feedback_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "misconception_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "outcome",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "strategy",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "visual_missing",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learner_model_settings": {
+    "columns": [
+      {
+        "attname": "half_life_days",
+        "type": "double precision",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "model_version",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "params_version",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "priors",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "singleton",
+        "type": "boolean",
+        "attnotnull": true,
+        "default_expr": "true"
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((half_life_days > (0)::double precision))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((jsonb_typeof(priors) = 'object'::text))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (singleton)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL half_life_days"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL model_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL params_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL priors"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL singleton"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (singleton)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "half_life_days",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "model_version",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "params_version",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "priors",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "singleton",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learner_observation_events": {
+    "columns": [
+      {
+        "attname": "activity",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "answer_format",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "applied_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "assessment_item_id",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "concept_code",
+        "type": "character varying(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "difficulty_basis",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "difficulty_rate",
+        "type": "double precision",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "difficulty_value",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "evaluation_id",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "evidence",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "learn",
+        "type": "boolean",
+        "attnotnull": true,
+        "default_expr": "true"
+      },
+      {
+        "attname": "mastery_after",
+        "type": "double precision",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "mastery_before",
+        "type": "double precision",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "model_version",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "n_choices",
+        "type": "integer",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "observation",
+        "type": "double precision",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "parameters",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "params_version",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "recall_answer_id",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "source_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "source_kind",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "source_type",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "state_before",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((((source_kind = 'EVALUATION'::text) AND (evaluation_id IS NOT NULL) AND (source_id = evaluation_id)) OR ((source_kind = 'RECALL_ANSWER'::text) AND (recall_answer_id IS NOT NULL) AND (source_id = recall_answer_id)) OR ((source_kind = 'ASSESSMENT_ITEM'::text) AND (assessment_item_id IS NOT NULL) AND (source_id = assessment_item_id))))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((difficulty_rate >= (0)::double precision) AND (difficulty_rate <= (1)::double precision)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((difficulty_rate IS NULL) = (difficulty_basis IS NULL)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((mastery_after >= (0)::double precision) AND (mastery_after <= (1)::double precision)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((mastery_before >= (0)::double precision) AND (mastery_before <= (1)::double precision)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((n_choices >= 2) AND (n_choices <= 100)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((observation >= (0)::double precision) AND (observation <= (1)::double precision)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((activity = ANY (ARRAY['ARTIFACT'::text, 'RECALL'::text, 'REVIEW'::text, 'QUESTION_BANK'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((difficulty_basis = ANY (ARRAY['REAL'::text, 'AI_ESTIMATE'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((difficulty_value = ANY (ARRAY['EASY'::text, 'MEDIUM'::text, 'HARD'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((num_nonnulls(evaluation_id, recall_answer_id, assessment_item_id) = 1))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((source_kind = ANY (ARRAY['EVALUATION'::text, 'RECALL_ANSWER'::text, 'ASSESSMENT_ITEM'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((source_type = ANY (ARRAY['SUBMISSION'::text, 'BANK'::text, 'REVIEW'::text, 'RECALL'::text, 'DIAGNOSTIC'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (concept_code) REFERENCES learner_concept_params(concept_code)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES learner_accounts(owner_id) ON DELETE CASCADE"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, assessment_item_id) REFERENCES assessment_items(owner_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, evaluation_id) REFERENCES evaluation_results(owner_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, recall_answer_id) REFERENCES recall_answers(owner_id, id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL activity"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL applied_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL concept_code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL evidence"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL learn"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL mastery_after"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL mastery_before"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL model_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL observation"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL parameters"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL params_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL source_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL source_kind"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL state_before"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, source_kind, source_id, concept_code)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "activity",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "answer_format",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "applied_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "assessment_item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "concept_code",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "difficulty_basis",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "difficulty_rate",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "difficulty_value",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "evaluation_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "evidence",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "learn",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "mastery_after",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "mastery_before",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "model_version",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "n_choices",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "observation",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "parameters",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "params_version",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "recall_answer_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "source_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "source_kind",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "source_type",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "state_before",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learner_priors": {
+    "columns": [
+      {
+        "attname": "course_code",
+        "type": "character varying(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "payload",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((jsonb_typeof(payload) = 'object'::text))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES learner_accounts(owner_id) ON DELETE CASCADE"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL course_code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL payload"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (owner_id, course_code)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "course_code",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "payload",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": true
+    }
+  },
+  "public.learning_catalog_chapters": {
+    "columns": [
+      {
+        "attname": "code",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "unit_code",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (unit_code) REFERENCES question_mapping.qm_units(code)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL unit_code"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (code)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (unit_code, code)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "code",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "unit_code",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learning_catalog_objectives": {
+    "columns": [
+      {
+        "attname": "dataset_version",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "description",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "goal_key",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "knowledge_id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "standard_code",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (knowledge_id, standard_code) REFERENCES question_mapping.qm_knowledge(id, standard_code)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL dataset_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL description"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL goal_key"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL knowledge_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL standard_code"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (knowledge_id, goal_key)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "dataset_version",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "description",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "goal_key",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "knowledge_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "standard_code",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learning_catalog_subunit_knowledge": {
+    "columns": [
+      {
+        "attname": "knowledge_id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "subunit_code",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (knowledge_id) REFERENCES question_mapping.qm_knowledge(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (subunit_code) REFERENCES learning_catalog_subunits(code)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL knowledge_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL subunit_code"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (subunit_code, knowledge_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "knowledge_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "subunit_code",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learning_catalog_subunits": {
+    "columns": [
+      {
+        "attname": "chapter_code",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "code",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "name",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "payload",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "unit_code",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (unit_code, chapter_code) REFERENCES learning_catalog_chapters(unit_code, code)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL chapter_code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL name"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL payload"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL unit_code"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (code)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (chapter_code, code)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "chapter_code",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "code",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "name",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "payload",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "unit_code",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learning_classification_items": {
+    "columns": [
+      {
+        "attname": "catalog_unit_code",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "classification_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "confidence",
+        "type": "numeric(6,5)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "expert_reviewed",
+        "type": "boolean",
+        "attnotnull": true,
+        "default_expr": "false"
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "importance",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "item_no",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "major_unit_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "observation",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "rationale",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "reference_chapter_code",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "reference_concept_code",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "reference_namespace",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "reference_subunit_code",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "service_concept_id",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "session_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "subject_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "unit_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "validation_status",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((((service_concept_id IS NOT NULL))::integer + ((reference_concept_code IS NOT NULL))::integer) = 1))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((confidence >= (0)::numeric) AND (confidence <= (1)::numeric)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((reference_concept_code IS NULL) = (reference_namespace IS NULL)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((reference_namespace IS NULL) OR (reference_namespace = 'REFERENCE_STAGING'::text)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((reference_subunit_code IS NULL) OR (reference_chapter_code IS NOT NULL)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((NOT expert_reviewed))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((importance = ANY (ARRAY['CORE'::text, 'SUPPORTING'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((item_no > 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((observation = ANY (ARRAY['STUDENT_WORK'::text, 'PRINTED_PROBLEM'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((validation_status = ANY (ARRAY['AUTO_ADOPTED'::text, 'NEEDS_REVIEW'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (catalog_unit_code, reference_chapter_code) REFERENCES learning_catalog_chapters(unit_code, code)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, session_id, classification_id) REFERENCES learning_classifications(owner_id, session_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (reference_chapter_code, reference_subunit_code) REFERENCES learning_catalog_subunits(chapter_code, code)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (reference_namespace, reference_concept_code) REFERENCES question_mapping.qm_concepts(namespace, code)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (reference_namespace, reference_concept_code, catalog_unit_code) REFERENCES question_mapping.qm_concepts(namespace, code, unit_code)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (subject_id, major_unit_id) REFERENCES learning_units(subject_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (subject_id, major_unit_id, unit_id) REFERENCES learning_units(subject_id, parent_unit_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (subject_id, unit_id) REFERENCES learning_units(subject_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (unit_id, catalog_unit_code) REFERENCES learning_units(id, code)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (unit_id, service_concept_id) REFERENCES concepts(unit_id, id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL catalog_unit_code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL classification_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL confidence"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL expert_reviewed"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL importance"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL item_no"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL major_unit_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL observation"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL rationale"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL session_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL subject_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL unit_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL validation_status"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (classification_id, item_no)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, classification_id, id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, session_id, id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "catalog_unit_code",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "classification_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "confidence",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "expert_reviewed",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "importance",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "item_no",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "major_unit_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "observation",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "rationale",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "reference_chapter_code",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "reference_concept_code",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "reference_namespace",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "reference_subunit_code",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "service_concept_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "session_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "subject_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "unit_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "validation_status",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learning_classifications": {
+    "columns": [
+      {
+        "attname": "attempt_count",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": "0"
+      },
+      {
+        "attname": "can_be_current",
+        "type": "boolean",
+        "attnotnull": true,
+        "default_expr": "true"
+      },
+      {
+        "attname": "completed_at",
+        "type": "timestamp with time zone",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "clock_timestamp()"
+      },
+      {
+        "attname": "dataset_version",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "errors",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": "'[]'::jsonb"
+      },
+      {
+        "attname": "evaluation_result_id",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "job_id",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "lease_expires_at",
+        "type": "timestamp with time zone",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "lease_token",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "model_identifier",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "payload_sha256",
+        "type": "character(64)",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "policy_id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "prompt_version",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "raw_output",
+        "type": "jsonb",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "request_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "session_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "status",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": "'PENDING'::text"
+      },
+      {
+        "attname": "submission_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "submission_sha256",
+        "type": "character(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "submission_version",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "transcription_version_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "version_no",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((status = 'PENDING'::text) = (completed_at IS NULL)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((jsonb_typeof(errors) = 'array'::text))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((status = ANY (ARRAY['PENDING'::text, 'VALIDATED'::text, 'PARTIAL'::text, 'NEEDS_REVIEW'::text, 'INVALID'::text, 'FAILED'::text, 'UNAVAILABLE'::text, 'SUPERSEDED'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((submission_version > 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((version_no > 0))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, session_id, submission_id) REFERENCES artifact_submissions(owner_id, session_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, submission_id, evaluation_result_id) REFERENCES evaluation_results(owner_id, submission_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, submission_id, job_id) REFERENCES processing_jobs(owner_id, submission_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, submission_id, transcription_version_id) REFERENCES transcription_versions(owner_id, submission_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (policy_id) REFERENCES learning_link_policies(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL attempt_count"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL can_be_current"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL dataset_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL errors"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL model_identifier"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL policy_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL prompt_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL request_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL session_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL status"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL submission_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL submission_sha256"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL submission_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL transcription_version_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL version_no"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, request_id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, session_id, id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, session_id, submission_id, id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, submission_id, transcription_version_id, id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (submission_id, version_no)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "attempt_count",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "can_be_current",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "completed_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "dataset_version",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "errors",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "evaluation_result_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "job_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "lease_expires_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "lease_token",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "model_identifier",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "payload_sha256",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "policy_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "prompt_version",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "raw_output",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "request_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "session_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "status",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "submission_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "submission_sha256",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "submission_version",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "transcription_version_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "version_no",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learning_item_evidence": {
+    "columns": [
+      {
+        "attname": "block_key",
+        "type": "character varying(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "classification_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "file_asset_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "item_index",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "learning_item_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "page_in_file",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "page_no",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "submission_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "transcription_version_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((item_index >= 0))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, classification_id, learning_item_id) REFERENCES learning_classification_items(owner_id, classification_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, submission_id, page_no, file_asset_id, page_in_file) REFERENCES submission_pages(owner_id, submission_id, page_no, file_asset_id, page_in_file)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, submission_id, transcription_version_id) REFERENCES transcription_versions(owner_id, submission_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, submission_id, transcription_version_id, classification_id) REFERENCES learning_classifications(owner_id, submission_id, transcription_version_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, transcription_version_id, block_key) REFERENCES transcription_blocks(owner_id, version_id, block_key)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL block_key"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL classification_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL file_asset_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL item_index"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL learning_item_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL page_in_file"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL page_no"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL submission_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL transcription_version_id"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (learning_item_id, block_key)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "block_key",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "classification_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "file_asset_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "item_index",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "learning_item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "page_in_file",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "page_no",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "submission_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "transcription_version_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learning_item_objectives": {
+    "columns": [
+      {
+        "attname": "classification_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "learning_item_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "objective_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (objective_id) REFERENCES learning_catalog_objectives(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, classification_id, learning_item_id) REFERENCES learning_classification_items(owner_id, classification_id, id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL classification_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL learning_item_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL objective_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (learning_item_id, objective_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "classification_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "learning_item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "objective_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learning_link_policies": {
+    "columns": [
+      {
+        "attname": "active",
+        "type": "boolean",
+        "attnotnull": true,
+        "default_expr": "false"
+      },
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "kind",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "parameters",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((jsonb_typeof(parameters) = 'object'::text))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((kind = ANY (ARRAY['CLASSIFICATION'::text, 'RECALL'::text, 'DIFFICULTY'::text, 'SELECTION'::text])))"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL active"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL kind"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL parameters"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "active",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "kind",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "parameters",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.learning_submission_states": {
+    "columns": [
+      {
+        "attname": "invalidated_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "reason",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "session_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "submission_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((length(btrim(reason)) > 0))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, session_id, submission_id) REFERENCES artifact_submissions(owner_id, session_id, id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL invalidated_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL reason"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL session_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL submission_id"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (submission_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "invalidated_at",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "reason",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "session_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "submission_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.recall_attempts": {
+    "columns": [
+      {
+        "attname": "grading_attempts",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": "0"
+      },
+      {
+        "attname": "grading_error",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "grading_lease_expires_at",
+        "type": "timestamp with time zone",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "grading_lease_token",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "grading_raw_output",
+        "type": "jsonb",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "grading_status",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "learning_policy_id",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "request_sha256",
+        "type": "character(64)",
+        "attnotnull": false,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((grading_status = ANY (ARRAY['NOT_REQUESTED'::text, 'NOT_CONFIGURED'::text, 'QUEUED'::text, 'RUNNING'::text, 'COMPLETED'::text, 'FAILED'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (learning_policy_id) REFERENCES learning_link_policies(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL grading_attempts"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, session_id, id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "grading_attempts",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "grading_error",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "grading_lease_expires_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "grading_lease_token",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "grading_raw_output",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "grading_status",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "learning_policy_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "request_sha256",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.recall_bank_attempts": {
+    "columns": [
+      {
+        "attname": "client_request_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "request_sha256",
+        "type": "character(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "selection_context",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "session_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "status",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": "'READY'::text"
+      },
+      {
+        "attname": "submitted_at",
+        "type": "timestamp with time zone",
+        "attnotnull": false,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((status = ANY (ARRAY['READY'::text, 'GRADING'::text, 'COMPLETED'::text, 'NEEDS_REVIEW'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, session_id) REFERENCES learning_sessions(owner_id, id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL client_request_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL request_sha256"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL selection_context"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL session_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL status"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, client_request_id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "client_request_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "request_sha256",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "selection_context",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "session_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "status",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "submitted_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": false
+    }
+  },
+  "public.recall_bank_grades": {
+    "columns": [
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "feedback",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "grading_confidence",
+        "type": "numeric",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "grading_method",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "grading_model",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "item_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "max_score",
+        "type": "numeric",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "needs_review",
+        "type": "boolean",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "result",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "revision",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "rubric_version",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "score",
+        "type": "numeric",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "semantic_similarity",
+        "type": "numeric",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "verdict",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((grading_confidence >= (0)::numeric) AND (grading_confidence <= (1)::numeric)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((score IS NULL) = needs_review))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((semantic_similarity >= (0)::numeric) AND (semantic_similarity <= (1)::numeric)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((max_score > (0)::numeric))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((needs_review = (verdict = 'NEEDS_REVIEW'::text)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((revision > 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((score <= max_score))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((score >= (0)::numeric))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((verdict = ANY (ARRAY['CORRECT'::text, 'PARTIAL'::text, 'INCORRECT'::text, 'BLANK'::text, 'NEEDS_REVIEW'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, item_id) REFERENCES recall_bank_items(owner_id, id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL feedback"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL grading_method"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL item_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL max_score"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL needs_review"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL result"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL revision"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL rubric_version"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL verdict"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, item_id, revision)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "feedback",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "grading_confidence",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "grading_method",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "grading_model",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "max_score",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "needs_review",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "result",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "revision",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "rubric_version",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "score",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "semantic_similarity",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "verdict",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.recall_bank_items": {
+    "columns": [
+      {
+        "attname": "answered_at",
+        "type": "timestamp with time zone",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "attempt_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "claim_count",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": "0"
+      },
+      {
+        "attname": "current_revision",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": "0"
+      },
+      {
+        "attname": "grading_status",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": "'NOT_REQUESTED'::text"
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "lease_expires_at",
+        "type": "timestamp with time zone",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "lease_token",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "prior_session_count",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "prior_user_count",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "question_no",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "question_version_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "student_answer",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((grading_status = 'RUNNING'::text) = ((lease_token IS NOT NULL) AND (lease_expires_at IS NOT NULL))))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK (((student_answer IS NULL) = (answered_at IS NULL)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((current_revision >= 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((grading_status = ANY (ARRAY['NOT_REQUESTED'::text, 'QUEUED'::text, 'RUNNING'::text, 'COMPLETED'::text, 'NEEDS_REVIEW'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((prior_session_count >= 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((prior_user_count >= 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((question_no > 0))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, attempt_id) REFERENCES recall_bank_attempts(owner_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (question_version_id) REFERENCES recall_bank_versions(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL attempt_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL claim_count"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL current_revision"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL grading_status"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL prior_session_count"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL prior_user_count"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL question_no"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL question_version_id"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (attempt_id, question_no)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (attempt_id, question_version_id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "answered_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "attempt_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "claim_count",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "current_revision",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "grading_status",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "lease_expires_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "lease_token",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "prior_session_count",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "prior_user_count",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "question_no",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "question_version_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "student_answer",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": false
+    }
+  },
+  "public.recall_bank_observations": {
+    "columns": [
+      {
+        "attname": "bkt_status",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": "'NOT_APPLIED'::text"
+      },
+      {
+        "attname": "concept_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "event_key",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "item_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "observation_value",
+        "type": "numeric",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "revision",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "source",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": "'RECALL'::text"
+      },
+      {
+        "attname": "updated_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((observation_value >= (0)::numeric) AND (observation_value <= (1)::numeric)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((bkt_status = 'NOT_APPLIED'::text))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((source = 'RECALL'::text))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (concept_id) REFERENCES concepts(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, item_id, revision) REFERENCES recall_bank_grades(owner_id, item_id, revision)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL bkt_status"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL concept_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL event_key"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL item_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL revision"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL source"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL updated_at"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, event_key)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, item_id, concept_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "bkt_status",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "concept_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "event_key",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "observation_value",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "revision",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "source",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "updated_at",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": true,
+      "DELETE": false
+    }
+  },
+  "public.recall_bank_questions": {
+    "columns": [
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "production_public",
+        "type": "boolean",
+        "attnotnull": true,
+        "default_expr": "false"
+      },
+      {
+        "attname": "status",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "updated_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((status = ANY (ARRAY['DRAFT'::text, 'APPROVED'::text, 'ACTIVE'::text, 'RETIRED'::text])))"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL production_public"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL status"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL updated_at"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "production_public",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "status",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "updated_at",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.recall_bank_versions": {
+    "columns": [
+      {
+        "attname": "concept_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "difficulty",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "difficulty_source",
+        "type": "text",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "payload",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "payload_sha256",
+        "type": "character(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "question_id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "question_type",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "review_status",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": "'SELF_REVIEWED_TEACHER_PENDING'::text"
+      },
+      {
+        "attname": "source_commit",
+        "type": "character(40)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "subject_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "unit_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "version",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((difficulty IS NULL) = (difficulty_source IS NULL)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((difficulty = ANY (ARRAY['EASY'::text, 'MEDIUM'::text, 'HARD'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((difficulty_source = ANY (ARRAY['REAL'::text, 'AI_ESTIMATE'::text, 'TEACHER'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((jsonb_typeof(payload) = 'object'::text))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((question_type = ANY (ARRAY['OX'::text, 'CHOICE'::text, 'SHORT'::text, 'ESSAY'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((version > 0))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (concept_id) REFERENCES concepts(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (question_id) REFERENCES recall_bank_questions(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (unit_id) REFERENCES learning_units(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL concept_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL payload"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL payload_sha256"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL question_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL question_type"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL review_status"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL source_commit"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL subject_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL unit_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL version"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (question_id, version)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "concept_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "difficulty",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "difficulty_source",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "payload",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "payload_sha256",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "question_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "question_type",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "review_status",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "source_commit",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "subject_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "unit_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "version",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.recall_question_contexts": {
+    "columns": [
+      {
+        "attname": "learning_item_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "policy_id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "question_no",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "question_type",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "recall_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "result",
+        "type": "jsonb",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "rubric",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "session_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "source_printed_block_key",
+        "type": "character varying(64)",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "source_question_version_id",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "source_snapshot",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "source_transcription_version_id",
+        "type": "uuid",
+        "attnotnull": false,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((source_transcription_version_id IS NULL) = (source_printed_block_key IS NULL)))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, session_id, learning_item_id) REFERENCES learning_classification_items(owner_id, session_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, session_id, recall_id) REFERENCES recall_attempts(owner_id, session_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, source_transcription_version_id, source_printed_block_key) REFERENCES transcription_blocks(owner_id, version_id, block_key)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (policy_id) REFERENCES learning_link_policies(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (recall_id, question_no) REFERENCES recall_answers(recall_id, question_no)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (source_question_version_id) REFERENCES question_versions(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL learning_item_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL policy_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL question_no"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL question_type"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL recall_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL rubric"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL session_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL source_snapshot"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (recall_id, question_no)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "learning_item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "policy_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "question_no",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "question_type",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "recall_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "result",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "rubric",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "session_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "source_printed_block_key",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "source_question_version_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "source_snapshot",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "source_transcription_version_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.review_item_contexts": {
+    "columns": [
+      {
+        "attname": "difficulty_snapshot",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "item_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "matched_concepts",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "requirements_snapshot",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "run_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "scope_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "selection_reason",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, item_id) REFERENCES assessment_items(owner_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, run_id) REFERENCES assessment_runs(owner_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, run_id, item_id) REFERENCES assessment_items(owner_id, run_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (scope_id) REFERENCES question_mapping.review_scopes(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL difficulty_snapshot"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL item_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL matched_concepts"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL requirements_snapshot"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL run_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL scope_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL selection_reason"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (item_id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, item_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "difficulty_snapshot",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "matched_concepts",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "requirements_snapshot",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "run_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "scope_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "selection_reason",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.review_item_learning_sources": {
+    "columns": [
+      {
+        "attname": "item_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "learning_item_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "run_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "session_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, item_id) REFERENCES review_item_contexts(owner_id, item_id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, session_id, learning_item_id) REFERENCES learning_classification_items(owner_id, session_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, session_id, run_id) REFERENCES session_review_runs(owner_id, session_id, run_id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL item_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL learning_item_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL run_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL session_id"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (item_id, learning_item_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "learning_item_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "run_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "session_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.session_review_runs": {
+    "columns": [
+      {
+        "attname": "difficulty_policy_id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "owner_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "provided_count",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "request_sha256",
+        "type": "character(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "requested_count",
+        "type": "integer",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "requested_difficulty",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "run_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "scope_snapshot",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "selection_policy_id",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "session_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "shortage_reasons",
+        "type": "jsonb",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK (((provided_count > 0) AND (provided_count <= requested_count)))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((requested_count > 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((requested_difficulty = ANY (ARRAY['EASY'::text, 'MEDIUM'::text, 'HARD'::text, 'UNKNOWN'::text, 'ALL'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (difficulty_policy_id) REFERENCES learning_link_policies(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, run_id) REFERENCES assessment_runs(owner_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (owner_id, session_id) REFERENCES learning_sessions(owner_id, id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (selection_policy_id) REFERENCES learning_link_policies(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL difficulty_policy_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL owner_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL provided_count"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL request_sha256"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL requested_count"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL requested_difficulty"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL run_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL scope_snapshot"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL selection_policy_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL session_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL shortage_reasons"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (run_id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (owner_id, session_id, run_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "difficulty_policy_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "owner_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "provided_count",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "request_sha256",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "requested_count",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "requested_difficulty",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "run_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "scope_snapshot",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "selection_policy_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "session_id",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      },
+      {
+        "column": "shortage_reasons",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": true,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "public.users": {
+    "columns": [
+      {
+        "attname": "csat_math_exam_date",
+        "type": "date",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "csat_math_grade",
+        "type": "smallint",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "csat_math_grade_scale",
+        "type": "smallint",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "math_exam_date",
+        "type": "date",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "math_exam_type",
+        "type": "character varying(16)",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "math_grade",
+        "type": "smallint",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "math_grade_scale",
+        "type": "smallint",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "mock_math_exam_date",
+        "type": "date",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "mock_math_grade",
+        "type": "smallint",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "mock_math_grade_scale",
+        "type": "smallint",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "school_math_exam_date",
+        "type": "date",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "school_math_grade",
+        "type": "smallint",
+        "attnotnull": false,
+        "default_expr": null
+      },
+      {
+        "attname": "school_math_grade_scale",
+        "type": "smallint",
+        "attnotnull": false,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((((csat_math_grade IS NULL) AND (csat_math_grade_scale IS NULL) AND (csat_math_exam_date IS NULL)) OR ((csat_math_grade IS NOT NULL) AND (csat_math_grade_scale IS NOT NULL) AND (csat_math_grade_scale = 9) AND ((csat_math_grade >= 1) AND (csat_math_grade <= csat_math_grade_scale)))))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((((math_grade IS NULL) AND (math_grade_scale IS NULL) AND (math_exam_type IS NULL) AND (math_exam_date IS NULL)) OR ((math_grade IS NOT NULL) AND (math_grade_scale IS NOT NULL) AND (math_exam_type IS NOT NULL) AND (math_grade_scale = ANY (ARRAY[5, 9])) AND ((math_grade >= 1) AND (math_grade <= math_grade_scale)) AND (((math_exam_type)::text = 'SCHOOL'::text) OR (((math_exam_type)::text = ANY (ARRAY['MOCK'::text, 'CSAT'::text])) AND (math_grade_scale = 9))))))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((((mock_math_grade IS NULL) AND (mock_math_grade_scale IS NULL) AND (mock_math_exam_date IS NULL)) OR ((mock_math_grade IS NOT NULL) AND (mock_math_grade_scale IS NOT NULL) AND (mock_math_grade_scale = 9) AND ((mock_math_grade >= 1) AND (mock_math_grade <= mock_math_grade_scale)))))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((((school_math_grade IS NULL) AND (school_math_grade_scale IS NULL) AND (school_math_exam_date IS NULL)) OR ((school_math_grade IS NOT NULL) AND (school_math_grade_scale IS NOT NULL) AND (school_math_grade_scale = ANY (ARRAY[5, 9])) AND ((school_math_grade >= 1) AND (school_math_grade <= school_math_grade_scale)))))"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "csat_math_exam_date",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "csat_math_grade",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "csat_math_grade_scale",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "math_exam_date",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "math_exam_type",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "math_grade",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "math_grade_scale",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "mock_math_exam_date",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "mock_math_grade",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "mock_math_grade_scale",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "school_math_exam_date",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "school_math_grade",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      },
+      {
+        "column": "school_math_grade_scale",
+        "SELECT": true,
+        "INSERT": true,
+        "UPDATE": true
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "question_mapping.asset_delivery_reviews": {
+    "columns": [
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "file_asset_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "note",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "question_version_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "reviewed_by",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "role",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((length(btrim(note)) > 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((length(btrim(reviewed_by)) > 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((role = ANY (ARRAY['PROMPT'::text, 'EXPLANATION'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (file_asset_id) REFERENCES file_assets(id)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (question_version_id) REFERENCES question_versions(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL file_asset_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL note"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL question_version_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL reviewed_by"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL role"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (question_version_id, file_asset_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "file_asset_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "note",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "question_version_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "reviewed_by",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "role",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "question_mapping.review_difficulties": {
+    "columns": [
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "difficulty",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "question_version_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "reason",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "reviewed_by",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((difficulty = ANY (ARRAY['EASY'::text, 'MEDIUM'::text, 'HARD'::text])))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((length(btrim(reason)) > 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((length(btrim(reviewed_by)) > 0))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (question_version_id) REFERENCES question_versions(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL difficulty"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL question_version_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL reason"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL reviewed_by"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (question_version_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "difficulty",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "question_version_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "reason",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "reviewed_by",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "question_mapping.review_scope_concepts": {
+    "columns": [
+      {
+        "attname": "concept_code",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "role",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "scope_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((role = ANY (ARRAY['PRIMARY'::text, 'REQUIRED'::text, 'SUPPORTING'::text])))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (concept_code) REFERENCES question_mapping.qm_concepts(code)"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (scope_id) REFERENCES question_mapping.review_scopes(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL concept_code"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL role"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL scope_id"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (scope_id, concept_code)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "concept_code",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "role",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "scope_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  },
+  "question_mapping.review_scopes": {
+    "columns": [
+      {
+        "attname": "created_at",
+        "type": "timestamp with time zone",
+        "attnotnull": true,
+        "default_expr": "now()"
+      },
+      {
+        "attname": "id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": "gen_random_uuid()"
+      },
+      {
+        "attname": "mapping_sha256",
+        "type": "character(64)",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "question_version_id",
+        "type": "uuid",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "review_note",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      },
+      {
+        "attname": "reviewed_by",
+        "type": "text",
+        "attnotnull": true,
+        "default_expr": null
+      }
+    ],
+    "constraints": [
+      {
+        "contype": "c",
+        "definition": "CHECK ((length(btrim(review_note)) > 0))"
+      },
+      {
+        "contype": "c",
+        "definition": "CHECK ((length(btrim(reviewed_by)) > 0))"
+      },
+      {
+        "contype": "f",
+        "definition": "FOREIGN KEY (question_version_id) REFERENCES question_versions(id)"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL mapping_sha256"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL question_version_id"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL review_note"
+      },
+      {
+        "contype": "n",
+        "definition": "NOT NULL reviewed_by"
+      },
+      {
+        "contype": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "contype": "u",
+        "definition": "UNIQUE (question_version_id)"
+      }
+    ],
+    "columnGrants": [
+      {
+        "column": "created_at",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "mapping_sha256",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "question_version_id",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "review_note",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      },
+      {
+        "column": "reviewed_by",
+        "SELECT": true,
+        "INSERT": false,
+        "UPDATE": false
+      }
+    ],
+    "tableGrants": {
+      "SELECT": true,
+      "INSERT": false,
+      "UPDATE": false,
+      "DELETE": false
+    }
+  }
+}

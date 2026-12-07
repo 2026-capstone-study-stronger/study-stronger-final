@@ -1,0 +1,338 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "transcription.ai_20261027",
+ "title": "전사 결과 (GET /submissions/{id}/transcription)",
+ "description": "DB v5.1 transcriptions + transcription_versions + transcription_blocks를 화면용으로 묶은 응답. blockId = block_key, page = page_no.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "submissionId",
+  "transcriptionId",
+  "transcriptionStatus",
+  "version",
+  "qualityFlags",
+  "pages",
+  "items",
+  "error"
+ ],
+ "properties": {
+  "submissionId": {
+   "type": "string",
+   "format": "uuid"
+  },
+  "transcriptionId": {
+   "type": "string",
+   "format": "uuid"
+  },
+  "transcriptionStatus": {
+   "enum": [
+    "QUEUED",
+    "PROCESSING",
+    "COMPLETED",
+    "FAILED"
+   ],
+   "description": "transcriptions.status"
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "transcription_versions.version_no"
+  },
+  "sourceKind": {
+   "enum": [
+    "OCR",
+    "USER_EDIT",
+    "VERIFIED_CORRECTION"
+   ],
+   "description": "DIRECT_INPUT은 텍스트 제출 삭제로 쓰지 않음"
+  },
+  "qualityFlags": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "BLANK",
+     "NO_HANDWRITING",
+     "BLURRY",
+     "LOW_CONTRAST",
+     "OFF_TOPIC",
+     "TOO_DARK",
+     "LOW_RES"
+    ]
+   },
+   "description": "TOO_DARK·LOW_RES는 10/27 추가 (서버 품질 검사 preprocess.py). BLURRY·LOW_RES는 다시 찍기 권장, 나머지는 경고"
+  },
+  "pages": {
+   "type": "array",
+   "maxItems": 20,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "page",
+     "fileId",
+     "pageInFile",
+     "mimeType"
+    ],
+    "properties": {
+     "page": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "fileId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "pageInFile": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "mimeType": {
+      "enum": [
+       "application/pdf",
+       "image/jpeg",
+       "image/png"
+      ]
+     },
+     "imageUrl": {
+      "type": "string"
+     }
+    }
+   },
+   "description": "pages_manifest. 서버가 사용자가 고른 쪽 범위만 잘라 저장한 결과"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "itemLabel",
+     "printedBlocks",
+     "studentBlocks"
+    ],
+    "properties": {
+     "itemLabel": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "printedBlocks": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/printed"
+      }
+     },
+     "studentBlocks": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/student"
+      }
+     }
+    }
+   }
+  },
+  "lowConfidenceCount": {
+   "type": "integer",
+   "minimum": 0,
+   "description": "확인 화면 안내용(서버 계산)"
+  },
+  "confirmed": {
+   "type": "boolean",
+   "description": "학생이 전사 확인을 눌렀는지 (transcription-confirm 제안, DB 미반영)"
+  },
+  "error": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "errorCode",
+    "message"
+   ],
+   "properties": {
+    "errorCode": {
+     "type": "string"
+    },
+    "message": {
+     "type": "string"
+    }
+   }
+  },
+  "checkItems": {
+   "type": "array",
+   "maxItems": 3,
+   "description": "10/27 추가. 「읽은 내용 확인」 화면에 띄울 줄 (최대 3개). 수식 연결 검사(line_check) 의심 줄 + 전사 불확실 블록",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "checkId",
+     "blockId",
+     "page",
+     "aiReading",
+     "reason"
+    ],
+    "properties": {
+     "checkId": {
+      "type": "string"
+     },
+     "blockId": {
+      "type": "string",
+      "pattern": "^p\\d+-b\\d+$"
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "bbox": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "number"
+      }
+     },
+     "aiReading": {
+      "type": "string",
+      "description": "AI가 읽은 내용 (그 블록의 해당 줄)"
+     },
+     "lineIndex": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "블록 안 줄 번호(0부터)"
+     },
+     "reason": {
+      "enum": [
+       "CALC_MISMATCH",
+       "LOW_CONFIDENCE"
+      ],
+      "description": "CALC_MISMATCH: 앞뒤 줄 계산이 어긋남 / LOW_CONFIDENCE: 전사가 불확실"
+     }
+    }
+   }
+  },
+  "finalSelection": {
+   "type": "array",
+   "description": "10/27 추가. 문항별 최종 풀이 판단 (final_select). decision=ASK면 confirmQuestion을 학생에게 · 학생이 답하면 decision=CONFIRMED, finalAnswer=학생이 고른 답 (11/5 연동 추가)",
+   "items": {
+    "type": "object",
+    "properties": {
+     "itemIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "문항 내부 번호 (items 안 순서, 0부터). 학생 답(answers)은 이 번호로 보낸다"
+     },
+     "itemLabel": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "decision": {
+      "enum": [
+       "AUTO",
+       "ASK",
+       "CONFIRMED"
+      ],
+      "description": "AUTO=자동 결정, ASK=학생에게 물어봐야 함, CONFIRMED=학생이 답함(확인 후 새 버전)"
+     },
+     "finalAnswer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "answerOnlyCorrection": {
+      "type": "boolean"
+     },
+     "confirmQuestion": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "printed": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "blockId",
+    "page",
+    "content"
+   ],
+   "properties": {
+    "blockId": {
+     "type": "string",
+     "pattern": "^p\\d+-b\\d+$"
+    },
+    "page": {
+     "type": "integer"
+    },
+    "content": {
+     "type": "string",
+     "description": "Markdown + LaTeX"
+    }
+   }
+  },
+  "student": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "blockId",
+    "page",
+    "content",
+    "lowConfidence",
+    "edited"
+   ],
+   "properties": {
+    "blockId": {
+     "type": "string",
+     "pattern": "^p\\d+-b\\d+$"
+    },
+    "page": {
+     "type": "integer"
+    },
+    "content": {
+     "type": "string"
+    },
+    "lowConfidence": {
+     "type": "boolean"
+    },
+    "edited": {
+     "type": "boolean"
+    },
+    "role": {
+     "enum": [
+      "ATTEMPT",
+      "SELF_MARK",
+      "CORRECTION"
+     ],
+     "description": "10/27 추가. 오답 정리 제출의 블록 역할 (안건 ⑯). DB transcription_blocks 컬럼 필요"
+    },
+    "roleEvidence": {
+     "type": "string",
+     "description": "10/27 추가. role 판단 단서"
+    },
+    "bbox": {
+     "type": "array",
+     "minItems": 4,
+     "maxItems": 4,
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "description": "10/27 추가. 원본 사진 대비 [왼쪽, 위, 오른쪽, 아래] 비율. 「읽은 내용 확인」 화면의 원본 일부 자르기용"
+    }
+   }
+  }
+ }
+}

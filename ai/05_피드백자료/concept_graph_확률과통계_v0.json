@@ -1,0 +1,148 @@
+{
+ "_설명": "확률과 통계 개념 연결 그래프 초안. prereq = 막혔을 때 돌아가 볼 개념(이전), next = 고치고 나면 풀 수 있는 개념(다음·발전). 다른 과목 개념도 들어갈 수 있다. 근거: 2022 개정 교육과정의 과목 위계와 단원 내 성취기준 순서, 승준 패키지 unit_learning_guides.csv '선수학습' 열(패키지 자체 작성 초안 · 공식 출처 아님). 연결 내용은 Claude 초안(교사 검토 전).",
+ "version": "v0.1 (2026-11-12, Claude 초안 · 검토 전)",
+ "nodes": {
+  "MATH-2022-PROB-COUNT-001": {
+   "name": "중복순열과 같은 것이 있는 순열",
+   "prereq": [
+    "MATH-2022-CM1-COUNT-002"
+   ],
+   "next": [
+    "MATH-2022-PROB-COUNT-002",
+    "MATH-2022-PROB-PROB-001"
+   ]
+  },
+  "MATH-2022-PROB-COUNT-002": {
+   "name": "중복조합",
+   "prereq": [
+    "MATH-2022-PROB-COUNT-001",
+    "MATH-2022-CM1-COUNT-003"
+   ],
+   "next": [
+    "MATH-2022-PROB-COUNT-003"
+   ]
+  },
+  "MATH-2022-PROB-COUNT-003": {
+   "name": "이항정리",
+   "prereq": [
+    "MATH-2022-CM1-COUNT-003"
+   ],
+   "next": [
+    "MATH-2022-PROB-STAT-003"
+   ]
+  },
+  "MATH-2022-PROB-PROB-001": {
+   "name": "확률의 뜻과 기본 성질",
+   "prereq": [
+    "MATH-2022-PROB-COUNT-001",
+    "MATH-2022-CM2-SET-002"
+   ],
+   "next": [
+    "MATH-2022-PROB-PROB-002"
+   ]
+  },
+  "MATH-2022-PROB-PROB-002": {
+   "name": "확률의 덧셈과 여사건",
+   "prereq": [
+    "MATH-2022-PROB-PROB-001",
+    "MATH-2022-CM2-SET-002"
+   ],
+   "next": [
+    "MATH-2022-PROB-PROB-003"
+   ]
+  },
+  "MATH-2022-PROB-PROB-003": {
+   "name": "조건부확률",
+   "prereq": [
+    "MATH-2022-PROB-PROB-002"
+   ],
+   "next": [
+    "MATH-2022-PROB-PROB-004"
+   ]
+  },
+  "MATH-2022-PROB-PROB-004": {
+   "name": "독립·종속과 확률의 곱셈",
+   "prereq": [
+    "MATH-2022-PROB-PROB-003"
+   ],
+   "next": [
+    "MATH-2022-PROB-STAT-003"
+   ]
+  },
+  "MATH-2022-PROB-STAT-001": {
+   "name": "확률변수와 확률분포",
+   "prereq": [
+    "MATH-2022-PROB-PROB-002"
+   ],
+   "next": [
+    "MATH-2022-PROB-STAT-002"
+   ]
+  },
+  "MATH-2022-PROB-STAT-002": {
+   "name": "이산확률변수의 평균과 표준편차",
+   "prereq": [
+    "MATH-2022-PROB-STAT-001"
+   ],
+   "next": [
+    "MATH-2022-PROB-STAT-003",
+    "MATH-2022-PROB-STAT-004"
+   ]
+  },
+  "MATH-2022-PROB-STAT-003": {
+   "name": "이항분포",
+   "prereq": [
+    "MATH-2022-PROB-STAT-002",
+    "MATH-2022-PROB-COUNT-003",
+    "MATH-2022-PROB-PROB-004"
+   ],
+   "next": [
+    "MATH-2022-PROB-STAT-004"
+   ]
+  },
+  "MATH-2022-PROB-STAT-004": {
+   "name": "정규분포와 표준정규분포",
+   "prereq": [
+    "MATH-2022-PROB-STAT-002"
+   ],
+   "next": [
+    "MATH-2022-PROB-STAT-006",
+    "MATH-2022-PROB-STAT-007"
+   ]
+  },
+  "MATH-2022-PROB-STAT-005": {
+   "name": "모집단과 표본추출",
+   "prereq": [],
+   "next": [
+    "MATH-2022-PROB-STAT-006"
+   ]
+  },
+  "MATH-2022-PROB-STAT-006": {
+   "name": "표본평균과 모평균",
+   "prereq": [
+    "MATH-2022-PROB-STAT-005",
+    "MATH-2022-PROB-STAT-004"
+   ],
+   "next": [
+    "MATH-2022-PROB-STAT-008"
+   ]
+  },
+  "MATH-2022-PROB-STAT-007": {
+   "name": "표본비율과 모비율",
+   "prereq": [
+    "MATH-2022-PROB-STAT-003",
+    "MATH-2022-PROB-STAT-004"
+   ],
+   "next": [
+    "MATH-2022-PROB-STAT-008"
+   ]
+  },
+  "MATH-2022-PROB-STAT-008": {
+   "name": "모평균·모비율의 추정과 해석",
+   "prereq": [
+    "MATH-2022-PROB-STAT-006",
+    "MATH-2022-PROB-STAT-007"
+   ],
+   "next": []
+  }
+ }
+}

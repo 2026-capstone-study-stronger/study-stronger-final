@@ -1,0 +1,37 @@
+name: AI worker server latency checks
+on:
+  pull_request:
+    paths:
+      - 'worker*.py'
+      - 'source_storage.py'
+      - 'tests/test_worker_*.py'
+      - 'tools/*latency.py'
+      - 'tests/fixtures/worker_latency_base.py.txt'
+      - 'deploy/lightsail/study-stronger*'
+      - '.github/workflows/ai-latency.yml'
+  push:
+    branches: ['codex/ai-latency-20261123']
+permissions:
+  contents: read
+jobs:
+  worker-server-latency:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      TEST_WORKER_DB_DSN: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'psycopg[binary]>=3.2,<4'
+      - run: python -m unittest discover -s tests -p test_worker_latency.py -v
+      - run: python -m unittest discover -s tests -p test_worker_deploy_latency.py -v
+      - run: python -m unittest discover -s tests -p test_worker_claim_db.py -v
+      - run: python -m py_compile worker.py worker_config.py worker_runtime.py source_storage.py worker_images.py tools/summarize_ai_latency.py tools/deploy_worker_latency.py

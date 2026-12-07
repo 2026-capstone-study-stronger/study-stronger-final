@@ -1,0 +1,118 @@
+{
+ "submissionId": "11111111-1111-4111-8111-111111111111",
+ "evaluationId": "07c54131-e673-550c-ad9c-ec7be8a08c4c",
+ "completedAt": "2026-11-05T10:00:00+00:00",
+ "status": "COMPLETED",
+ "error": null,
+ "evaluation": {
+  "itemIndex": 0,
+  "itemLabel": "1",
+  "resultStatus": "NEEDS_REVIEW",
+  "reviewReasons": [
+   "오류 근거가 전사 불확실 블록 안에 있음"
+  ],
+  "score": 3,
+  "scoreScale": "LEVEL_3",
+  "grade": "B",
+  "gradeCapped": false,
+  "normalizedScore": 0.75,
+  "appliedRules": [],
+  "methodScope": "IN_CURRICULUM",
+  "mainConceptId": "MATH-2022-CAL1-DIFF-006",
+  "criteria": [
+   {
+    "criterionId": "CONCEPT_UNDERSTANDING",
+    "label": "개념 이해",
+    "score": 2,
+    "level": "충족",
+    "grade": "A",
+    "inOverall": true,
+    "rationale": "극대 위치(x=-1)를 맞게 골랐습니다. 판정 근거를 적지 않은 것은 개념에서 감점하지 않습니다.",
+    "evidenceBlockIds": [
+     "p1-b3"
+    ]
+   },
+   {
+    "criterionId": "SOLUTION_PROCESS",
+    "label": "핵심 풀이 근거",
+    "score": 1,
+    "level": "부분충족",
+    "grade": "B",
+    "inOverall": true,
+    "rationale": "핵심 근거인 x=-1 앞뒤 부호 변화 확인이 없습니다.",
+    "evidenceBlockIds": [
+     "p1-b3"
+    ]
+   },
+   {
+    "criterionId": "FINAL_ANSWER",
+    "label": "최종 답",
+    "score": 2,
+    "level": "충족",
+    "grade": "A",
+    "inOverall": false,
+    "rationale": "k=5로 정답입니다.",
+    "evidenceBlockIds": [
+     "p1-b3"
+    ]
+   }
+  ],
+  "errors": [
+   {
+    "type": "REASONING_ERROR",
+    "description": "x=-1에서 극대라고 판정한 근거(부호 변화)가 없습니다.",
+    "itemLabel": null,
+    "conceptId": "MATH-2022-CAL1-DIFF-006",
+    "evidenceBlockIds": [
+     "p1-b3"
+    ]
+   }
+  ],
+  "weakConcepts": [
+   {
+    "conceptId": "MATH-2022-CAL1-DIFF-006",
+    "name": "함수의 증감과 극값",
+    "reason": "극대 판정 근거(부호 변화)를 쓰지 않음",
+    "priority": 1,
+    "masteryScore": 0.6
+   }
+  ],
+  "feedback": "도함수를 인수분해해 극값 후보를 바로 찾았어요. x=-1에서 극대인 이유를 f'(x)의 부호 변화로 한 줄 적어 주세요.",
+  "feedbackSummary": {
+   "strength": "도함수를 인수분해해 극값 후보를 바로 찾았어요.",
+   "improvement": "x=-1에서 극대인 이유를 f'(x)의 부호 변화로 한 줄 적어 주세요.",
+   "nextAction": "증감표로 극대·극소를 판정하는 문제를 하나 풀어 보세요."
+  },
+  "feedbackDetail": {
+   "strengths": [
+    "도함수를 인수분해해 극값 후보를 바로 찾은 점이 좋아요."
+   ],
+   "errorCauses": [
+    "x=-1에서 극대인 이유를 적지 않았어요."
+   ],
+   "concepts": [
+    "극대·극소 판정: f'(x)의 부호 변화"
+   ],
+   "nextQuestions": [
+    "극값 위치를 증감표로 판정하는 문제"
+   ]
+  },
+  "recommendedQuestionIds": [],
+  "nextDirection": "증감표로 극대·극소를 판정하는 문제를 하나 풀어 보세요.",
+  "uncertainty": [
+   {
+    "blockIds": [
+     "p1-b3"
+    ],
+    "note": "이 줄의 부호를 전사가 잘못 읽었을 수 있음"
+   }
+  ],
+  "isProvisional": true,
+  "method": "llm",
+  "evaluatorVersion": "eval-v0.4",
+  "rubricVersion": "1.1",
+  "modelIdentifier": "claude-sonnet-5-5",
+  "transcriptionId": "33333333-3333-4333-8333-333333333333",
+  "transcriptionVersion": 2
+ }
+}

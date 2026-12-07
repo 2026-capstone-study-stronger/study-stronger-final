@@ -1,0 +1,11 @@
+{
+ "submissionId": "11111111-1111-4111-8111-111111111111",
+ "evaluationId": "c38abb12-cf7c-56e5-a64c-44fec9d32d1d",
+ "status": "FAILED",
+ "completedAt": "2026-11-05T10:00:00+00:00",
+ "error": {
+  "errorCode": "PROVIDER_ERROR",
+  "message": "API 오류 (예시)"
+ },
+ "evaluation": null
+}

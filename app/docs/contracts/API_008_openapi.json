@@ -1,0 +1,4208 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "공부해야 강해짐 - v5.1 기반 구현",
+    "description": "사전 조회, 로컬 파일·타이머·PDF 제출, 처리 요청·상태, 문제은행 정답 판정과 기록·캘린더를 제공합니다. /dev/*는 단일 로컬 사용자용입니다. 실제 AI 어댑터, 정식 로그인 API, EXP 환산·Rating 계산은 후속 단계입니다.",
+    "version": "0.8.0"
+  },
+  "paths": {
+    "/dev/catalog/subjects": {
+      "get": {
+        "tags": [
+          "사전 조회 · 개발용"
+        ],
+        "summary": "List Subjects",
+        "description": "활성 과목의 UUID와 고정 코드를 반환한다.",
+        "operationId": "list_subjects_dev_catalog_subjects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/catalog/subjects/{subject_id}/units": {
+      "get": {
+        "tags": [
+          "사전 조회 · 개발용"
+        ],
+        "summary": "List Units",
+        "description": "활성 과목의 활성 단원을 평면 목록으로 반환한다. 계층은 parentUnitId로 표현한다.",
+        "operationId": "list_units_dev_catalog_subjects__subject_id__units_get",
+        "parameters": [
+          {
+            "name": "subject_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Subject Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/catalog/units/{unit_id}/concepts": {
+      "get": {
+        "tags": [
+          "사전 조회 · 개발용"
+        ],
+        "summary": "List Concepts",
+        "description": "단원의 활성 개념을 반환한다. 외부 conceptId에는 concepts.code를 사용한다.",
+        "operationId": "list_concepts_dev_catalog_units__unit_id__concepts_get",
+        "parameters": [
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Unit Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConceptList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/auth/providers": {
+      "get": {
+        "tags": [
+          "인증 검증 · 개발용"
+        ],
+        "summary": "Providers",
+        "description": "Configuration presence only; never returns client secrets or credentials.",
+        "operationId": "providers_dev_auth_providers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/auth/verify": {
+      "post": {
+        "tags": [
+          "인증 검증 · 개발용"
+        ],
+        "summary": "Verify Probe",
+        "description": "ID-token diagnostics only. A nonce supplied here is not server-bound login state.",
+        "operationId": "verify_probe_dev_auth_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenProbe"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/study/config": {
+      "get": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Study Config",
+        "operationId": "study_config_dev_study_config_get",
+        "parameters": [
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/files": {
+      "post": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Upload Source",
+        "operationId": "upload_source_dev_files_post",
+        "parameters": [
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_source_dev_files_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "List Sources",
+        "operationId": "list_sources_dev_files_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/files/{file_id}": {
+      "get": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Get Source",
+        "operationId": "get_source_dev_files__file_id__get",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/files/{file_id}/content": {
+      "get": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Get Source Content",
+        "operationId": "get_source_content_dev_files__file_id__content_get",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/sessions": {
+      "post": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Create Session",
+        "operationId": "create_session_dev_sessions_post",
+        "parameters": [
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "List Sessions",
+        "operationId": "list_sessions_dev_sessions_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Get Session",
+        "operationId": "get_session_dev_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/sessions/{session_id}/start": {
+      "post": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Start Session",
+        "operationId": "start_session_dev_sessions__session_id__start_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/sessions/{session_id}/pause": {
+      "post": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Pause Session",
+        "operationId": "pause_session_dev_sessions__session_id__pause_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/sessions/{session_id}/resume": {
+      "post": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Resume Session",
+        "operationId": "resume_session_dev_sessions__session_id__resume_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/sessions/{session_id}/finish": {
+      "post": {
+        "tags": [
+          "로컬 개발용 파일·학습 세션"
+        ],
+        "summary": "Finish Session",
+        "operationId": "finish_session_dev_sessions__session_id__finish_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/submissions": {
+      "post": {
+        "tags": [
+          "로컬 개발용 PDF 제출"
+        ],
+        "summary": "Create Submission",
+        "operationId": "create_submission_dev_submissions_post",
+        "parameters": [
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmissionCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "로컬 개발용 PDF 제출"
+        ],
+        "summary": "List Submissions",
+        "operationId": "list_submissions_dev_submissions_get",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sessionid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/submissions/{submission_id}": {
+      "get": {
+        "tags": [
+          "로컬 개발용 PDF 제출"
+        ],
+        "summary": "Get Submission",
+        "operationId": "get_submission_dev_submissions__submission_id__get",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/submissions/{submission_id}/status": {
+      "get": {
+        "tags": [
+          "로컬 개발용 PDF 제출"
+        ],
+        "summary": "Get Submission Status",
+        "operationId": "get_submission_status_dev_submissions__submission_id__status_get",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/submissions/{submission_id}/result": {
+      "get": {
+        "tags": [
+          "로컬 개발용 PDF 제출"
+        ],
+        "summary": "Get Submission Result",
+        "operationId": "get_submission_result_dev_submissions__submission_id__result_get",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/submissions/{submission_id}/transcription": {
+      "get": {
+        "tags": [
+          "로컬 개발용 PDF 제출"
+        ],
+        "summary": "Get Transcription",
+        "operationId": "get_transcription_dev_submissions__submission_id__transcription_get",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/submissions/{submission_id}/jobs": {
+      "post": {
+        "tags": [
+          "로컬 개발용 처리 상태"
+        ],
+        "summary": "Create Job",
+        "operationId": "create_job_dev_submissions__submission_id__jobs_post",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "로컬 개발용 처리 상태"
+        ],
+        "summary": "Get Job",
+        "operationId": "get_job_dev_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/jobs/{job_id}/cancel": {
+      "post": {
+        "tags": [
+          "로컬 개발용 처리 상태"
+        ],
+        "summary": "Cancel Job",
+        "operationId": "cancel_job_dev_jobs__job_id__cancel_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/questions": {
+      "get": {
+        "tags": [
+          "로컬 개발용 문제은행"
+        ],
+        "summary": "List Questions",
+        "operationId": "list_questions_dev_questions_get",
+        "parameters": [
+          {
+            "name": "subjectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Subjectid"
+            }
+          },
+          {
+            "name": "unitId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unitid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/questions/{question_id}": {
+      "get": {
+        "tags": [
+          "로컬 개발용 문제은행"
+        ],
+        "summary": "Get Question",
+        "operationId": "get_question_dev_questions__question_id__get",
+        "parameters": [
+          {
+            "name": "question_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Question Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/question-runs": {
+      "post": {
+        "tags": [
+          "로컬 개발용 문제은행"
+        ],
+        "summary": "Create Run",
+        "operationId": "create_run_dev_question_runs_post",
+        "parameters": [
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "로컬 개발용 문제은행"
+        ],
+        "summary": "List Runs",
+        "operationId": "list_runs_dev_question_runs_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/question-runs/{run_id}": {
+      "get": {
+        "tags": [
+          "로컬 개발용 문제은행"
+        ],
+        "summary": "Get Run",
+        "operationId": "get_run_dev_question_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/question-runs/{run_id}/answers": {
+      "post": {
+        "tags": [
+          "로컬 개발용 문제은행"
+        ],
+        "summary": "Submit Answers",
+        "operationId": "submit_answers_dev_question_runs__run_id__answers_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunAnswers"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/calendar": {
+      "get": {
+        "tags": [
+          "로컬 개발용 기록·캘린더"
+        ],
+        "summary": "Calendar",
+        "operationId": "calendar_dev_calendar_get",
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Startdate"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Enddate"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/history": {
+      "get": {
+        "tags": [
+          "로컬 개발용 기록·캘린더"
+        ],
+        "summary": "History",
+        "operationId": "history_dev_history_get",
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Startdate"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Enddate"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/recalls": {
+      "get": {
+        "tags": [
+          "로컬 개발용 회상·복습 기록"
+        ],
+        "summary": "List Recalls",
+        "operationId": "list_recalls_dev_recalls_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/recalls/{recall_id}": {
+      "get": {
+        "tags": [
+          "로컬 개발용 회상·복습 기록"
+        ],
+        "summary": "Get Recall",
+        "operationId": "get_recall_dev_recalls__recall_id__get",
+        "parameters": [
+          {
+            "name": "recall_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recall Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/recalls/{recall_id}/answers": {
+      "post": {
+        "tags": [
+          "로컬 개발용 회상·복습 기록"
+        ],
+        "summary": "Submit Recall",
+        "operationId": "submit_recall_dev_recalls__recall_id__answers_post",
+        "parameters": [
+          {
+            "name": "recall_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recall Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecallSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/reviews": {
+      "get": {
+        "tags": [
+          "로컬 개발용 회상·복습 기록"
+        ],
+        "summary": "List Reviews",
+        "operationId": "list_reviews_dev_reviews_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "List Subjects",
+        "description": "활성 과목의 UUID와 고정 코드를 반환한다.",
+        "operationId": "list_subjects_api_v1_subjects_get",
+        "parameters": [
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subjects/{subject_id}/units": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "List Units",
+        "description": "활성 과목의 활성 단원을 평면 목록으로 반환한다. 계층은 parentUnitId로 표현한다.",
+        "operationId": "list_units_api_v1_subjects__subject_id__units_get",
+        "parameters": [
+          {
+            "name": "subject_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Subject Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/units/{unit_id}/concepts": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "List Concepts",
+        "description": "단원의 활성 개념을 반환한다. 외부 conceptId에는 concepts.code를 사용한다.",
+        "operationId": "list_concepts_api_v1_units__unit_id__concepts_get",
+        "parameters": [
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConceptList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files": {
+      "post": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Upload Source",
+        "operationId": "upload_source_api_v1_files_post",
+        "parameters": [
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_source_api_v1_files_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "List Sources",
+        "operationId": "list_sources_api_v1_files_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Get Source",
+        "operationId": "get_source_api_v1_files__file_id__get",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/{file_id}/content": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Get Source Content",
+        "operationId": "get_source_content_api_v1_files__file_id__content_get",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions": {
+      "post": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Create Session",
+        "operationId": "create_session_api_v1_sessions_post",
+        "parameters": [
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "List Sessions",
+        "operationId": "list_sessions_api_v1_sessions_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Get Session",
+        "operationId": "get_session_api_v1_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/start": {
+      "post": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Start Session",
+        "operationId": "start_session_api_v1_sessions__session_id__start_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/pause": {
+      "post": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Pause Session",
+        "operationId": "pause_session_api_v1_sessions__session_id__pause_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/resume": {
+      "post": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Resume Session",
+        "operationId": "resume_session_api_v1_sessions__session_id__resume_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/finish": {
+      "post": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Finish Session",
+        "operationId": "finish_session_api_v1_sessions__session_id__finish_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions": {
+      "post": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Submit",
+        "operationId": "submit_api_v1_submissions_post",
+        "parameters": [
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmissionCreateV1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Submissions",
+        "operationId": "submissions_api_v1_submissions_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Submission",
+        "operationId": "submission_api_v1_submissions__submission_id__get",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/transcription": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Transcription",
+        "operationId": "transcription_api_v1_submissions__submission_id__transcription_get",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/result": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Evaluation",
+        "operationId": "evaluation_api_v1_submissions__submission_id__result_get",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/evaluate": {
+      "post": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Evaluate",
+        "operationId": "evaluate_api_v1_submissions__submission_id__evaluate_post",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/status": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Status",
+        "operationId": "status_api_v1_submissions__submission_id__status_get",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Calendar",
+        "operationId": "calendar_api_v1_calendar_get",
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Startdate"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Enddate"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/statistics": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Statistics",
+        "operationId": "statistics_api_v1_statistics_get",
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Startdate"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Enddate"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "History",
+        "operationId": "history_api_v1_history_get",
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Startdate"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Enddate"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/detail": {
+      "get": {
+        "tags": [
+          "프로토타입 v1"
+        ],
+        "summary": "Session Detail",
+        "operationId": "session_detail_api_v1_sessions__session_id__detail_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-study-local",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님.",
+              "default": "1",
+              "title": "X-Study-Local"
+            },
+            "description": "로컬 개발 확인용 값 1. 인증 토큰이 아님."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "연결 확인"
+        ],
+        "summary": "Health",
+        "description": "FastAPI 프로세스가 응답하는지 확인한다. DB 연결은 /health/db에서 확인한다.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/db": {
+      "get": {
+        "tags": [
+          "연결 확인"
+        ],
+        "summary": "Database Health",
+        "description": "실제 DB에 접속하여 현재 DB 이름과 사용자 이름을 조회한다.",
+        "operationId": "database_health_health_db_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dev/subjects": {
+      "get": {
+        "tags": [
+          "개발용 조회"
+        ],
+        "summary": "Subjects Probe",
+        "description": "public.subjects에 저장된 활성 과목을 실제 조회한다.",
+        "operationId": "subjects_probe_dev_subjects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Answer": {
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Itemid"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Answer"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "itemId",
+          "answer"
+        ],
+        "title": "Answer"
+      },
+      "Body_upload_source_api_v1_files_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "clientUploadId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientuploadid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "clientUploadId"
+        ],
+        "title": "Body_upload_source_api_v1_files_post"
+      },
+      "Body_upload_source_dev_files_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "clientUploadId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientuploadid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "clientUploadId"
+        ],
+        "title": "Body_upload_source_dev_files_post"
+      },
+      "Concept": {
+        "properties": {
+          "conceptId": {
+            "type": "string",
+            "title": "Conceptid",
+            "description": "concepts.code의 전역 고정 코드. 내부 UUID가 아니다."
+          },
+          "unitId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Unitid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "conceptId",
+          "unitId",
+          "name",
+          "description"
+        ],
+        "title": "Concept"
+      },
+      "ConceptList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Concept"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ConceptList"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "JobCreate": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "jobKind": {
+            "type": "string",
+            "enum": [
+              "TRANSCRIPTION",
+              "EVALUATION"
+            ],
+            "title": "Jobkind"
+          },
+          "rubricVersionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rubricversionid"
+          },
+          "transcriptionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transcriptionid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "jobKind"
+        ],
+        "title": "JobCreate"
+      },
+      "Provider": {
+        "type": "string",
+        "enum": [
+          "GOOGLE",
+          "KAKAO"
+        ],
+        "title": "Provider"
+      },
+      "RecallAnswer": {
+        "properties": {
+          "questionNo": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Questionno"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Answer"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "questionNo",
+          "answer"
+        ],
+        "title": "RecallAnswer"
+      },
+      "RecallSubmission": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/RecallAnswer"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Answers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "answers"
+        ],
+        "title": "RecallSubmission"
+      },
+      "RunAnswers": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/Answer"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Answers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "answers"
+        ],
+        "title": "RunAnswers"
+      },
+      "RunCreate": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "questionIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Questionids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "questionIds"
+        ],
+        "title": "RunCreate"
+      },
+      "SessionCreate": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "sessionKind": {
+            "type": "string",
+            "const": "FILE_STUDY",
+            "title": "Sessionkind",
+            "default": "FILE_STUDY"
+          },
+          "subjectId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Subjectid"
+          },
+          "unitId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unitid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "subjectId"
+        ],
+        "title": "SessionCreate"
+      },
+      "Subject": {
+        "properties": {
+          "subjectId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Subjectid"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "subjectId",
+          "code",
+          "name"
+        ],
+        "title": "Subject"
+      },
+      "SubjectList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Subject"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "SubjectList"
+      },
+      "SubmissionCreate": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Sessionid"
+          },
+          "artifactType": {
+            "type": "string",
+            "enum": [
+              "CONCEPT_NOTE",
+              "PROBLEM_SOLVING",
+              "MIXED"
+            ],
+            "title": "Artifacttype",
+            "default": "PROBLEM_SOLVING"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/SubmissionFile"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Files"
+          },
+          "previousSubmissionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previoussubmissionid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "sessionId",
+          "files"
+        ],
+        "title": "SubmissionCreate"
+      },
+      "SubmissionCreateV1": {
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientrequestid"
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Sessionid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "CONCEPT_NOTE",
+              "PROBLEM_SOLVING",
+              "MIXED"
+            ],
+            "title": "Type"
+          },
+          "inputMethod": {
+            "type": "string",
+            "enum": [
+              "PDF",
+              "CAMERA",
+              "GALLERY"
+            ],
+            "title": "Inputmethod"
+          },
+          "fileIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Fileids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "sessionId",
+          "type",
+          "inputMethod",
+          "fileIds"
+        ],
+        "title": "SubmissionCreateV1"
+      },
+      "SubmissionFile": {
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Fileid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fileId"
+        ],
+        "title": "SubmissionFile"
+      },
+      "TokenProbe": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          },
+          "idToken": {
+            "type": "string",
+            "maxLength": 16384,
+            "minLength": 1,
+            "format": "password",
+            "title": "Idtoken",
+            "writeOnly": true
+          },
+          "expectedNonce": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expectednonce"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider",
+          "idToken"
+        ],
+        "title": "TokenProbe"
+      },
+      "Unit": {
+        "properties": {
+          "unitId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Unitid"
+          },
+          "subjectId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Subjectid"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "parentUnitId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parentunitid"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "title": "Sortorder"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unitId",
+          "subjectId",
+          "code",
+          "name",
+          "parentUnitId",
+          "sortOrder"
+        ],
+        "title": "Unit"
+      },
+      "UnitList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Unit"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "UnitList"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,545 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "feedback_result.v0.1",
+ "title": "문항 하나의 첨삭 결과 (앱 표시용). 맨 위 summary = 짧은 요약, 그 아래 = 자세한 서술",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "contractVersion",
+  "itemIndex",
+  "grade",
+  "summary",
+  "marks",
+  "diagnoses",
+  "hints",
+  "modelFeedback",
+  "conceptCard",
+  "visuals",
+  "similarQuestions",
+  "nextSteps",
+  "checks",
+  "needsReview",
+  "flags"
+ ],
+ "$defs": {
+  "mc": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "studentBelief"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "studentBelief": {
+     "type": "string"
+    }
+   }
+  },
+  "q": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sourceKey",
+    "title",
+    "typeCode",
+    "band",
+    "correctRate",
+    "reason"
+   ],
+   "properties": {
+    "sourceKey": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "typeCode": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "band": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "correctRate": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "rateSource": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reason": {
+     "type": "string"
+    }
+   }
+  },
+  "step": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "conceptCode",
+    "name",
+    "question"
+   ],
+   "properties": {
+    "conceptCode": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "question": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/q"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "properties": {
+  "contractVersion": {
+   "const": "FEEDBACK_20261101"
+  },
+  "itemIndex": {
+   "type": "integer"
+  },
+  "grade": {
+   "enum": [
+    "A",
+    "B",
+    "C",
+    null
+   ]
+  },
+  "summary": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "headline",
+    "strength",
+    "nextAction",
+    "levelEstimate"
+   ],
+   "properties": {
+    "headline": {
+     "type": "string"
+    },
+    "strength": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "nextAction": {
+     "type": "string"
+    },
+    "levelEstimate": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "required": [
+      "band",
+      "correctRate",
+      "rateSource",
+      "sourceKey"
+     ],
+     "properties": {
+      "band": {
+       "type": "string"
+      },
+      "correctRate": {
+       "type": "number"
+      },
+      "rateSource": {
+       "type": "string"
+      },
+      "sourceKey": {
+       "type": "string"
+      }
+     },
+     "description": "앱에 있는 기출을 풀었고 정답률이 DB에 있을 때만. '약 ○등급 수준'"
+    }
+   }
+  },
+  "marks": {
+   "type": "array",
+   "description": "사진 위 표시. blockId의 위치(bbox)는 서버 전사 결과에서 찾는다",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "blockId",
+     "kind",
+     "label"
+    ],
+    "properties": {
+     "blockId": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "ERROR",
+       "CHECK",
+       "GOOD"
+      ]
+     },
+     "label": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "diagnoses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "errorType",
+     "errorTypeLabel",
+     "blockId",
+     "studentQuote",
+     "misconception",
+     "explanation"
+    ],
+    "properties": {
+     "errorType": {
+      "type": "string"
+     },
+     "errorTypeLabel": {
+      "type": "string"
+     },
+     "blockId": {
+      "type": "string"
+     },
+     "studentQuote": {
+      "type": "string"
+     },
+     "misconception": {
+      "$ref": "#/$defs/mc"
+     },
+     "explanation": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "hints": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "level",
+     "text",
+     "collapsed"
+    ],
+    "properties": {
+     "level": {
+      "type": "integer"
+     },
+     "text": {
+      "type": "string"
+     },
+     "collapsed": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "modelFeedback": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "required": [
+    "quoteBlockId",
+    "quote",
+    "misconception",
+    "explanation",
+    "refutation",
+    "principle",
+    "fixedLines",
+    "selfExplainPrompt",
+    "habit",
+    "reviewPoint"
+   ],
+   "properties": {
+    "quoteBlockId": {
+     "type": "string"
+    },
+    "quote": {
+     "type": "string"
+    },
+    "misconception": {
+     "$ref": "#/$defs/mc"
+    },
+    "explanation": {
+     "type": "string"
+    },
+    "refutation": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "required": [
+      "text",
+      "verified"
+     ],
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "verified": {
+       "type": "boolean"
+      }
+     }
+    },
+    "principle": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "fixedLines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "blockId",
+       "original",
+       "fixed",
+       "verified"
+      ],
+      "properties": {
+       "blockId": {
+        "type": "string"
+       },
+       "original": {
+        "type": "string"
+       },
+       "fixed": {
+        "type": "string"
+       },
+       "verified": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "selfExplainPrompt": {
+     "type": "string"
+    },
+    "habit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reviewPoint": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "visuals": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   },
+   "description": "코드가 SymPy로 계산한 증감표·그래프 자료 (viz.py)"
+  },
+  "similarQuestions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/q"
+   }
+  },
+  "nextSteps": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "prereq",
+    "next"
+   ],
+   "properties": {
+    "prereq": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/step"
+     }
+    },
+    "next": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/step"
+     }
+    }
+   }
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "passed",
+     "detail"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "passed": {
+      "type": "boolean"
+     },
+     "detail": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "needsReview": {
+   "type": "boolean"
+  },
+  "flags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "conceptCard": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "description": "고치려면 다시 볼 내용 (승준 성취기준·학습가이드 패키지). 오류가 있을 때만. 패키지 초안이라 status DRAFT",
+   "required": [
+    "conceptCode",
+    "name",
+    "standardCode",
+    "standardText",
+    "explanation",
+    "commonError",
+    "studySteps",
+    "levelGoals",
+    "checkArtifact",
+    "workedExample",
+    "source"
+   ],
+   "properties": {
+    "conceptCode": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "standardCode": {
+     "type": "string"
+    },
+    "standardText": {
+     "type": "string"
+    },
+    "explanation": {
+     "type": "string"
+    },
+    "commonError": {
+     "type": "string"
+    },
+    "studySteps": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "levelGoals": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "L1",
+      "L2",
+      "L3"
+     ],
+     "properties": {
+      "L1": {
+       "type": "string"
+      },
+      "L2": {
+       "type": "string"
+      },
+      "L3": {
+       "type": "string"
+      }
+     }
+    },
+    "checkArtifact": {
+     "type": "string"
+    },
+    "workedExample": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "datasetVersion",
+      "status"
+     ],
+     "properties": {
+      "datasetVersion": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "personalization": {
+   "type": [
+    "object",
+    "null"
+   ]
+  }
+ }
+}

@@ -1,0 +1,59 @@
+# 실제 환경변수와 생성한 개발 접속 키
+.env
+.env.*
+!.env.example
+*.local.env
+flutter_dev.json
+backups/
+
+# 개인키·인증서·DB 백업
+*.pem
+*.key
+
+# Generated local regression transcript
+/docs/LEARNING_LINK_TEST_RESULTS.txt
+*.p12
+*.pfx
+*.dump
+*.backup
+
+# Python 환경·캐시·빌드 결과
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+*.log
+
+# 실제 사용자 업로드. 빈 디렉터리 표시 파일은 보관
+/storage/*
+!/storage/.gitkeep
+*.part
+
+# 로컬 DB 검사 출력
+schema_before.json
+schema_after.json
+
+# 개인 편집기·OS 설정
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Development environment may be a symlink
+.venv
+
+# Private publication/deployment artifacts
+
+/backups/
+*.private.json
+*.dump
+*.pem
+*.key

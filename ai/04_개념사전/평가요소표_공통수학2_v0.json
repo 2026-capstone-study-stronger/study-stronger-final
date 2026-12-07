@@ -1,0 +1,467 @@
+{
+ "_설명": "평가 요소 표 초안 — 공통수학2. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+ "status": "DRAFT",
+ "common": {
+  "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+   "단순 사칙 계산",
+   "인수분해·전개의 중간 과정 (단, 인수분해 후 해 제시는 필요)",
+   "문제 조건 옮겨 쓰기",
+   "교과서 기본 공식"
+  ],
+  "생략 시 감점(★, 교사 A 2-9)": [
+   "부호 변화 확인",
+   "조건·범위 확인",
+   "경우 나눔의 근거",
+   "결론으로 넘어가는 이유"
+  ],
+  "근거 인정 규칙(교사 A·B 2-8)": [
+   "교육과정 안 성질 → 충족",
+   "교육과정 밖이지만 맞는 성질 → 결과 인정, 근거만 부분충족",
+   "틀림·근거 없음 → 미충족",
+   "애매하면 부분충족 + '확인 필요' (교사 A 8-6)"
+  ]
+ },
+ "rows": [
+  {
+   "concept_code": "MATH-2022-CM2-COORD-001",
+   "concept_name": "평면의 두 점 사이 거리",
+   "standards": [
+    "10공수2-01-01"
+   ],
+   "elements": [
+    "두 점의 좌표 차를 이용한 거리 식 √((x₂−x₁)²+(y₂−y₁)²)",
+    "★ (조건을 만족하는 점) 거리 조건을 식으로 세운 근거",
+    "거리 또는 좌표"
+   ],
+   "as_sub_concept_check": "거리 값",
+   "allowed_omission": "제곱 계산",
+   "outside_method": "—",
+   "common_error": "거리를 좌표 차의 합으로 계산 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-01-01] 선분의 내분을 이해하고, 내분점의 좌표를 계산할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.71)"
+    ],
+    "packageDraftCommonError": [
+     "가중치를 같은 쪽 점에 붙여 내분비 반대로 적용"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-COORD-002",
+   "concept_name": "선분의 내분",
+   "standards": [
+    "10공수2-01-01"
+   ],
+   "elements": [
+    "★ 내분비 m:n과 두 끝점의 대응(가중치는 반대쪽 점에 붙음)을 맞게 세운 식",
+    "내분점 좌표"
+   ],
+   "as_sub_concept_check": "내분점 좌표",
+   "allowed_omission": "분수 계산",
+   "outside_method": "벡터 표현(기하) → 결과 인정, 근거 부분충족",
+   "common_error": "가중치를 같은 쪽 점에 붙여 내분비 반대로 적용 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-01-01] 선분의 내분을 이해하고, 내분점의 좌표를 계산할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.71)"
+    ],
+    "packageDraftCommonError": [
+     "가중치를 같은 쪽 점에 붙여 내분비 반대로 적용"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-COORD-003",
+   "concept_name": "직선의 방정식과 위치 관계",
+   "standards": [
+    "10공수2-01-02"
+   ],
+   "elements": [
+    "직선의 방정식 (기울기·한 점 / 두 점 등 방법 무관)",
+    "★ 평행·수직 조건을 기울기(또는 계수)로 세우고, 평행이면 일치하는 경우를 제외",
+    "조건을 만족하는 값"
+   ],
+   "as_sub_concept_check": "직선의 방정식·미지수",
+   "allowed_omission": "식 정리 과정",
+   "outside_method": "—",
+   "common_error": "평행 조건에서 일치 경우 미구분 → REASONING_ERROR / 기울기 없는 직선에 곱=−1 적용 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-01-02] 두 직선의 평행 조건과 수직 조건을 탐구하고 이해한다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.71)"
+    ],
+    "packageDraftCommonError": [
+     "기울기가 없는 직선에도 곱=-1을 그대로 적용"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-COORD-004",
+   "concept_name": "점과 직선 사이 거리",
+   "standards": [
+    "10공수2-01-03"
+   ],
+   "elements": [
+    "직선을 ax+by+c=0 꼴로 정리",
+    "★ 거리 공식 |ax₁+by₁+c|/√(a²+b²) 적용 (절댓값·제곱근 포함)",
+    "거리 또는 조건을 만족하는 값"
+   ],
+   "as_sub_concept_check": "거리 값",
+   "allowed_omission": "대입 후 계산",
+   "outside_method": "—",
+   "common_error": "분자 절댓값 또는 분모 제곱근 누락 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-01-03] 점과 직선 사이의 거리를 구하고, 관련된 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.71)"
+    ],
+    "packageDraftCommonError": [
+     "분자 절댓값 또는 분모의 제곱근 누락"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-COORD-005",
+   "concept_name": "원의 방정식과 직선",
+   "standards": [
+    "10공수2-01-04",
+    "10공수2-01-05"
+   ],
+   "elements": [
+    "원의 방정식을 표준형 (x−a)²+(y−b)²=r²로 정리해 중심·반지름 확정",
+    "★ 원과 직선의 위치 관계를 '중심과 직선 사이 거리 d와 r 비교' 또는 판별식으로 판정",
+    "조건을 만족하는 값·접선"
+   ],
+   "as_sub_concept_check": "중심·반지름·위치 관계",
+   "allowed_omission": "완전제곱식 변형 중간",
+   "outside_method": "—",
+   "common_error": "반지름과 반지름의 제곱 혼동 / 거리를 r²와 비교 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-01-04] 원의 방정식을 구하고, 그래프를 그릴 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.71)",
+     "[10공수2-01-05] 좌표평면에서 원과 직선의 위치 관계를 판단하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.71)"
+    ],
+    "packageDraftCommonError": [
+     "반지름과 반지름의 제곱 혼동",
+     "접할 때 거리=반지름²로 비교"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-COORD-006",
+   "concept_name": "평행이동과 대칭이동",
+   "standards": [
+    "10공수2-01-06",
+    "10공수2-01-07"
+   ],
+   "elements": [
+    "★ 이동·대칭 규칙을 점(좌표)과 도형(식)에 구분해 적용 (식은 x 대신 x−a 대입)",
+    "이동한 점의 좌표 또는 도형의 방정식"
+   ],
+   "as_sub_concept_check": "이동한 점·식",
+   "allowed_omission": "대입 후 정리",
+   "outside_method": "—",
+   "common_error": "식에서도 좌표와 같은 부호로 대입 / 원점 대칭과 y=x 대칭 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-01-06] 평행이동을 탐구하고, 실생활과 연결하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.71)",
+     "[10공수2-01-07] 원점, x축, y축, 직선 y=x에 대한 대칭이동을 탐구하고, 실생활과 연결하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.71)"
+    ],
+    "packageDraftCommonError": [
+     "식에서도 좌표와 같은 부호로 대입",
+     "원점대칭과 y=x 대칭 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-SET-001",
+   "concept_name": "집합의 표현과 포함 관계",
+   "standards": [
+    "10공수2-02-01",
+    "10공수2-02-02"
+   ],
+   "elements": [
+    "원소 나열법·조건제시법으로 집합 표현",
+    "★ ∈(원소)와 ⊂(부분집합)를 구분해 포함 관계 판단",
+    "부분집합 개수 등 요구한 값"
+   ],
+   "as_sub_concept_check": "포함 관계·부분집합",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "원소 관계와 포함 관계 혼동 / ∅와 {∅} 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-02-01] 집합의 개념을 이해하고, 집합을 표현할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.72)",
+     "[10공수2-02-02] 두 집합 사이의 포함관계를 판단할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.72)"
+    ],
+    "packageDraftCommonError": [
+     "원소 관계와 포함 관계 혼동",
+     "공집합과 공집합을 원소로 갖는 집합 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-SET-002",
+   "concept_name": "집합의 연산",
+   "standards": [
+    "10공수2-02-03"
+   ],
+   "elements": [
+    "합집합·교집합·여집합·차집합 결과 (벤 다이어그램 등 방법 무관)",
+    "★ (원소 개수) 겹친 부분을 빼는 n(A∪B)=n(A)+n(B)−n(A∩B) 근거",
+    "결과 집합 또는 원소 개수"
+   ],
+   "as_sub_concept_check": "연산 결과",
+   "allowed_omission": "원소 나열",
+   "outside_method": "—",
+   "common_error": "차집합 순서 무시 / 드모르간에서 연산을 바꾸지 않음 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-02-03] 집합의 연산을 수행하고, 벤 다이어그램을 이용하여 나타낼 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.72)"
+    ],
+    "packageDraftCommonError": [
+     "차집합의 순서 무시, 드모르간에서 연산을 바꾸지 않음"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-SET-003",
+   "concept_name": "명제와 조건",
+   "standards": [
+    "10공수2-02-04"
+   ],
+   "elements": [
+    "진리집합으로 조건을 표현",
+    "★ '모든'의 부정은 '어떤 … 아니다', '어떤'의 부정은 '모든 … 아니다'로 바꿈",
+    "참·거짓 판정 (거짓이면 반례 제시)"
+   ],
+   "as_sub_concept_check": "참·거짓",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "'모든'의 부정을 '모든 … 아니다'로 처리 → CONCEPT_ERROR / 반례 없이 거짓 판정 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-02-04] 명제와 조건의 뜻을 알고, ‘모든’, ‘어떤’을 포함한 명제를 이해하고 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.72)"
+    ],
+    "packageDraftCommonError": [
+     "모든의 부정을 모든이 아님으로만 처리하여 논리 혼동"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-SET-004",
+   "concept_name": "역과 대우",
+   "standards": [
+    "10공수2-02-05"
+   ],
+   "elements": [
+    "역(q→p)·대우(~q→~p)를 바르게 씀",
+    "★ 명제와 대우의 참·거짓이 같고 역은 따로 판정해야 함을 근거로 사용",
+    "참·거짓 판정"
+   ],
+   "as_sub_concept_check": "역·대우의 참거짓",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "역과 대우를 같은 명제로 취급 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-02-05] 명제의 역과 대우를 이해하고 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.72)"
+    ],
+    "packageDraftCommonError": [
+     "역과 대우를 같은 명제로 취급"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-SET-005",
+   "concept_name": "필요조건과 충분조건",
+   "standards": [
+    "10공수2-02-06"
+   ],
+   "elements": [
+    "★ p⇒q 방향을 진리집합 포함 관계 P⊂Q로 확인",
+    "충분조건·필요조건 이름을 화살표 방향에 맞게 연결",
+    "결론"
+   ],
+   "as_sub_concept_check": "충분·필요·필요충분 판정",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "화살표 방향과 조건 이름을 반대로 연결 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-02-06] 충분조건과 필요조건을 이해하고 판단할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.72)"
+    ],
+    "packageDraftCommonError": [
+     "화살표 방향과 조건 이름을 반대로 연결"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-SET-006",
+   "concept_name": "명제의 증명과 절대부등식",
+   "standards": [
+    "10공수2-02-07",
+    "10공수2-02-08"
+   ],
+   "elements": [
+    "증명 방법(대우·귀류법·직접 증명)의 출발 가정을 밝힘",
+    "★ 결론을 가정하지 않고 논리적으로 이어지는 단계",
+    "★ (절대부등식) 성립 조건(a, b>0 등)과 등호 성립 조건 명시"
+   ],
+   "as_sub_concept_check": "증명 결론·등호 조건",
+   "allowed_omission": "식 정리 중간 과정",
+   "outside_method": "—",
+   "common_error": "결론을 미리 참이라 가정(순환 논증) / 비음수·등호 조건 누락 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-02-07] 대우를 이용한 증명법과 귀류법을 이해하고 관련된 명제를 증명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.72)",
+     "[10공수2-02-08] 절대부등식의 뜻을 알고, 간단한 절대부등식을 증명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.72)"
+    ],
+    "packageDraftCommonError": [
+     "결론을 이미 참이라 가정하는 순환 논증",
+     "a,b의 비음수 조건이나 등호 성립 조건 누락"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-FUNC-001",
+   "concept_name": "함수의 뜻과 대응",
+   "standards": [
+    "10공수2-03-01"
+   ],
+   "elements": [
+    "★ 정의역의 각 원소에 공역의 원소가 하나씩 대응하는지 확인",
+    "정의역·공역·치역 구분"
+   ],
+   "as_sub_concept_check": "함수 여부·치역",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "한 입력에 여러 출력 허용 / 공역과 치역 동일시 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-03-01] 함수의 개념을 설명하고, 그 그래프를 이해한다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.73)"
+    ],
+    "packageDraftCommonError": [
+     "하나의 입력에 여러 출력 허용, 공역과 치역 동일시"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-FUNC-002",
+   "concept_name": "함수의 그래프",
+   "standards": [
+    "10공수2-03-01"
+   ],
+   "elements": [
+    "★ 그래프가 함수인지(세로선과 한 점에서 만나는지) 판정",
+    "그래프 위의 점과 식의 대응",
+    "요구한 값"
+   ],
+   "as_sub_concept_check": "그래프 판정·값",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "세로선과 두 점에서 만나는 그래프를 함수로 판정 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-03-01] 함수의 개념을 설명하고, 그 그래프를 이해한다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.73)"
+    ],
+    "packageDraftCommonError": [
+     "하나의 입력에 여러 출력 허용, 공역과 치역 동일시"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-FUNC-003",
+   "concept_name": "합성함수",
+   "standards": [
+    "10공수2-03-02"
+   ],
+   "elements": [
+    "★ (f∘g)(x)=f(g(x)) 순서로 안쪽 함수부터 대입",
+    "합성함수 식 또는 값"
+   ],
+   "as_sub_concept_check": "합성함수 식·값",
+   "allowed_omission": "대입 후 정리",
+   "outside_method": "—",
+   "common_error": "f∘g를 f(x)g(x)로 / 순서를 바꿔 g(f(x))로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-03-02] 함수의 합성을 설명하고, 합성함수를 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.73)"
+    ],
+    "packageDraftCommonError": [
+     "f∘g를 f(x)g(x)로 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-FUNC-004",
+   "concept_name": "역함수",
+   "standards": [
+    "10공수2-03-03"
+   ],
+   "elements": [
+    "★ 일대일 대응(역함수 존재) 확인",
+    "y=f(x)를 x에 대해 풀고 x, y 교환",
+    "역함수 식·정의역 또는 값"
+   ],
+   "as_sub_concept_check": "역함수 식·값",
+   "allowed_omission": "식 정리",
+   "outside_method": "—",
+   "common_error": "일대일 확인 없이 x, y 교환 / f⁻¹를 1/f로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-03-03] 역함수의 개념을 설명하고, 역함수를 구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.73)"
+    ],
+    "packageDraftCommonError": [
+     "일대일 여부를 보지 않고 무조건 x,y를 교환"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-FUNC-005",
+   "concept_name": "유리함수",
+   "standards": [
+    "10공수2-03-04"
+   ],
+   "elements": [
+    "y=k/(x−p)+q 꼴로 변형해 점근선 x=p, y=q 확정",
+    "★ 정의역에서 분모가 0인 점 제외 (약분했어도 제외점 유지)",
+    "그래프 성질·요구한 값"
+   ],
+   "as_sub_concept_check": "점근선·정의역",
+   "allowed_omission": "분수식 변형 중간",
+   "outside_method": "—",
+   "common_error": "분모가 0인 점을 포함 / 약분 후 제외점 누락 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-03-04] 유리함수 y=(ax+b)/(cx+d)의 그래프를 그릴 수 있고, 그 그래프의 성질을 탐구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.73)"
+    ],
+    "packageDraftCommonError": [
+     "분모가 0인 점을 포함, 약분한 뒤 제외점을 잊음"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM2-FUNC-006",
+   "concept_name": "무리함수",
+   "standards": [
+    "10공수2-03-05"
+   ],
+   "elements": [
+    "★ 근호 안이 0 이상인 정의역 확정",
+    "y=√(a(x−p))+q 꼴로 평행이동 해석",
+    "★ (무리방정식) 제곱해서 얻은 해를 원래 식에 대입해 무연근 제거"
+   ],
+   "as_sub_concept_check": "정의역·치역·해",
+   "allowed_omission": "제곱 전개 과정",
+   "outside_method": "—",
+   "common_error": "근호 안의 조건 누락 / 제곱 후 무연근 검산 생략 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수2-03-05] 무리함수 y=√(ax+b)+c의 그래프를 그릴 수 있고, 그 그래프의 성질을 탐구할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.73)"
+    ],
+    "packageDraftCommonError": [
+     "근호 안의 조건 누락, 제곱 후 무연근 검산 생략"
+    ]
+   }
+  }
+ ]
+}

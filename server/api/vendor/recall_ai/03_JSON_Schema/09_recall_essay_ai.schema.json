@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://study-stronger.local/schema/recall_essay_ai_v0.1",
+  "title": "서술형 능동회상 AI 의미 평가 - 내부 초안",
+  "description": "AI 모범답안 의미 유사도 추정, 핵심 조건/오개념 검증 및 학생 피드백 생성. similarity는 참고값이며 채점 결정에 단독 사용 금지.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "semanticSimilarity",
+    "rubric",
+    "contradictions",
+    "feedback",
+    "needsReview"
+  ],
+  "properties": {
+    "semanticSimilarity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "AI가 판단한 의미적 유사도 0..1. 통계적으로 검정된 embedding 유사도가 아님."
+    },
+    "rubric": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "status",
+          "evidence",
+          "rationale"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "CONCEPT",
+              "REASON",
+              "MISCONCEPTION"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "MET",
+              "PARTIAL",
+              "NOT_MET"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "학생 답변에서 실제 인용한 짧은 구절. 없으면 빈 문자열."
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800,
+            "description": "모범답안 비교와 이 판단의 수학적 근거."
+          }
+        }
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "studentClaim",
+          "whyIncorrect",
+          "critical"
+        ],
+        "properties": {
+          "studentClaim": {
+            "type": "string"
+          },
+          "whyIncorrect": {
+            "type": "string"
+          },
+          "critical": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strength",
+        "missing",
+        "correction",
+        "nextAction"
+      ],
+      "properties": {
+        "strength": {
+          "type": "string"
+        },
+        "missing": {
+          "type": "string"
+        },
+        "correction": {
+          "type": "string"
+        },
+        "nextAction": {
+          "type": "string"
+        }
+      }
+    },
+    "needsReview": {
+      "type": "boolean",
+      "description": "수학적 동치·반례·입력 모호성 또는 근거 부족이 있을 때 true."
+    }
+  }
+}

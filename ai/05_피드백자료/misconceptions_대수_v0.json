@@ -1,0 +1,811 @@
+{
+ "_설명": "오개념 사전 (대수) 초안. 형식·규칙은 misconceptions_미적분1_v0.json과 같다. counterexample.claims는 SymPy 식이며 모두 참인지 검사한다. 성취기준 코드 연결만 교육부 고시 원문 근거다. 착각·반례·원리·습관 문장은 Claude 초안이고(교사 검토 전), 참고로 적은 승준 패키지 대표오류도 패키지 자체 작성 초안이라 공식 출처가 아니다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전)",
+ "status": "DRAFT",
+ "fields": {
+  "id": "MC-<단원>-<번호>",
+  "conceptCode": "개념 코드",
+  "errorType": "이 착각이 채점에서 어떤 오류 유형으로 잡히는지",
+  "studentBelief": "학생이 믿는 틀린 규칙 (한 문장)",
+  "counterexample.text": "반례 설명",
+  "counterexample.claims": "반례가 참임을 보이는 SymPy 식 (모두 True여야 함)",
+  "principle": "원리 한 문장",
+  "habit": "습관 문장",
+  "reviewPoint": "다시 볼 교과서 내용",
+  "signals": "풀이에서 이 착각을 의심할 단서 (AI 참고용)",
+  "status": "DRAFT/CHECKED",
+  "standardCode": "2022 개정 성취기준 코드 (승준 패키지와 연결)",
+  "source": "어디서 온 항목인지"
+ },
+ "items": [
+  {
+   "id": "MC-ALG-01",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-001",
+   "standardCode": "12대수01-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "√(a²)=a로 단정",
+   "studentBelief": "√(a²)은 항상 a다",
+   "counterexample": {
+    "text": "a=−3이면 √((−3)²)=√9=3이라 a가 아니라 |a|다.",
+    "claims": [
+     "Eq(sqrt((-3)**2), 3)"
+    ]
+   },
+   "principle": "√(a²)=|a|. a가 음수일 수 있으면 절댓값을 쓴다.",
+   "habit": "근호를 벗길 때 안의 문자가 음수일 수 있는지 적는다.",
+   "reviewPoint": "대수 · 거듭제곱근",
+   "signals": [
+    "√(a²)",
+    "절댓값",
+    "거듭제곱근"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '√(a²)=a로 단정하여 ∣a∣ 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-02",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-001",
+   "standardCode": "12대수01-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "짝수 거듭제곱근의 개수",
+   "studentBelief": "x⁴=16의 실근은 2 하나다",
+   "counterexample": {
+    "text": "x⁴=16의 실근은 2와 −2 두 개이고, 16의 네제곱근 중 양수인 것이 ⁴√16=2다.",
+    "claims": [
+     "Eq(len(real_roots(x**4-16)), 2)"
+    ]
+   },
+   "principle": "n이 짝수이고 a>0이면 xⁿ=a의 실근은 ±ⁿ√a 두 개다.",
+   "habit": "'n제곱근'과 'ⁿ√a'(양의 실근)를 구분해 적는다.",
+   "reviewPoint": "대수 · 거듭제곱근",
+   "signals": [
+    "네제곱근",
+    "실근",
+    "짝수"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '√(a²)=a로 단정하여 ∣a∣ 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-03",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-002",
+   "standardCode": "12대수01-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "a⁰을 0으로",
+   "studentBelief": "a⁰ = 0",
+   "counterexample": {
+    "text": "5⁰=1이다. aᵐ÷aᵐ=aᵐ⁻ᵐ=a⁰이고 그 값이 1이기 때문이다.",
+    "claims": [
+     "Eq(Integer(5)**0, 1)"
+    ]
+   },
+   "principle": "a≠0일 때 a⁰=1이다.",
+   "habit": "지수가 0이면 1로 바꿔 적는다.",
+   "reviewPoint": "대수 · 지수의 확장",
+   "signals": [
+    "a⁰",
+    "지수",
+    "0"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '지수의 합과 곱을 혼동, a^0=0으로 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-04",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-002",
+   "standardCode": "12대수01-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "지수의 합과 곱 혼동",
+   "studentBelief": "(aᵐ)ⁿ = aᵐ⁺ⁿ",
+   "counterexample": {
+    "text": "(2²)³=4³=64이고 2²⁺³=32다. (aᵐ)ⁿ=aᵐⁿ이다.",
+    "claims": [
+     "Eq((2**2)**3, 64)",
+     "Eq(2**(2+3), 32)"
+    ]
+   },
+   "principle": "aᵐ·aⁿ=aᵐ⁺ⁿ, (aᵐ)ⁿ=aᵐⁿ.",
+   "habit": "작은 수(2, 3)를 넣어 지수법칙을 검산한다.",
+   "reviewPoint": "대수 · 지수법칙",
+   "signals": [
+    "지수법칙",
+    "(aᵐ)ⁿ",
+    "aᵐ⁺ⁿ"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '지수의 합과 곱을 혼동, a^0=0으로 계산'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-05",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-002",
+   "standardCode": "12대수01-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "음의 밑에 유리수 지수법칙 적용",
+   "studentBelief": "(−8)^(2/6) = (−8)^(1/3) = −2",
+   "counterexample": {
+    "text": "(−8)^(2/6)을 ((−8)²)^(1/6)=64^(1/6)으로 보면 2가 되고, 약분해서 (−8)^(1/3)의 실수 세제곱근으로 보면 −2라 결과가 달라진다.",
+    "claims": [
+     "Eq(Integer(64)**Rational(1, 6), 2)",
+     "Eq(real_roots(x**3+8)[0], -2)"
+    ]
+   },
+   "principle": "유리수·실수 지수의 지수법칙은 밑이 양수일 때만 쓴다.",
+   "habit": "유리수 지수가 나오면 밑이 양수인지 먼저 확인한다.",
+   "reviewPoint": "대수 · 지수의 확장",
+   "signals": [
+    "유리수 지수",
+    "음의 밑",
+    "약분"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '음의 밑에 유리수·실수 지수 법칙을 조건 없이 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-06",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-003",
+   "standardCode": "12대수01-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "로그를 합에 분배",
+   "studentBelief": "log(x+y) = log x + log y",
+   "counterexample": {
+    "text": "log 1 + log 1 = 0이지만 log(1+1)=log 2>0이다. 곱의 로그가 합이다: log(xy)=log x+log y.",
+    "claims": [
+     "Eq(log(1)+log(1), 0)",
+     "Gt(log(2), 0)"
+    ]
+   },
+   "principle": "log_a(MN)=log_a M+log_a N. 합의 로그는 나눌 수 없다.",
+   "habit": "로그 성질을 쓸 때 진수가 '곱'인지 '합'인지 먼저 본다.",
+   "reviewPoint": "대수 · 로그의 성질",
+   "signals": [
+    "log(x+y)",
+    "로그의 성질",
+    "곱"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'log(x+y)=log x+log y로 전개, 진수 조건 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-07",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-003",
+   "standardCode": "12대수01-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "몫의 로그를 로그의 몫으로",
+   "studentBelief": "log(M/N) = log M / log N",
+   "counterexample": {
+    "text": "log₂(8/2)=log₂4=2이지만 log₂8/log₂2=3/1=3이다.",
+    "claims": [
+     "Eq(log(4, 2), 2)",
+     "Eq(log(8, 2)/log(2, 2), 3)"
+    ]
+   },
+   "principle": "log_a(M/N)=log_a M − log_a N. 나눗셈은 뺄셈이 된다.",
+   "habit": "로그 계산 결과를 작은 수로 검산한다.",
+   "reviewPoint": "대수 · 로그의 성질",
+   "signals": [
+    "log(M/N)",
+    "몫",
+    "뺄셈"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'log(x+y)=log x+log y로 전개, 진수 조건 누락'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-08",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-004",
+   "standardCode": "12대수01-05",
+   "errorType": "CONCEPT_ERROR",
+   "name": "자릿수를 상용로그의 정수 부분으로",
+   "studentBelief": "log N의 정수 부분이 n이면 N은 n자리 수다",
+   "counterexample": {
+    "text": "2¹⁰=1024이고 10³≤1024<10⁴라 log 1024의 정수 부분은 3이지만 1024는 4자리 수다.",
+    "claims": [
+     "Le(10**3, 2**10)",
+     "Lt(2**10, 10**4)",
+     "Eq(floor(log(1024, 10)), 3)"
+    ]
+   },
+   "principle": "log N의 정수 부분이 n이면 10ⁿ≤N<10ⁿ⁺¹이라 N은 n+1자리 정수다.",
+   "habit": "자릿수는 10의 거듭제곱 사이에 끼워 넣어 확인한다.",
+   "reviewPoint": "대수 · 상용로그",
+   "signals": [
+    "자릿수",
+    "상용로그",
+    "정수 부분"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-05 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '소수 자릿수와 정수 자릿수 공식을 무조건 동일 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-09",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-005",
+   "standardCode": "12대수01-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "밑이 1보다 작은 지수함수를 증가로",
+   "studentBelief": "aˣ>a³ 이면 항상 x>3",
+   "counterexample": {
+    "text": "(1/2)ˣ>1/8=(1/2)³의 해는 x<3이다. 밑 1/2이 1보다 작아 감소함수다.",
+    "claims": [
+     "Eq(solveset(Rational(1, 2)**x > Rational(1, 8), x, Reals), Interval.open(-oo, 3))"
+    ]
+   },
+   "principle": "0<a<1이면 y=aˣ는 감소함수라 지수의 대소가 반대가 된다.",
+   "habit": "지수 부등식을 풀기 전에 밑이 1보다 큰지 작은지 적는다.",
+   "reviewPoint": "대수 · 지수함수의 그래프",
+   "signals": [
+    "밑",
+    "감소",
+    "지수부등식"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-07 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '밑이 1보다 작은데 증가함수처럼 부등호 유지'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-10",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-005",
+   "standardCode": "12대수01-06",
+   "errorType": "CONCEPT_ERROR",
+   "name": "밑이 1인 함수를 지수함수로",
+   "studentBelief": "y=1ˣ도 지수함수다",
+   "counterexample": {
+    "text": "1ˣ는 어떤 x에서도 1이라 상수함수다. 지수함수는 a>0, a≠1일 때다.",
+    "claims": [
+     "Eq(Integer(1)**5, 1)",
+     "Eq(Integer(1)**(-3), 1)"
+    ]
+   },
+   "principle": "지수함수 y=aˣ의 밑은 a>0, a≠1이다.",
+   "habit": "밑에 문자가 있으면 a>0, a≠1 조건을 먼저 쓴다.",
+   "reviewPoint": "대수 · 지수함수",
+   "signals": [
+    "밑",
+    "a≠1",
+    "지수함수"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-06 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'a=1을 일반적인 지수·로그함수의 밑으로 허용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-11",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-006",
+   "standardCode": "12대수01-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "로그함수가 y축과 만난다고 봄",
+   "studentBelief": "y=log₂x는 x=0에서 값을 가진다",
+   "counterexample": {
+    "text": "log₂x는 x>0에서만 정의되고 x=1에서 0이다. y축(x=0)은 점근선이다.",
+    "claims": [
+     "Eq(log(1, 2), 0)",
+     "Eq(limit(log(x, 2), x, 0, '+'), -oo)"
+    ]
+   },
+   "principle": "로그함수의 정의역은 진수>0이고, y=log_a x는 (1, 0)을 지나며 y축이 점근선이다.",
+   "habit": "로그함수 그래프에 점근선과 (1, 0)을 먼저 그린다.",
+   "reviewPoint": "대수 · 로그함수의 그래프",
+   "signals": [
+    "정의역",
+    "점근선",
+    "(1, 0)"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-07 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '밑이 1보다 작은데 증가함수처럼 부등호 유지'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-12",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-007",
+   "standardCode": "12대수01-08",
+   "errorType": "REASONING_ERROR",
+   "name": "치환한 t>0 조건 누락",
+   "studentBelief": "4ˣ−2ˣ−2=0에서 t=2ˣ로 놓으면 t=2, −1 모두 쓴다",
+   "counterexample": {
+    "text": "t=2ˣ>0이라 t=−1은 버리고 t=2에서 x=1, 해는 하나다.",
+    "claims": [
+     "Eq(solveset(4**x-2**x-2, x, Reals), FiniteSet(1))",
+     "Eq(len(solve(t**2-t-2, t)), 2)"
+    ]
+   },
+   "principle": "aˣ는 항상 양수이므로 t=aˣ로 치환하면 t>0이다.",
+   "habit": "치환할 때 새 문자의 범위를 바로 옆에 적는다.",
+   "reviewPoint": "대수 · 지수방정식",
+   "signals": [
+    "치환",
+    "t>0",
+    "2ˣ"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-08 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '로그를 취할 수 없는 값까지 해에 포함'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-13",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-008",
+   "standardCode": "12대수01-08",
+   "errorType": "REASONING_ERROR",
+   "name": "진수 조건 밖의 값을 해에 포함",
+   "studentBelief": "로그방정식에서 정리한 식의 해는 모두 답이다",
+   "counterexample": {
+    "text": "log₂x+log₂(x−2)=3에서 x(x−2)=8의 해는 4, −2이지만 x=−2는 진수가 음수라 답은 4뿐이다.",
+    "claims": [
+     "Eq(set(solve(x*(x-2)-8, x)), {4, -2})",
+     "Eq(log(4, 2)+log(2, 2), 3)"
+    ]
+   },
+   "principle": "로그방정식은 진수>0 조건을 먼저 정하고, 구한 해가 이 조건을 만족하는지 확인한다.",
+   "habit": "로그 문제는 첫 줄에 진수 조건을 적는다.",
+   "reviewPoint": "대수 · 로그방정식",
+   "signals": [
+    "진수 조건",
+    "로그방정식",
+    ">0"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-08 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '로그를 취할 수 없는 값까지 해에 포함'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-14",
+   "conceptCode": "MATH-2022-ALG-EXPLOG-008",
+   "standardCode": "12대수01-08",
+   "errorType": "CONCEPT_ERROR",
+   "name": "밑이 1보다 작은 로그부등식의 방향",
+   "studentBelief": "log_(1/2) x > log_(1/2) 4 이면 x>4",
+   "counterexample": {
+    "text": "밑 1/2은 1보다 작아 로그함수가 감소하므로 해는 진수 조건과 함께 0<x<4다.",
+    "claims": [
+     "Eq(solveset(log(x)/log(Rational(1, 2)) > -2, x, Reals), Interval.open(0, 4))"
+    ]
+   },
+   "principle": "0<a<1이면 log_a x는 감소함수라 부등호 방향이 바뀐다.",
+   "habit": "로그부등식은 밑의 범위와 진수 조건 두 가지를 먼저 적는다.",
+   "reviewPoint": "대수 · 로그부등식",
+   "signals": [
+    "밑",
+    "로그부등식",
+    "감소"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수01-08 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '로그를 취할 수 없는 값까지 해에 포함'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-15",
+   "conceptCode": "MATH-2022-ALG-TRIG-001",
+   "standardCode": "12대수02-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "호도법 공식에 도 단위 대입",
+   "studentBelief": "반지름 2, 중심각 90°인 부채꼴의 호의 길이는 2×90=180",
+   "counterexample": {
+    "text": "중심각을 라디안 π/2로 바꿔 l=rθ=2·π/2=π다.",
+    "claims": [
+     "Eq(2*(pi/2), pi)",
+     "Eq(90*pi/180, pi/2)"
+    ]
+   },
+   "principle": "l=rθ, S=½r²θ의 θ는 라디안이다.",
+   "habit": "부채꼴 공식을 쓰기 전에 각을 라디안으로 바꾼다.",
+   "reviewPoint": "대수 · 호도법",
+   "signals": [
+    "호도법",
+    "라디안",
+    "부채꼴"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수02-01 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '호도법 공식에 도 단위 값을 그대로 대입'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-16",
+   "conceptCode": "MATH-2022-ALG-TRIG-002",
+   "standardCode": "12대수02-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "사분면에 따른 부호 혼동",
+   "studentBelief": "cos은 항상 양수다",
+   "counterexample": {
+    "text": "5π/6은 제2사분면이라 sin(5π/6)=1/2>0, cos(5π/6)=−√3/2<0이다.",
+    "claims": [
+     "Eq(cos(5*pi/6), -sqrt(3)/2)",
+     "Eq(sin(5*pi/6), Rational(1, 2))"
+    ]
+   },
+   "principle": "단위원 위 점 (cosθ, sinθ)의 좌표 부호가 삼각함수의 부호다.",
+   "habit": "각이 몇 사분면인지 먼저 표시하고 부호를 정한다.",
+   "reviewPoint": "대수 · 삼각함수의 뜻",
+   "signals": [
+    "사분면",
+    "부호",
+    "cos"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '정의역의 해 누락, 삼각비의 부호·주기 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-17",
+   "conceptCode": "MATH-2022-ALG-TRIG-002",
+   "standardCode": "12대수02-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "sinθ+cosθ=1로 착각",
+   "studentBelief": "sinθ+cosθ=1이다",
+   "counterexample": {
+    "text": "θ=π/4이면 sinθ+cosθ=√2다. 항상 성립하는 것은 sin²θ+cos²θ=1이다.",
+    "claims": [
+     "Eq(sin(pi/4)+cos(pi/4), sqrt(2))",
+     "Eq(simplify(sin(x)**2+cos(x)**2), 1)"
+    ]
+   },
+   "principle": "sin²θ+cos²θ=1은 단위원 위 점에서 나온 관계다.",
+   "habit": "관계식을 쓸 때 제곱이 붙었는지 확인한다.",
+   "reviewPoint": "대수 · 삼각함수 사이의 관계",
+   "signals": [
+    "sin²",
+    "cos²",
+    "관계"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '정의역의 해 누락, 삼각비의 부호·주기 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-18",
+   "conceptCode": "MATH-2022-ALG-TRIG-003",
+   "standardCode": "12대수02-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "y=sin bx의 주기 오류",
+   "studentBelief": "y=sin 2x의 주기는 2π(또는 4π)다",
+   "counterexample": {
+    "text": "sin 2(x+π)=sin 2x이고 sin 2(x+π/2)=−sin 2x라 주기는 π다.",
+    "claims": [
+     "Eq(simplify(sin(2*(x+pi))-sin(2*x)), 0)",
+     "Eq(simplify(sin(2*(x+pi/2))+sin(2*x)), 0)"
+    ]
+   },
+   "principle": "y=sin bx, y=cos bx의 주기는 2π/|b|, y=tan bx는 π/|b|다.",
+   "habit": "주기를 구하면 x에 주기를 더해 같은 값이 나오는지 확인한다.",
+   "reviewPoint": "대수 · 삼각함수의 그래프",
+   "signals": [
+    "주기",
+    "2π/b",
+    "그래프"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '정의역의 해 누락, 삼각비의 부호·주기 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-19",
+   "conceptCode": "MATH-2022-ALG-TRIG-004",
+   "standardCode": "12대수02-02",
+   "errorType": "REASONING_ERROR",
+   "name": "범위 안의 해 일부 누락",
+   "studentBelief": "sin x = 1/2 의 해는 π/6 하나다 (0≤x<2π)",
+   "counterexample": {
+    "text": "0≤x<2π에서 sin x=1/2의 해는 π/6과 5π/6 두 개다.",
+    "claims": [
+     "Eq(set(solveset(sin(x)-Rational(1, 2), x, Interval.Ropen(0, 2*pi))), {pi/6, 5*pi/6})"
+    ]
+   },
+   "principle": "삼각방정식은 단위원(또는 그래프)과 직선의 교점을 범위 안에서 모두 찾는다.",
+   "habit": "그래프에 y=값 직선을 그어 범위 안 교점을 센다.",
+   "reviewPoint": "대수 · 삼각함수를 포함한 방정식",
+   "signals": [
+    "해",
+    "범위",
+    "sin x="
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수02-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '정의역의 해 누락, 삼각비의 부호·주기 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-20",
+   "conceptCode": "MATH-2022-ALG-TRIG-005",
+   "standardCode": "12대수02-03",
+   "errorType": "REASONING_ERROR",
+   "name": "사인법칙에서 둔각 가능성 누락",
+   "studentBelief": "sin B 값을 구하면 B는 하나로 정해진다",
+   "counterexample": {
+    "text": "A=30°, a=1, b=√3이면 sin B=√3/2라 B는 60° 또는 120°가 모두 가능하다.",
+    "claims": [
+     "Eq(sqrt(3)*sin(pi/6)/1, sqrt(3)/2)",
+     "Eq(sin(2*pi/3), sqrt(3)/2)",
+     "Eq(sin(pi/3), sqrt(3)/2)"
+    ]
+   },
+   "principle": "sin B=k(0<k<1)이면 B는 예각과 둔각 두 경우가 있다. 각의 합 180° 조건으로 가능한지 확인한다.",
+   "habit": "sin으로 각을 구하면 180°에서 뺀 각도 가능한지 따진다.",
+   "reviewPoint": "대수 · 사인법칙",
+   "signals": [
+    "사인법칙",
+    "둔각",
+    "sin B"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수02-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '둔각 가능성 누락, 변과 각의 대응 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-21",
+   "conceptCode": "MATH-2022-ALG-TRIG-006",
+   "standardCode": "12대수02-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "코사인법칙에서 cos의 부호 반영 누락",
+   "studentBelief": "둔각이어도 a²=b²+c²−2bc|cosA|로 계산한다",
+   "counterexample": {
+    "text": "b=c=1, A=120°이면 cos A=−1/2이라 a²=1+1−2·(−1/2)=3, a=√3이다. 부호를 빼면 a²=1이 된다.",
+    "claims": [
+     "Eq(1+1-2*1*1*cos(2*pi/3), 3)"
+    ]
+   },
+   "principle": "a²=b²+c²−2bc·cosA에서 둔각이면 cosA<0이라 a²가 커진다.",
+   "habit": "cos 값을 대입할 때 괄호와 부호를 그대로 적는다.",
+   "reviewPoint": "대수 · 코사인법칙",
+   "signals": [
+    "코사인법칙",
+    "cos A",
+    "둔각"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수02-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '둔각 가능성 누락, 변과 각의 대응 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-22",
+   "conceptCode": "MATH-2022-ALG-TRIG-007",
+   "standardCode": "12대수02-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "삼각형 넓이에 끼인각이 아닌 각 사용",
+   "studentBelief": "S=½ab·sinA (A는 아무 각)",
+   "counterexample": {
+    "text": "두 변 2, 2와 끼인각 90°인 삼각형의 넓이는 ½·2·2·sin90°=2다. cos을 쓰면 cos90°=0이 된다.",
+    "claims": [
+     "Eq(Rational(1, 2)*2*2*sin(pi/2), 2)",
+     "Eq(cos(pi/2), 0)"
+    ]
+   },
+   "principle": "S=½ab·sinC의 C는 두 변 a, b의 끼인각이다.",
+   "habit": "넓이 공식을 쓸 때 두 변과 그 사이 각에 표시한다.",
+   "reviewPoint": "대수 · 삼각형의 넓이",
+   "signals": [
+    "넓이",
+    "끼인각",
+    "sin"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수02-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '둔각 가능성 누락, 변과 각의 대응 오류'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-23",
+   "conceptCode": "MATH-2022-ALG-SEQ-001",
+   "standardCode": "12대수03-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "등차수열 일반항에 nd 사용",
+   "studentBelief": "aₙ = a₁+nd",
+   "counterexample": {
+    "text": "a₁=3, d=2이면 a₅=3+4·2=11이다. a₁+5d=13으로 쓰면 틀린다.",
+    "claims": [
+     "Eq(3+(5-1)*2, 11)"
+    ]
+   },
+   "principle": "aₙ=a₁+(n−1)d. 첫째항에서 n번째 항까지 공차는 n−1번 더한다.",
+   "habit": "n=1을 넣어 a₁이 나오는지 검산한다.",
+   "reviewPoint": "대수 · 등차수열",
+   "signals": [
+    "일반항",
+    "nd",
+    "(n-1)d"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'n번째 항에서 nd 사용, 항 수와 마지막 항 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-24",
+   "conceptCode": "MATH-2022-ALG-SEQ-001",
+   "standardCode": "12대수03-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "항의 개수와 마지막 항 혼동",
+   "studentBelief": "3부터 21까지 2씩 커지는 수는 (21−3)/2=9개다",
+   "counterexample": {
+    "text": "3, 5, …, 21은 (21−3)/2+1=10개다.",
+    "claims": [
+     "Eq(len(range(3, 22, 2)), 10)"
+    ]
+   },
+   "principle": "항의 개수는 (마지막 항−첫째항)/공차+1이다.",
+   "habit": "작은 예(3, 5, 7)로 개수 공식을 검산한다.",
+   "reviewPoint": "대수 · 등차수열의 합",
+   "signals": [
+    "항의 개수",
+    "+1",
+    "마지막 항"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-02 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'n번째 항에서 nd 사용, 항 수와 마지막 항 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-25",
+   "conceptCode": "MATH-2022-ALG-SEQ-002",
+   "standardCode": "12대수03-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "공비 1일 때 등비수열 합 공식 사용",
+   "studentBelief": "등비수열의 합은 항상 a(rⁿ−1)/(r−1)이다",
+   "counterexample": {
+    "text": "r=1이면 분모가 0이다. 3, 3, 3, 3, 3의 합은 3·5=15다.",
+    "claims": [
+     "Eq(summation(3, (k, 1, 5)), 15)",
+     "Eq(Integer(1)-1, 0)"
+    ]
+   },
+   "principle": "r≠1이면 Sₙ=a(rⁿ−1)/(r−1), r=1이면 Sₙ=na다.",
+   "habit": "공비에 문자가 있으면 r=1인 경우를 따로 쓴다.",
+   "reviewPoint": "대수 · 등비수열의 합",
+   "signals": [
+    "공비",
+    "r=1",
+    "합"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'r=1일 때 분모가 0인 공식을 그대로 사용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-26",
+   "conceptCode": "MATH-2022-ALG-SEQ-002",
+   "standardCode": "12대수03-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "등비수열 일반항의 지수 오류",
+   "studentBelief": "aₙ = a₁rⁿ",
+   "counterexample": {
+    "text": "a₁=1, r=2이면 1, 2, 4이고 합은 7이다. aₙ=2ⁿ으로 쓰면 첫째항이 2가 되어 틀린다.",
+    "claims": [
+     "Eq(summation(2**(k-1), (k, 1, 3)), 7)"
+    ]
+   },
+   "principle": "aₙ=a₁rⁿ⁻¹. 첫째항에서 공비는 n−1번 곱한다.",
+   "habit": "n=1을 넣어 a₁이 나오는지 검산한다.",
+   "reviewPoint": "대수 · 등비수열",
+   "signals": [
+    "rⁿ⁻¹",
+    "일반항",
+    "등비"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-03 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'r=1일 때 분모가 0인 공식을 그대로 사용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-27",
+   "conceptCode": "MATH-2022-ALG-SEQ-003",
+   "standardCode": "12대수03-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "상수의 Σ를 상수 하나로",
+   "studentBelief": "Σ_(k=1)^5 3 = 3",
+   "counterexample": {
+    "text": "Σ_(k=1)^5 3은 3을 5번 더한 15다.",
+    "claims": [
+     "Eq(summation(3, (k, 1, 5)), 15)"
+    ]
+   },
+   "principle": "Σ_(k=1)^n c = cn.",
+   "habit": "Σ를 펼쳐 처음 두세 항을 적어 본다.",
+   "reviewPoint": "대수 · 합의 기호 Σ",
+   "signals": [
+    "Σ",
+    "상수",
+    "cn"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'Σc=c로 계산, 시작 첨자 무시'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-28",
+   "conceptCode": "MATH-2022-ALG-SEQ-003",
+   "standardCode": "12대수03-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "곱의 Σ를 Σ의 곱으로",
+   "studentBelief": "Σaₖbₖ = Σaₖ·Σbₖ",
+   "counterexample": {
+    "text": "Σ_(k=1)^3 k·k=1+4+9=14인데 (Σk)²=36이다.",
+    "claims": [
+     "Eq(summation(k*k, (k, 1, 3)), 14)",
+     "Eq(summation(k, (k, 1, 3))**2, 36)"
+    ]
+   },
+   "principle": "Σ는 합과 실수배에만 나눠진다. 곱은 나눠지지 않는다.",
+   "habit": "Σ 성질을 쓰기 전에 합인지 곱인지 확인한다.",
+   "reviewPoint": "대수 · Σ의 성질",
+   "signals": [
+    "Σ",
+    "곱",
+    "성질"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'Σc=c로 계산, 시작 첨자 무시'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-29",
+   "conceptCode": "MATH-2022-ALG-SEQ-003",
+   "standardCode": "12대수03-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "시작 첨자 무시",
+   "studentBelief": "Σ_(k=2)^5 k = 5·6/2",
+   "counterexample": {
+    "text": "Σ_(k=2)^5 k=2+3+4+5=14다. 공식 n(n+1)/2=15는 k=1부터일 때다.",
+    "claims": [
+     "Eq(summation(k, (k, 2, 5)), 14)"
+    ]
+   },
+   "principle": "Σ 공식은 k=1부터의 합이다. 다른 데서 시작하면 앞부분을 빼거나 첨자를 바꾼다.",
+   "habit": "Σ의 아래 첨자를 먼저 확인한다.",
+   "reviewPoint": "대수 · 합의 기호 Σ",
+   "signals": [
+    "시작",
+    "첨자",
+    "Σ"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-04 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'Σc=c로 계산, 시작 첨자 무시'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-30",
+   "conceptCode": "MATH-2022-ALG-SEQ-003",
+   "standardCode": "12대수03-05",
+   "errorType": "REASONING_ERROR",
+   "name": "aₙ=Sₙ−Sₙ₋₁을 n=1에 적용",
+   "studentBelief": "aₙ=Sₙ−Sₙ₋₁은 모든 n에서 성립한다",
+   "counterexample": {
+    "text": "Sₙ=n²+1이면 a₁=S₁=2이지만 Sₙ−Sₙ₋₁=2n−1에 n=1을 넣으면 1이다.",
+    "claims": [
+     "Eq((n**2+1).subs(n, 1), 2)",
+     "Eq(expand((n**2+1)-((n-1)**2+1)).subs(n, 1), 1)"
+    ]
+   },
+   "principle": "aₙ=Sₙ−Sₙ₋₁은 n≥2에서 성립하고 a₁=S₁은 따로 구한다.",
+   "habit": "Sₙ으로 aₙ을 구하면 a₁=S₁을 따로 비교한다.",
+   "reviewPoint": "대수 · 수열의 합과 일반항",
+   "signals": [
+    "Sₙ",
+    "a₁",
+    "n≥2"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-05 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) 'a_n=S_n-S_(n-1)을 n=1에 무조건 적용'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-31",
+   "conceptCode": "MATH-2022-ALG-SEQ-004",
+   "standardCode": "12대수03-06",
+   "errorType": "CONCEPT_ERROR",
+   "name": "점화식의 첨자 혼동",
+   "studentBelief": "aₙ₊₁=aₙ+2n에서 a₂=a₁+2·2",
+   "counterexample": {
+    "text": "a₁=1, aₙ₊₁=aₙ+2n이면 a₂=a₁+2·1=3, a₃=a₂+2·2=7이다.",
+    "claims": [
+     "Eq(1+2*1, 3)",
+     "Eq(1+2*1+2*2, 7)"
+    ]
+   },
+   "principle": "aₙ₊₁=f(aₙ, n)은 n=1을 넣어 a₂를, n=2를 넣어 a₃을 얻는다.",
+   "habit": "점화식에 n=1, 2를 차례로 넣어 첨자를 맞춘다.",
+   "reviewPoint": "대수 · 수열의 귀납적 정의",
+   "signals": [
+    "점화식",
+    "aₙ₊₁",
+    "초기조건"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-06 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '초기조건 누락, a_(n+1)과 a_n의 첨자 혼동'",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-ALG-32",
+   "conceptCode": "MATH-2022-ALG-SEQ-005",
+   "standardCode": "12대수03-07",
+   "errorType": "REASONING_ERROR",
+   "name": "몇 개의 사례로 증명했다고 봄",
+   "studentBelief": "n=1, 2, 3에서 성립하면 모든 자연수에서 성립한다",
+   "counterexample": {
+    "text": "n²+n+41은 n=0부터 39까지 소수지만 n=40이면 41²이 되어 소수가 아니다.",
+    "claims": [
+     "Eq(40**2+40+41, 41**2)"
+    ]
+   },
+   "principle": "수학적 귀납법은 n=1에서 성립과 n=k⇒n=k+1을 모두 보여야 한다. 사례 나열은 증명이 아니다.",
+   "habit": "증명할 때 'n=k일 때 성립한다고 가정하면'을 쓰고 그 가정을 실제로 사용한다.",
+   "reviewPoint": "대수 · 수학적 귀납법",
+   "signals": [
+    "귀납법",
+    "n=k",
+    "n=k+1"
+   ],
+   "source": "Claude 초안 2026-11-12 · 성취기준 연결: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 12대수03-07 · 참고: 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님) '귀납가정 없이 결론을 대입하거나 유한 사례만 나열'",
+   "status": "DRAFT"
+  }
+ ]
+}

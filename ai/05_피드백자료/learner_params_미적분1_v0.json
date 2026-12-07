@@ -1,0 +1,237 @@
+{
+ "_설명": "학생 모델(BKT) 개념별 기본값 초안. pInit=처음 학생이 이미 알 확률, pLearn=한 번 풀 때 배울 확률, pSlip=알아도 틀릴 확률, pGuess=몰라도 맞힐 확률. difficultyOffset=등급으로 처음 값을 정할 때 이 개념의 정답률 보정(예: -0.1이면 평균보다 10%p 어려움, null이면 보정 없음). strategies=이 개념에 쓸 수 있는 설명 방식 순서 (GRAPH는 y=f(x) 증감표·그래프가 되는 개념만, PREREQ는 개념 연결 그래프에 선행 개념이 있을 때만). 지금은 모든 개념 같은 확률값(팀 합의 전). 사용자가 쌓이면 전체 채점 기록(익명 집계)으로 다시 추정한다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 팀 논의 전. 미적분Ⅰ 값은 11/05 대경 초안과 같음)",
+ "halfLifeDays": 30,
+ "concepts": {
+  "MATH-2022-CAL1-LIMIT-001": {
+   "name": "함수의 극한",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-LIMIT-002": {
+   "name": "극한의 성질과 계산",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-LIMIT-003": {
+   "name": "함수의 연속",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-LIMIT-004": {
+   "name": "연속함수의 성질",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-001": {
+   "name": "미분계수",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-002": {
+   "name": "미분가능성과 연속성",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-003": {
+   "name": "다항함수의 도함수",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-004": {
+   "name": "접선의 방정식",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-005": {
+   "name": "평균값 정리",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-006": {
+   "name": "함수의 증감과 극값",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-007": {
+   "name": "함수의 그래프와 최대·최소",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-008": {
+   "name": "미분을 이용한 방정식과 부등식",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-DIFF-009": {
+   "name": "직선 운동의 속도와 가속도",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-INT-001": {
+   "name": "다항함수의 부정적분",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-INT-002": {
+   "name": "다항함수의 정적분",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-INT-003": {
+   "name": "정적분으로 구하는 넓이",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CAL1-INT-004": {
+   "name": "정적분과 직선 운동",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  }
+ }
+}

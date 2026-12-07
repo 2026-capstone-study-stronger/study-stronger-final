@@ -1,0 +1,242 @@
+{
+ "_설명": "학생 모델(BKT) 개념별 기본값 초안. pInit=처음 학생이 이미 알 확률, pLearn=한 번 풀 때 배울 확률, pSlip=알아도 틀릴 확률, pGuess=몰라도 맞힐 확률. difficultyOffset=등급으로 처음 값을 정할 때 이 개념의 정답률 보정(예: -0.1이면 평균보다 10%p 어려움, null이면 보정 없음). strategies=이 개념에 쓸 수 있는 설명 방식 순서 (GRAPH는 y=f(x) 증감표·그래프가 되는 개념만, PREREQ는 개념 연결 그래프에 선행 개념이 있을 때만). 지금은 모든 개념 같은 확률값(팀 합의 전). 사용자가 쌓이면 전체 채점 기록(익명 집계)으로 다시 추정한다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 팀 논의 전. 미적분Ⅰ 값은 11/05 대경 초안과 같음)",
+ "halfLifeDays": 30,
+ "concepts": {
+  "MATH-2022-CM2-COORD-001": {
+   "name": "평면의 두 점 사이 거리",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-COORD-002": {
+   "name": "선분의 내분",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-COORD-003": {
+   "name": "직선의 방정식과 위치 관계",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-COORD-004": {
+   "name": "점과 직선 사이 거리",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-COORD-005": {
+   "name": "원의 방정식과 직선",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-COORD-006": {
+   "name": "평행이동과 대칭이동",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-SET-001": {
+   "name": "집합의 표현과 포함 관계",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-SET-002": {
+   "name": "집합의 연산",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-SET-003": {
+   "name": "명제와 조건",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-SET-004": {
+   "name": "역과 대우",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-SET-005": {
+   "name": "필요조건과 충분조건",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-SET-006": {
+   "name": "명제의 증명과 절대부등식",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-001": {
+   "name": "함수의 뜻과 대응",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-002": {
+   "name": "함수의 그래프",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-003": {
+   "name": "합성함수",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-004": {
+   "name": "역함수",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-005": {
+   "name": "유리함수",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  },
+  "MATH-2022-CM2-FUNC-006": {
+   "name": "무리함수",
+   "pInit": 0.4,
+   "pLearn": 0.15,
+   "pSlip": 0.1,
+   "pGuess": 0.2,
+   "difficultyOffset": null,
+   "strategies": [
+    "REFUTATION",
+    "GRAPH",
+    "PREREQ",
+    "WORKED_STEPS"
+   ]
+  }
+ }
+}

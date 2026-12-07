@@ -1,0 +1,106 @@
+{
+  "app": {
+    "repo": "https://github.com/2026-capstone-study-stronger/study-stronger-app",
+    "base_branch": "main",
+    "base_commit": "4b730af8df349580b66d3f371595c099d97d39c7",
+    "base_tree": "38e594dbc0bcc997bc6d19787e458f2f9155551a",
+    "beta_web": {
+      "patch": "01-app-beta.patch",
+      "source_tree": "8d8fb6e02cd4af15ed0dc5a8f7e452623e334812",
+      "version": "0.10.4+5",
+      "entrypoint": "lib/main_web_beta.dart"
+    },
+    "guest_web": {
+      "patch": "01b-app-guest-web.patch",
+      "source_tree": "c750997214f6b87825b67d3425a2b6a2cff9d25e",
+      "version": "0.10.4+5",
+      "entrypoint": "lib/main_v010.dart"
+    },
+    "android": {
+      "patch_order": [
+        "01-app-beta.patch",
+        "02-app-android.patch"
+      ],
+      "source_tree": "6799169dc26da919186b763ef43c49881f9a6787",
+      "apk_file": "study-stronger-android-0.10.5.apk",
+      "version": "0.10.5+6",
+      "application_id": "com.example.study_stronger.websync",
+      "apk_sha256": "83eeb17919f586ec15fe3178cb38cea9120607eca00a534203664cf54932f735",
+      "build_args": [
+        "flutter",
+        "build",
+        "apk",
+        "--debug",
+        "-t",
+        "lib/main_v010.dart",
+        "--dart-define=API_BASE_URL=https://v010.15-134-69-148.sslip.io/api/v1"
+      ]
+    }
+  },
+  "server": {
+    "api": {
+      "repo": "https://github.com/2026-capstone-study-stronger/study-stronger-server",
+      "base_branch": "feat/assessment-review-bank-recommendations",
+      "base_commit": "786ab320c493895f11e4edc2120e9b3b1a3ce47a",
+      "patch": "03-server-api.patch",
+      "deployed_blob_sha1": {
+        "question_bank.py": "22a86f6414b6ea25c56e5c72d2e96e573b31f22c",
+        "question_discovery.py": "accb285a7f0a9a3df85fb02ecb41ba4043990268",
+        "rating.py": "0f566cdefa1d21f9dc334350c04124fc07643956",
+        "recommendations.py": "d918f971c89858376716d7aae4c488f7fda1ba54",
+        "sql/024_adaptive_recommendations.sql": "b8fa6abae518d903a67db78d33cbd33bf5464e8e"
+      },
+      "migrations_after_021": [
+        "sql/022_evaluation_immediate_review.sql",
+        "sql/023_practice_recommendation_pool.sql",
+        "sql/024_adaptive_recommendations.sql"
+      ],
+      "api_version": "0.10.0"
+    },
+    "worker": {
+      "repo": "https://github.com/2026-capstone-study-stronger/study-stronger-server",
+      "base_branch": "fix/restore-69d8cc6-worker",
+      "base_commit": "a8714b3de4f015b08d2f724095de2bbbc45a915f",
+      "patch": "04-server-worker.patch",
+      "deployed_blob_sha1": {
+        "learner_model.py": "b1159f828cf86cbf060c876dacad4beda750d0a3",
+        "tests/test_ai_pipeline.py": "92c1ca3bb0b383e2b7ed73bf29baf34a96c18f78",
+        "worker.py": "65bbe7d79e2086b161498ed7c1ee3dd73aca5366",
+        "worker_config.py": "e96d9f109a4aefee9294ca09028c1f5a2656a4bb"
+      }
+    },
+    "beta_portal": {
+      "repo": "https://github.com/2026-capstone-study-stronger/study-stronger-server",
+      "base_branch": "codex/invite-web-beta",
+      "base_commit": "bfabb01ead63638aa81bd8a70027bc57dce5db2d"
+    }
+  },
+  "ai": {
+    "repo": "https://github.com/2026-capstone-study-stronger/study-stronger-ai",
+    "base_branch": "main",
+    "base_commit": "95666bc4316929305cef07c729f687878981d5f4",
+    "patch": "05-ai-runtime.patch",
+    "deployed_blob_sha1": {
+      "03_JSON_Schema/06_llm_transcription_output.schema.json": "bc6c1ab26d5f99ebf6598d89257bab12e655439e",
+      "04_개념사전/평가요소표_공통수학1_v0.json": "64e4b441d1fb80e49470b41daebd70cc99fb6b84",
+      "04_개념사전/평가요소표_공통수학2_v0.json": "cbe059c7fc1f2fab2acc3d6b1b2990fbb9269358",
+      "04_개념사전/평가요소표_기하_v0.json": "0e4d60ae05aa848b2b7239f030bff2fddbc3fdbc",
+      "04_개념사전/평가요소표_대수_v0.json": "bfbe4ee1fa03689106f61227c59165552bedab7b",
+      "04_개념사전/평가요소표_미적분2_v0.json": "980d56ba346ea968fe7094e298f442070cebc6c8",
+      "04_개념사전/평가요소표_확률과통계_v0.json": "d7111cce33e4828d86986691306721d0e712db2b",
+      "12_코드/pipeline/transcribe.py": "7020db651f055a8b68a6273a2b96f189e787b7c9",
+      "README.md": "b74a139049812126267a7b55a9933086a9b0e53a",
+      "12_코드/pipeline/test_transcription_concurrency.py": "3fa9651fc3a97605d5d951c746a4f34fb23db6c4"
+    },
+    "ocr_commit": "a473397d728efa12cce96f533b0a32e6006efb35",
+    "ocr_branch": "fix/restore-69d8cc6-transcription",
+    "worker_env": {
+      "AI_TRANSCRIBE_PROMPT": "0.2",
+      "AI_TRANSCRIPTION_JOBS": "1",
+      "AI_TRANSCRIPTION_CONCURRENCY": "2",
+      "AI_GLOBAL_API_CONCURRENCY": "4",
+      "AI_GRADING_VOTES_ENABLED": "true"
+    },
+    "ai_repo_path": "path to AI checkout with 05-ai-runtime.patch"
+  }
+}

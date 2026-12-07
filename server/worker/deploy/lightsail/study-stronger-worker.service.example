@@ -1,0 +1,26 @@
+[Unit]
+Description=Study Stronger AI worker
+After=network-online.target
+Wants=network-online.target study-stronger-background-worker.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/study-stronger-server
+# Missing live credentials skip startup without a restart loop. Mock runs belong in an isolated test DB.
+ExecCondition=/home/ubuntu/study-stronger-server/.venv/bin/python -c "from worker_config import worker_settings; s=worker_settings(); raise SystemExit(0 if s.enabled and not s.mock and s.key else 1)"
+ExecStart=/home/ubuntu/study-stronger-server/.venv/bin/python worker.py --queue pipeline
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/ubuntu/study-stronger-server/storage
+
+[Install]
+WantedBy=multi-user.target

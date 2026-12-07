@@ -1,0 +1,604 @@
+{
+ "_설명": "평가 요소 표 초안 — 공통수학1. 개념마다 '이 개념을 쓰는 문제라면 풀이에서 무엇이 확정되어야 하나'를 결과로 적었다. ★ = 생략하면 감점하는 핵심 근거 요소(교사 A 2-9의 감점하는 생략 네 종류: 부호 변화·조건/범위·경우 나눔 근거·결론의 이유). 성취기준 문구·쪽은 교육부 고시 원문(승준 패키지 2022.2026-10-31.v2 대조), 평가 요소·허용 생략·교과서 밖 방법은 Claude 초안이며 교사 검토 전이다. basis.standards = 교육부 고시 원문(공식 출처). basis.packageDraftCommonError = 승준 패키지 concepts_and_processes.csv의 '대표오류' 열을 성취기준 코드로 맞춰 그대로 옮긴 것으로, 패키지가 SERVICE_AUTHORED(자체 작성 초안)로 분류한 내용이며 공식 출처가 아니다.",
+ "version": "v0 (2026-11-12, Claude 초안 · 대경 검수 전 · 교사 검토 전)",
+ "status": "DRAFT",
+ "common": {
+  "생략 허용(전 개념 공통, 교사 A·B 2-9)": [
+   "단순 사칙 계산",
+   "인수분해·전개의 중간 과정 (단, 인수분해 후 해 제시는 필요)",
+   "문제 조건 옮겨 쓰기",
+   "교과서 기본 공식"
+  ],
+  "생략 시 감점(★, 교사 A 2-9)": [
+   "부호 변화 확인",
+   "조건·범위 확인",
+   "경우 나눔의 근거",
+   "결론으로 넘어가는 이유"
+  ],
+  "근거 인정 규칙(교사 A·B 2-8)": [
+   "교육과정 안 성질 → 충족",
+   "교육과정 밖이지만 맞는 성질 → 결과 인정, 근거만 부분충족",
+   "틀림·근거 없음 → 미충족",
+   "애매하면 부분충족 + '확인 필요' (교사 A 8-6)"
+  ]
+ },
+ "rows": [
+  {
+   "concept_code": "MATH-2022-CM1-POLY-001",
+   "concept_name": "다항식의 연산",
+   "standards": [
+    "10공수1-01-01"
+   ],
+   "elements": [
+    "전개·동류항 정리 결과 식",
+    "★ (나눗셈) A=BQ+R 꼴로 쓰고 나머지 R의 차수가 나누는 식 B보다 낮음을 확인",
+    "몫과 나머지"
+   ],
+   "as_sub_concept_check": "정리된 식·몫·나머지",
+   "allowed_omission": "곱셈공식 적용, 동류항 계산 중간 과정",
+   "outside_method": "조립제법(일차식으로 나눌 때) → 교육과정 안, 충족",
+   "common_error": "나머지 차수 조건 누락 → REASONING_ERROR / (a+b)²=a²+b² 식 전개 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-01-01] 다항식의 사칙연산의 원리를 설명하고, 그 계산을 할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.66)"
+    ],
+    "packageDraftCommonError": [
+     "항을 곱할 때 일부 항 누락, 나눗셈의 나머지 차수 조건 누락"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-POLY-002",
+   "concept_name": "항등식과 계수 결정",
+   "standards": [
+    "10공수1-01-02"
+   ],
+   "elements": [
+    "★ 주어진 등식이 '모든 x에 대해 성립'하는 항등식임을 근거로 씀",
+    "계수비교법 또는 수치대입법으로 미정계수에 대한 식을 세움",
+    "미정계수 값"
+   ],
+   "as_sub_concept_check": "미정계수 값",
+   "allowed_omission": "양변 전개 과정",
+   "outside_method": "—",
+   "common_error": "특정 x에서만 성립하는 방정식과 항등식 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-01-02] 항등식의 성질과 나머지정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.66)"
+    ],
+    "packageDraftCommonError": [
+     "방정식과 항등식 혼동, x+a의 나머지를 f(a)로 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-POLY-003",
+   "concept_name": "나머지정리",
+   "standards": [
+    "10공수1-01-02"
+   ],
+   "elements": [
+    "★ 나누는 식이 0이 되는 x값(x−a면 a, ax+b면 −b/a)을 대입한 근거",
+    "(이차식으로 나눌 때) 나머지를 px+q로 놓음",
+    "나머지"
+   ],
+   "as_sub_concept_check": "나머지 값·식",
+   "allowed_omission": "대입 후 사칙 계산",
+   "outside_method": "직접 나눗셈 → 방법 무관, 충족",
+   "common_error": "x+a로 나눈 나머지를 f(a)로 계산 → CONCEPT_ERROR / 이차식으로 나눈 나머지를 상수로 놓음 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-01-02] 항등식의 성질과 나머지정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.66)"
+    ],
+    "packageDraftCommonError": [
+     "방정식과 항등식 혼동, x+a의 나머지를 f(a)로 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-POLY-004",
+   "concept_name": "인수정리",
+   "standards": [
+    "10공수1-01-02",
+    "10공수1-01-03"
+   ],
+   "elements": [
+    "★ f(a)=0 ⇔ (x−a)가 f(x)의 인수라는 관계를 근거로 사용",
+    "조립제법·나눗셈으로 나머지 인수(몫) 구함",
+    "인수분해 결과 또는 미정계수"
+   ],
+   "as_sub_concept_check": "인수·근",
+   "allowed_omission": "조립제법 계산 과정",
+   "outside_method": "—",
+   "common_error": "f(a)=0인데 (x+a)를 인수로 씀 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-01-02] 항등식의 성질과 나머지정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.66)",
+     "[10공수1-01-03] 다항식의 인수분해를 할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.66)"
+    ],
+    "packageDraftCommonError": [
+     "방정식과 항등식 혼동, x+a의 나머지를 f(a)로 계산",
+     "a³+b³를 (a+b)³로 처리, 중간항 부호 오류"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-POLY-005",
+   "concept_name": "인수분해",
+   "standards": [
+    "10공수1-01-03"
+   ],
+   "elements": [
+    "인수분해 결과 (공식·치환·인수정리 등 방법 무관)",
+    "★ (치환 사용 시) 원래 문자로 되돌리고 더 인수분해되는지 확인"
+   ],
+   "as_sub_concept_check": "인수분해된 식",
+   "allowed_omission": "곱셈공식 대입 중간 과정",
+   "outside_method": "—",
+   "common_error": "a³+b³를 (a+b)³로 → CONCEPT_ERROR / 치환한 문자로 답함 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-01-03] 다항식의 인수분해를 할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.66)"
+    ],
+    "packageDraftCommonError": [
+     "a³+b³를 (a+b)³로 처리, 중간항 부호 오류"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-001",
+   "concept_name": "복소수의 뜻과 연산",
+   "standards": [
+    "10공수1-02-01"
+   ],
+   "elements": [
+    "i²=−1을 이용한 계산 결과",
+    "★ (복소수가 서로 같을 조건) 실수부분·허수부분을 각각 비교한 근거",
+    "(나눗셈) 분모의 켤레복소수를 곱해 실수화"
+   ],
+   "as_sub_concept_check": "a+bi 꼴의 값",
+   "allowed_omission": "전개 중간 계산",
+   "outside_method": "—",
+   "common_error": "i²=1로 계산 / 복소수에 대소 관계 적용 / 음수의 제곱근 곱을 √(ab)로 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-01] 복소수의 뜻과 성질을 설명하고, 사칙연산을 수행할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "i²=1로 계산, 복소수에 실수의 대소 관계 적용"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-002",
+   "concept_name": "이차방정식의 풀이",
+   "standards": [
+    "10공수1-02-02"
+   ],
+   "elements": [
+    "근 (인수분해·근의 공식 등 방법 무관)",
+    "★ 이차항 계수에 문자가 있으면 0이 아님을 확인(또는 0인 경우를 따로 다룸)"
+   ],
+   "as_sub_concept_check": "근",
+   "allowed_omission": "근의 공식 대입 계산",
+   "outside_method": "—",
+   "common_error": "양변을 미지수 포함 식으로 나눠 근 누락 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-02] 이차방정식의 실근과 허근을 이해하고, 판별식을 이용하여 이차방정식의 근을 판별할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "D<0을 복소수 범위에서도 해 없음으로 설명, a=0 미분리"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-003",
+   "concept_name": "판별식",
+   "standards": [
+    "10공수1-02-02"
+   ],
+   "elements": [
+    "판별식 D(또는 D/4) 식",
+    "★ 근의 조건을 D의 부호로 바꿈 (실근이면 D≥0처럼 등호 포함 여부까지)",
+    "★ 이차방정식임(이차항 계수 ≠ 0)을 확인",
+    "조건을 만족하는 값·범위"
+   ],
+   "as_sub_concept_check": "근의 종류·문자의 범위",
+   "allowed_omission": "D 전개 계산",
+   "outside_method": "—",
+   "common_error": "'실근' 조건에서 D=0 제외 / 이차항 계수 0 미분리 → REASONING_ERROR / D<0을 '해 없음'(복소수 범위) → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-02] 이차방정식의 실근과 허근을 이해하고, 판별식을 이용하여 이차방정식의 근을 판별할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "D<0을 복소수 범위에서도 해 없음으로 설명, a=0 미분리"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-004",
+   "concept_name": "근과 계수의 관계",
+   "standards": [
+    "10공수1-02-03"
+   ],
+   "elements": [
+    "α+β=−b/a, αβ=c/a 식",
+    "★ 구하는 식을 α+β, αβ로 나타낸 변형 근거",
+    "값"
+   ],
+   "as_sub_concept_check": "두 근의 합·곱",
+   "allowed_omission": "곱셈공식 변형 중간",
+   "outside_method": "근을 직접 구해 대입 → 방법 무관, 충족",
+   "common_error": "합의 부호(−b/a) 누락, 최고차항 계수 무시 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-03] 이차방정식의 근과 계수의 관계를 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "근의 합의 음수 부호 누락, 최고차항 계수 무시"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-005",
+   "concept_name": "이차방정식과 이차함수의 관계",
+   "standards": [
+    "10공수1-02-04",
+    "10공수1-02-05"
+   ],
+   "elements": [
+    "교점의 x좌표 = 방정식 f(x)=g(x)의 실근이라는 관계로 식을 세움",
+    "★ 위치 관계(두 점·접함·만나지 않음)를 f(x)−g(x)=0의 판별식 부호로 판정",
+    "조건을 만족하는 값"
+   ],
+   "as_sub_concept_check": "교점 개수·위치 관계",
+   "allowed_omission": "판별식 계산",
+   "outside_method": "—",
+   "common_error": "두 함수를 각각의 판별식으로 판단 / 교점의 좌표와 x좌표 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-04] 이차방정식과 이차함수를 연결하여 그 관계를 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)",
+     "[10공수1-02-05] 이차함수의 그래프와 직선의 위치 관계를 판단할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "교점의 좌표와 x좌표 혼동",
+     "두 함수를 각각의 판별식으로 판단"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-006",
+   "concept_name": "이차함수의 최대와 최소",
+   "standards": [
+    "10공수1-02-06"
+   ],
+   "elements": [
+    "꼭짓점 확정 (표준형 y=a(x−p)²+q 등)",
+    "★ 범위가 주어지면 꼭짓점이 범위 안인지 확인하고 양 끝 함숫값과 비교",
+    "최댓값·최솟값"
+   ],
+   "as_sub_concept_check": "최댓값·최솟값",
+   "allowed_omission": "완전제곱식 변형 중간",
+   "outside_method": "미분(미적분Ⅰ) → 결과 인정, 근거 부분충족",
+   "common_error": "범위 밖 꼭짓점 값을 최솟값으로 / 끝점 누락 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-06] 이차함수의 최대, 최소를 탐구하고, 이를 실생활과 연결하여 유용성을 인식할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "구간 밖 꼭짓점 값을 최솟값으로 선택, 끝점 누락"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-007",
+   "concept_name": "삼차방정식과 사차방정식",
+   "standards": [
+    "10공수1-02-07"
+   ],
+   "elements": [
+    "인수정리·인수분해·치환으로 차수를 낮춤",
+    "★ 모든 인수에서 나온 근을 빠짐없이 구함 (치환했으면 원래 문자로 되돌림)",
+    "근 또는 조건"
+   ],
+   "as_sub_concept_check": "근",
+   "allowed_omission": "조립제법 계산",
+   "outside_method": "—",
+   "common_error": "일부 인수의 근 누락 / 치환 변수 값으로 답함 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-07] 간단한 삼차방정식과 사차방정식을 풀 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "일부 인수의 근 누락, 치환 변수의 조건 누락"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-008",
+   "concept_name": "연립이차방정식",
+   "standards": [
+    "10공수1-02-08"
+   ],
+   "elements": [
+    "일차식에서 한 문자를 정리해 대입하거나 인수분해로 일차식을 만듦",
+    "★ 구한 값을 두 식에 모두 맞는 순서쌍으로 짝지어 확정",
+    "해(순서쌍)"
+   ],
+   "as_sub_concept_check": "순서쌍",
+   "allowed_omission": "대입 후 정리",
+   "outside_method": "—",
+   "common_error": "한 식만 만족하는 해 채택, 순서쌍 일부 누락 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-08] 미지수가 2개인 연립이차방정식을 풀 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "한 식만 만족하는 해 채택, 순서쌍 일부 누락"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-009",
+   "concept_name": "연립일차부등식",
+   "standards": [
+    "10공수1-02-09"
+   ],
+   "elements": [
+    "각 부등식의 해 (음수로 나누면 부등호 방향 바꿈)",
+    "★ 수직선에서 공통부분으로 결론, 끝점 포함 여부 표시"
+   ],
+   "as_sub_concept_check": "해의 범위",
+   "allowed_omission": "일차부등식 이항 과정",
+   "outside_method": "—",
+   "common_error": "교집합을 합집합으로 / 음수로 나눌 때 부등호 유지 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-09] 미지수가 1개인 연립일차부등식을 풀 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "교집합을 합집합으로 처리, 끝점 포함 오류"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-010",
+   "concept_name": "절댓값을 포함한 일차부등식",
+   "standards": [
+    "10공수1-02-10"
+   ],
+   "elements": [
+    "★ 절댓값 안의 부호로 범위를 나누거나 |X|<a ⇔ −a<X<a 성질을 근거로 사용",
+    "★ 각 범위에서 구한 해를 그 범위와 공통부분으로 정리한 뒤 합침",
+    "해"
+   ],
+   "as_sub_concept_check": "해",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "부호 확인 없이 절댓값 제거 / '그리고'와 '또는' 혼동 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-10] 절댓값을 포함한 일차부등식을 풀 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "또는과 그리고 혼동, 절댓값을 부호 확인 없이 제거"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-011",
+   "concept_name": "이차부등식",
+   "standards": [
+    "10공수1-02-11"
+   ],
+   "elements": [
+    "대응하는 이차방정식의 근(또는 판별식)",
+    "★ 이차함수 그래프(최고차항 부호)와 x축의 위치로 해를 결정",
+    "해 (등호·중근 처리 포함)"
+   ],
+   "as_sub_concept_check": "해",
+   "allowed_omission": "인수분해 과정",
+   "outside_method": "—",
+   "common_error": "부등호 방향과 무관하게 '근 사이'로 답함 / D<0·중근 처리 오류 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-11] 이차부등식과 이차함수를 연결하여 그 관계를 설명하고, 이차부등식과 연립이차 부등식을 풀 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "근 사이가 항상 양수라고 암기, 중근에서 등호 처리 오류"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-EQ-012",
+   "concept_name": "연립이차부등식",
+   "standards": [
+    "10공수1-02-11"
+   ],
+   "elements": [
+    "각 부등식의 해",
+    "★ 공통부분으로 결론하고 끝점 포함 여부 확인",
+    "(정수해 개수 등 조건이 있으면) 경계값 대입 확인"
+   ],
+   "as_sub_concept_check": "해의 범위",
+   "allowed_omission": "각 부등식 풀이 중간",
+   "outside_method": "—",
+   "common_error": "공통부분 대신 합집합 → CONCEPT_ERROR / 경계 포함 여부 누락 → REASONING_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-02-11] 이차부등식과 이차함수를 연결하여 그 관계를 설명하고, 이차부등식과 연립이차 부등식을 풀 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.67)"
+    ],
+    "packageDraftCommonError": [
+     "근 사이가 항상 양수라고 암기, 중근에서 등호 처리 오류"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-COUNT-001",
+   "concept_name": "합의 법칙과 곱의 법칙",
+   "standards": [
+    "10공수1-03-01"
+   ],
+   "elements": [
+    "★ 동시에 일어나지 않는 경우(합의 법칙)와 잇달아 일어나는 경우(곱의 법칙)를 구분한 근거",
+    "빠짐없이·중복 없이 나눈 기준 (수형도·표·여사건 등 방법 무관)",
+    "경우의 수"
+   ],
+   "as_sub_concept_check": "경우의 수",
+   "allowed_omission": "단순 곱셈·덧셈",
+   "outside_method": "—",
+   "common_error": "동시에 일어날 수 있는 경우를 그대로 더함 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-03-01] 합의 법칙과 곱의 법칙을 이해하고, 적절한 전략을 사용하여 경우의 수와 관련된 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.68)"
+    ],
+    "packageDraftCommonError": [
+     "동시에 일어날 수 있는 경우를 그대로 더함"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-COUNT-002",
+   "concept_name": "순열",
+   "standards": [
+    "10공수1-03-02"
+   ],
+   "elements": [
+    "★ 순서(자리·역할)를 구별하는 상황임을 근거로 순열 사용",
+    "조건(이웃·양 끝·특정 자리)을 먼저 처리한 순서",
+    "경우의 수"
+   ],
+   "as_sub_concept_check": "경우의 수",
+   "allowed_omission": "nPr·n! 계산",
+   "outside_method": "—",
+   "common_error": "순서가 없는 선택에 순열 사용 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-03-02] 순열의 개념을 이해하고, 순열의 수를 구하는 방법을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.68)"
+    ],
+    "packageDraftCommonError": [
+     "순서가 없는 선택에 순열 사용"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-COUNT-003",
+   "concept_name": "조합",
+   "standards": [
+    "10공수1-03-03"
+   ],
+   "elements": [
+    "★ 순서를 구별하지 않는 선택임을 근거로 조합 사용",
+    "포함·제외·'적어도' 조건 처리 (여사건 등)",
+    "경우의 수"
+   ],
+   "as_sub_concept_check": "경우의 수",
+   "allowed_omission": "nCr 계산",
+   "outside_method": "—",
+   "common_error": "고른 순서를 별개 경우로 세어 중복 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-03-03] 조합의 개념을 이해하고, 조합의 수를 구하는 방법을 설명할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.68)"
+    ],
+    "packageDraftCommonError": [
+     "고른 순서를 별개 경우로 중복 계산"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-MATRIX-001",
+   "concept_name": "행렬의 뜻과 표현",
+   "standards": [
+    "10공수1-04-01"
+   ],
+   "elements": [
+    "★ m×n 꼴과 (i, j) 성분의 뜻(i행 j열)에 맞게 자료를 배치",
+    "성분 값"
+   ],
+   "as_sub_concept_check": "행렬·성분 값",
+   "allowed_omission": "—",
+   "outside_method": "—",
+   "common_error": "행과 열을 뒤바꿈 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-04-01] 행렬의 뜻을 알고, 실생활 상황을 행렬로 표현할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.69)"
+    ],
+    "packageDraftCommonError": [
+     "행과 열을 뒤바꿈, 자료 단위 무시"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-MATRIX-002",
+   "concept_name": "행렬의 덧셈과 뺄셈",
+   "standards": [
+    "10공수1-04-02"
+   ],
+   "elements": [
+    "★ 두 행렬의 꼴(행·열 수)이 같음을 확인",
+    "같은 위치의 성분끼리 계산한 결과"
+   ],
+   "as_sub_concept_check": "결과 행렬",
+   "allowed_omission": "성분별 사칙 계산",
+   "outside_method": "—",
+   "common_error": "꼴이 다른 행렬끼리 더함 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-04-02] 행렬의 연산을 수행하고, 관련된 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.69)"
+    ],
+    "packageDraftCommonError": [
+     "곱을 성분끼리 곱하기로 처리, AB=BA라고 가정"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-MATRIX-003",
+   "concept_name": "행렬의 실수배",
+   "standards": [
+    "10공수1-04-02"
+   ],
+   "elements": [
+    "모든 성분에 실수를 곱한 결과",
+    "행렬 등식을 성분별 등식으로 바꿔 미지수 결정"
+   ],
+   "as_sub_concept_check": "결과 행렬·미지수",
+   "allowed_omission": "성분별 계산",
+   "outside_method": "—",
+   "common_error": "일부 성분에만 곱함 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-04-02] 행렬의 연산을 수행하고, 관련된 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.69)"
+    ],
+    "packageDraftCommonError": [
+     "곱을 성분끼리 곱하기로 처리, AB=BA라고 가정"
+    ]
+   }
+  },
+  {
+   "concept_code": "MATH-2022-CM1-MATRIX-004",
+   "concept_name": "행렬의 곱셈",
+   "standards": [
+    "10공수1-04-02"
+   ],
+   "elements": [
+    "★ 곱이 정의되는 조건(앞 행렬의 열 수 = 뒤 행렬의 행 수) 확인",
+    "(i, j) 성분 = 앞 행렬 i행과 뒤 행렬 j열의 성분 곱의 합",
+    "결과 행렬"
+   ],
+   "as_sub_concept_check": "결과 행렬",
+   "allowed_omission": "성분 곱의 합 계산",
+   "outside_method": "—",
+   "common_error": "성분끼리 곱함 / AB=BA로 가정 → CONCEPT_ERROR",
+   "basis": {
+    "standards": [
+     "[10공수1-04-02] 행렬의 연산을 수행하고, 관련된 문제를 해결할 수 있다. (교육부 고시 제2022-33호 [별책 8] 수학과 교육과정 p.69)"
+    ],
+    "packageDraftCommonError": [
+     "곱을 성분끼리 곱하기로 처리, AB=BA라고 가정"
+    ]
+   }
+  }
+ ]
+}

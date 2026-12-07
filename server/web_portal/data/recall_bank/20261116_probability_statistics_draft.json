@@ -1,0 +1,4831 @@
+{
+  "datasetVersion": "2026-11-16-draft-v1",
+  "subject": "확률과 통계",
+  "scope": "CSAT_2028_DIRECT",
+  "createdDate": "2026-11-16",
+  "totalConcepts": 15,
+  "totalQuestions": 60,
+  "status": "DRAFT_NOT_APPROVED",
+  "warning": "수학 교사 검수 및 표기·정답 동치 확인 후 승인. DB나 앱에 자동 배포하지 않음.",
+  "questions": [
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-001",
+      "conceptName": "중복순열과 같은 것이 있는 순열",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-01"
+          ],
+          "achievementStatements": [
+            "중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-001-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "3개 기호를 중복 허용해 길이 2인 문자열을 만드는 경우는 몇 개인가?",
+      "correctAnswer": "9",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "explanation": "정답: 9. 개념 근거: n개에서 중복을 허용하여 r개를 순서 있게 고르면 n^r. 전체 n개 중 같은 것이 p,q,…개이면 배열 수는 n!/(p!q!…)이다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "9",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-001",
+      "conceptName": "중복순열과 같은 것이 있는 순열",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-01"
+          ],
+          "achievementStatements": [
+            "중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-001-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "3개 기호를 중복 허용해 길이 2인 문자열을 만드는 경우는 몇 개인가?",
+      "options": [
+        {
+          "id": "1",
+          "text": "9"
+        },
+        {
+          "id": "2",
+          "text": "10"
+        },
+        {
+          "id": "3",
+          "text": "8"
+        },
+        {
+          "id": "4",
+          "text": "-9"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: 9. 개념 근거: n개에서 중복을 허용하여 r개를 순서 있게 고르면 n^r. 전체 n개 중 같은 것이 p,q,…개이면 배열 수는 n!/(p!q!…)이다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "9",
+        "distractors": [
+          "10",
+          "8",
+          "-9"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-001",
+      "conceptName": "중복순열과 같은 것이 있는 순열",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-01"
+          ],
+          "achievementStatements": [
+            "중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-001-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「3개 기호를 중복 허용해 길이 2인 문자열을 만드는 경우는 몇 개인가?」의 정답은 '9'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 9. 개념 근거: n개에서 중복을 허용하여 r개를 순서 있게 고르면 n^r. 전체 n개 중 같은 것이 p,q,…개이면 배열 수는 n!/(p!q!…)이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-001",
+      "conceptName": "중복순열과 같은 것이 있는 순열",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-01"
+          ],
+          "achievementStatements": [
+            "중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-001-ES-01",
+      "type": "ESSAY",
+      "prompt": "'중복순열과 같은 것이 있는 순열'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 중복 허용 여부와 동일한 대상의 구별 가능성 혼동",
+      "correctAnswer": "n개에서 중복을 허용하여 r개를 순서 있게 고르면 n^r. 전체 n개 중 같은 것이 p,q,…개이면 배열 수는 n!/(p!q!…)이다. (대표 오류: 중복 허용 여부와 동일한 대상의 구별 가능성 혼동)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 중복순열, 같은 것이 있는 순열"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: n개에서 중복을 허용하여 r개를 순서 있게 고르면 n^r. 전체 n개 중 같은 것이 p,q,…개이면 배열 수는 n!/(p!q!…)이다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 중복 허용 여부와 동일한 대상의 구별 가능성 혼동"
+        }
+      ],
+      "explanation": "모범 설명: n개에서 중복을 허용하여 r개를 순서 있게 고르면 n^r. 전체 n개 중 같은 것이 p,q,…개이면 배열 수는 n!/(p!q!…)이다.\n주의할 오개념: 중복 허용 여부와 동일한 대상의 구별 가능성 혼동",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-002",
+      "conceptName": "중복조합",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-02"
+          ],
+          "achievementStatements": [
+            "중복조합을 이해하고, 중복조합의 수를 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-002-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "2종류 중 중복을 허용해 총 3개를 고르는 조합 수는?",
+      "correctAnswer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "정답: 4. 개념 근거: n종류에서 중복을 허용해 r개 고르면 nHr=(n+r-1)Cr. 각 종류의 개수를 비음수 정수 변수로 두어 대응을 설명한다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "4",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-002",
+      "conceptName": "중복조합",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-02"
+          ],
+          "achievementStatements": [
+            "중복조합을 이해하고, 중복조합의 수를 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-002-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "2종류 중 중복을 허용해 총 3개를 고르는 조합 수는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "5"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "-4"
+        },
+        {
+          "id": "4",
+          "text": "4"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: 4. 개념 근거: n종류에서 중복을 허용해 r개 고르면 nHr=(n+r-1)Cr. 각 종류의 개수를 비음수 정수 변수로 두어 대응을 설명한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "4",
+        "distractors": [
+          "5",
+          "3",
+          "-4"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-002",
+      "conceptName": "중복조합",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-02"
+          ],
+          "achievementStatements": [
+            "중복조합을 이해하고, 중복조합의 수를 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-002-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「2종류 중 중복을 허용해 총 3개를 고르는 조합 수는?」의 정답은 '5'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 4. 개념 근거: n종류에서 중복을 허용해 r개 고르면 nHr=(n+r-1)Cr. 각 종류의 개수를 비음수 정수 변수로 두어 대응을 설명한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-002",
+      "conceptName": "중복조합",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-02"
+          ],
+          "achievementStatements": [
+            "중복조합을 이해하고, 중복조합의 수를 구하는 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-002-ES-01",
+      "type": "ESSAY",
+      "prompt": "'중복조합'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 최소 한 개 조건을 비음수 조건과 혼동",
+      "correctAnswer": "n종류에서 중복을 허용해 r개 고르면 nHr=(n+r-1)Cr. 각 종류의 개수를 비음수 정수 변수로 두어 대응을 설명한다. (대표 오류: 최소 한 개 조건을 비음수 조건과 혼동)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 중복조합, 정수해와 중복조합"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: n종류에서 중복을 허용해 r개 고르면 nHr=(n+r-1)Cr. 각 종류의 개수를 비음수 정수 변수로 두어 대응을 설명한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 최소 한 개 조건을 비음수 조건과 혼동"
+        }
+      ],
+      "explanation": "모범 설명: n종류에서 중복을 허용해 r개 고르면 nHr=(n+r-1)Cr. 각 종류의 개수를 비음수 정수 변수로 두어 대응을 설명한다.\n주의할 오개념: 최소 한 개 조건을 비음수 조건과 혼동",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-003",
+      "conceptName": "이항정리",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-03"
+          ],
+          "achievementStatements": [
+            "이항정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-003-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "(1+x)³의 x²의 계수는?",
+      "correctAnswer": "3",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "explanation": "정답: 3. 개념 근거: (a+b)^n=Σ_(r=0)^n nCr a^(n-r)b^r, n은 0 이상의 정수이다. 특정 항은 지수 조건을 세워 찾는다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "3",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-003",
+      "conceptName": "이항정리",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-03"
+          ],
+          "achievementStatements": [
+            "이항정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-003-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "(1+x)³의 x²의 계수는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "-3"
+        },
+        {
+          "id": "2",
+          "text": "4"
+        },
+        {
+          "id": "3",
+          "text": "3"
+        },
+        {
+          "id": "4",
+          "text": "2"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: 3. 개념 근거: (a+b)^n=Σ_(r=0)^n nCr a^(n-r)b^r, n은 0 이상의 정수이다. 특정 항은 지수 조건을 세워 찾는다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "3",
+        "distractors": [
+          "2",
+          "-3",
+          "4"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-003",
+      "conceptName": "이항정리",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-03"
+          ],
+          "achievementStatements": [
+            "이항정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-003-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「(1+x)³의 x²의 계수는?」의 정답은 '3'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 3. 개념 근거: (a+b)^n=Σ_(r=0)^n nCr a^(n-r)b^r, n은 0 이상의 정수이다. 특정 항은 지수 조건을 세워 찾는다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-COUNT-003",
+      "conceptName": "이항정리",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-COUNT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통01-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-COUNT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통01-03"
+          ],
+          "achievementStatements": [
+            "이항정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-COUNT-003-ES-01",
+      "type": "ESSAY",
+      "prompt": "'이항정리'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: r번째 항과 r 지수를 혼동, 계수와 항 자체 혼동",
+      "correctAnswer": "(a+b)^n=Σ_(r=0)^n nCr a^(n-r)b^r, n은 0 이상의 정수이다. 특정 항은 지수 조건을 세워 찾는다. (대표 오류: r번째 항과 r 지수를 혼동, 계수와 항 자체 혼동)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 이항계수, 이항정리, 일반항의 계수"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: (a+b)^n=Σ_(r=0)^n nCr a^(n-r)b^r, n은 0 이상의 정수이다. 특정 항은 지수 조건을 세워 찾는다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: r번째 항과 r 지수를 혼동, 계수와 항 자체 혼동"
+        }
+      ],
+      "explanation": "모범 설명: (a+b)^n=Σ_(r=0)^n nCr a^(n-r)b^r, n은 0 이상의 정수이다. 특정 항은 지수 조건을 세워 찾는다.\n주의할 오개념: r번째 항과 r 지수를 혼동, 계수와 항 자체 혼동",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-001",
+      "conceptName": "확률의 뜻과 기본 성질",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-01"
+          ],
+          "achievementStatements": [
+            "확률의 개념을 이해하고 기본 성질을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-001-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "공정한 주사위에서 짝수 눈이 나올 확률은?",
+      "correctAnswer": "1/2",
+      "acceptedAnswers": [
+        "1/2"
+      ],
+      "explanation": "정답: 1/2. 개념 근거: 사건은 표본공간의 부분집합이다. 모든 근원사건의 가능성이 같을 때 P(A)=n(A)/n(S). 통계적 확률은 반복 실험의 상대도수와 연결한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "1/2",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-001",
+      "conceptName": "확률의 뜻과 기본 성질",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-01"
+          ],
+          "achievementStatements": [
+            "확률의 개념을 이해하고 기본 성질을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-001-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "공정한 주사위에서 짝수 눈이 나올 확률은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "1/3"
+        },
+        {
+          "id": "2",
+          "text": "1/2"
+        },
+        {
+          "id": "3",
+          "text": "2/1"
+        },
+        {
+          "id": "4",
+          "text": "2/2"
+        }
+      ],
+      "correctAnswer": "2",
+      "explanation": "정답: 1/2. 개념 근거: 사건은 표본공간의 부분집합이다. 모든 근원사건의 가능성이 같을 때 P(A)=n(A)/n(S). 통계적 확률은 반복 실험의 상대도수와 연결한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "1/2",
+        "distractors": [
+          "2/1",
+          "2/2",
+          "1/3"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-001",
+      "conceptName": "확률의 뜻과 기본 성질",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-01"
+          ],
+          "achievementStatements": [
+            "확률의 개념을 이해하고 기본 성질을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-001-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「공정한 주사위에서 짝수 눈이 나올 확률은?」의 정답은 '2/1'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 1/2. 개념 근거: 사건은 표본공간의 부분집합이다. 모든 근원사건의 가능성이 같을 때 P(A)=n(A)/n(S). 통계적 확률은 반복 실험의 상대도수와 연결한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-001",
+      "conceptName": "확률의 뜻과 기본 성질",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-01"
+          ],
+          "achievementStatements": [
+            "확률의 개념을 이해하고 기본 성질을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-001-ES-01",
+      "type": "ESSAY",
+      "prompt": "'확률의 뜻과 기본 성질'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 동일 가능성 확인 없이 경우의 수의 비로 계산",
+      "correctAnswer": "사건은 표본공간의 부분집합이다. 모든 근원사건의 가능성이 같을 때 P(A)=n(A)/n(S). 통계적 확률은 반복 실험의 상대도수와 연결한다. (대표 오류: 동일 가능성 확인 없이 경우의 수의 비로 계산)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 표본공간, 사건, 통계적 확률"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 사건은 표본공간의 부분집합이다. 모든 근원사건의 가능성이 같을 때 P(A)=n(A)/n(S). 통계적 확률은 반복 실험의 상대도수와 연결한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 동일 가능성 확인 없이 경우의 수의 비로 계산"
+        }
+      ],
+      "explanation": "모범 설명: 사건은 표본공간의 부분집합이다. 모든 근원사건의 가능성이 같을 때 P(A)=n(A)/n(S). 통계적 확률은 반복 실험의 상대도수와 연결한다.\n주의할 오개념: 동일 가능성 확인 없이 경우의 수의 비로 계산",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-002",
+      "conceptName": "확률의 덧셈과 여사건",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-02, 12확통02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-02",
+            "12확통02-03"
+          ],
+          "achievementStatements": [
+            "확률의 덧셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+            "여사건의 확률을 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-002-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "P(A)=0.3일 때 P(A의 여사건)은?",
+      "correctAnswer": "0.7",
+      "acceptedAnswers": [
+        "0.7"
+      ],
+      "explanation": "정답: 0.7. 개념 근거: P(A∪B)=P(A)+P(B)-P(A∩B). 배반일 때 교집합의 확률은 0이다. P(A^c)=1-P(A). 적어도 하나 등 직접 세기 어려운 사건은 여사건으로 전환하되 표본공간은 유지한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "0.7",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-002",
+      "conceptName": "확률의 덧셈과 여사건",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-02, 12확통02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-02",
+            "12확통02-03"
+          ],
+          "achievementStatements": [
+            "확률의 덧셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+            "여사건의 확률을 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-002-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "P(A)=0.3일 때 P(A의 여사건)은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "0.7"
+        },
+        {
+          "id": "2",
+          "text": "0.8"
+        },
+        {
+          "id": "3",
+          "text": "0.6"
+        },
+        {
+          "id": "4",
+          "text": "0.9"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: 0.7. 개념 근거: P(A∪B)=P(A)+P(B)-P(A∩B). 배반일 때 교집합의 확률은 0이다. P(A^c)=1-P(A). 적어도 하나 등 직접 세기 어려운 사건은 여사건으로 전환하되 표본공간은 유지한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "0.7",
+        "distractors": [
+          "0.8",
+          "0.6",
+          "0.9"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-002",
+      "conceptName": "확률의 덧셈과 여사건",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-02, 12확통02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-02",
+            "12확통02-03"
+          ],
+          "achievementStatements": [
+            "확률의 덧셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+            "여사건의 확률을 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-002-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「P(A)=0.3일 때 P(A의 여사건)은?」의 정답은 '0.7'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 0.7. 개념 근거: P(A∪B)=P(A)+P(B)-P(A∩B). 배반일 때 교집합의 확률은 0이다. P(A^c)=1-P(A). 적어도 하나 등 직접 세기 어려운 사건은 여사건으로 전환하되 표본공간은 유지한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-002",
+      "conceptName": "확률의 덧셈과 여사건",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-02, 12확통02-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-02",
+            "12확통02-03"
+          ],
+          "achievementStatements": [
+            "확률의 덧셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다.",
+            "여사건의 확률을 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-002-ES-01",
+      "type": "ESSAY",
+      "prompt": "'확률의 덧셈과 여사건'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 배반하지 않는데 교집합 보정을 생략 / 여사건을 다른 표본공간에서 계산",
+      "correctAnswer": "P(A∪B)=P(A)+P(B)-P(A∩B). 배반일 때 교집합의 확률은 0이다. P(A^c)=1-P(A). 적어도 하나 등 직접 세기 어려운 사건은 여사건으로 전환하되 표본공간은 유지한다. (대표 오류: 배반하지 않는데 교집합 보정을 생략 / 여사건을 다른 표본공간에서 계산)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 확률의 덧셈정리, 배반사건, 여사건"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: P(A∪B)=P(A)+P(B)-P(A∩B). 배반일 때 교집합의 확률은 0이다. P(A^c)=1-P(A). 적어도 하나 등 직접 세기 어려운 사건은 여사건으로 전환하되 표본공간은 유지한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 배반하지 않는데 교집합 보정을 생략 / 여사건을 다른 표본공간에서 계산"
+        }
+      ],
+      "explanation": "모범 설명: P(A∪B)=P(A)+P(B)-P(A∩B). 배반일 때 교집합의 확률은 0이다. P(A^c)=1-P(A). 적어도 하나 등 직접 세기 어려운 사건은 여사건으로 전환하되 표본공간은 유지한다.\n주의할 오개념: 배반하지 않는데 교집합 보정을 생략 / 여사건을 다른 표본공간에서 계산",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-003",
+      "conceptName": "조건부확률",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-04"
+          ],
+          "achievementStatements": [
+            "조건부확률을 이해하고, 이를 실생활과 연결하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-003-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "P(A∩B)=0.2, P(B)=0.5이면 P(A|B)는?",
+      "correctAnswer": "0.4",
+      "acceptedAnswers": [
+        "0.4"
+      ],
+      "explanation": "정답: 0.4. 개념 근거: P(B)>0이면 P(A∣B)=P(A∩B)/P(B). 조건 B가 주어지면 비교의 기준이 B 안으로 바뀐다. 조건을 사건의 시간적 순서나 인과관계와 동일시하지 않는다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "0.4",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-003",
+      "conceptName": "조건부확률",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-04"
+          ],
+          "achievementStatements": [
+            "조건부확률을 이해하고, 이를 실생활과 연결하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-003-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "P(A∩B)=0.2, P(B)=0.5이면 P(A|B)는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "0.5"
+        },
+        {
+          "id": "2",
+          "text": "0.3"
+        },
+        {
+          "id": "3",
+          "text": "0.6"
+        },
+        {
+          "id": "4",
+          "text": "0.4"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: 0.4. 개념 근거: P(B)>0이면 P(A∣B)=P(A∩B)/P(B). 조건 B가 주어지면 비교의 기준이 B 안으로 바뀐다. 조건을 사건의 시간적 순서나 인과관계와 동일시하지 않는다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "0.4",
+        "distractors": [
+          "0.5",
+          "0.3",
+          "0.6"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-003",
+      "conceptName": "조건부확률",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-04"
+          ],
+          "achievementStatements": [
+            "조건부확률을 이해하고, 이를 실생활과 연결하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-003-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「P(A∩B)=0.2, P(B)=0.5이면 P(A|B)는?」의 정답은 '0.5'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 0.4. 개념 근거: P(B)>0이면 P(A∣B)=P(A∩B)/P(B). 조건 B가 주어지면 비교의 기준이 B 안으로 바뀐다. 조건을 사건의 시간적 순서나 인과관계와 동일시하지 않는다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-003",
+      "conceptName": "조건부확률",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-04"
+          ],
+          "achievementStatements": [
+            "조건부확률을 이해하고, 이를 실생활과 연결하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-003-ES-01",
+      "type": "ESSAY",
+      "prompt": "'조건부확률'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: P(A∣B)와 P(B∣A)를 바꿈",
+      "correctAnswer": "P(B)>0이면 P(A∣B)=P(A∩B)/P(B). 조건 B가 주어지면 비교의 기준이 B 안으로 바뀐다. 조건을 사건의 시간적 순서나 인과관계와 동일시하지 않는다. (대표 오류: P(A∣B)와 P(B∣A)를 바꿈)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 조건부확률, 조건에 따른 표본공간"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: P(B)>0이면 P(A∣B)=P(A∩B)/P(B). 조건 B가 주어지면 비교의 기준이 B 안으로 바뀐다. 조건을 사건의 시간적 순서나 인과관계와 동일시하지 않는다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: P(A∣B)와 P(B∣A)를 바꿈"
+        }
+      ],
+      "explanation": "모범 설명: P(B)>0이면 P(A∣B)=P(A∩B)/P(B). 조건 B가 주어지면 비교의 기준이 B 안으로 바뀐다. 조건을 사건의 시간적 순서나 인과관계와 동일시하지 않는다.\n주의할 오개념: P(A∣B)와 P(B∣A)를 바꿈",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-004",
+      "conceptName": "독립·종속과 확률의 곱셈",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-05, 12확통02-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-05",
+            "12확통02-06"
+          ],
+          "achievementStatements": [
+            "사건의 독립과 종속을 이해하고, 이를 판단할 수 있다.",
+            "확률의 곱셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-004-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "독립인 A,B에서 P(A)=0.5, P(B)=0.4이면 P(A∩B)는?",
+      "correctAnswer": "0.2",
+      "acceptedAnswers": [
+        "0.2"
+      ],
+      "explanation": "정답: 0.2. 개념 근거: 독립은 P(A∩B)=P(A)P(B)로 판단한다. 양의 확률인 두 배반사건은 독립이 아니다. P(A∩B)=P(A)P(B|A). 비복원 추출은 두 번째 단계의 조건과 분모가 달라질 수 있다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "0.2",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-004",
+      "conceptName": "독립·종속과 확률의 곱셈",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-05, 12확통02-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-05",
+            "12확통02-06"
+          ],
+          "achievementStatements": [
+            "사건의 독립과 종속을 이해하고, 이를 판단할 수 있다.",
+            "확률의 곱셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-004-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "독립인 A,B에서 P(A)=0.5, P(B)=0.4이면 P(A∩B)는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "0.4"
+        },
+        {
+          "id": "2",
+          "text": "0.3"
+        },
+        {
+          "id": "3",
+          "text": "0.2"
+        },
+        {
+          "id": "4",
+          "text": "0.1"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: 0.2. 개념 근거: 독립은 P(A∩B)=P(A)P(B)로 판단한다. 양의 확률인 두 배반사건은 독립이 아니다. P(A∩B)=P(A)P(B|A). 비복원 추출은 두 번째 단계의 조건과 분모가 달라질 수 있다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "0.2",
+        "distractors": [
+          "0.1",
+          "0.4",
+          "0.3"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-004",
+      "conceptName": "독립·종속과 확률의 곱셈",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-05, 12확통02-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-05",
+            "12확통02-06"
+          ],
+          "achievementStatements": [
+            "사건의 독립과 종속을 이해하고, 이를 판단할 수 있다.",
+            "확률의 곱셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-004-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「독립인 A,B에서 P(A)=0.5, P(B)=0.4이면 P(A∩B)는?」의 정답은 '0.2'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 0.2. 개념 근거: 독립은 P(A∩B)=P(A)P(B)로 판단한다. 양의 확률인 두 배반사건은 독립이 아니다. P(A∩B)=P(A)P(B|A). 비복원 추출은 두 번째 단계의 조건과 분모가 달라질 수 있다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-PROB-004",
+      "conceptName": "독립·종속과 확률의 곱셈",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-PROB",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통02-05, 12확통02-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-PROB-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통02-05",
+            "12확통02-06"
+          ],
+          "achievementStatements": [
+            "사건의 독립과 종속을 이해하고, 이를 판단할 수 있다.",
+            "확률의 곱셈정리를 이해하고, 이를 활용하여 문제를 해결할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-PROB-004-ES-01",
+      "type": "ESSAY",
+      "prompt": "'독립·종속과 확률의 곱셈'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 서로 겹치지 않으면 독립이라고 판단 / 종속인 시행을 독립 곱으로 처리",
+      "correctAnswer": "독립은 P(A∩B)=P(A)P(B)로 판단한다. 양의 확률인 두 배반사건은 독립이 아니다. P(A∩B)=P(A)P(B|A). 비복원 추출은 두 번째 단계의 조건과 분모가 달라질 수 있다. (대표 오류: 서로 겹치지 않으면 독립이라고 판단 / 종속인 시행을 독립 곱으로 처리)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 독립사건, 종속사건, 배반과 독립의 차이"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 독립은 P(A∩B)=P(A)P(B)로 판단한다. 양의 확률인 두 배반사건은 독립이 아니다. P(A∩B)=P(A)P(B|A). 비복원 추출은 두 번째 단계의 조건과 분모가 달라질 수 있다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 서로 겹치지 않으면 독립이라고 판단 / 종속인 시행을 독립 곱으로 처리"
+        }
+      ],
+      "explanation": "모범 설명: 독립은 P(A∩B)=P(A)P(B)로 판단한다. 양의 확률인 두 배반사건은 독립이 아니다. P(A∩B)=P(A)P(B|A). 비복원 추출은 두 번째 단계의 조건과 분모가 달라질 수 있다.\n주의할 오개념: 서로 겹치지 않으면 독립이라고 판단 / 종속인 시행을 독립 곱으로 처리",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-001",
+      "conceptName": "확률변수와 확률분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-01"
+          ],
+          "achievementStatements": [
+            "확률변수와 확률분포의 뜻을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-001-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "이산확률변수의 모든 가능한 값에 대한 확률의 합은?",
+      "correctAnswer": "1",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "explanation": "정답: 1. 개념 근거: 확률변수는 결과에 수를 대응시키는 함수이다. 이산확률 p_i는 p_i≥0, Σp_i=1을 만족해야 한다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "1",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-001",
+      "conceptName": "확률변수와 확률분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-01"
+          ],
+          "achievementStatements": [
+            "확률변수와 확률분포의 뜻을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-001-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "이산확률변수의 모든 가능한 값에 대한 확률의 합은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "0"
+        },
+        {
+          "id": "2",
+          "text": "1"
+        },
+        {
+          "id": "3",
+          "text": "-1"
+        },
+        {
+          "id": "4",
+          "text": "2"
+        }
+      ],
+      "correctAnswer": "2",
+      "explanation": "정답: 1. 개념 근거: 확률변수는 결과에 수를 대응시키는 함수이다. 이산확률 p_i는 p_i≥0, Σp_i=1을 만족해야 한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "1",
+        "distractors": [
+          "-1",
+          "2",
+          "0"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-001",
+      "conceptName": "확률변수와 확률분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-01"
+          ],
+          "achievementStatements": [
+            "확률변수와 확률분포의 뜻을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-001-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「이산확률변수의 모든 가능한 값에 대한 확률의 합은?」의 정답은 '-1'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 1. 개념 근거: 확률변수는 결과에 수를 대응시키는 함수이다. 이산확률 p_i는 p_i≥0, Σp_i=1을 만족해야 한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-001",
+      "conceptName": "확률변수와 확률분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-01] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-001",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-01"
+          ],
+          "achievementStatements": [
+            "확률변수와 확률분포의 뜻을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-001-ES-01",
+      "type": "ESSAY",
+      "prompt": "'확률변수와 확률분포'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 가능한 값과 그 확률을 혼동, 확률합 검산 누락",
+      "correctAnswer": "확률변수는 결과에 수를 대응시키는 함수이다. 이산확률 p_i는 p_i≥0, Σp_i=1을 만족해야 한다. (대표 오류: 가능한 값과 그 확률을 혼동, 확률합 검산 누락)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 확률변수, 이산확률분포"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 확률변수는 결과에 수를 대응시키는 함수이다. 이산확률 p_i는 p_i≥0, Σp_i=1을 만족해야 한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 가능한 값과 그 확률을 혼동, 확률합 검산 누락"
+        }
+      ],
+      "explanation": "모범 설명: 확률변수는 결과에 수를 대응시키는 함수이다. 이산확률 p_i는 p_i≥0, Σp_i=1을 만족해야 한다.\n주의할 오개념: 가능한 값과 그 확률을 혼동, 확률합 검산 누락",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-002",
+      "conceptName": "이산확률변수의 평균과 표준편차",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-02"
+          ],
+          "achievementStatements": [
+            "이산확률변수의 기댓값(평균)과 표준편차를 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-002-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "P(X=0)=0.25, P(X=2)=0.75일 때 E(X)는?",
+      "correctAnswer": "1.5",
+      "acceptedAnswers": [
+        "1.5"
+      ],
+      "explanation": "정답: 1.5. 개념 근거: E(X)=Σxp(x), Var(X)=E(X²)-[E(X)]², SD=√Var. Var(aX+b)=a²Var(X), SD(aX+b)=|a|SD(X).",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "1.5",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-002",
+      "conceptName": "이산확률변수의 평균과 표준편차",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-02"
+          ],
+          "achievementStatements": [
+            "이산확률변수의 기댓값(평균)과 표준편차를 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-002-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "P(X=0)=0.25, P(X=2)=0.75일 때 E(X)는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "1.5"
+        },
+        {
+          "id": "2",
+          "text": "1.6"
+        },
+        {
+          "id": "3",
+          "text": "1.4"
+        },
+        {
+          "id": "4",
+          "text": "1.7"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: 1.5. 개념 근거: E(X)=Σxp(x), Var(X)=E(X²)-[E(X)]², SD=√Var. Var(aX+b)=a²Var(X), SD(aX+b)=|a|SD(X). 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "1.5",
+        "distractors": [
+          "1.6",
+          "1.4",
+          "1.7"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-002",
+      "conceptName": "이산확률변수의 평균과 표준편차",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-02"
+          ],
+          "achievementStatements": [
+            "이산확률변수의 기댓값(평균)과 표준편차를 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-002-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「P(X=0)=0.25, P(X=2)=0.75일 때 E(X)는?」의 정답은 '1.5'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 1.5. 개념 근거: E(X)=Σxp(x), Var(X)=E(X²)-[E(X)]², SD=√Var. Var(aX+b)=a²Var(X), SD(aX+b)=|a|SD(X).",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-002",
+      "conceptName": "이산확률변수의 평균과 표준편차",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-02] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-002",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-02"
+          ],
+          "achievementStatements": [
+            "이산확률변수의 기댓값(평균)과 표준편차를 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-002-ES-01",
+      "type": "ESSAY",
+      "prompt": "'이산확률변수의 평균과 표준편차'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 분산을 기댓값처럼 선형 계산",
+      "correctAnswer": "E(X)=Σxp(x), Var(X)=E(X²)-[E(X)]², SD=√Var. Var(aX+b)=a²Var(X), SD(aX+b)=|a|SD(X). (대표 오류: 분산을 기댓값처럼 선형 계산)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 기댓값, 분산, 표준편차"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: E(X)=Σxp(x), Var(X)=E(X²)-[E(X)]², SD=√Var. Var(aX+b)=a²Var(X), SD(aX+b)=|a|SD(X)."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 분산을 기댓값처럼 선형 계산"
+        }
+      ],
+      "explanation": "모범 설명: E(X)=Σxp(x), Var(X)=E(X²)-[E(X)]², SD=√Var. Var(aX+b)=a²Var(X), SD(aX+b)=|a|SD(X).\n주의할 오개념: 분산을 기댓값처럼 선형 계산",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-003",
+      "conceptName": "이항분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-03"
+          ],
+          "achievementStatements": [
+            "이항분포의 뜻과 성질을 이해하고, 평균과 표준편차를 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-003-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "X~B(10,0.3)의 평균은?",
+      "correctAnswer": "3",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "explanation": "정답: 3. 개념 근거: 독립인 n번의 같은 성공확률 p를 가진 시행에서 X~B(n,p), P(X=k)=nCk p^k(1-p)^(n-k), E=np, Var=np(1-p).",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "3",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-003",
+      "conceptName": "이항분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-03"
+          ],
+          "achievementStatements": [
+            "이항분포의 뜻과 성질을 이해하고, 평균과 표준편차를 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-003-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "X~B(10,0.3)의 평균은?",
+      "options": [
+        {
+          "id": "1",
+          "text": "4"
+        },
+        {
+          "id": "2",
+          "text": "2"
+        },
+        {
+          "id": "3",
+          "text": "-3"
+        },
+        {
+          "id": "4",
+          "text": "3"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: 3. 개념 근거: 독립인 n번의 같은 성공확률 p를 가진 시행에서 X~B(n,p), P(X=k)=nCk p^k(1-p)^(n-k), E=np, Var=np(1-p). 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "3",
+        "distractors": [
+          "4",
+          "2",
+          "-3"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-003",
+      "conceptName": "이항분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-03"
+          ],
+          "achievementStatements": [
+            "이항분포의 뜻과 성질을 이해하고, 평균과 표준편차를 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-003-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「X~B(10,0.3)의 평균은?」의 정답은 '4'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 3. 개념 근거: 독립인 n번의 같은 성공확률 p를 가진 시행에서 X~B(n,p), P(X=k)=nCk p^k(1-p)^(n-k), E=np, Var=np(1-p).",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-003",
+      "conceptName": "이항분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-03] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-003",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-03"
+          ],
+          "achievementStatements": [
+            "이항분포의 뜻과 성질을 이해하고, 평균과 표준편차를 구할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-003-ES-01",
+      "type": "ESSAY",
+      "prompt": "'이항분포'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 독립성이나 일정한 성공확률을 확인하지 않음",
+      "correctAnswer": "독립인 n번의 같은 성공확률 p를 가진 시행에서 X~B(n,p), P(X=k)=nCk p^k(1-p)^(n-k), E=np, Var=np(1-p). (대표 오류: 독립성이나 일정한 성공확률을 확인하지 않음)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 베르누이 시행, 이항분포, 이항분포의 평균과 분산"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 독립인 n번의 같은 성공확률 p를 가진 시행에서 X~B(n,p), P(X=k)=nCk p^k(1-p)^(n-k), E=np, Var=np(1-p)."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 독립성이나 일정한 성공확률을 확인하지 않음"
+        }
+      ],
+      "explanation": "모범 설명: 독립인 n번의 같은 성공확률 p를 가진 시행에서 X~B(n,p), P(X=k)=nCk p^k(1-p)^(n-k), E=np, Var=np(1-p).\n주의할 오개념: 독립성이나 일정한 성공확률을 확인하지 않음",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-004",
+      "conceptName": "정규분포와 표준정규분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-04"
+          ],
+          "achievementStatements": [
+            "정규분포의 뜻과 성질을 이해하고, 이항분포와의 관계를 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-004-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "X~N(5,4)일 때 표준편차는?",
+      "correctAnswer": "2",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "explanation": "정답: 2. 개념 근거: X~N(μ,σ²)이면 Z=(X-μ)/σ~N(0,1), σ>0. n이 충분하고 np,n(1-p)가 작지 않을 때 이항분포를 정규분포로 근사한다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "2",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-004",
+      "conceptName": "정규분포와 표준정규분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-04"
+          ],
+          "achievementStatements": [
+            "정규분포의 뜻과 성질을 이해하고, 이항분포와의 관계를 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-004-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "X~N(5,4)일 때 표준편차는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "-2"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "2"
+        },
+        {
+          "id": "4",
+          "text": "1"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: 2. 개념 근거: X~N(μ,σ²)이면 Z=(X-μ)/σ~N(0,1), σ>0. n이 충분하고 np,n(1-p)가 작지 않을 때 이항분포를 정규분포로 근사한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "2",
+        "distractors": [
+          "1",
+          "-2",
+          "3"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-004",
+      "conceptName": "정규분포와 표준정규분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-04"
+          ],
+          "achievementStatements": [
+            "정규분포의 뜻과 성질을 이해하고, 이항분포와의 관계를 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-004-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「X~N(5,4)일 때 표준편차는?」의 정답은 '2'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 2. 개념 근거: X~N(μ,σ²)이면 Z=(X-μ)/σ~N(0,1), σ>0. n이 충분하고 np,n(1-p)가 작지 않을 때 이항분포를 정규분포로 근사한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-004",
+      "conceptName": "정규분포와 표준정규분포",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-04] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-004",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-04"
+          ],
+          "achievementStatements": [
+            "정규분포의 뜻과 성질을 이해하고, 이항분포와의 관계를 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-004-ES-01",
+      "type": "ESSAY",
+      "prompt": "'정규분포와 표준정규분포'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: N(μ,σ²)의 두 번째 값을 표준편차로 오인",
+      "correctAnswer": "X~N(μ,σ²)이면 Z=(X-μ)/σ~N(0,1), σ>0. n이 충분하고 np,n(1-p)가 작지 않을 때 이항분포를 정규분포로 근사한다. (대표 오류: N(μ,σ²)의 두 번째 값을 표준편차로 오인)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 정규분포, 표준화, 이항분포의 정규근사"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: X~N(μ,σ²)이면 Z=(X-μ)/σ~N(0,1), σ>0. n이 충분하고 np,n(1-p)가 작지 않을 때 이항분포를 정규분포로 근사한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: N(μ,σ²)의 두 번째 값을 표준편차로 오인"
+        }
+      ],
+      "explanation": "모범 설명: X~N(μ,σ²)이면 Z=(X-μ)/σ~N(0,1), σ>0. n이 충분하고 np,n(1-p)가 작지 않을 때 이항분포를 정규분포로 근사한다.\n주의할 오개념: N(μ,σ²)의 두 번째 값을 표준편차로 오인",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-005",
+      "conceptName": "모집단과 표본추출",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-05"
+          ],
+          "achievementStatements": [
+            "모집단과 표본의 뜻을 알고, 표본추출의 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-005-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "모집단에서 일부를 뽑아 관측하는 집합을 무엇이라 하는가?",
+      "correctAnswer": "표본",
+      "acceptedAnswers": [
+        "표본"
+      ],
+      "explanation": "정답: 표본. 개념 근거: 알고 싶은 전체와 실제 관찰 대상을 구분한다. 표본 크기가 커도 선택 방식이 편향되면 대표성이 보장되지 않는다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "표본",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-005",
+      "conceptName": "모집단과 표본추출",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-05"
+          ],
+          "achievementStatements": [
+            "모집단과 표본의 뜻을 알고, 표본추출의 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-005-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "모집단에서 일부를 뽑아 관측하는 집합을 무엇이라 하는가?",
+      "options": [
+        {
+          "id": "1",
+          "text": "모수"
+        },
+        {
+          "id": "2",
+          "text": "표본"
+        },
+        {
+          "id": "3",
+          "text": "표본평균"
+        },
+        {
+          "id": "4",
+          "text": "모집단"
+        }
+      ],
+      "correctAnswer": "2",
+      "explanation": "정답: 표본. 개념 근거: 알고 싶은 전체와 실제 관찰 대상을 구분한다. 표본 크기가 커도 선택 방식이 편향되면 대표성이 보장되지 않는다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "표본",
+        "distractors": [
+          "표본평균",
+          "모집단",
+          "모수"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-005",
+      "conceptName": "모집단과 표본추출",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-05"
+          ],
+          "achievementStatements": [
+            "모집단과 표본의 뜻을 알고, 표본추출의 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-005-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「모집단에서 일부를 뽑아 관측하는 집합을 무엇이라 하는가?」의 정답은 '표본평균'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 표본. 개념 근거: 알고 싶은 전체와 실제 관찰 대상을 구분한다. 표본 크기가 커도 선택 방식이 편향되면 대표성이 보장되지 않는다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-005",
+      "conceptName": "모집단과 표본추출",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-05] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-005",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-05"
+          ],
+          "achievementStatements": [
+            "모집단과 표본의 뜻을 알고, 표본추출의 방법을 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-005-ES-01",
+      "type": "ESSAY",
+      "prompt": "'모집단과 표본추출'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 큰 표본이면 어떤 추출 방식도 대표성이 있다고 단정",
+      "correctAnswer": "알고 싶은 전체와 실제 관찰 대상을 구분한다. 표본 크기가 커도 선택 방식이 편향되면 대표성이 보장되지 않는다. (대표 오류: 큰 표본이면 어떤 추출 방식도 대표성이 있다고 단정)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 모집단, 표본, 임의추출"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 알고 싶은 전체와 실제 관찰 대상을 구분한다. 표본 크기가 커도 선택 방식이 편향되면 대표성이 보장되지 않는다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 큰 표본이면 어떤 추출 방식도 대표성이 있다고 단정"
+        }
+      ],
+      "explanation": "모범 설명: 알고 싶은 전체와 실제 관찰 대상을 구분한다. 표본 크기가 커도 선택 방식이 편향되면 대표성이 보장되지 않는다.\n주의할 오개념: 큰 표본이면 어떤 추출 방식도 대표성이 있다고 단정",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-006",
+      "conceptName": "표본평균과 모평균",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-006",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-06"
+          ],
+          "achievementStatements": [
+            "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-006-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "모표준편차 6인 독립 표본 9개를 뽑을 때 표본평균의 표준편차는?",
+      "correctAnswer": "2",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "explanation": "정답: 2. 개념 근거: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다.",
+      "grading": {
+        "method": "INTEGER_EXACT",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "2",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-006",
+      "conceptName": "표본평균과 모평균",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-006",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-06"
+          ],
+          "achievementStatements": [
+            "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-006-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "모표준편차 6인 독립 표본 9개를 뽑을 때 표본평균의 표준편차는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "2"
+        },
+        {
+          "id": "2",
+          "text": "3"
+        },
+        {
+          "id": "3",
+          "text": "1"
+        },
+        {
+          "id": "4",
+          "text": "-2"
+        }
+      ],
+      "correctAnswer": "1",
+      "explanation": "정답: 2. 개념 근거: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "2",
+        "distractors": [
+          "3",
+          "1",
+          "-2"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-006",
+      "conceptName": "표본평균과 모평균",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-006",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-06"
+          ],
+          "achievementStatements": [
+            "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-006-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「모표준편차 6인 독립 표본 9개를 뽑을 때 표본평균의 표준편차는?」의 정답은 '2'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 2. 개념 근거: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-006",
+      "conceptName": "표본평균과 모평균",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-006",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-06"
+          ],
+          "achievementStatements": [
+            "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-006-ES-01",
+      "type": "ESSAY",
+      "prompt": "'표본평균과 모평균'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 표본평균의 표준편차를 σ로 두거나 σ/n으로 계산",
+      "correctAnswer": "동일한 모평균 μ, 모표준편차 σ인 모집단에서 크기 n의 독립 동일분포 표본을 뽑으면 표본평균 X̄의 기댓값은 μ, 표준편차는 σ/√n이다. 표본평균의 표준오차는 개별 관측값의 표준편차와 다르다. 대표 오개념: 표본평균의 표준편차를 σ로 두거나 σ/n으로 계산",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "표본평균과 모평균의 정확한 수학적 정의·개념을 밝힘"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "동일한 모평균 μ, 모표준편차 σ인 모집단에서 크기 n의 독립 동일분포 표본을 뽑으면 표본평균 X̄의 기댓값은 μ, 표준편차는 σ/√n이다. 표본평균의 표준오차는 개별 관측값의 표준편차와 다르다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "오류를 정확히 구분·수정: 표본평균의 표준편차를 σ로 두거나 σ/n으로 계산"
+        }
+      ],
+      "explanation": "모범 해설: 동일한 모평균 μ, 모표준편차 σ인 모집단에서 크기 n의 독립 동일분포 표본을 뽑으면 표본평균 X̄의 기댓값은 μ, 표준편차는 σ/√n이다. 표본평균의 표준오차는 개별 관측값의 표준편차와 다르다.\n오개념 주의: 표본평균의 표준편차를 σ로 두거나 σ/n으로 계산",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "수학적 정의·조건·대표 오개념을 개념 단위에 맞게 별도 대조하고 개정함. 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-007",
+      "conceptName": "표본비율과 모비율",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-007",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-06"
+          ],
+          "achievementStatements": [
+            "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-007-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "모비율 0.5, 표본 크기 100일 때 표본비율의 표준편차는?",
+      "correctAnswer": "0.05",
+      "acceptedAnswers": [
+        "0.05"
+      ],
+      "explanation": "정답: 0.05. 개념 근거: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "0.05",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-007",
+      "conceptName": "표본비율과 모비율",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-007",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-06"
+          ],
+          "achievementStatements": [
+            "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-007-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "모비율 0.5, 표본 크기 100일 때 표본비율의 표준편차는?",
+      "options": [
+        {
+          "id": "1",
+          "text": "0.06"
+        },
+        {
+          "id": "2",
+          "text": "0.04"
+        },
+        {
+          "id": "3",
+          "text": "0.07"
+        },
+        {
+          "id": "4",
+          "text": "0.05"
+        }
+      ],
+      "correctAnswer": "4",
+      "explanation": "정답: 0.05. 개념 근거: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "0.05",
+        "distractors": [
+          "0.06",
+          "0.04",
+          "0.07"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-007",
+      "conceptName": "표본비율과 모비율",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-007",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-06"
+          ],
+          "achievementStatements": [
+            "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-007-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「모비율 0.5, 표본 크기 100일 때 표본비율의 표준편차는?」의 정답은 '0.06'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "X",
+      "explanation": "거짓이다. 정답: 0.05. 개념 근거: 독립 표본에서 E(X̄)=μ, SD(X̄)=σ/√n. 표본비율 p̂의 평균은 p, 표준편차는 √[p(1-p)/n]이다. 추정 상황의 근사 조건을 확인한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-007",
+      "conceptName": "표본비율과 모비율",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-06] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-007",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-06"
+          ],
+          "achievementStatements": [
+            "표본평균과 모평균, 표본비율과 모비율의 관계를 이해하고 설명할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-007-ES-01",
+      "type": "ESSAY",
+      "prompt": "'표본비율과 모비율'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 표본비율의 표준편차를 √(p(1−p))로 계산하거나 성공 횟수와 비율을 혼동",
+      "correctAnswer": "성공확률 p인 독립 베르누이 시행 n회의 성공비율 p̂는 E(p̂)=p, SD(p̂)=√(p(1−p)/n)을 만족한다. 비율과 성공 횟수를 구분하고 0≤p≤1 조건을 확인한다. 대표 오개념: 표본비율의 표준편차를 √(p(1−p))로 계산하거나 성공 횟수와 비율을 혼동",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "표본비율과 모비율의 정확한 수학적 정의·개념을 밝힘"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "성공확률 p인 독립 베르누이 시행 n회의 성공비율 p̂는 E(p̂)=p, SD(p̂)=√(p(1−p)/n)을 만족한다. 비율과 성공 횟수를 구분하고 0≤p≤1 조건을 확인한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "오류를 정확히 구분·수정: 표본비율의 표준편차를 √(p(1−p))로 계산하거나 성공 횟수와 비율을 혼동"
+        }
+      ],
+      "explanation": "모범 해설: 성공확률 p인 독립 베르누이 시행 n회의 성공비율 p̂는 E(p̂)=p, SD(p̂)=√(p(1−p)/n)을 만족한다. 비율과 성공 횟수를 구분하고 0≤p≤1 조건을 확인한다.\n오개념 주의: 표본비율의 표준편차를 √(p(1−p))로 계산하거나 성공 횟수와 비율을 혼동",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "수학적 정의·조건·대표 오개념을 개념 단위에 맞게 별도 대조하고 개정함. 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-008",
+      "conceptName": "모평균·모비율의 추정과 해석",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-008",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-07"
+          ],
+          "achievementStatements": [
+            "공학 도구를 이용하여 모평균 및 모비율을 추정하고 그 결과를 해석할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-008-SA-01",
+      "type": "SHORT_ANSWER",
+      "prompt": "신뢰수준 95%에서 반복 표집한 신뢰구간 약 몇 퍼센트가 모수를 포함하는가?",
+      "correctAnswer": "95%",
+      "acceptedAnswers": [
+        "95%"
+      ],
+      "explanation": "정답: 95%. 개념 근거: 공학 도구로 추정값과 오차범위를 구하고 대상 모집단과 신뢰수준을 명시한다. 반복 표집으로 만든 구간들의 포함 비율이라는 관점에서 해석한다.",
+      "grading": {
+        "method": "NORMALIZED_TEXT_OR_MANUAL",
+        "fullScore": 1,
+        "partialScore": 0,
+        "normalization": "UNICODE_NFKC_AND_WHITESPACE",
+        "symbolicEquivalenceNeedsReview": true
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "independently_rederived_answer_key_and_topic_inspection",
+        "expectedAnswer": "95%",
+        "answerMatchesExpected": true,
+        "needsTeacherReview": true,
+        "notes": "계산 및 정의를 토대로 정답의 수학적 일치 여부를 점검. 외부 교사 검수 전."
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-008",
+      "conceptName": "모평균·모비율의 추정과 해석",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-008",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-07"
+          ],
+          "achievementStatements": [
+            "공학 도구를 이용하여 모평균 및 모비율을 추정하고 그 결과를 해석할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-008-MC-01",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "신뢰수준 95%에서 반복 표집한 신뢰구간 약 몇 퍼센트가 모수를 포함하는가?",
+      "options": [
+        {
+          "id": "1",
+          "text": "100%"
+        },
+        {
+          "id": "2",
+          "text": "5%"
+        },
+        {
+          "id": "3",
+          "text": "95%"
+        },
+        {
+          "id": "4",
+          "text": "50%"
+        }
+      ],
+      "correctAnswer": "3",
+      "explanation": "정답: 95%. 개념 근거: 공학 도구로 추정값과 오차범위를 구하고 대상 모집단과 신뢰수준을 명시한다. 반복 표집으로 만든 구간들의 포함 비율이라는 관점에서 해석한다. 다른 보기는 출제 조건에서 틀린 값 또는 식이다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0,
+        "distractorPolicy": "DETERMINISTIC_INCORRECT_VARIANTS;REQUIRES_TEACHER_APPROVAL"
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_each_option_against_rederived_answer",
+        "correctAnswer": "95%",
+        "distractors": [
+          "50%",
+          "100%",
+          "5%"
+        ],
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-008",
+      "conceptName": "모평균·모비율의 추정과 해석",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-008",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-07"
+          ],
+          "achievementStatements": [
+            "공학 도구를 이용하여 모평균 및 모비율을 추정하고 그 결과를 해석할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-008-TF-01",
+      "type": "TRUE_FALSE",
+      "prompt": "다음 명제가 참이면 O, 거짓이면 X를 고르시오. 「신뢰수준 95%에서 반복 표집한 신뢰구간 약 몇 퍼센트가 모수를 포함하는가?」의 정답은 '95%'이다.",
+      "options": [
+        {
+          "id": "O",
+          "text": "O"
+        },
+        {
+          "id": "X",
+          "text": "X"
+        }
+      ],
+      "correctAnswer": "O",
+      "explanation": "참이다. 정답: 95%. 개념 근거: 공학 도구로 추정값과 오차범위를 구하고 대상 모집단과 신뢰수준을 명시한다. 반복 표집으로 만든 구간들의 포함 비율이라는 관점에서 해석한다.",
+      "grading": {
+        "method": "EXACT_CHOICE_ID",
+        "fullScore": 1,
+        "partialScore": 0
+      },
+      "mathAudit": {
+        "selfReview": "CHECKED_2026_11_16",
+        "reviewMethod": "checked_explicit_answer_assertion",
+        "needsTeacherReview": true
+      }
+    },
+    {
+      "conceptCode": "MATH-2022-PROB-STAT-008",
+      "conceptName": "모평균·모비율의 추정과 해석",
+      "course": "확률과 통계",
+      "unitCode": "MATH-2022-PROB-STAT",
+      "csatScope": "CSAT_2028_DIRECT",
+      "status": "DRAFT_NOT_APPROVED",
+      "published": false,
+      "origin": "ORIGINAL_STUDY_STRONGER",
+      "provenance": {
+        "creditLine": "Study Stronger 자체 제작 · 교육부 2022 개정 수학과 교육과정 [12확통03-07] 기반",
+        "primarySource": {
+          "type": "INTERNAL_REFERENCE",
+          "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/blob/main/05_%ED%94%BC%EB%93%9C%EB%B0%B1%EC%9E%90%EB%A3%8C/concept_reference_%ED%99%95%EB%A5%A0%EA%B3%BC%ED%86%B5%EA%B3%84.json",
+          "conceptCode": "MATH-2022-PROB-STAT-008",
+          "verified": false
+        },
+        "curriculum": {
+          "organization": "NCIC",
+          "url": "https://ncic.re.kr/",
+          "achievementCodes": [
+            "12확통03-07"
+          ],
+          "achievementStatements": [
+            "공학 도구를 이용하여 모평균 및 모비율을 추정하고 그 결과를 해석할 수 있다."
+          ],
+          "role": "CURRICULUM_CROSS_REFERENCE"
+        },
+        "otherResources": [
+          {
+            "organization": "EBSMath",
+            "url": "https://www.ebsmath.co.kr/",
+            "role": "GENERAL_TOPIC_STUDY_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "한국교육과정평가원",
+            "url": "https://www.kice.re.kr/",
+            "role": "GENERAL_ASSESSMENT_REFERENCE_NOT_INDIVIDUAL_PROBLEM_SOURCE"
+          },
+          {
+            "organization": "교육부",
+            "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=72722&boardSeq=103144&lev=0&opType=N&page=5&s=moe",
+            "role": "2028_EXAM_SCOPE_REFERENCE"
+          }
+        ],
+        "notice": "Study Stronger 자체 제작 문항. 공식 교육과정 성취기준 및 내부 개념자료에 기반하며, NCIC·EBSMath·KICE는 교육 참고처(개별 문항의 직접 출처가 아님). 모든 문항은 교사 검수 전 초안."
+      },
+      "id": "MATH-2022-PROB-STAT-008-ES-01",
+      "type": "ESSAY",
+      "prompt": "'모평균·모비율의 추정과 해석'의 핵심 원리와 성립 조건을 설명하고, 다음 오류를 어떻게 바로잡아야 하는지 서술하시오: 이미 정해진 구간 속 고정 모수에 확률을 직접 부여하는 해석",
+      "correctAnswer": "공학 도구로 추정값과 오차범위를 구하고 대상 모집단과 신뢰수준을 명시한다. 반복 표집으로 만든 구간들의 포함 비율이라는 관점에서 해석한다. (대표 오류: 이미 정해진 구간 속 고정 모수에 확률을 직접 부여하는 해석)",
+      "expectedPoints": [
+        {
+          "key": "CONCEPT",
+          "weight": 0.3,
+          "description": "핵심 개념을 올바르게 제시: 신뢰구간, 모평균의 추정, 모비율의 추정"
+        },
+        {
+          "key": "REASON",
+          "weight": 0.5,
+          "description": "조건과 수학적 관계를 정확하게 서술: 공학 도구로 추정값과 오차범위를 구하고 대상 모집단과 신뢰수준을 명시한다. 반복 표집으로 만든 구간들의 포함 비율이라는 관점에서 해석한다."
+        },
+        {
+          "key": "MISCONCEPTION",
+          "weight": 0.2,
+          "description": "다음 오개념을 명시적으로 교정: 이미 정해진 구간 속 고정 모수에 확률을 직접 부여하는 해석"
+        }
+      ],
+      "explanation": "모범 설명: 공학 도구로 추정값과 오차범위를 구하고 대상 모집단과 신뢰수준을 명시한다. 반복 표집으로 만든 구간들의 포함 비율이라는 관점에서 해석한다.\n주의할 오개념: 이미 정해진 구간 속 고정 모수에 확률을 직접 부여하는 해석",
+      "grading": {
+        "method": "SEMANTIC_AI_OR_TEACHER",
+        "fullScore": 4,
+        "partialScore": "개념(30%), 조건·논리(50%), 오개념 교정(20%) 부분점수",
+        "autoGradeWithoutAI": false,
+        "rubricVersion": "RECALL_ESSAY_AI_V0_1",
+        "similarityIsDiagnosticOnly": true,
+        "requiresSemanticAccuracyCheck": true,
+        "confidentFinalizationRequiresNoCriticalMathError": true,
+        "feedbackRequired": true
+      },
+      "mathAudit": {
+        "selfReview": "REVIEWED_FOR_TOPIC_ALIGNMENT",
+        "reviewMethod": "checked_against_internal_concept_reference_and_manual_overrides",
+        "needsTeacherReview": true,
+        "notes": "모범답안·서술형 예상 표현은 문항별 상세 교사 검증 및 시범 채점 필요."
+      }
+    }
+  ],
+  "revisionNote": "2026-11-16: revised multiple-choice to concept-specific answer distractors and O/X to answer verification; source link corrections. All items remain unapproved.",
+  "mathAudit": {
+    "date": "2026-11-16",
+    "scope": "120 short-answer independent mathematical keys; 120 4-option exact answers; 120 O/X assertions; 120 essay model/criteria topic reviews",
+    "reviewer": "ChatGPT automated + manual math inspection",
+    "humanExpertReviewed": false,
+    "reportedIssues": [
+      {
+        "id": "MATH-2022-PROB-STAT-006-ES-01",
+        "kind": "ESSAY_TOPIC_ALIGNMENT_IMPROVED"
+      },
+      {
+        "id": "MATH-2022-PROB-STAT-007-ES-01",
+        "kind": "ESSAY_TOPIC_ALIGNMENT_IMPROVED"
+      }
+    ],
+    "limitations": "강사/수학교육 전문가 검수 미실시; 외부 NCIC/EBS/KICE 개별 문항 직접 대조 아님; 의미형 동치·서술형 오개념 채점 정확도는 실측 전."
+  }
+}

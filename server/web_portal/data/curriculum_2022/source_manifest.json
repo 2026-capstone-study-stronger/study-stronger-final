@@ -1,0 +1,211 @@
+[
+  {
+    "source_id": "MOE2022_MATH",
+    "title": "교육부 고시 제2022-33호 [별책 8] 수학과 교육과정",
+    "url": "https://ncic.re.kr/srch/total_search.do?search=%EC%88%98%ED%95%99+%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95",
+    "retrieved_on": "2026-10-31",
+    "document_date": "2022-12-22",
+    "role": "고등학교 수학과 15과목 성취기준 254개",
+    "retrieval": {
+      "method": "NCIC 원문 인벤토리 첨부 다운로드",
+      "fileIdx": "10003592",
+      "fileName": "20221222102835636.pdf"
+    },
+    "reference_file": "math_ncic.pdf",
+    "sha256": "ba7c7c63ad31ba0fd32e5eb8148d696dd73288acce111495c593298112f8f840",
+    "byte_size": 1938993
+  },
+  {
+    "source_id": "KICE2024_COMMON",
+    "title": "2022 개정 교육과정에 따른 고등학교 수학과 공통과목 성취수준",
+    "url": "https://ncic.re.kr/srch/result_more.do?cate=board&order=desc&page=1&search=%EC%88%98%ED%95%99&sort=date",
+    "retrieved_on": "2026-10-31",
+    "document_date": "2024-09-05",
+    "role": "공통수학·기본수학의 공식 성취수준 원문 위치",
+    "article_id": "780",
+    "source_note": "NCIC 검색 결과의 정확한 문서 제목과 첨부파일명으로 찾기. 공식 A~E 표 전문은 이 패키지에 전재하지 않음.",
+    "reference_file": "levels_common.pdf",
+    "sha256": "af24ded4dfea85f6ce42722eb348673b2786942d8d6dcd4c60ac27172724d733",
+    "byte_size": 14755953
+  },
+  {
+    "source_id": "KICE2025_ELECTIVE",
+    "title": "2022 개정 교육과정에 따른 고등학교 수학과 선택과목 성취수준",
+    "url": "https://ncic.re.kr/bbs/download.do?articleIdx=1396&fileName=202507220403555411.pdf",
+    "retrieved_on": "2026-10-31",
+    "document_date": "2025-07-22",
+    "article_id": "1396",
+    "attachment_name": "2. 수학과 선택과목 성취수준 현장 보급본.pdf",
+    "catalog_url": "https://ncic.re.kr/srch/result_more.do?cate=board&order=desc&page=1&search=%EC%88%98%ED%95%99&sort=date",
+    "role": "공식 성취수준 원문 위치",
+    "source_note": "성취기준 문구와 공식 성취수준 표의 위치만 사용. A~E 표 전문은 별도 원문에서 확인.",
+    "reference_file": "levels_1396.pdf",
+    "sha256": "db6f64175a749606b8ce535101b441d53bb20851dd13113fb9ad2d48debfa8b2",
+    "byte_size": 26916852
+  },
+  {
+    "source_id": "KICE2025_SCIENCE",
+    "title": "2022 개정 교육과정에 따른 고등학교 과학 계열(수학) 선택과목 성취수준",
+    "url": "https://ncic.re.kr/bbs/download.do?articleIdx=1423&fileName=202507220434052141.pdf",
+    "retrieved_on": "2026-10-31",
+    "document_date": "2025-07-22",
+    "article_id": "1423",
+    "attachment_name": "14-1. 과학 계열(수학) 선택과목 성취수준 현장 보급본.pdf",
+    "catalog_url": "https://ncic.re.kr/srch/result_more.do?cate=board&order=desc&page=1&search=%EC%88%98%ED%95%99&sort=date",
+    "role": "공식 성취수준 원문 위치 및 과학 계열 수학 5과목 성취기준 105개",
+    "source_note": "성취기준 문구와 공식 성취수준 표의 위치만 사용. A~E 표 전문은 별도 원문에서 확인.",
+    "reference_file": "levels_1423.pdf",
+    "sha256": "d0805dca94fca4fbe78f519407d7a036b1539345d12a84a9c83389f0cfb0f22b",
+    "byte_size": 5315734
+  },
+  {
+    "source_id": "MIRAE_CM1",
+    "title": "미래엔 2022 개정 공통수학1 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=61",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_61_1.png",
+    "sha256": "37f889274e0faaa3de27b900b1446de7bb0364b98156709697f4d289bcb8302b",
+    "byte_size": 463362
+  },
+  {
+    "source_id": "MIRAE_CM2",
+    "title": "미래엔 2022 개정 공통수학2 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=61",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_61_2.png",
+    "sha256": "2b9f96f954608728e4f5050038c0839a7fd417a45f2f04baaa48b27cc55cf914",
+    "byte_size": 435746
+  },
+  {
+    "source_id": "MIRAE_BM1",
+    "title": "미래엔 2022 개정 기본수학1 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=63",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_63_1.png",
+    "sha256": "8d1d8c7ce277086974d5c2fb96c551c5b4d8933934299df19f3b82d0edeae597",
+    "byte_size": 358241
+  },
+  {
+    "source_id": "MIRAE_BM2",
+    "title": "미래엔 2022 개정 기본수학2 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=63",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_63_2.png",
+    "sha256": "95284d95a9a0ee67d88fb561add055dba989cbda08415c4f7fde94e1b5599041",
+    "byte_size": 277212
+  },
+  {
+    "source_id": "MIRAE_ALG",
+    "title": "미래엔 2022 개정 대수 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=65",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_65_1.png",
+    "sha256": "520762cb295850620e8abe1af09a4a3bab96ffd163a11916cddb7386681762ed",
+    "byte_size": 566373
+  },
+  {
+    "source_id": "MIRAE_PROB",
+    "title": "미래엔 2022 개정 확률과 통계 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=66",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_66_1.png",
+    "sha256": "84eca6d7a0505bdf04be522bda4693aaba0a10ed0646a9792cb93a3f72e516dc",
+    "byte_size": 489540
+  },
+  {
+    "source_id": "MIRAE_CAL1",
+    "title": "미래엔 2022 개정 미적분Ⅰ 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=67",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_67_1.png",
+    "sha256": "1a1efdd8a9beeb31e374aa648de08ed8811f45d558a36415d51545d5a8246323",
+    "byte_size": 515339
+  },
+  {
+    "source_id": "MIRAE_CAL2",
+    "title": "미래엔 2022 개정 미적분Ⅱ 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=68",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_68_1.png",
+    "sha256": "a7aff3abab233b4cf6f3315ebef47d6b1042e01c62d61052470728d61ff2e5c0",
+    "byte_size": 445801
+  },
+  {
+    "source_id": "MIRAE_GEO",
+    "title": "미래엔 2022 개정 기하 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=69",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_69_1.png",
+    "sha256": "77dca4a6a4bc71d09ec327955cc84d2a31e8af098ca8deb2672d36a0676aa4a3",
+    "byte_size": 399207
+  },
+  {
+    "source_id": "MIRAE_AI",
+    "title": "미래엔 2022 개정 인공지능 수학 교과서 차례",
+    "url": "https://22txbook.m-teacher.co.kr/book/view?id=70",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 중·소단원 명칭 대조",
+    "source_note": "성취기준과 연결하는 과정에서 복합 제목을 분리·통합한 서비스용 학습 분류. 교과서의 모든 활동·부록을 복제한 차례가 아님.",
+    "reference_file": "toc_70_1.png",
+    "sha256": "7a048c7d029ef8aa67a63765f8f22afbf55f32ded41ee9b2d0320544b26384ca",
+    "byte_size": 330254
+  },
+  {
+    "source_id": "USER_KICE_CURRICULUM",
+    "title": "사용자가 지정한 KICE 교육과정 연구 목록",
+    "url": "https://www.kice.re.kr/resrchBoard/list.do?cate=1&m=030101&s=kice",
+    "retrieved_on": "2026-10-31",
+    "role": "공식 연구 자료 탐색 출발점"
+  },
+  {
+    "source_id": "USER_KICE_EVALUATION",
+    "title": "사용자가 지정한 KICE 교육평가 연구 목록",
+    "url": "https://www.kice.re.kr/resrchBoard/list.do?cate=3&m=030103&s=kice",
+    "retrieved_on": "2026-10-31",
+    "role": "공식 평가 자료 탐색 출발점"
+  },
+  {
+    "source_id": "USER_MIRAE_LIST",
+    "title": "사용자가 지정한 미래엔 고등학교 수학 교과서 목록",
+    "url": "https://22txbook.m-teacher.co.kr/book/list?lev=3&cate=21",
+    "retrieved_on": "2026-10-31",
+    "role": "교과서 차례 탐색 출발점"
+  },
+  {
+    "source_id": "REPO_LEGACY120",
+    "title": "study-stronger-ai 고등학교 수학 개념 120개 기존 코드",
+    "url": "https://github.com/2026-capstone-study-stronger/study-stronger-ai/tree/ec92ea22a79182c4c533531cf4735136efbab536",
+    "retrieved_on": "2026-10-31",
+    "role": "기존 단원 코드 유지·이관 검토",
+    "commit": "ec92ea22a79182c4c533531cf4735136efbab536",
+    "reference_file": "legacy_120.csv",
+    "sha256": "a628b54a507d61a9b15376f0a2db3eb755355b5345ac50bf0522036daae53168",
+    "byte_size": 11528
+  },
+  {
+    "source_id": "SERVICE_AUTHORED",
+    "title": "서비스용 개념 해설·학습 안내·대표 예시 자체 작성",
+    "url": "",
+    "retrieved_on": "2026-10-31",
+    "role": "공식 성취수준과 구분하는 학습용 초안",
+    "review_status": "subject_expert_review_pending"
+  }
+]

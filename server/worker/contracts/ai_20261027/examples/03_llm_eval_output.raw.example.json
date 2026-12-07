@@ -1,0 +1,113 @@
+{
+ "gradable": true,
+ "reject_code": null,
+ "main_concept_code": "MATH-2022-CAL1-DIFF-006",
+ "element_checks": [
+  {
+   "element": "f'(x)와 극값 후보",
+   "core": false,
+   "status": "확인",
+   "evidence_block_ids": [
+    "p1-b2"
+   ]
+  },
+  {
+   "element": "극대·극소 판정 근거",
+   "core": true,
+   "status": "없음",
+   "evidence_block_ids": []
+  },
+  {
+   "element": "조건(극댓값)으로 식을 세움",
+   "core": false,
+   "status": "확인",
+   "evidence_block_ids": [
+    "p1-b3"
+   ]
+  }
+ ],
+ "method_scope": "IN_CURRICULUM",
+ "answer_only": false,
+ "solved_steps": {
+  "answer": "5",
+  "steps": [
+   "f'(x)=3(x-3)(x+1)",
+   "x=-1 앞뒤 부호 + → − 로 극대",
+   "f(-1)=5+k=10"
+  ]
+ },
+ "student_final_answer": "5",
+ "criteria": [
+  {
+   "criterion_id": "CONCEPT_UNDERSTANDING",
+   "level": "충족",
+   "rationale": "극대 위치(x=-1)를 맞게 골랐습니다. 판정 근거를 적지 않은 것은 개념에서 감점하지 않습니다.",
+   "evidence_block_ids": [
+    "p1-b3"
+   ]
+  },
+  {
+   "criterion_id": "SOLUTION_PROCESS",
+   "level": "부분충족",
+   "rationale": "핵심 근거인 x=-1 앞뒤 부호 변화 확인이 없습니다.",
+   "evidence_block_ids": [
+    "p1-b3"
+   ]
+  },
+  {
+   "criterion_id": "FINAL_ANSWER",
+   "level": "충족",
+   "rationale": "k=5로 정답입니다.",
+   "evidence_block_ids": [
+    "p1-b3"
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "type": "REASONING_ERROR",
+   "description": "x=-1에서 극대라고 판정한 근거(부호 변화)가 없습니다.",
+   "item_label": null,
+   "concept_code": "MATH-2022-CAL1-DIFF-006",
+   "evidence_block_ids": [
+    "p1-b3"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-006",
+   "mastery_score": 0.6,
+   "needs_review": true,
+   "evidence_text": "극대 판정 근거(부호 변화)를 쓰지 않음",
+   "priority_order": 1
+  },
+  {
+   "concept_code": "MATH-2022-CAL1-DIFF-003",
+   "mastery_score": 0.9,
+   "needs_review": false,
+   "evidence_text": "도함수를 맞게 구함",
+   "priority_order": 0
+  }
+ ],
+ "feedback": {
+  "strengths": [
+   "도함수를 인수분해해 극값 후보를 바로 찾은 점이 좋아요."
+  ],
+  "error_causes": [
+   "x=-1에서 극대인 이유를 적지 않았어요."
+  ],
+  "concepts": [
+   "극대·극소 판정: f'(x)의 부호 변화"
+  ],
+  "next_questions": [
+   "극값 위치를 증감표로 판정하는 문제"
+  ]
+ },
+ "feedback_summary": {
+  "strength": "도함수를 인수분해해 극값 후보를 바로 찾았어요.",
+  "improvement": "x=-1에서 극대인 이유를 f'(x)의 부호 변화로 한 줄 적어 주세요.",
+  "next_action": "증감표로 극대·극소를 판정하는 문제를 하나 풀어 보세요."
+ },
+ "uncertainty": []
+}

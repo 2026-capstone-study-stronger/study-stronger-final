@@ -1,0 +1,451 @@
+Command: .venv/bin/python tests/run_account_isolation.py
+Completed (Asia/Seoul): 2026-11-16T22:49:21.697519+09:00
+Isolated local PostgreSQL; no live DB writes or provider calls.
+Migration upgrade/legacy rows and bytes preservation: PASS
+Clean migrations: PASS
+Total discovered: 245; passed: 240; skipped: 5; failures/errors: 0
+Skipped: test_question_delivery_db (requires its dedicated database runner).
+Separate grade migration, account isolation and concurrent update tests passed.
+OpenAPI references/request schemas and all handoff response fixtures validated.
+Flutter/Dart SDK unavailable: analyze and device build not run.
+No production or test-service database changes; no deployment.
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_access_expiry_refresh_rotation_and_logout_immediately_revoke (test_account_isolation.AccountIsolationTests.test_access_expiry_refresh_rotation_and_logout_immediately_revoke) ... ok
+test_access_refresh_lifetimes_and_only_token_hashes_are_stored (test_account_isolation.AccountIsolationTests.test_access_refresh_lifetimes_and_only_token_hashes_are_stored) ... ok
+test_auth_maintenance_dry_run_and_revocation_keep_guest_data (test_account_isolation.AccountIsolationTests.test_auth_maintenance_dry_run_and_revocation_keep_guest_data) ... ok
+test_authorization_cors_and_no_legacy_header_requirement (test_account_isolation.AccountIsolationTests.test_authorization_cors_and_no_legacy_header_requirement) ... ok
+test_concurrent_distinct_tickets_for_same_provider_subject (test_account_isolation.AccountIsolationTests.test_concurrent_distinct_tickets_for_same_provider_subject) ... ok
+test_concurrent_refresh_serializes_and_replay_revokes_family (test_account_isolation.AccountIsolationTests.test_concurrent_refresh_serializes_and_replay_revokes_family) ... ok
+test_concurrent_signup_same_ticket_creates_one_member (test_account_isolation.AccountIsolationTests.test_concurrent_signup_same_ticket_creates_one_member) ... ok
+test_concurrent_updates_to_different_exam_types_are_preserved (test_account_isolation.AccountIsolationTests.test_concurrent_updates_to_different_exam_types_are_preserved) ... ok
+test_database_rejects_invalid_separate_grades (test_account_isolation.AccountIsolationTests.test_database_rejects_invalid_separate_grades) ... ok
+test_database_role_cannot_change_role_or_delete_auth_or_learning_data (test_account_isolation.AccountIsolationTests.test_database_role_cannot_change_role_or_delete_auth_or_learning_data) ... ok
+test_disabled_and_deletion_requested_users_cannot_login_or_refresh (test_account_isolation.AccountIsolationTests.test_disabled_and_deletion_requested_users_cannot_login_or_refresh) ... ok
+test_existing_member_login_does_not_merge_guest_data (test_account_isolation.AccountIsolationTests.test_existing_member_login_does_not_merge_guest_data) ... ok
+test_existing_pending_provider_identity_completes_signup_without_new_user (test_account_isolation.AccountIsolationTests.test_existing_pending_provider_identity_completes_signup_without_new_user) ... ok
+test_foreign_files_sessions_submissions_jobs_are_hidden_and_cannot_be_combined (test_account_isolation.AccountIsolationTests.test_foreign_files_sessions_submissions_jobs_are_hidden_and_cannot_be_combined) ... ok
+test_four_accounts_upload_all_formats_and_same_request_keys_stay_independent (test_account_isolation.AccountIsolationTests.test_four_accounts_upload_all_formats_and_same_request_keys_stay_independent) ... ok
+test_guest_cannot_be_assigned_an_operator_role_even_by_fixture_sql (test_account_isolation.AccountIsolationTests.test_guest_cannot_be_assigned_an_operator_role_even_by_fixture_sql) ... ok
+test_guest_cannot_promote_with_an_unbound_registration_ticket (test_account_isolation.AccountIsolationTests.test_guest_cannot_promote_with_an_unbound_registration_ticket) ... ok
+test_guest_creation_and_parallel_upload_quotas_are_atomic (test_account_isolation.AccountIsolationTests.test_guest_creation_and_parallel_upload_quotas_are_atomic) ... ok
+test_guest_expiry_blocks_access_and_refresh_without_deleting_data (test_account_isolation.AccountIsolationTests.test_guest_expiry_blocks_access_and_refresh_without_deleting_data) ... ok
+test_guest_flag_is_respected_and_each_guest_is_independent (test_account_isolation.AccountIsolationTests.test_guest_flag_is_respected_and_each_guest_is_independent) ... ok
+test_guest_promotion_keeps_id_records_and_revokes_old_guest_session (test_account_isolation.AccountIsolationTests.test_guest_promotion_keeps_id_records_and_revokes_old_guest_session) ... ok
+test_guest_promotion_preserves_or_explicitly_clears_math_grade (test_account_isolation.AccountIsolationTests.test_guest_promotion_preserves_or_explicitly_clears_math_grade) ... ok
+test_guest_promotion_preserves_other_grades_when_one_is_cleared (test_account_isolation.AccountIsolationTests.test_guest_promotion_preserves_other_grades_when_one_is_cleared) ... ok
+test_guest_upload_bytes_and_ai_quota_respect_idempotency (test_account_isolation.AccountIsolationTests.test_guest_upload_bytes_and_ai_quota_respect_idempotency) ... ok
+test_invalid_math_grade_requests_do_not_overwrite_saved_grade_or_consume_signup_ticket (test_account_isolation.AccountIsolationTests.test_invalid_math_grade_requests_do_not_overwrite_saved_grade_or_consume_signup_ticket) ... ok
+test_logout_revokes_only_the_current_session (test_account_isolation.AccountIsolationTests.test_logout_revokes_only_the_current_session) ... ok
+test_math_grade_can_be_added_replaced_and_cleared_without_affecting_other_accounts (test_account_isolation.AccountIsolationTests.test_math_grade_can_be_added_replaced_and_cleared_without_affecting_other_accounts) ... ok
+test_math_grade_database_rejects_incomplete_and_invalid_results (test_account_isolation.AccountIsolationTests.test_math_grade_database_rejects_incomplete_and_invalid_results) ... ok
+test_math_grade_is_optional_on_signup_and_guest_creation (test_account_isolation.AccountIsolationTests.test_math_grade_is_optional_on_signup_and_guest_creation) ... ok
+test_math_grade_signup_keeps_original_scale_across_login_and_refresh (test_account_isolation.AccountIsolationTests.test_math_grade_signup_keeps_original_scale_across_login_and_refresh) ... ok
+test_missing_bad_provider_and_shared_development_tokens_never_authorize (test_account_isolation.AccountIsolationTests.test_missing_bad_provider_and_shared_development_tokens_never_authorize) ... ok
+test_recalls_reviews_and_question_answers_are_owner_scoped (test_account_isolation.AccountIsolationTests.test_recalls_reviews_and_question_answers_are_owner_scoped) ... ok
+test_refresh_and_session_expiry_cannot_be_extended (test_account_isolation.AccountIsolationTests.test_refresh_and_session_expiry_cannot_be_extended) ... ok
+test_refresh_reuse_revokes_replacement_session_and_commits (test_account_isolation.AccountIsolationTests.test_refresh_reuse_revokes_replacement_session_and_commits) ... ok
+test_registration_ticket_reuse_expiry_and_no_user_id_selection (test_account_isolation.AccountIsolationTests.test_registration_ticket_reuse_expiry_and_no_user_id_selection) ... ok
+test_separate_grade_update_delete_and_empty_patch_preserve_other_types (test_account_isolation.AccountIsolationTests.test_separate_grade_update_delete_and_empty_patch_preserve_other_types) ... ok
+test_separate_grade_validation_is_atomic_and_does_not_consume_signup_ticket (test_account_isolation.AccountIsolationTests.test_separate_grade_validation_is_atomic_and_does_not_consume_signup_ticket) ... ok
+test_separate_grades_can_be_saved_together_during_signup_login_and_refresh (test_account_isolation.AccountIsolationTests.test_separate_grades_can_be_saved_together_during_signup_login_and_refresh) ... ok
+test_server_attempt_is_required_one_use_and_expires (test_account_isolation.AccountIsolationTests.test_server_attempt_is_required_one_use_and_expires) ... ok
+test_signup_policy_versions_and_self_attestation_are_persisted (test_account_isolation.AccountIsolationTests.test_signup_policy_versions_and_self_attestation_are_persisted) ... ok
+test_social_rejects_bad_signature_claims_nonce_and_cross_provider (test_account_isolation.AccountIsolationTests.test_social_rejects_bad_signature_claims_nonce_and_cross_provider) ... ok
+test_social_signup_relogin_both_providers_no_email_linking (test_account_isolation.AccountIsolationTests.test_social_signup_relogin_both_providers_no_email_linking) ... ok
+test_worker_helpers_do_not_complete_foreign_jobs_or_accept_wrong_leases (test_account_isolation.AccountIsolationTests.test_worker_helpers_do_not_complete_foreign_jobs_or_accept_wrong_leases) ... ok
+test_worker_transcription_confirmation_results_images_and_aggregates_for_four_accounts (test_account_isolation.AccountIsolationTests.test_worker_transcription_confirmation_results_images_and_aggregates_for_four_accounts) ... /home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/12_코드/pipeline/pipeline.py:235: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  rows = [r for r in csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")) if r["단원코드"].startswith(course + "-")]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/12_코드/pipeline/pipeline.py:245: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  order = {r["개념코드"]: i for i, r in enumerate(csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/03_JSON_Schema/llm_to_api.py:165: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  return {r["개념코드"]: r["개념명"] for r in csv.DictReader(open(csv_path, encoding="utf-8-sig"))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_every_personal_api_documents_the_service_bearer (test_account_isolation.ServiceBoundaryContractTests.test_every_personal_api_documents_the_service_bearer) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 19.788s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_clean_transcription_automatically_queues_evaluation (test_ai_pipeline.PipelineDBTests.test_clean_transcription_automatically_queues_evaluation) ... /home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/12_코드/pipeline/pipeline.py:232: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  rows = list(csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/12_코드/pipeline/pipeline.py:245: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  order = {r["개념코드"]: i for i, r in enumerate(csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/03_JSON_Schema/llm_to_api.py:165: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  return {r["개념코드"]: r["개념명"] for r in csv.DictReader(open(csv_path, encoding="utf-8-sig"))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_diagnoses_hints_and_concept_card_are_preserved (test_ai_pipeline.PipelineDBTests.test_diagnoses_hints_and_concept_card_are_preserved) ... ok
+test_feedback_failure_preserves_both_evaluations_and_hides_provider_error (test_ai_pipeline.PipelineDBTests.test_feedback_failure_preserves_both_evaluations_and_hides_provider_error) ... feedback unavailable job=0765227c-f7fa-5c8a-b32e-15151153ea79 item=0 type=RuntimeError
+feedback unavailable job=0765227c-f7fa-5c8a-b32e-15151153ea79 item=1 type=RuntimeError
+ok
+test_feedback_from_expired_lease_cannot_be_saved (test_ai_pipeline.PipelineDBTests.test_feedback_from_expired_lease_cannot_be_saved) ... feedback unavailable job=abc8cc68-4625-5ea4-8265-1ab7cc9477bd item=0 type=HTTPException
+feedback failure not saved job=abc8cc68-4625-5ea4-8265-1ab7cc9477bd item=0
+ok
+test_feedback_is_idempotent_on_worker_resume (test_ai_pipeline.PipelineDBTests.test_feedback_is_idempotent_on_worker_resume) ... ok
+test_feedback_same_labels_are_isolated_by_item_and_owner (test_ai_pipeline.PipelineDBTests.test_feedback_same_labels_are_isolated_by_item_and_owner) ... ok
+test_http_request_confirmation_results_and_private_image (test_ai_pipeline.PipelineDBTests.test_http_request_confirmation_results_and_private_image) ... ok
+test_incomplete_item_stops_without_failure_outcome_or_retry (test_ai_pipeline.PipelineDBTests.test_incomplete_item_stops_without_failure_outcome_or_retry) ... ok
+test_invalid_feedback_identity_is_failed_without_changing_grade (test_ai_pipeline.PipelineDBTests.test_invalid_feedback_identity_is_failed_without_changing_grade) ... feedback unavailable job=86054ed8-40e2-5ac1-b675-8b4398d7be67 item=0 type=ContractError
+ok
+test_legacy_jobs_are_skipped_and_queue_conflict_rolls_back (test_ai_pipeline.PipelineDBTests.test_legacy_jobs_are_skipped_and_queue_conflict_rolls_back) ... job failed id=d34e3b5c-706c-5250-b910-c7ff6f20cd1b type=UniqueViolation
+ok
+test_pdf_upload_to_confirmed_evaluation_is_persisted (test_ai_pipeline.PipelineDBTests.test_pdf_upload_to_confirmed_evaluation_is_persisted) ... /home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/12_코드/pipeline/pipeline.py:235: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  rows = [r for r in csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")) if r["단원코드"].startswith(course + "-")]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/12_코드/pipeline/pipeline.py:245: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  order = {r["개념코드"]: i for i, r in enumerate(csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_reclaims_expired_lease_and_skips_stored_success (test_ai_pipeline.PipelineDBTests.test_reclaims_expired_lease_and_skips_stored_success) ... ok
+test_two_successes_share_one_job_and_statistics (test_ai_pipeline.PipelineDBTests.test_two_successes_share_one_job_and_statistics) ... ok
+test_whole_transcription_failure_is_terminal_and_sanitized (test_ai_pipeline.PipelineDBTests.test_whole_transcription_failure_is_terminal_and_sanitized) ... ok
+test_connection_reports_unavailable_until_live_credentials_are_set (test_ai_pipeline.WorkerConfigurationTests.test_connection_reports_unavailable_until_live_credentials_are_set) ... ok
+test_dotenv_key_and_environment_precedence_without_secret_repr (test_ai_pipeline.WorkerConfigurationTests.test_dotenv_key_and_environment_precedence_without_secret_repr) ... ok
+test_dotenv_key_and_workspace_are_passed_without_provider_call (test_ai_pipeline.WorkerConfigurationTests.test_dotenv_key_and_workspace_are_passed_without_provider_call) ... ok
+test_invalid_worker_claim_limit_is_rejected (test_ai_pipeline.WorkerConfigurationTests.test_invalid_worker_claim_limit_is_rejected) ... ok
+test_model_paths_are_relative_to_server_configuration (test_ai_pipeline.WorkerConfigurationTests.test_model_paths_are_relative_to_server_configuration) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 7.644s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_config_required_and_development_route_disabled_by_default (test_auth.AuthTests.test_config_required_and_development_route_disabled_by_default) ... ok
+test_cross_provider_token_rejected (test_auth.AuthTests.test_cross_provider_token_rejected) ... ok
+test_google_and_kakao_valid_signatures (test_auth.AuthTests.test_google_and_kakao_valid_signatures) ... ok
+test_google_legacy_issuer_and_owned_native_authorized_party (test_auth.AuthTests.test_google_legacy_issuer_and_owned_native_authorized_party) ... ok
+test_invalid_claims_rejected (test_auth.AuthTests.test_invalid_claims_rejected) ... ok
+test_invalid_signature_rejected (test_auth.AuthTests.test_invalid_signature_rejected) ... ok
+test_nonce_checked_only_against_explicit_expected_value (test_auth.AuthTests.test_nonce_checked_only_against_explicit_expected_value) ... ok
+test_readiness_returns_no_client_values (test_auth.AuthTests.test_readiness_returns_no_client_values) ... ok
+test_token_errors_and_validation_never_echo_input (test_auth.AuthTests.test_token_errors_and_validation_never_echo_input) ... ok
+test_unknown_key_and_network_error_have_distinct_http_status (test_auth.AuthTests.test_unknown_key_and_network_error_have_distinct_http_status) ... ok
+test_unsafe_algorithms_and_malformed_tokens_rejected_before_key_fetch (test_auth.AuthTests.test_unsafe_algorithms_and_malformed_tokens_rejected_before_key_fetch) ... ok
+test_verification_does_not_touch_database_or_issue_session (test_auth.AuthTests.test_verification_does_not_touch_database_or_issue_session) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.228s
+
+OK
+
+
+test_already_absent_branch_is_ignored (test_branch_cleanup.BranchCleanupTests.test_already_absent_branch_is_ignored) ... ok
+test_branch_moving_during_the_check_is_preserved (test_branch_cleanup.BranchCleanupTests.test_branch_moving_during_the_check_is_preserved) ... ok
+test_new_work_on_a_branch_is_preserved (test_branch_cleanup.BranchCleanupTests.test_new_work_on_a_branch_is_preserved) ... ok
+test_only_the_four_reviewed_merged_heads_are_deleted (test_branch_cleanup.BranchCleanupTests.test_only_the_four_reviewed_merged_heads_are_deleted) ... ok
+test_unmerged_work_is_preserved (test_branch_cleanup.BranchCleanupTests.test_unmerged_work_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.025s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_concept_public_id_is_a_code (test_catalog.CatalogTests.test_concept_public_id_is_a_code) ... ok
+test_health_does_not_require_a_database (test_catalog.CatalogTests.test_health_does_not_require_a_database) ... ok
+test_invalid_uuid_is_rejected_before_database_access (test_catalog.CatalogTests.test_invalid_uuid_is_rejected_before_database_access) ... ok
+test_unknown_or_inactive_subject_is_not_an_empty_success (test_catalog.CatalogTests.test_unknown_or_inactive_subject_is_not_an_empty_success) ... ok
+test_unknown_or_inactive_unit_is_not_found (test_catalog.CatalogTests.test_unknown_or_inactive_unit_is_not_found) ... ok
+test_unregistered_curriculum_is_an_empty_list (test_catalog.CatalogTests.test_unregistered_curriculum_is_an_empty_list) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.150s
+
+OK
+
+
+test_blank_code_text_question_gets_candidate (test_curriculum_mapper.MappingTests.test_blank_code_text_question_gets_candidate) ... ok
+test_both_approval_layers_required (test_curriculum_mapper.MappingTests.test_both_approval_layers_required) ... ok
+test_catalog_cannot_be_silently_replaced (test_curriculum_mapper.MappingTests.test_catalog_cannot_be_silently_replaced) ... ok
+test_changed_same_version_is_rejected (test_curriculum_mapper.MappingTests.test_changed_same_version_is_rejected) ... ok
+test_concurrent_duplicate_import (test_curriculum_mapper.MappingTests.test_concurrent_duplicate_import) ... ok
+test_draft_never_enters_default_recommendations (test_curriculum_mapper.MappingTests.test_draft_never_enters_default_recommendations) ... ok
+test_fixed_semantic_bridges (test_curriculum_mapper.MappingTests.test_fixed_semantic_bridges) ... ok
+test_image_path_and_hash_are_checked (test_curriculum_mapper.MappingTests.test_image_path_and_hash_are_checked) ... ok
+test_image_unknown_unit_runs_two_provider_stages (test_curriculum_mapper.MappingTests.test_image_unknown_unit_runs_two_provider_stages) ... ok
+test_image_without_text_or_tags_waits (test_curriculum_mapper.MappingTests.test_image_without_text_or_tags_waits) ... ok
+test_image_worker_requires_real_assets (test_curriculum_mapper.MappingTests.test_image_worker_requires_real_assets) ... ok
+test_model_image_must_belong_to_question (test_curriculum_mapper.MappingTests.test_model_image_must_belong_to_question) ... ok
+test_model_never_rewrites_human_rejection (test_curriculum_mapper.MappingTests.test_model_never_rewrites_human_rejection) ... ok
+test_model_quote_and_catalog_allowlist (test_curriculum_mapper.MappingTests.test_model_quote_and_catalog_allowlist) ... ok
+test_model_version_guard (test_curriculum_mapper.MappingTests.test_model_version_guard) ... ok
+test_new_version_never_inherits_approval (test_curriculum_mapper.MappingTests.test_new_version_never_inherits_approval) ... ok
+test_placeholder_is_not_text_evidence (test_curriculum_mapper.MappingTests.test_placeholder_is_not_text_evidence) ... ok
+test_reference_cannot_cross_unrelated_units (test_curriculum_mapper.MappingTests.test_reference_cannot_cross_unrelated_units) ... ok
+test_reimport_is_idempotent (test_curriculum_mapper.MappingTests.test_reimport_is_idempotent) ... ok
+test_review_needs_named_reviewer_and_note (test_curriculum_mapper.MappingTests.test_review_needs_named_reviewer_and_note) ... ok
+test_source_active_does_not_approve_mapping (test_curriculum_mapper.MappingTests.test_source_active_does_not_approve_mapping) ... ok
+test_unknown_concept_rolls_back (test_curriculum_mapper.MappingTests.test_unknown_concept_rolls_back) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.592s
+
+OK
+
+
+test_checked_example_keeps_grade_and_evidence (test_feedback_contracts.FeedbackContractTests.test_checked_example_keeps_grade_and_evidence) ... ok
+test_failed_checks_require_review (test_feedback_contracts.FeedbackContractTests.test_failed_checks_require_review) ... ok
+test_feedback_cannot_change_grade_or_item (test_feedback_contracts.FeedbackContractTests.test_feedback_cannot_change_grade_or_item) ... ok
+test_feedback_cannot_quote_another_item (test_feedback_contracts.FeedbackContractTests.test_feedback_cannot_quote_another_item) ... ok
+test_feedback_configuration_paths_and_mapping_requirement (test_feedback_contracts.FeedbackContractTests.test_feedback_configuration_paths_and_mapping_requirement) ... ok
+test_incorrect_fixed_line_is_not_published (test_feedback_contracts.FeedbackContractTests.test_incorrect_fixed_line_is_not_published) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.069s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_invalid_settings_do_not_mutate_environment_file (test_integration_access.ConfigureFlutterTests.test_invalid_settings_do_not_mutate_environment_file) ... ok
+test_preserves_database_values_and_writes_private_dart_settings (test_integration_access.ConfigureFlutterTests.test_preserves_database_values_and_writes_private_dart_settings) ... ok
+test_cors_actual_success_and_error_are_readable (test_integration_access.IntegrationAccessTests.test_cors_actual_success_and_error_are_readable) ... ok
+test_cors_preflight_has_no_token_but_validates_requested_headers (test_integration_access.IntegrationAccessTests.test_cors_preflight_has_no_token_but_validates_requested_headers) ... ok
+test_emulator_connection_checks_network_without_database (test_integration_access.IntegrationAccessTests.test_emulator_connection_checks_network_without_database) ... ok
+test_forwarded_headers_cannot_spoof_allowed_client (test_integration_access.IntegrationAccessTests.test_forwarded_headers_cannot_spoof_allowed_client) ... ok
+test_host_is_exact_and_malformed_host_is_rejected (test_integration_access.IntegrationAccessTests.test_host_is_exact_and_malformed_host_is_rejected) ... ok
+test_https_reverse_proxy_host_and_origin_work_without_trusting_forwarded_ip (test_integration_access.IntegrationAccessTests.test_https_reverse_proxy_host_and_origin_work_without_trusting_forwarded_ip) ... ok
+test_invalid_config_and_disabled_mode_fail_before_database (test_integration_access.IntegrationAccessTests.test_invalid_config_and_disabled_mode_fail_before_database) ... ok
+test_lan_client_must_be_in_allowlist (test_integration_access.IntegrationAccessTests.test_lan_client_must_be_in_allowlist) ... ok
+test_legacy_dev_routes_remain_local (test_integration_access.IntegrationAccessTests.test_legacy_dev_routes_remain_local) ... ok
+test_local_mode_allows_service_api_and_configured_cors (test_integration_access.IntegrationAccessTests.test_local_mode_allows_service_api_and_configured_cors) ... ok
+test_math_grade_patch_is_allowed_by_web_cors_and_still_requires_authentication (test_integration_access.IntegrationAccessTests.test_math_grade_patch_is_allowed_by_web_cors_and_still_requires_authentication) ... ok
+test_openapi_documents_service_bearer_and_connection_route (test_integration_access.IntegrationAccessTests.test_openapi_documents_service_bearer_and_connection_route) ... ok
+test_shared_headers_do_not_authorize_private_data (test_integration_access.IntegrationAccessTests.test_shared_headers_do_not_authorize_private_data) ... ok
+test_unlisted_origins_and_null_origins_are_rejected (test_integration_access.IntegrationAccessTests.test_unlisted_origins_and_null_origins_are_rejected) ... ok
+test_v1_upload_limit_uses_upload_setting_but_json_stays_small (test_integration_access.IntegrationAccessTests.test_v1_upload_limit_uses_upload_setting_but_json_stays_small) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.720s
+
+OK
+
+
+test_ambiguous_elective_tables_fail_closed (test_kice_collection.KiceCollectionTests.test_ambiguous_elective_tables_fail_closed) ... ok
+test_classification_keeps_different_calculus_courses (test_kice_collection.KiceCollectionTests.test_classification_keeps_different_calculus_courses) ... ok
+test_embedded_raster_graph_is_part_of_duplicate_identity (test_kice_collection.KiceCollectionTests.test_embedded_raster_graph_is_part_of_duplicate_identity) ... ok
+test_even_form_is_excluded (test_kice_collection.KiceCollectionTests.test_even_form_is_excluded) ... ok
+test_ordered_table_rejects_prose (test_kice_collection.KiceCollectionTests.test_ordered_table_rejects_prose) ... ok
+test_page_header_and_question_number_do_not_make_duplicates (test_kice_collection.KiceCollectionTests.test_page_header_and_question_number_do_not_make_duplicates) ... ok
+test_partial_table_is_not_guessed (test_kice_collection.KiceCollectionTests.test_partial_table_is_not_guessed) ... ok
+test_password_required_pdf_still_rejected (test_kice_collection.KiceCollectionTests.test_password_required_pdf_still_rejected) ... ok
+test_public_empty_password_pdf_keeps_original_bytes (test_kice_collection.KiceCollectionTests.test_public_empty_password_pdf_keeps_original_bytes) ... ok
+test_repair_observed_hangul_offset (test_kice_collection.KiceCollectionTests.test_repair_observed_hangul_offset) ... ok
+test_same_text_with_different_diagrams_is_not_merged (test_kice_collection.KiceCollectionTests.test_same_text_with_different_diagrams_is_not_merged) ... ok
+test_selects_each_elective_and_right_column (test_kice_collection.KiceCollectionTests.test_selects_each_elective_and_right_column) ... ok
+test_source_month_and_actual_date_are_separate (test_kice_collection.KiceCollectionTests.test_source_month_and_actual_date_are_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.157s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_answer_validation_rolls_back_whole_batch (test_learning_features.LearningFeatureTests.test_answer_validation_rolls_back_whole_batch) ... ok
+test_calendar_kst_boundary_counts_no_join_multiplication_and_history (test_learning_features.LearningFeatureTests.test_calendar_kst_boundary_counts_no_join_multiplication_and_history) ... ok
+test_cancelled_and_stale_worker_results_are_rejected (test_learning_features.LearningFeatureTests.test_cancelled_and_stale_worker_results_are_rejected) ... ok
+test_choice_answers_use_registered_ids (test_learning_features.LearningFeatureTests.test_choice_answers_use_registered_ids) ... ok
+test_failed_job_has_safe_error_code_and_no_result (test_learning_features.LearningFeatureTests.test_failed_job_has_safe_error_code_and_no_result) ... ok
+test_jobs_wait_for_real_integration_and_cannot_be_completed_from_http (test_learning_features.LearningFeatureTests.test_jobs_wait_for_real_integration_and_cannot_be_completed_from_http) ... ok
+test_migration_rerun_is_rolled_back (test_learning_features.LearningFeatureTests.test_migration_rerun_is_rolled_back) ... ok
+test_other_owner_feature_records_are_hidden_and_app_cannot_edit_facts (test_learning_features.LearningFeatureTests.test_other_owner_feature_records_are_hidden_and_app_cannot_edit_facts) ... ok
+test_question_answers_hidden_until_final_and_integer_normalization (test_learning_features.LearningFeatureTests.test_question_answers_hidden_until_final_and_integer_normalization) ... ok
+test_question_versions_are_frozen_for_existing_runs (test_learning_features.LearningFeatureTests.test_question_versions_are_frozen_for_existing_runs) ... ok
+test_recall_answers_stored_without_invented_accuracy_and_reviews_query (test_learning_features.LearningFeatureTests.test_recall_answers_stored_without_invented_accuracy_and_reviews_query) ... ok
+test_run_request_retry_and_changed_questions_conflict (test_learning_features.LearningFeatureTests.test_run_request_retry_and_changed_questions_conflict) ... ok
+test_three_level_evaluation_storage_and_no_exp_score (test_learning_features.LearningFeatureTests.test_three_level_evaluation_storage_and_no_exp_score) ... ok
+test_old_numeric_scores_and_missing_levels_are_rejected (test_learning_features.ThreeLevelContractTests.test_old_numeric_scores_and_missing_levels_are_rejected) ... ok
+test_unassessable_has_no_fake_low_score (test_learning_features.ThreeLevelContractTests.test_unassessable_has_no_fake_low_score) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.730s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_chunked_body_cannot_bypass_the_request_limit (test_local_study.LocalGuardTests.test_chunked_body_cannot_bypass_the_request_limit) ... ok
+test_disabled_route_rejects_before_parsing_or_database (test_local_study.LocalGuardTests.test_disabled_route_rejects_before_parsing_or_database) ... ok
+test_external_origin_and_missing_header_cannot_upload (test_local_study.LocalGuardTests.test_external_origin_and_missing_header_cannot_upload) ... ok
+test_large_declared_body_is_rejected_before_parsing_or_database (test_local_study.LocalGuardTests.test_large_declared_body_is_rejected_before_parsing_or_database) ... ok
+test_remote_peer_cannot_spoof_loopback_with_forwarded_header (test_local_study.LocalGuardTests.test_remote_peer_cannot_spoof_loopback_with_forwarded_header) ... ok
+test_removed_notebook_routes_are_not_in_openapi (test_local_study.LocalGuardTests.test_removed_notebook_routes_are_not_in_openapi) ... ok
+test_ui_and_openapi_are_available_without_an_account (test_local_study.LocalGuardTests.test_ui_and_openapi_are_available_without_an_account) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.345s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_all_supplied_w4_examples (test_prototype_storage.ContractTests.test_all_supplied_w4_examples) ... ok
+test_bad_uuid_block_page_and_duplicate_block (test_prototype_storage.ContractTests.test_bad_uuid_block_page_and_duplicate_block) ... ok
+test_duplicate_criteria_unknown_fields_and_reward (test_prototype_storage.ContractTests.test_duplicate_criteria_unknown_fields_and_reward) ... ok
+test_invalid_v1_request_uses_400 (test_prototype_storage.ContractTests.test_invalid_v1_request_uses_400) ... ok
+test_recall_answers_and_teacher_points (test_prototype_storage.ContractTests.test_recall_answers_and_teacher_points) ... ok
+test_v1_private_api_requires_service_authentication (test_prototype_storage.ContractTests.test_v1_private_api_requires_service_authentication) ... ok
+test_app_cannot_edit_completed_results_or_source_facts (test_prototype_storage.PrototypeDBTests.test_app_cannot_edit_completed_results_or_source_facts) ... ok
+test_calendar_splits_midnight_and_statistics_null_score (test_prototype_storage.PrototypeDBTests.test_calendar_splits_midnight_and_statistics_null_score) ... ok
+test_flutter_network_file_submission_timer_and_history_flow (test_prototype_storage.PrototypeDBTests.test_flutter_network_file_submission_timer_and_history_flow) ... ok
+test_invalid_evidence_foreign_page_and_owner_roll_back (test_prototype_storage.PrototypeDBTests.test_invalid_evidence_foreign_page_and_owner_roll_back) ... ok
+test_migration_rerun_rollback (test_prototype_storage.PrototypeDBTests.test_migration_rerun_rollback) ... ok
+test_recall_snapshot_normalized_and_ungraded_not_faked (test_prototype_storage.PrototypeDBTests.test_recall_snapshot_normalized_and_ungraded_not_faked) ... ok
+test_rejected_result_is_not_a_zero_score (test_prototype_storage.PrototypeDBTests.test_rejected_result_is_not_a_zero_score) ... ok
+test_result_roundtrip_feedback_children_and_no_exp (test_prototype_storage.PrototypeDBTests.test_result_roundtrip_feedback_children_and_no_exp) ... ok
+test_review_registered_versions_answers_and_results (test_prototype_storage.PrototypeDBTests.test_review_registered_versions_answers_and_results) ... ok
+test_submission_idempotency_and_page_manifest (test_prototype_storage.PrototypeDBTests.test_submission_idempotency_and_page_manifest) ... ok
+test_timer_segment_trigger_and_finish (test_prototype_storage.PrototypeDBTests.test_timer_segment_trigger_and_finish) ... ok
+test_transcription_version_confirmation_and_immutability (test_prototype_storage.PrototypeDBTests.test_transcription_version_confirmation_and_immutability) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.904s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_active_pending_collection_is_hidden_from_student_routes (test_question_collection.CollectionDBTests.test_active_pending_collection_is_hidden_from_student_routes) ... ok
+test_archive_preserves_private_owner_constraint (test_question_collection.CollectionDBTests.test_archive_preserves_private_owner_constraint) ... ok
+test_future_import_is_drained_once (test_question_collection.CollectionDBTests.test_future_import_is_drained_once) ... ok
+test_import_retry_preserves_status_assets_and_candidates (test_question_collection.CollectionDBTests.test_import_retry_preserves_status_assets_and_candidates) ... ok
+test_new_version_does_not_inherit_approved_mapping (test_question_collection.CollectionDBTests.test_new_version_does_not_inherit_approved_mapping) ... ok
+test_same_version_mutation_is_rejected (test_question_collection.CollectionDBTests.test_same_version_mutation_is_rejected) ... ok
+test_shared_image_is_linked_to_two_questions (test_question_collection.CollectionDBTests.test_shared_image_is_linked_to_two_questions) ... ok
+test_two_administrator_cli_processes_reuse_one_version (test_question_collection.CollectionDBTests.test_two_administrator_cli_processes_reuse_one_version) ... ok
+test_active_requires_all_review_checks (test_question_collection.CollectionValidationTests.test_active_requires_all_review_checks) ... ok
+test_asset_paths_do_not_escape_root (test_question_collection.CollectionValidationTests.test_asset_paths_do_not_escape_root) ... ok
+test_curriculum_uses_the_existing_local_access_guard (test_question_collection.CollectionValidationTests.test_curriculum_uses_the_existing_local_access_guard) ... ok
+test_rate_does_not_become_ai_difficulty (test_question_collection.CollectionValidationTests.test_rate_does_not_become_ai_difficulty) ... ok
+test_source_draft_is_preserved (test_question_collection.CollectionValidationTests.test_source_draft_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.964s
+
+OK
+
+
+test_a_new_crop_requires_reclassification (test_question_delivery.ApprovalTests.test_a_new_crop_requires_reclassification) ... ok
+test_different_source_key_is_rejected (test_question_delivery.ApprovalTests.test_different_source_key_is_rejected) ... ok
+test_explicit_approver_is_required (test_question_delivery.ApprovalTests.test_explicit_approver_is_required) ... ok
+test_explicit_bulk_approval_preserves_question_and_rate (test_question_delivery.ApprovalTests.test_explicit_bulk_approval_preserves_question_and_rate) ... ok
+test_incomplete_and_out_of_scope_are_not_published (test_question_delivery.ApprovalTests.test_incomplete_and_out_of_scope_are_not_published) ... ok
+test_observed_rate_is_required_and_never_inferred (test_question_delivery.ApprovalTests.test_observed_rate_is_required_and_never_inferred) ... ok
+test_public_view_never_contains_answers_or_private_asset_paths (test_question_delivery.ApprovalTests.test_public_view_never_contains_answers_or_private_asset_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_explanation_is_unavailable_before_submission (test_question_delivery_api.DeliveryAPITests.test_explanation_is_unavailable_before_submission) ... ok
+test_foreign_submission_does_not_leak_its_weak_concepts (test_question_delivery_api.DeliveryAPITests.test_foreign_submission_does_not_leak_its_weak_concepts) ... ok
+test_other_users_review_has_no_questions (test_question_delivery_api.DeliveryAPITests.test_other_users_review_has_no_questions) ... ok
+test_recommendations_share_the_published_bank_and_actual_rates (test_question_delivery_api.DeliveryAPITests.test_recommendations_share_the_published_bank_and_actual_rates) ... ok
+test_unknown_private_prompt_version_is_not_readable (test_question_delivery_api.DeliveryAPITests.test_unknown_private_prompt_version_is_not_readable) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.120s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_artifact_review_run_preserves_its_source_and_rejects_another_owner (test_question_delivery_db.QuestionDeliveryDBTests.test_artifact_review_run_preserves_its_source_and_rejects_another_owner) ... skipped 'Disposable CI database required'
+test_bank_review_and_grading_share_identity_and_complete_only_owned_review (test_question_delivery_db.QuestionDeliveryDBTests.test_bank_review_and_grading_share_identity_and_complete_only_owned_review) ... skipped 'Disposable CI database required'
+test_prompt_access_and_version_pinning (test_question_delivery_db.QuestionDeliveryDBTests.test_prompt_access_and_version_pinning) ... skipped 'Disposable CI database required'
+test_submission_review_uses_only_the_latest_evaluation_job (test_question_delivery_db.QuestionDeliveryDBTests.test_submission_review_uses_only_the_latest_evaluation_job) ... skipped 'Disposable CI database required'
+test_unpublished_and_wrong_concept_questions_are_not_selected (test_question_delivery_db.QuestionDeliveryDBTests.test_unpublished_and_wrong_concept_questions_are_not_selected) ... skipped 'Disposable CI database required'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK (skipped=5)
+
+
+test_directory_preserves_records_and_ignores_unrelated_files (test_question_delivery_inputs.ClassificationInputTests.test_directory_preserves_records_and_ignores_unrelated_files) ... ok
+test_modified_data_is_rejected_before_database_access (test_question_delivery_inputs.ClassificationInputTests.test_modified_data_is_rejected_before_database_access) ... ok
+test_unrelated_source_is_rejected (test_question_delivery_inputs.ClassificationInputTests.test_unrelated_source_is_rejected) ... ok
+test_published_handoff_is_complete_and_excludes_stale_correct_rates (test_question_delivery_inputs.PublishedClassificationTests.test_published_handoff_is_complete_and_excludes_stale_correct_rates) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.238s
+
+OK
+
+
+/home/ubuntu/study-stronger-server/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_concurrent_same_submission_has_one_header_and_one_file (test_study_integration.StudyDatabaseTests.test_concurrent_same_submission_has_one_header_and_one_file) ... ok
+test_empty_encrypted_corrupt_mime_and_size_limits (test_study_integration.StudyDatabaseTests.test_empty_encrypted_corrupt_mime_and_size_limits) ... ok
+test_images_are_saved_but_not_submitted_for_grading (test_study_integration.StudyDatabaseTests.test_images_are_saved_but_not_submitted_for_grading) ... ok
+test_other_owner_files_sessions_and_submissions_are_not_accessible (test_study_integration.StudyDatabaseTests.test_other_owner_files_sessions_and_submissions_are_not_accessible) ... ok
+test_pdf_storage_retry_and_reuse_in_two_sessions (test_study_integration.StudyDatabaseTests.test_pdf_storage_retry_and_reuse_in_two_sessions) ... ok
+test_revision_creates_new_submission_and_preserves_original (test_study_integration.StudyDatabaseTests.test_revision_creates_new_submission_and_preserves_original) ... ok
+test_session_creation_retry_and_context_conflict (test_study_integration.StudyDatabaseTests.test_session_creation_retry_and_context_conflict) ... ok
+test_storage_tampering_and_path_traversal_are_not_used (test_study_integration.StudyDatabaseTests.test_storage_tampering_and_path_traversal_are_not_used) ... ok
+test_submission_and_source_metadata_are_immutable_to_app_sql (test_study_integration.StudyDatabaseTests.test_submission_and_source_metadata_are_immutable_to_app_sql) ... ok
+test_submission_has_no_fake_grade_or_queued_job (test_study_integration.StudyDatabaseTests.test_submission_has_no_fake_grade_or_queued_job) ... ok
+test_submission_idempotency_and_changed_order_type_session_conflicts (test_study_integration.StudyDatabaseTests.test_submission_idempotency_and_changed_order_type_session_conflicts) ... ok
+test_submission_partial_rollback_and_commit_response_loss_are_recoverable (test_study_integration.StudyDatabaseTests.test_submission_partial_rollback_and_commit_response_loss_are_recoverable) ... ok
+test_timer_state_time_and_retries_do_not_submit_or_complete_workflow (test_study_integration.StudyDatabaseTests.test_timer_state_time_and_retries_do_not_submit_or_complete_workflow) ... ok
+test_total_pdf_pages_and_strict_request_shapes (test_study_integration.StudyDatabaseTests.test_total_pdf_pages_and_strict_request_shapes) ... ok
+test_unknown_units_nullable_unit_and_removed_notebook_fields (test_study_integration.StudyDatabaseTests.test_unknown_units_nullable_unit_and_removed_notebook_fields) ... ok
+test_upload_rollback_and_commit_response_loss_are_recoverable (test_study_integration.StudyDatabaseTests.test_upload_rollback_and_commit_response_loss_are_recoverable) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.946s
+
+OK
+
+
+test_ai_mock_adapter_result_is_saved_without_id_conversion (test_worker_evaluation_storage.EvaluationAttemptDBTests.test_ai_mock_adapter_result_is_saved_without_id_conversion) ... /home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/12_코드/pipeline/pipeline.py:235: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  rows = [r for r in csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")) if r["단원코드"].startswith(course + "-")]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/12_코드/pipeline/pipeline.py:245: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  order = {r["개념코드"]: i for i, r in enumerate(csv.DictReader(open(CONCEPTS, encoding="utf-8-sig")))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/03_JSON_Schema/llm_to_api.py:165: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/ubuntu/.codex/worktrees/separate-math-grades/study-stronger-server/ai_model/04_개념사전/highschool_math_2022.csv' mode='r' encoding='utf-8-sig'>
+  return {r["개념코드"]: r["개념명"] for r in csv.DictReader(open(csv_path, encoding="utf-8-sig"))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_conflicting_duplicate_gap_or_retry_after_success_rejected (test_worker_evaluation_storage.EvaluationAttemptDBTests.test_conflicting_duplicate_gap_or_retry_after_success_rejected) ... ok
+test_existing_w4_result_is_preserved_and_remains_one_per_job (test_worker_evaluation_storage.EvaluationAttemptDBTests.test_existing_w4_result_is_preserved_and_remains_one_per_job) ... ok
+test_failure_payloads_are_not_part_of_prototype_storage (test_worker_evaluation_storage.EvaluationAttemptDBTests.test_failure_payloads_are_not_part_of_prototype_storage) ... ok
+test_multiple_completed_items_and_idempotence (test_worker_evaluation_storage.EvaluationAttemptDBTests.test_multiple_completed_items_and_idempotence) ... ok
+test_rerunning_009_fails_without_changing_existing_rows (test_worker_evaluation_storage.EvaluationAttemptDBTests.test_rerunning_009_fails_without_changing_existing_rows) ... ok
+test_stale_lease_and_unknown_evidence_cannot_write (test_worker_evaluation_storage.EvaluationAttemptDBTests.test_stale_lease_and_unknown_evidence_cannot_write) ... ok
+test_success_outcome_cannot_reference_another_item (test_worker_evaluation_storage.EvaluationAttemptDBTests.test_success_outcome_cannot_reference_another_item) ... ok
+test_ai_examples_and_legacy_contract_remain_distinct (test_worker_evaluation_storage.NewContractTests.test_ai_examples_and_legacy_contract_remain_distinct) ... ok
+test_rejects_inconsistent_score_cap_and_ambiguous_contract (test_worker_evaluation_storage.NewContractTests.test_rejects_inconsistent_score_cap_and_ambiguous_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.722s
+
+OK

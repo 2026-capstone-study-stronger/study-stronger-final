@@ -1,0 +1,14 @@
+name: App Flutter revision
+description: Install the exact SDK recorded by the service app
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        git init "$RUNNER_TEMP/flutter"
+        git -C "$RUNNER_TEMP/flutter" remote add origin https://github.com/flutter/flutter.git
+        git -C "$RUNNER_TEMP/flutter" fetch --depth 1 origin refs/tags/3.47.8:refs/tags/3.47.8
+        git -C "$RUNNER_TEMP/flutter" checkout --detach refs/tags/3.47.8
+        test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 737ba8f885dc774b53b442759999a312c9461e4e
+        echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+        "$RUNNER_TEMP/flutter/bin/flutter" --version

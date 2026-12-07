@@ -1,0 +1,73 @@
+{
+  "reviewId": "00000010-0000-4000-8000-000000000010",
+  "runId": "00000011-0000-4000-8000-000000000011",
+  "dueDate": "2026-11-15",
+  "cycleNo": 2,
+  "origin": "EVAL_WEAK",
+  "items": [
+    {
+      "itemId": "00000012-0000-4000-8000-000000000012",
+      "questionVersionId": "00000013-0000-4000-8000-000000000013",
+      "conceptId": "MATH-2022-CAL1-INT-003",
+      "stem": "곡선 $y=x^2-4x$와 $x$축으로 둘러싸인 부분의 넓이는?",
+      "choices": [
+        "$\\frac{28}{3}$",
+        "$10$",
+        "$\\frac{32}{3}$",
+        "$\\frac{34}{3}$",
+        "$12$"
+      ],
+      "sourceType": "OTHER_PAST",
+      "difficulty": null
+    },
+    {
+      "itemId": "00000014-0000-4000-8000-000000000014",
+      "questionVersionId": "00000015-0000-4000-8000-000000000015",
+      "conceptId": "MATH-2022-CAL1-INT-003",
+      "stem": "곡선 $y=x^3-x$와 $x$축으로 둘러싸인 부분의 넓이는?",
+      "choices": [
+        "$\\frac14$",
+        "$\\frac12$",
+        "$\\frac34$",
+        "$1$",
+        "$\\frac54$"
+      ],
+      "sourceType": "OTHER_PAST",
+      "difficulty": null
+    }
+  ],
+  "submission": {
+    "clientRequestId": "00000016-0000-4000-8000-000000000016",
+    "answers": [
+      {
+        "itemId": "00000012-0000-4000-8000-000000000012",
+        "choice": 3,
+        "answerSec": 95
+      },
+      {
+        "itemId": "00000014-0000-4000-8000-000000000014",
+        "choice": 1,
+        "answerSec": 120
+      }
+    ]
+  },
+  "result": {
+    "results": [
+      {
+        "itemId": "00000012-0000-4000-8000-000000000012",
+        "isCorrect": true,
+        "correctChoice": 3,
+        "explanation": "∫₀⁴ |x²−4x| dx = 32/3"
+      },
+      {
+        "itemId": "00000014-0000-4000-8000-000000000014",
+        "isCorrect": false,
+        "correctChoice": 2,
+        "explanation": "대칭이므로 2∫₀¹ |x³−x| dx = 1/2"
+      }
+    ],
+    "correctCount": 1,
+    "nextDueDate": "2026-11-19",
+    "exp": null
+  }
+}

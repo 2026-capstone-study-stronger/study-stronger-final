@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recall.v1",
+  "title": "능동 회상 (문항형, 1세트 최대 3문항)",
+  "description": "승준 님 EXP 기획안의 '회상 EXP = 2 + 2N + round(3A)'에 맞춘 문항형 회상. 텍스트 입력은 여기서만 받는다. 주의: v5.1 recall_attempts는 response_text 1개라 문항별 저장 구조가 필요(팀 검토 문서 참고).",
+  "type": "object",
+  "required": [
+    "recallSetId",
+    "sessionId",
+    "basisSubmissionId",
+    "questions",
+    "status"
+  ],
+  "properties": {
+    "recallSetId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "basisSubmissionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "setNo": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2,
+      "description": "하루 2세트까지"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "SUBMITTED",
+        "EVALUATING",
+        "COMPLETED"
+      ]
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "questionNo",
+          "conceptId",
+          "prompt",
+          "answerText"
+        ],
+        "properties": {
+          "questionNo": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "conceptId": {
+            "type": "string",
+            "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "예: '정적분으로 넓이를 구할 때 꼭 확인할 것 두 가지를 쓰세요.' 오늘 산출물의 개념으로 서버가 고름"
+          },
+          "expectedPoints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "채점용 핵심 요소. 학생에게 숨김"
+          },
+          "answerText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "inputSec": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "result": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "answeredCount",
+        "correctCount",
+        "accuracy",
+        "perQuestion",
+        "missingConcepts"
+      ],
+      "properties": {
+        "answeredCount": {
+          "type": "integer",
+          "description": "N"
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "C. PARTIAL은 0.5로 세지 않고 accuracy에만 반영"
+        },
+        "accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "A = (CORRECT + 0.5×PARTIAL) / 문항 수"
+        },
+        "perQuestion": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "questionNo",
+              "verdict",
+              "feedback"
+            ],
+            "properties": {
+              "questionNo": {
+                "type": "integer"
+              },
+              "verdict": {
+                "enum": [
+                  "CORRECT",
+                  "PARTIAL",
+                  "INCORRECT",
+                  "BLANK"
+                ]
+              },
+              "coveredPoints": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "missingPoints": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "feedback": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "missingConcepts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^MATH-2022-[A-Z0-9]+-[A-Z0-9]+-\\d{3}$"
+          },
+          "description": "review_tasks origin=RECALL_MISSING 생성 대상"
+        },
+        "exp": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

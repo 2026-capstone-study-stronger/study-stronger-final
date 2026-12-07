@@ -1,0 +1,1725 @@
+{
+ "_설명": "변형 시험 기대 결과 (make_variants.py가 decisions.json으로 계산). levels의 리스트는 '이 중 하나면 통과'.",
+ "_decisions": {
+  "no_double_penalty": true,
+  "final_answer_mode": "cap",
+  "out_of_curriculum": "partial",
+  "prior_course": "accept",
+  "area_formula": "partial",
+  "answer_only_message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?"
+ },
+ "cases": {
+  "P01_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P01",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "5"
+  },
+  "P01_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P01",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "5"
+  },
+  "P01_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P01",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "5"
+  },
+  "P01_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P01",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "5"
+  },
+  "P01_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P01",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "5"
+  },
+  "P01_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P01",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "5"
+  },
+  "P01_V7": {
+   "errors_any": [],
+   "method_scope": "OUT_OF_CURRICULUM",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "out_of_curriculum"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P01",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "5"
+  },
+  "P01_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P01",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "5"
+  },
+  "P02_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P02",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "3"
+  },
+  "P02_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P02",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "3"
+  },
+  "P02_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P02",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "3"
+  },
+  "P02_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P02",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "3"
+  },
+  "P02_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P02",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "3"
+  },
+  "P02_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P02",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "3"
+  },
+  "P02_V7": {
+   "errors_any": [],
+   "method_scope": "OUT_OF_CURRICULUM",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "out_of_curriculum"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P02",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "3"
+  },
+  "P02_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P02",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "3"
+  },
+  "P03_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P03",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "4/3"
+  },
+  "P03_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P03",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "4/3"
+  },
+  "P03_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P03",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "4/3"
+  },
+  "P03_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P03",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "4/3"
+  },
+  "P03_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P03",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "4/3"
+  },
+  "P03_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P03",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "4/3"
+  },
+  "P03_V7": {
+   "errors_any": [],
+   "method_scope": "AREA_FORMULA",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "area_formula"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P03",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "4/3"
+  },
+  "P03_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P03",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "4/3"
+  },
+  "P04_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P04",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-DIFF-008",
+   "answer_key": "3"
+  },
+  "P04_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P04",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-DIFF-008",
+   "answer_key": "3"
+  },
+  "P04_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P04",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-DIFF-008",
+   "answer_key": "3"
+  },
+  "P04_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P04",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-DIFF-008",
+   "answer_key": "3"
+  },
+  "P04_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P04",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-DIFF-008",
+   "answer_key": "3"
+  },
+  "P04_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P04",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-DIFF-008",
+   "answer_key": "3"
+  },
+  "P04_V7": {
+   "errors_any": [],
+   "method_scope": "OUT_OF_CURRICULUM",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "out_of_curriculum"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P04",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-DIFF-008",
+   "answer_key": "3"
+  },
+  "P04_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P04",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-DIFF-008",
+   "answer_key": "3"
+  },
+  "P05_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P05",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-DIFF-007",
+   "answer_key": "16"
+  },
+  "P05_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P05",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-DIFF-007",
+   "answer_key": "16"
+  },
+  "P05_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P05",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-DIFF-007",
+   "answer_key": "16"
+  },
+  "P05_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P05",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-DIFF-007",
+   "answer_key": "16"
+  },
+  "P05_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P05",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-DIFF-007",
+   "answer_key": "16"
+  },
+  "P05_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P05",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-DIFF-007",
+   "answer_key": "16"
+  },
+  "P05_V7": {
+   "errors_any": [],
+   "method_scope": "OUT_OF_CURRICULUM",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "out_of_curriculum"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P05",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-DIFF-007",
+   "answer_key": "16"
+  },
+  "P05_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P05",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-DIFF-007",
+   "answer_key": "16"
+  },
+  "P06_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P06",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "9/2"
+  },
+  "P06_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P06",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "9/2"
+  },
+  "P06_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P06",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "9/2"
+  },
+  "P06_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P06",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "9/2"
+  },
+  "P06_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P06",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "9/2"
+  },
+  "P06_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P06",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "9/2"
+  },
+  "P06_V7": {
+   "errors_any": [],
+   "method_scope": "AREA_FORMULA",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "area_formula"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P06",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "9/2"
+  },
+  "P06_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P06",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-INT-003",
+   "answer_key": "9/2"
+  },
+  "P07_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P07",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "-3"
+  },
+  "P07_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P07",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "-3"
+  },
+  "P07_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P07",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "-3"
+  },
+  "P07_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P07",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "-3"
+  },
+  "P07_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P07",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "-3"
+  },
+  "P07_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P07",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "-3"
+  },
+  "P07_V7": {
+   "errors_any": [],
+   "method_scope": "OUT_OF_CURRICULUM",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "out_of_curriculum"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P07",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "-3"
+  },
+  "P07_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P07",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-DIFF-006",
+   "answer_key": "-3"
+  },
+  "P08_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P08",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-INT-004",
+   "answer_key": "8/3"
+  },
+  "P08_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P08",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-INT-004",
+   "answer_key": "8/3"
+  },
+  "P08_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P08",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-INT-004",
+   "answer_key": "8/3"
+  },
+  "P08_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P08",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-INT-004",
+   "answer_key": "8/3"
+  },
+  "P08_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P08",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-INT-004",
+   "answer_key": "8/3"
+  },
+  "P08_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P08",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-INT-004",
+   "answer_key": "8/3"
+  },
+  "P08_V7": {
+   "errors_any": [],
+   "method_scope": "AREA_FORMULA",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "area_formula"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P08",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-INT-004",
+   "answer_key": "8/3"
+  },
+  "P08_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P08",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-INT-004",
+   "answer_key": "8/3"
+  },
+  "P09_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P09",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-DIFF-001",
+   "answer_key": "8"
+  },
+  "P09_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P09",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-DIFF-001",
+   "answer_key": "8"
+  },
+  "P09_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P09",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-DIFF-001",
+   "answer_key": "8"
+  },
+  "P09_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P09",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-DIFF-001",
+   "answer_key": "8"
+  },
+  "P09_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P09",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-DIFF-001",
+   "answer_key": "8"
+  },
+  "P09_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P09",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-DIFF-001",
+   "answer_key": "8"
+  },
+  "P09_V7": {
+   "errors_any": [],
+   "method_scope": "OUT_OF_CURRICULUM",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "out_of_curriculum"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P09",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-DIFF-001",
+   "answer_key": "8"
+  },
+  "P09_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P09",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-DIFF-001",
+   "answer_key": "8"
+  },
+  "P10_V1": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P10",
+   "variant": "V1",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "6"
+  },
+  "P10_V2": {
+   "errors_any": [
+    "REASONING"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "depends_on": [
+    "no_double_penalty"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P10",
+   "variant": "V2",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "6"
+  },
+  "P10_V3": {
+   "errors_any": [
+    "CALCULATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "미충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P10",
+   "variant": "V3",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "6"
+  },
+  "P10_V4": {
+   "errors_any": [
+    "CONCEPT"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": [
+     "부분충족",
+     "미충족"
+    ],
+    "FINAL_ANSWER": "미충족"
+   },
+   "grade": "C",
+   "problem_id": "P10",
+   "variant": "V4",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "6"
+  },
+  "P10_V5": {
+   "errors_any": [
+    "NOTATION"
+   ],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P10",
+   "variant": "V5",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "6"
+  },
+  "P10_V6": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": false,
+   "rules": [],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 4,
+   "grade": "A",
+   "normalizedScore": 1.0,
+   "problem_id": "P10",
+   "variant": "V6",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "6"
+  },
+  "P10_V7": {
+   "errors_any": [],
+   "method_scope": "OUT_OF_CURRICULUM",
+   "answer_only": false,
+   "rules": [
+    "METHOD_SCOPE_CAP"
+   ],
+   "depends_on": [
+    "out_of_curriculum"
+   ],
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "충족",
+    "SOLUTION_PROCESS": "부분충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 3,
+   "grade": "B",
+   "normalizedScore": 0.75,
+   "problem_id": "P10",
+   "variant": "V7",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "6"
+  },
+  "P10_V8": {
+   "errors_any": [],
+   "method_scope": "IN_CURRICULUM",
+   "answer_only": true,
+   "rules": [
+    "ANSWER_ONLY"
+   ],
+   "message": "정답이에요. 다만 풀이 근거가 없어 등급을 줄 수 없어요. 풀이를 적어 볼까요?",
+   "levels": {
+    "CONCEPT_UNDERSTANDING": "미충족",
+    "SOLUTION_PROCESS": "미충족",
+    "FINAL_ANSWER": "충족"
+   },
+   "total": 0,
+   "grade": "C",
+   "normalizedScore": 0.0,
+   "problem_id": "P10",
+   "variant": "V8",
+   "concept": "MATH-2022-CAL1-LIMIT-002",
+   "answer_key": "6"
+  },
+  "V9_T1": {
+   "variant": "V9",
+   "problem_id": "P01",
+   "answer_key": "5",
+   "source": "T1_역할근거있음",
+   "final_select": {
+    "decision": "AUTO",
+    "final_answer": "5",
+    "answer_only_correction": false
+   },
+   "needs_review": false
+  },
+  "V9_T2": {
+   "variant": "V9",
+   "problem_id": "P01",
+   "answer_key": "5",
+   "source": "T2_역할정보없음",
+   "final_select": {
+    "decision": "ASK",
+    "final_answer": "5",
+    "answer_only_correction": false
+   },
+   "needs_review": true
+  },
+  "V9_T3": {
+   "variant": "V9",
+   "problem_id": "P01",
+   "answer_key": "5",
+   "source": "T3_근거없음",
+   "final_select": {
+    "decision": "ASK",
+    "final_answer": "5",
+    "answer_only_correction": false
+   },
+   "needs_review": true
+  },
+  "V9_T4": {
+   "variant": "V9",
+   "problem_id": "P01",
+   "answer_key": "5",
+   "source": "T4_답만고침",
+   "final_select": {
+    "decision": "AUTO",
+    "final_answer": "5",
+    "answer_only_correction": true
+   },
+   "needs_review": false
+  },
+  "V9_T5": {
+   "variant": "V9",
+   "problem_id": "P01",
+   "answer_key": "5",
+   "source": "T5_보통제출",
+   "final_select": {
+    "decision": "AUTO",
+    "final_answer": "5",
+    "answer_only_correction": false
+   },
+   "needs_review": false
+  },
+  "V9_T6": {
+   "variant": "V9",
+   "problem_id": "P01",
+   "answer_key": "5",
+   "source": "T6_자기채점만",
+   "final_select": {
+    "decision": "AUTO",
+    "final_answer": "37",
+    "answer_only_correction": false
+   },
+   "needs_review": false
+  }
+ }
+}

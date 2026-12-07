@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "transcription.v1",
+  "title": "전사 결과 (GET /submissions/{id}/transcription)",
+  "description": "DB v5.1 transcriptions + transcription_versions + transcription_blocks를 화면용으로 묶은 응답. blockId = block_key, page = page_no.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "submissionId",
+    "transcriptionId",
+    "transcriptionStatus",
+    "version",
+    "qualityFlags",
+    "pages",
+    "items",
+    "error"
+  ],
+  "properties": {
+    "submissionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "transcriptionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "transcriptionStatus": {
+      "enum": [
+        "QUEUED",
+        "PROCESSING",
+        "COMPLETED",
+        "FAILED"
+      ],
+      "description": "transcriptions.status"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "transcription_versions.version_no"
+    },
+    "sourceKind": {
+      "enum": [
+        "OCR",
+        "USER_EDIT",
+        "VERIFIED_CORRECTION"
+      ],
+      "description": "DIRECT_INPUT은 텍스트 제출 삭제로 쓰지 않음"
+    },
+    "qualityFlags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "BLANK",
+          "NO_HANDWRITING",
+          "BLURRY",
+          "LOW_CONTRAST",
+          "OFF_TOPIC"
+        ]
+      }
+    },
+    "pages": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "page",
+          "fileId",
+          "pageInFile",
+          "mimeType"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fileId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pageInFile": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mimeType": {
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png"
+            ]
+          },
+          "imageUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "pages_manifest. 서버가 사용자가 고른 쪽 범위만 잘라 저장한 결과"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "itemLabel",
+          "printedBlocks",
+          "studentBlocks"
+        ],
+        "properties": {
+          "itemLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "printedBlocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/printed"
+            }
+          },
+          "studentBlocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/student"
+            }
+          }
+        }
+      }
+    },
+    "lowConfidenceCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "확인 화면 안내용(서버 계산)"
+    },
+    "confirmed": {
+      "type": "boolean",
+      "description": "학생이 전사 확인을 눌렀는지 (transcription-confirm 제안, DB 미반영)"
+    },
+    "error": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "errorCode",
+        "message"
+      ],
+      "properties": {
+        "errorCode": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "printed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blockId",
+        "page",
+        "content"
+      ],
+      "properties": {
+        "blockId": {
+          "type": "string",
+          "pattern": "^p\\d+-b\\d+$"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "content": {
+          "type": "string",
+          "description": "Markdown + LaTeX"
+        }
+      }
+    },
+    "student": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blockId",
+        "page",
+        "content",
+        "lowConfidence",
+        "edited"
+      ],
+      "properties": {
+        "blockId": {
+          "type": "string",
+          "pattern": "^p\\d+-b\\d+$"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "content": {
+          "type": "string"
+        },
+        "lowConfidence": {
+          "type": "boolean"
+        },
+        "edited": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

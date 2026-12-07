@@ -1,0 +1,101 @@
+{
+ "_설명": "기출 유형 코드 (미적분Ⅰ) 초안. 팀 합의 전이므로 수집한 유형명은 문항의 typeNameRaw에 원문 그대로 보존하고, 합의 후 typeCode를 채운다. 유형 = '어떻게 묻는가', 개념 코드 = '무엇을 묻는가'.",
+ "version": "v0.1 (2026-11-01, 대경 초안)",
+ "units": {
+  "MATH-2022-CAL1-LIMIT": [
+   {
+    "code": "LIM_VALUE_GRAPH",
+    "name": "그래프에서 극한값 읽기"
+   },
+   {
+    "code": "LIM_INDETERMINATE",
+    "name": "부정형 극한 계산"
+   },
+   {
+    "code": "LIM_UNKNOWN_COEF",
+    "name": "극한 조건으로 미정계수 결정"
+   },
+   {
+    "code": "LIM_POLY_CONDITION",
+    "name": "극한 조건으로 다항함수 결정"
+   },
+   {
+    "code": "LIM_CONTINUITY_PARAM",
+    "name": "연속이 되도록 상수 결정"
+   },
+   {
+    "code": "LIM_IVT",
+    "name": "사잇값 정리·실근의 존재"
+   }
+  ],
+  "MATH-2022-CAL1-DIFF": [
+   {
+    "code": "DIF_COEF_LIMIT",
+    "name": "미분계수의 정의와 극한"
+   },
+   {
+    "code": "DIF_DIFFERENTIABILITY",
+    "name": "미분가능 조건"
+   },
+   {
+    "code": "DIF_DERIVATIVE_CALC",
+    "name": "도함수 계산"
+   },
+   {
+    "code": "DIF_TANGENT",
+    "name": "접선의 방정식"
+   },
+   {
+    "code": "DIF_MVT",
+    "name": "평균값 정리"
+   },
+   {
+    "code": "DIF_EXTREMUM_PARAM",
+    "name": "극값 조건으로 미정계수 결정"
+   },
+   {
+    "code": "DIF_GRAPH_SHAPE",
+    "name": "도함수로 그래프 개형 추론"
+   },
+   {
+    "code": "DIF_MAX_MIN",
+    "name": "구간에서의 최대·최소"
+   },
+   {
+    "code": "DIF_ROOT_COUNT",
+    "name": "방정식의 실근 개수"
+   },
+   {
+    "code": "DIF_INEQUALITY",
+    "name": "부등식의 성립 조건"
+   },
+   {
+    "code": "DIF_MOTION",
+    "name": "직선 운동의 속도·가속도"
+   }
+  ],
+  "MATH-2022-CAL1-INT": [
+   {
+    "code": "INT_INDEFINITE",
+    "name": "부정적분과 함수 결정"
+   },
+   {
+    "code": "INT_DEFINITE_CALC",
+    "name": "정적분 계산"
+   },
+   {
+    "code": "INT_FUNCTION_DEFINED",
+    "name": "정적분으로 정의된 함수"
+   },
+   {
+    "code": "INT_AREA",
+    "name": "넓이"
+   },
+   {
+    "code": "INT_MOTION",
+    "name": "위치·움직인 거리"
+   }
+  ]
+ },
+ "status": "DRAFT (합의 필요)"
+}

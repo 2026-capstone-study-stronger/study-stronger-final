@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Concept mapping model proposal",
+  "type": "object",
+  "required": ["datasetVersion", "policyVersion", "concepts"],
+  "additionalProperties": false,
+  "properties": {
+    "datasetVersion": {"type": "string"},
+    "policyVersion": {"const": "question-concept-mapping-1.0"},
+    "concepts": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["conceptCode", "rankingScore", "evidence"],
+        "properties": {
+          "conceptCode": {"type": "string"},
+          "role": {"enum": ["PRIMARY", "SUPPORTING"]},
+          "rankingScore": {"type": "number", "minimum": 0, "maximum": 1},
+          "evidence": {
+            "oneOf": [
+              {"type": "object", "additionalProperties": false, "required": ["field", "quote"],
+               "properties": {"field": {"type": "string"}, "quote": {"type": "string", "minLength": 1}}},
+              {"type": "object", "additionalProperties": false, "required": ["assetFile", "assetSha256", "description"],
+               "properties": {"assetFile": {"type": "string"}, "assetSha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}, "description": {"type": "string", "minLength": 1}}}
+            ]
+          }
+        }
+      }
+    }
+  }
+}

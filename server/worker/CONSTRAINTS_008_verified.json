@@ -1,0 +1,2967 @@
+[
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_artifact_type_check",
+    "definition": "CHECK (((artifact_type)::text = ANY ((ARRAY['CONCEPT_NOTE'::character varying, 'PROBLEM_SOLVING'::character varying, 'MIXED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_artifact_type_not_null",
+    "definition": "NOT NULL artifact_type"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_client_request_id_not_null",
+    "definition": "NOT NULL client_request_id"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_content_sha256_check",
+    "definition": "CHECK ((content_sha256 ~ '^[0-9a-f]{64}$'::text))"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_content_sha256_not_null",
+    "definition": "NOT NULL content_sha256"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_evaluation_context_check",
+    "definition": "CHECK ((jsonb_typeof(evaluation_context) = 'object'::text))"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_evaluation_context_not_null",
+    "definition": "NOT NULL evaluation_context"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_input_method_not_null",
+    "definition": "NOT NULL input_method"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_session_id_not_null",
+    "definition": "NOT NULL session_id"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_submission_kind_check",
+    "definition": "CHECK (((submission_kind)::text = 'LEARNING'::text))"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_submission_kind_not_null",
+    "definition": "NOT NULL submission_kind"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "artifact_submissions_submitted_at_not_null",
+    "definition": "NOT NULL submitted_at"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "ck_artifact_submissions_previous",
+    "definition": "CHECK ((previous_submission_id IS DISTINCT FROM id))"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "ck_submission_input_008",
+    "definition": "CHECK (((input_method)::text = ANY ((ARRAY['PDF'::character varying, 'CAMERA'::character varying, 'GALLERY'::character varying])::text[])))"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "fk_artifact_submissions_owner_session",
+    "definition": "FOREIGN KEY (owner_id, session_id) REFERENCES learning_sessions(owner_id, id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "fk_artifact_submissions_previous",
+    "definition": "FOREIGN KEY (owner_id, session_id, previous_submission_id) REFERENCES artifact_submissions(owner_id, session_id, id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "uq_artifact_submissions_owner_id_id",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "uq_artifact_submissions_owner_request",
+    "definition": "UNIQUE (owner_id, client_request_id)"
+  },
+  {
+    "table_name": "artifact_submissions",
+    "name": "uq_artifact_submissions_owner_session_id",
+    "definition": "UNIQUE (owner_id, session_id, id)"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_client_request_id_not_null",
+    "definition": "NOT NULL client_request_id"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_owner_id_client_request_id_key",
+    "definition": "UNIQUE (owner_id, client_request_id)"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_owner_id_id_key",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_owner_id_run_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, run_id) REFERENCES assessment_runs(owner_id, id)"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_payload_check",
+    "definition": "CHECK ((jsonb_typeof(payload) = 'object'::text))"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_payload_not_null",
+    "definition": "NOT NULL payload"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_payload_sha256_not_null",
+    "definition": "NOT NULL payload_sha256"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_received_at_not_null",
+    "definition": "NOT NULL received_at"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_run_id_key",
+    "definition": "UNIQUE (run_id)"
+  },
+  {
+    "table_name": "assessment_answer_batches",
+    "name": "assessment_answer_batches_run_id_not_null",
+    "definition": "NOT NULL run_id"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_answer_seconds_check",
+    "definition": "CHECK ((answer_seconds >= 0))"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_answer_text_not_null",
+    "definition": "NOT NULL answer_text"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_assessment_item_id_key",
+    "definition": "UNIQUE (assessment_item_id)"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_assessment_item_id_not_null",
+    "definition": "NOT NULL assessment_item_id"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_canonical_answer_not_null",
+    "definition": "NOT NULL canonical_answer"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_choice_no_check",
+    "definition": "CHECK (((choice_no >= 1) AND (choice_no <= 5)))"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_owner_id_assessment_item_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, assessment_item_id) REFERENCES assessment_items(owner_id, id)"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "assessment_answer_revisions_received_at_not_null",
+    "definition": "NOT NULL received_at"
+  },
+  {
+    "table_name": "assessment_answer_revisions",
+    "name": "fk_answer_batch_008",
+    "definition": "FOREIGN KEY (owner_id, batch_id) REFERENCES assessment_answer_batches(owner_id, id)"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_check",
+    "definition": "CHECK (((is_correct IS NULL) = (graded_at IS NULL)))"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_owner_id_id_key",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_owner_id_run_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, run_id) REFERENCES assessment_runs(owner_id, id)"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_position_no_check",
+    "definition": "CHECK ((position_no > 0))"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_position_no_not_null",
+    "definition": "NOT NULL position_no"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_question_id_not_null",
+    "definition": "NOT NULL question_id"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_question_id_question_version_id_fkey",
+    "definition": "FOREIGN KEY (question_id, question_version_id) REFERENCES question_versions(question_id, id)"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_question_version_id_not_null",
+    "definition": "NOT NULL question_version_id"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_run_id_not_null",
+    "definition": "NOT NULL run_id"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_run_id_position_no_key",
+    "definition": "UNIQUE (run_id, position_no)"
+  },
+  {
+    "table_name": "assessment_items",
+    "name": "assessment_items_run_id_question_id_key",
+    "definition": "UNIQUE (run_id, question_id)"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_check",
+    "definition": "CHECK ((((status)::text = 'COMPLETED'::text) = ((submitted_at IS NOT NULL) AND (answer_sha256 IS NOT NULL))))"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_client_request_id_not_null",
+    "definition": "NOT NULL client_request_id"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_owner_id_client_request_id_key",
+    "definition": "UNIQUE (owner_id, client_request_id)"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_owner_id_id_key",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_purpose_check",
+    "definition": "CHECK (((purpose)::text = ANY ((ARRAY['PRACTICE'::character varying, 'REVIEW'::character varying, 'TEST'::character varying])::text[])))"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_purpose_not_null",
+    "definition": "NOT NULL purpose"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_started_at_not_null",
+    "definition": "NOT NULL started_at"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_status_check",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['IN_PROGRESS'::character varying, 'COMPLETED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "assessment_runs",
+    "name": "assessment_runs_total_seconds_check",
+    "definition": "CHECK ((total_seconds >= 0))"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "auth_identities_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "auth_identities_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "auth_identities_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "auth_identities_provider_not_null",
+    "definition": "NOT NULL provider"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "auth_identities_provider_subject_not_null",
+    "definition": "NOT NULL provider_subject"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "auth_identities_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "auth_identities_user_id_not_null",
+    "definition": "NOT NULL user_id"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "ck_auth_identities_provider",
+    "definition": "CHECK ((length(btrim((provider)::text)) > 0))"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "ck_auth_identities_subject",
+    "definition": "CHECK ((length(btrim((provider_subject)::text)) > 0))"
+  },
+  {
+    "table_name": "auth_identities",
+    "name": "uq_auth_identities_provider_subject",
+    "definition": "UNIQUE (provider, provider_subject)"
+  },
+  {
+    "table_name": "concepts",
+    "name": "ck_concepts_code",
+    "definition": "CHECK ((length(btrim((code)::text)) > 0))"
+  },
+  {
+    "table_name": "concepts",
+    "name": "ck_concepts_name",
+    "definition": "CHECK ((length(btrim((name)::text)) > 0))"
+  },
+  {
+    "table_name": "concepts",
+    "name": "concepts_code_not_null",
+    "definition": "NOT NULL code"
+  },
+  {
+    "table_name": "concepts",
+    "name": "concepts_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "concepts",
+    "name": "concepts_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "concepts",
+    "name": "concepts_is_active_not_null",
+    "definition": "NOT NULL is_active"
+  },
+  {
+    "table_name": "concepts",
+    "name": "concepts_name_not_null",
+    "definition": "NOT NULL name"
+  },
+  {
+    "table_name": "concepts",
+    "name": "concepts_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "concepts",
+    "name": "concepts_unit_id_fkey",
+    "definition": "FOREIGN KEY (unit_id) REFERENCES learning_units(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "concepts",
+    "name": "concepts_unit_id_not_null",
+    "definition": "NOT NULL unit_id"
+  },
+  {
+    "table_name": "concepts",
+    "name": "uq_concepts_code",
+    "definition": "UNIQUE (code)"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_criterion_id_check",
+    "definition": "CHECK (((criterion_id)::text = ANY ((ARRAY['CONCEPT_UNDERSTANDING'::character varying, 'SOLUTION_PROCESS'::character varying, 'FINAL_ANSWER'::character varying, 'EXPLANATION_ACCURACY'::character varying])::text[])))"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_criterion_id_not_null",
+    "definition": "NOT NULL criterion_id"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_evaluation_id_not_null",
+    "definition": "NOT NULL evaluation_id"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_evidence_block_ids_check",
+    "definition": "CHECK ((jsonb_typeof(evidence_block_ids) = 'array'::text))"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_evidence_block_ids_not_null",
+    "definition": "NOT NULL evidence_block_ids"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_grade_check",
+    "definition": "CHECK ((grade = ANY (ARRAY['A'::bpchar, 'B'::bpchar, 'C'::bpchar])))"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_grade_not_null",
+    "definition": "NOT NULL grade"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_label_not_null",
+    "definition": "NOT NULL label"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_level_check",
+    "definition": "CHECK (((level)::text = ANY ((ARRAY['충족'::character varying, '부분충족'::character varying, '미충족'::character varying])::text[])))"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_level_not_null",
+    "definition": "NOT NULL level"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_owner_id_evaluation_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, evaluation_id) REFERENCES evaluation_results(owner_id, id)"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_pkey",
+    "definition": "PRIMARY KEY (evaluation_id, criterion_id)"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_rationale_not_null",
+    "definition": "NOT NULL rationale"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_score_check",
+    "definition": "CHECK (((score >= 1) AND (score <= 5)))"
+  },
+  {
+    "table_name": "evaluation_criteria",
+    "name": "evaluation_criteria_score_not_null",
+    "definition": "NOT NULL score"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_concept_id_fkey",
+    "definition": "FOREIGN KEY (concept_id) REFERENCES concepts(id)"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_description_not_null",
+    "definition": "NOT NULL description"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_error_no_check",
+    "definition": "CHECK ((error_no > 0))"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_error_no_not_null",
+    "definition": "NOT NULL error_no"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_error_type_check",
+    "definition": "CHECK (((error_type)::text = ANY ((ARRAY['CALCULATION_ERROR'::character varying, 'CONCEPT_ERROR'::character varying, 'REASONING_ERROR'::character varying, 'OTHER'::character varying])::text[])))"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_error_type_not_null",
+    "definition": "NOT NULL error_type"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_evaluation_id_error_no_key",
+    "definition": "UNIQUE (evaluation_id, error_no)"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_evaluation_id_not_null",
+    "definition": "NOT NULL evaluation_id"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_evidence_block_ids_check",
+    "definition": "CHECK ((jsonb_typeof(evidence_block_ids) = 'array'::text))"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_evidence_block_ids_not_null",
+    "definition": "NOT NULL evidence_block_ids"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_owner_id_evaluation_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, evaluation_id) REFERENCES evaluation_results(owner_id, id)"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "evaluation_errors",
+    "name": "evaluation_errors_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "evaluation_evidence",
+    "name": "evaluation_evidence_block_key_not_null",
+    "definition": "NOT NULL block_key"
+  },
+  {
+    "table_name": "evaluation_evidence",
+    "name": "evaluation_evidence_evaluation_id_not_null",
+    "definition": "NOT NULL evaluation_id"
+  },
+  {
+    "table_name": "evaluation_evidence",
+    "name": "evaluation_evidence_owner_id_evaluation_id_version_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, evaluation_id, version_id) REFERENCES evaluation_results(owner_id, id, transcription_version_id)"
+  },
+  {
+    "table_name": "evaluation_evidence",
+    "name": "evaluation_evidence_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "evaluation_evidence",
+    "name": "evaluation_evidence_pkey",
+    "definition": "PRIMARY KEY (evaluation_id, block_key)"
+  },
+  {
+    "table_name": "evaluation_evidence",
+    "name": "evaluation_evidence_version_id_block_key_fkey",
+    "definition": "FOREIGN KEY (version_id, block_key) REFERENCES transcription_blocks(version_id, block_key)"
+  },
+  {
+    "table_name": "evaluation_evidence",
+    "name": "evaluation_evidence_version_id_not_null",
+    "definition": "NOT NULL version_id"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_api_payload_check",
+    "definition": "CHECK ((jsonb_typeof(api_payload) = 'object'::text))"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_api_payload_not_null",
+    "definition": "NOT NULL api_payload"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_check",
+    "definition": "CHECK ((((status)::text = 'COMPLETED'::text) = (result_id IS NOT NULL)))"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_check1",
+    "definition": "CHECK (((result_id IS NULL) OR (result_id = evaluation_id)))"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_evaluation_id_key",
+    "definition": "UNIQUE (evaluation_id)"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_evaluation_id_not_null",
+    "definition": "NOT NULL evaluation_id"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_job_id_key",
+    "definition": "UNIQUE (job_id)"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_job_id_not_null",
+    "definition": "NOT NULL job_id"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_owner_id_result_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, result_id) REFERENCES evaluation_results(owner_id, id)"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_owner_id_submission_id_job_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id, job_id) REFERENCES processing_jobs(owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_payload_sha256_check",
+    "definition": "CHECK ((payload_sha256 ~ '^[0-9a-f]{64}$'::text))"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_payload_sha256_not_null",
+    "definition": "NOT NULL payload_sha256"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_received_at_not_null",
+    "definition": "NOT NULL received_at"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_status_check",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['COMPLETED'::character varying, 'REJECTED'::character varying, 'FAILED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "evaluation_job_outcomes",
+    "name": "evaluation_job_outcomes_submission_id_not_null",
+    "definition": "NOT NULL submission_id"
+  },
+  {
+    "table_name": "evaluation_recommendations",
+    "name": "evaluation_recommendations_evaluation_id_not_null",
+    "definition": "NOT NULL evaluation_id"
+  },
+  {
+    "table_name": "evaluation_recommendations",
+    "name": "evaluation_recommendations_evaluation_id_position_no_key",
+    "definition": "UNIQUE (evaluation_id, position_no)"
+  },
+  {
+    "table_name": "evaluation_recommendations",
+    "name": "evaluation_recommendations_owner_id_evaluation_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, evaluation_id) REFERENCES evaluation_results(owner_id, id)"
+  },
+  {
+    "table_name": "evaluation_recommendations",
+    "name": "evaluation_recommendations_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "evaluation_recommendations",
+    "name": "evaluation_recommendations_pkey",
+    "definition": "PRIMARY KEY (evaluation_id, question_id)"
+  },
+  {
+    "table_name": "evaluation_recommendations",
+    "name": "evaluation_recommendations_position_no_check",
+    "definition": "CHECK ((position_no > 0))"
+  },
+  {
+    "table_name": "evaluation_recommendations",
+    "name": "evaluation_recommendations_position_no_not_null",
+    "definition": "NOT NULL position_no"
+  },
+  {
+    "table_name": "evaluation_recommendations",
+    "name": "evaluation_recommendations_question_id_fkey",
+    "definition": "FOREIGN KEY (question_id) REFERENCES questions(id)"
+  },
+  {
+    "table_name": "evaluation_recommendations",
+    "name": "evaluation_recommendations_question_id_not_null",
+    "definition": "NOT NULL question_id"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_concept_id_fkey",
+    "definition": "FOREIGN KEY (concept_id) REFERENCES concepts(id)"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_concept_id_not_null",
+    "definition": "NOT NULL concept_id"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_evaluation_id_not_null",
+    "definition": "NOT NULL evaluation_id"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_evaluation_id_priority_key",
+    "definition": "UNIQUE (evaluation_id, priority)"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_mastery_score_check",
+    "definition": "CHECK (((mastery_score >= (0)::numeric) AND (mastery_score <= (1)::numeric)))"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_name_snapshot_not_null",
+    "definition": "NOT NULL name_snapshot"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_owner_id_evaluation_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, evaluation_id) REFERENCES evaluation_results(owner_id, id)"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_pkey",
+    "definition": "PRIMARY KEY (evaluation_id, concept_id)"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_priority_check",
+    "definition": "CHECK ((priority > 0))"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_priority_not_null",
+    "definition": "NOT NULL priority"
+  },
+  {
+    "table_name": "evaluation_result_concepts",
+    "name": "evaluation_result_concepts_reason_not_null",
+    "definition": "NOT NULL reason"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "ck_eval_contract_008",
+    "definition": "CHECK (((((contract_version)::text = 'LEGACY_007'::text) AND (api_payload IS NULL) AND (rubric_version_id IS NOT NULL) AND ((status)::text = ANY ((ARRAY['ASSESSED'::character varying, 'NEEDS_REVIEW'::character varying, 'UNASSESSABLE'::character varying])::text[])) AND ((score_scale)::text = 'RUBRIC_3_LEVEL_V1'::text) AND (normalized_score IS NULL) AND valid_rubric_breakdown(score_breakdown) AND (((status)::text <> 'ASSESSED'::text) OR (jsonb_array_length(score_breakdown) > 0)) AND (((status)::text <> 'UNASSESSABLE'::text) OR (jsonb_array_length(score_breakdown) = 0))) OR (((contract_version)::text = 'W4_20261026'::text) AND (api_payload IS NOT NULL) AND (jsonb_typeof(api_payload) = 'object'::text) AND (transcription_version_id IS NOT NULL) AND (transcription_id IS NOT NULL) AND ((status)::text = ANY ((ARRAY['VALID'::character varying, 'NEEDS_REVIEW'::character varying, 'INVALID'::character varying])::text[])) AND ((score_scale)::text = 'SCORE_1_5'::text) AND (score_value IS NOT NULL) AND ((score_value >= (1)::numeric) AND (score_value <= (5)::numeric)) AND (grade IS NOT NULL) AND (grade = ANY (ARRAY['A'::bpchar, 'B'::bpchar, 'C'::bpchar])) AND (normalized_score IS NOT NULL) AND ((normalized_score >= (0)::numeric) AND (normalized_score <= (1)::numeric)) AND (feedback_text IS NOT NULL) AND (next_direction IS NOT NULL) AND (method IS NOT NULL) AND ((method)::text = ANY ((ARRAY['llm'::character varying, 'rule'::character varying])::text[])) AND (evaluator_version IS NOT NULL) AND (rubric_version IS NOT NULL))))"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "ck_eval_payload_008",
+    "definition": "CHECK (((jsonb_typeof(raw_output) = 'object'::text) AND (jsonb_typeof(feedback) = 'object'::text) AND (payload_sha256 ~ '^[0-9a-f]{64}$'::text) AND (jsonb_typeof(score_breakdown) = 'array'::text)))"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_completed_at_not_null",
+    "definition": "NOT NULL completed_at"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_contract_version_not_null",
+    "definition": "NOT NULL contract_version"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_feedback_not_null",
+    "definition": "NOT NULL feedback"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_job_id_key",
+    "definition": "UNIQUE (job_id)"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_job_id_not_null",
+    "definition": "NOT NULL job_id"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_owner_id_id_key",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_owner_id_submission_id_job_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id, job_id) REFERENCES processing_jobs(owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_owner_id_submission_id_transcription_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id, transcription_id) REFERENCES transcriptions(owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_payload_sha256_not_null",
+    "definition": "NOT NULL payload_sha256"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_raw_output_not_null",
+    "definition": "NOT NULL raw_output"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_rubric_version_id_fkey",
+    "definition": "FOREIGN KEY (rubric_version_id) REFERENCES rubric_versions(id)"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_score_breakdown_not_null",
+    "definition": "NOT NULL score_breakdown"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_score_scale_not_null",
+    "definition": "NOT NULL score_scale"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "evaluation_results_submission_id_not_null",
+    "definition": "NOT NULL submission_id"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "fk_eval_transcription_version_008",
+    "definition": "FOREIGN KEY (owner_id, submission_id, transcription_version_id) REFERENCES transcription_versions(owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "evaluation_results",
+    "name": "uq_eval_owner_version_008",
+    "definition": "UNIQUE (owner_id, id, transcription_version_id)"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_calculated_exp_check",
+    "definition": "CHECK ((calculated_exp >= 0))"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_calculated_exp_not_null",
+    "definition": "NOT NULL calculated_exp"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_calculation_inputs_check",
+    "definition": "CHECK ((jsonb_typeof(calculation_inputs) = 'object'::text))"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_calculation_inputs_not_null",
+    "definition": "NOT NULL calculation_inputs"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_check",
+    "definition": "CHECK ((granted_exp <= calculated_exp))"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_event_key_not_null",
+    "definition": "NOT NULL event_key"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_granted_exp_check",
+    "definition": "CHECK ((granted_exp >= 0))"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_granted_exp_not_null",
+    "definition": "NOT NULL granted_exp"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_owner_id_evaluation_result_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, evaluation_result_id) REFERENCES evaluation_results(owner_id, id)"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_owner_id_event_key_key",
+    "definition": "UNIQUE (owner_id, event_key)"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_policy_version_id_fkey",
+    "definition": "FOREIGN KEY (policy_version_id) REFERENCES policy_versions(id)"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_policy_version_id_not_null",
+    "definition": "NOT NULL policy_version_id"
+  },
+  {
+    "table_name": "exp_ledger",
+    "name": "exp_ledger_reward_date_not_null",
+    "definition": "NOT NULL reward_date"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "ck_file_assets_kind",
+    "definition": "CHECK (((asset_kind)::text = ANY (ARRAY[('SOURCE_PDF'::character varying)::text, ('SOURCE_IMAGE'::character varying)::text, ('NOTE_STROKES'::character varying)::text, ('RENDER_IMAGE'::character varying)::text, ('QUESTION_ASSET'::character varying)::text])))"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "ck_file_assets_mime",
+    "definition": "CHECK ((length(btrim((mime_type)::text)) > 0))"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "ck_file_assets_page_count",
+    "definition": "CHECK (((page_count IS NULL) OR (page_count > 0)))"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "ck_file_assets_ready_verified",
+    "definition": "CHECK ((((status)::text <> 'READY'::text) OR (verified_at IS NOT NULL)))"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "ck_file_assets_sha256",
+    "definition": "CHECK ((sha256 ~ '^[0-9A-Fa-f]{64}$'::text))"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "ck_file_assets_size",
+    "definition": "CHECK ((byte_size > 0))"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "ck_file_assets_status",
+    "definition": "CHECK (((status)::text = ANY (ARRAY[('UPLOADING'::character varying)::text, ('READY'::character varying)::text, ('FAILED'::character varying)::text, ('DELETING'::character varying)::text, ('DELETED'::character varying)::text])))"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "ck_file_assets_storage_key",
+    "definition": "CHECK ((length(btrim(storage_key)) > 0))"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "ck_file_assets_visibility_owner",
+    "definition": "CHECK (((((visibility)::text = 'PRIVATE'::text) AND (owner_id IS NOT NULL)) OR (((visibility)::text = 'SHARED'::text) AND (owner_id IS NULL))))"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_asset_kind_not_null",
+    "definition": "NOT NULL asset_kind"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_byte_size_not_null",
+    "definition": "NOT NULL byte_size"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_mime_type_not_null",
+    "definition": "NOT NULL mime_type"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_sha256_not_null",
+    "definition": "NOT NULL sha256"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_storage_key_not_null",
+    "definition": "NOT NULL storage_key"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "file_assets_visibility_not_null",
+    "definition": "NOT NULL visibility"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "uq_file_assets_owner_id_id",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "file_assets",
+    "name": "uq_file_assets_storage_key",
+    "definition": "UNIQUE (storage_key)"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "ck_learning_sessions_timer",
+    "definition": "CHECK (((((timer_status)::text = 'CREATED'::text) AND (started_at IS NULL) AND (ended_at IS NULL) AND (active_segment_started_at IS NULL) AND (active_seconds = 0)) OR (((timer_status)::text = 'IN_PROGRESS'::text) AND (started_at IS NOT NULL) AND (ended_at IS NULL) AND (active_segment_started_at IS NOT NULL)) OR (((timer_status)::text = 'PAUSED'::text) AND (started_at IS NOT NULL) AND (ended_at IS NULL) AND (active_segment_started_at IS NULL)) OR (((timer_status)::text = 'FINISHED'::text) AND (started_at IS NOT NULL) AND (ended_at IS NOT NULL) AND (active_segment_started_at IS NULL))))"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "fk_learning_sessions_subject_unit",
+    "definition": "FOREIGN KEY (subject_id, unit_id) REFERENCES learning_units(subject_id, id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_active_seconds_check",
+    "definition": "CHECK ((active_seconds >= 0))"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_active_seconds_not_null",
+    "definition": "NOT NULL active_seconds"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_session_kind_check",
+    "definition": "CHECK (((session_kind)::text = 'FILE_STUDY'::text))"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_session_kind_not_null",
+    "definition": "NOT NULL session_kind"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_subject_id_fkey",
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_subject_id_not_null",
+    "definition": "NOT NULL subject_id"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_timer_status_check",
+    "definition": "CHECK (((timer_status)::text = ANY ((ARRAY['CREATED'::character varying, 'IN_PROGRESS'::character varying, 'PAUSED'::character varying, 'FINISHED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_timer_status_not_null",
+    "definition": "NOT NULL timer_status"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_timezone_snapshot_not_null",
+    "definition": "NOT NULL timezone_snapshot"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_unit_id_fkey",
+    "definition": "FOREIGN KEY (unit_id) REFERENCES learning_units(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_updated_at_not_null",
+    "definition": "NOT NULL updated_at"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_workflow_status_check",
+    "definition": "CHECK (((workflow_status)::text = ANY ((ARRAY['IN_PROGRESS'::character varying, 'COMPLETED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "learning_sessions_workflow_status_not_null",
+    "definition": "NOT NULL workflow_status"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "uq_learning_sessions_owner_client_start",
+    "definition": "UNIQUE (owner_id, client_start_id)"
+  },
+  {
+    "table_name": "learning_sessions",
+    "name": "uq_learning_sessions_owner_id_id",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "ck_learning_units_code",
+    "definition": "CHECK ((length(btrim((code)::text)) > 0))"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "ck_learning_units_name",
+    "definition": "CHECK ((length(btrim((name)::text)) > 0))"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "ck_learning_units_parent_self",
+    "definition": "CHECK (((parent_unit_id IS NULL) OR (parent_unit_id <> id)))"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_code_not_null",
+    "definition": "NOT NULL code"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_is_active_not_null",
+    "definition": "NOT NULL is_active"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_name_not_null",
+    "definition": "NOT NULL name"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_parent_unit_id_fkey",
+    "definition": "FOREIGN KEY (parent_unit_id) REFERENCES learning_units(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_sort_order_not_null",
+    "definition": "NOT NULL sort_order"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_subject_id_fkey",
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "learning_units_subject_id_not_null",
+    "definition": "NOT NULL subject_id"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "uq_learning_units_subject_id_code",
+    "definition": "UNIQUE (subject_id, code)"
+  },
+  {
+    "table_name": "learning_units",
+    "name": "uq_learning_units_subject_id_id",
+    "definition": "UNIQUE (subject_id, id)"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_parameters_check",
+    "definition": "CHECK ((jsonb_typeof(parameters) = 'object'::text))"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_parameters_not_null",
+    "definition": "NOT NULL parameters"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_policy_type_check",
+    "definition": "CHECK (((policy_type)::text = ANY ((ARRAY['EXP'::character varying, 'LEVEL'::character varying, 'REVIEW'::character varying])::text[])))"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_policy_type_not_null",
+    "definition": "NOT NULL policy_type"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_policy_type_version_no_key",
+    "definition": "UNIQUE (policy_type, version_no)"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_status_check",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'ACTIVE'::character varying, 'RETIRED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_version_no_check",
+    "definition": "CHECK ((version_no > 0))"
+  },
+  {
+    "table_name": "policy_versions",
+    "name": "policy_versions_version_no_not_null",
+    "definition": "NOT NULL version_no"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "fk_job_transcription",
+    "definition": "FOREIGN KEY (owner_id, submission_id, transcription_id) REFERENCES transcriptions(owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_attempt_count_check",
+    "definition": "CHECK ((attempt_count >= 0))"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_attempt_count_not_null",
+    "definition": "NOT NULL attempt_count"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_check",
+    "definition": "CHECK ((((status)::text = 'RUNNING'::text) = ((lease_token IS NOT NULL) AND (lease_expires_at IS NOT NULL))))"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_check1",
+    "definition": "CHECK ((((status)::text = ANY ((ARRAY['SUCCEEDED'::character varying, 'FAILED'::character varying, 'CANCELLED'::character varying])::text[])) = (finished_at IS NOT NULL)))"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_check2",
+    "definition": "CHECK ((((job_kind)::text = 'EVALUATION'::text) OR (rubric_version_id IS NULL)))"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_client_request_id_not_null",
+    "definition": "NOT NULL client_request_id"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_input_sha256_check",
+    "definition": "CHECK ((input_sha256 ~ '^[0-9a-f]{64}$'::text))"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_input_sha256_not_null",
+    "definition": "NOT NULL input_sha256"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_job_kind_check",
+    "definition": "CHECK (((job_kind)::text = ANY ((ARRAY['TRANSCRIPTION'::character varying, 'EVALUATION'::character varying])::text[])))"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_job_kind_not_null",
+    "definition": "NOT NULL job_kind"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_owner_id_client_request_id_key",
+    "definition": "UNIQUE (owner_id, client_request_id)"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_owner_id_id_key",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_owner_id_submission_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id) REFERENCES artifact_submissions(owner_id, id)"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_owner_id_submission_id_id_key",
+    "definition": "UNIQUE (owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_rubric_version_id_fkey",
+    "definition": "FOREIGN KEY (rubric_version_id) REFERENCES rubric_versions(id)"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_status_check",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['WAITING_INTEGRATION'::character varying, 'QUEUED'::character varying, 'RUNNING'::character varying, 'SUCCEEDED'::character varying, 'FAILED'::character varying, 'CANCELLED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_submission_id_not_null",
+    "definition": "NOT NULL submission_id"
+  },
+  {
+    "table_name": "processing_jobs",
+    "name": "processing_jobs_updated_at_not_null",
+    "definition": "NOT NULL updated_at"
+  },
+  {
+    "table_name": "question_version_concepts",
+    "name": "question_version_concepts_concept_id_fkey",
+    "definition": "FOREIGN KEY (concept_id) REFERENCES concepts(id)"
+  },
+  {
+    "table_name": "question_version_concepts",
+    "name": "question_version_concepts_concept_id_not_null",
+    "definition": "NOT NULL concept_id"
+  },
+  {
+    "table_name": "question_version_concepts",
+    "name": "question_version_concepts_pkey",
+    "definition": "PRIMARY KEY (question_version_id, concept_id)"
+  },
+  {
+    "table_name": "question_version_concepts",
+    "name": "question_version_concepts_question_version_id_fkey",
+    "definition": "FOREIGN KEY (question_version_id) REFERENCES question_versions(id)"
+  },
+  {
+    "table_name": "question_version_concepts",
+    "name": "question_version_concepts_question_version_id_not_null",
+    "definition": "NOT NULL question_version_id"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_answer_spec_check",
+    "definition": "CHECK ((jsonb_typeof(answer_spec) = 'object'::text))"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_answer_spec_not_null",
+    "definition": "NOT NULL answer_spec"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_choices_check",
+    "definition": "CHECK ((jsonb_typeof(choices) = 'array'::text))"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_choices_not_null",
+    "definition": "NOT NULL choices"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_format_check",
+    "definition": "CHECK (((format)::text = ANY ((ARRAY['INTEGER'::character varying, 'CHOICE'::character varying])::text[])))"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_format_not_null",
+    "definition": "NOT NULL format"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_payload_sha256_check",
+    "definition": "CHECK ((payload_sha256 ~ '^[0-9a-f]{64}$'::text))"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_payload_sha256_not_null",
+    "definition": "NOT NULL payload_sha256"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_prompt_text_check",
+    "definition": "CHECK ((length(TRIM(BOTH FROM prompt_text)) > 0))"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_prompt_text_not_null",
+    "definition": "NOT NULL prompt_text"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_question_id_fkey",
+    "definition": "FOREIGN KEY (question_id) REFERENCES questions(id)"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_question_id_id_key",
+    "definition": "UNIQUE (question_id, id)"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_question_id_not_null",
+    "definition": "NOT NULL question_id"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_question_id_version_no_key",
+    "definition": "UNIQUE (question_id, version_no)"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_source_correct_rate_check",
+    "definition": "CHECK (((source_correct_rate >= (0)::numeric) AND (source_correct_rate <= (1)::numeric)))"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_subject_id_fkey",
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id)"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_subject_id_not_null",
+    "definition": "NOT NULL subject_id"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_subject_id_unit_id_fkey",
+    "definition": "FOREIGN KEY (subject_id, unit_id) REFERENCES learning_units(subject_id, id)"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_version_no_check",
+    "definition": "CHECK ((version_no > 0))"
+  },
+  {
+    "table_name": "question_versions",
+    "name": "question_versions_version_no_not_null",
+    "definition": "NOT NULL version_no"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_exam_source_check",
+    "definition": "CHECK (((exam_source)::text = ANY ((ARRAY['KICE'::character varying, 'EDU_OFFICE'::character varying, 'OTHER_PAST'::character varying, 'AI_GENERATED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_source_key_key",
+    "definition": "UNIQUE (source_key)"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_source_key_not_null",
+    "definition": "NOT NULL source_key"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_source_metadata_check",
+    "definition": "CHECK ((jsonb_typeof(source_metadata) = 'object'::text))"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_source_metadata_not_null",
+    "definition": "NOT NULL source_metadata"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_source_type_check",
+    "definition": "CHECK (((source_type)::text = ANY ((ARRAY['OFFICIAL'::character varying, 'AI_PREGENERATED'::character varying, 'AUTHORED'::character varying, 'TEST_FIXTURE'::character varying])::text[])))"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_source_type_not_null",
+    "definition": "NOT NULL source_type"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_status_check",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'ACTIVE'::character varying, 'RETIRED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "questions",
+    "name": "questions_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_concept_id_fkey",
+    "definition": "FOREIGN KEY (concept_id) REFERENCES concepts(id)"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_input_seconds_check",
+    "definition": "CHECK ((input_seconds >= 0))"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_owner_id_recall_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, recall_id) REFERENCES recall_attempts(owner_id, id)"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_question_no_check",
+    "definition": "CHECK ((question_no > 0))"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_question_no_not_null",
+    "definition": "NOT NULL question_no"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_question_text_not_null",
+    "definition": "NOT NULL question_text"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_recall_id_not_null",
+    "definition": "NOT NULL recall_id"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_recall_id_question_no_key",
+    "definition": "UNIQUE (recall_id, question_no)"
+  },
+  {
+    "table_name": "recall_answers",
+    "name": "recall_answers_verdict_check",
+    "definition": "CHECK (((verdict)::text = ANY ((ARRAY['CORRECT'::character varying, 'PARTIAL'::character varying, 'INCORRECT'::character varying, 'BLANK'::character varying])::text[])))"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "ck_recall_counts_008",
+    "definition": "CHECK ((correct_count <= answered_count))"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "fk_recall_session_submission_008",
+    "definition": "FOREIGN KEY (owner_id, session_id, submission_id) REFERENCES artifact_submissions(owner_id, session_id, id)"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_accuracy_check",
+    "definition": "CHECK (((accuracy >= (0)::numeric) AND (accuracy <= (1)::numeric)))"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_answered_count_check",
+    "definition": "CHECK ((answered_count >= 0))"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_check",
+    "definition": "CHECK ((((status)::text = 'READY'::text) = (submitted_at IS NULL)))"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_check1",
+    "definition": "CHECK ((((status)::text = 'EVALUATED'::text) OR (accuracy IS NULL)))"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_client_request_id_not_null",
+    "definition": "NOT NULL client_request_id"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_contract_version_not_null",
+    "definition": "NOT NULL contract_version"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_correct_count_check",
+    "definition": "CHECK ((correct_count >= 0))"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_owner_id_client_request_id_key",
+    "definition": "UNIQUE (owner_id, client_request_id)"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_owner_id_id_key",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_owner_id_submission_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id) REFERENCES artifact_submissions(owner_id, id)"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_owner_id_submission_id_transcription_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id, transcription_id) REFERENCES transcriptions(owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_set_no_check",
+    "definition": "CHECK (((set_no >= 1) AND (set_no <= 2)))"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_status_check",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['READY'::character varying, 'SUBMITTED'::character varying, 'EVALUATED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "recall_attempts",
+    "name": "recall_attempts_submission_id_not_null",
+    "definition": "NOT NULL submission_id"
+  },
+  {
+    "table_name": "recall_missing_concepts",
+    "name": "recall_missing_concepts_concept_id_fkey",
+    "definition": "FOREIGN KEY (concept_id) REFERENCES concepts(id)"
+  },
+  {
+    "table_name": "recall_missing_concepts",
+    "name": "recall_missing_concepts_concept_id_not_null",
+    "definition": "NOT NULL concept_id"
+  },
+  {
+    "table_name": "recall_missing_concepts",
+    "name": "recall_missing_concepts_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "recall_missing_concepts",
+    "name": "recall_missing_concepts_owner_id_recall_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, recall_id) REFERENCES recall_attempts(owner_id, id)"
+  },
+  {
+    "table_name": "recall_missing_concepts",
+    "name": "recall_missing_concepts_pkey",
+    "definition": "PRIMARY KEY (recall_id, concept_id)"
+  },
+  {
+    "table_name": "recall_missing_concepts",
+    "name": "recall_missing_concepts_recall_id_not_null",
+    "definition": "NOT NULL recall_id"
+  },
+  {
+    "table_name": "review_task_runs",
+    "name": "review_task_runs_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "review_task_runs",
+    "name": "review_task_runs_owner_id_review_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, review_id) REFERENCES review_tasks(owner_id, id)"
+  },
+  {
+    "table_name": "review_task_runs",
+    "name": "review_task_runs_owner_id_run_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, run_id) REFERENCES assessment_runs(owner_id, id)"
+  },
+  {
+    "table_name": "review_task_runs",
+    "name": "review_task_runs_pkey",
+    "definition": "PRIMARY KEY (review_id, run_id)"
+  },
+  {
+    "table_name": "review_task_runs",
+    "name": "review_task_runs_review_id_not_null",
+    "definition": "NOT NULL review_id"
+  },
+  {
+    "table_name": "review_task_runs",
+    "name": "review_task_runs_run_id_key",
+    "definition": "UNIQUE (run_id)"
+  },
+  {
+    "table_name": "review_task_runs",
+    "name": "review_task_runs_run_id_not_null",
+    "definition": "NOT NULL run_id"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "fk_review_recall_008",
+    "definition": "FOREIGN KEY (owner_id, source_recall_id) REFERENCES recall_attempts(owner_id, id)"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_check",
+    "definition": "CHECK ((((status)::text = 'COMPLETED'::text) = (completed_at IS NOT NULL)))"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_concept_id_fkey",
+    "definition": "FOREIGN KEY (concept_id) REFERENCES concepts(id)"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_concept_id_not_null",
+    "definition": "NOT NULL concept_id"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_cycle_no_check",
+    "definition": "CHECK ((cycle_no >= 1))"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_due_at_not_null",
+    "definition": "NOT NULL due_at"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_origin_check",
+    "definition": "CHECK (((origin)::text = ANY ((ARRAY['EVAL_WEAK'::character varying, 'RECALL_MISSING'::character varying, 'STUDIED_TODAY'::character varying])::text[])))"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_owner_id_id_key",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_owner_id_previous_task_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, previous_task_id) REFERENCES review_tasks(owner_id, id)"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_owner_id_source_result_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, source_result_id) REFERENCES evaluation_results(owner_id, id)"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_policy_version_not_null",
+    "definition": "NOT NULL policy_version"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_stage_index_check",
+    "definition": "CHECK ((stage_index >= 0))"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_stage_index_not_null",
+    "definition": "NOT NULL stage_index"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_status_check",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['SCHEDULED'::character varying, 'COMPLETED'::character varying, 'CANCELLED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "review_tasks",
+    "name": "review_tasks_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_code_not_null",
+    "definition": "NOT NULL code"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_code_version_no_key",
+    "definition": "UNIQUE (code, version_no)"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_criteria_check",
+    "definition": "CHECK ((jsonb_typeof(criteria) = 'array'::text))"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_criteria_not_null",
+    "definition": "NOT NULL criteria"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_score_scale_check",
+    "definition": "CHECK (((score_scale)::text = 'RUBRIC_3_LEVEL_V1'::text))"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_score_scale_not_null",
+    "definition": "NOT NULL score_scale"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_status_check",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'ACTIVE'::character varying, 'RETIRED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_version_no_check",
+    "definition": "CHECK ((version_no > 0))"
+  },
+  {
+    "table_name": "rubric_versions",
+    "name": "rubric_versions_version_no_not_null",
+    "definition": "NOT NULL version_no"
+  },
+  {
+    "table_name": "session_activity_segments",
+    "name": "session_activity_segments_check",
+    "definition": "CHECK (((ended_at IS NULL) OR (ended_at >= started_at)))"
+  },
+  {
+    "table_name": "session_activity_segments",
+    "name": "session_activity_segments_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "session_activity_segments",
+    "name": "session_activity_segments_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "session_activity_segments",
+    "name": "session_activity_segments_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "session_activity_segments",
+    "name": "session_activity_segments_owner_id_session_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, session_id) REFERENCES learning_sessions(owner_id, id)"
+  },
+  {
+    "table_name": "session_activity_segments",
+    "name": "session_activity_segments_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "session_activity_segments",
+    "name": "session_activity_segments_session_id_not_null",
+    "definition": "NOT NULL session_id"
+  },
+  {
+    "table_name": "session_activity_segments",
+    "name": "session_activity_segments_session_id_started_at_key",
+    "definition": "UNIQUE (session_id, started_at)"
+  },
+  {
+    "table_name": "session_activity_segments",
+    "name": "session_activity_segments_started_at_not_null",
+    "definition": "NOT NULL started_at"
+  },
+  {
+    "table_name": "subjects",
+    "name": "ck_subjects_code",
+    "definition": "CHECK ((length(btrim((code)::text)) > 0))"
+  },
+  {
+    "table_name": "subjects",
+    "name": "ck_subjects_name",
+    "definition": "CHECK ((length(btrim((name)::text)) > 0))"
+  },
+  {
+    "table_name": "subjects",
+    "name": "subjects_code_not_null",
+    "definition": "NOT NULL code"
+  },
+  {
+    "table_name": "subjects",
+    "name": "subjects_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "subjects",
+    "name": "subjects_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "subjects",
+    "name": "subjects_is_active_not_null",
+    "definition": "NOT NULL is_active"
+  },
+  {
+    "table_name": "subjects",
+    "name": "subjects_name_not_null",
+    "definition": "NOT NULL name"
+  },
+  {
+    "table_name": "subjects",
+    "name": "subjects_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "subjects",
+    "name": "uq_subjects_code",
+    "definition": "UNIQUE (code)"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "fk_submission_files_owner_asset",
+    "definition": "FOREIGN KEY (owner_id, file_asset_id) REFERENCES file_assets(owner_id, id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "fk_submission_files_owner_submission",
+    "definition": "FOREIGN KEY (owner_id, submission_id) REFERENCES artifact_submissions(owner_id, id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_file_asset_id_not_null",
+    "definition": "NOT NULL file_asset_id"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_file_order_check",
+    "definition": "CHECK ((file_order >= 1))"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_file_order_not_null",
+    "definition": "NOT NULL file_order"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_selected_pages_check",
+    "definition": "CHECK (((jsonb_typeof(selected_pages) = 'array'::text) AND (jsonb_array_length(selected_pages) > 0)))"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_selected_pages_not_null",
+    "definition": "NOT NULL selected_pages"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "submission_files_submission_id_not_null",
+    "definition": "NOT NULL submission_id"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "uq_submission_files_asset",
+    "definition": "UNIQUE (submission_id, file_asset_id)"
+  },
+  {
+    "table_name": "submission_files",
+    "name": "uq_submission_files_order",
+    "definition": "UNIQUE (submission_id, file_order)"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_file_asset_id_not_null",
+    "definition": "NOT NULL file_asset_id"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_mime_type_check",
+    "definition": "CHECK (((mime_type)::text = ANY ((ARRAY['application/pdf'::character varying, 'image/jpeg'::character varying, 'image/png'::character varying])::text[])))"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_mime_type_not_null",
+    "definition": "NOT NULL mime_type"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_owner_id_file_asset_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, file_asset_id) REFERENCES file_assets(owner_id, id)"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_owner_id_submission_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id) REFERENCES artifact_submissions(owner_id, id)"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_owner_id_submission_id_page_no_key",
+    "definition": "UNIQUE (owner_id, submission_id, page_no)"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_page_in_file_check",
+    "definition": "CHECK ((page_in_file > 0))"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_page_in_file_not_null",
+    "definition": "NOT NULL page_in_file"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_page_no_check",
+    "definition": "CHECK (((page_no >= 1) AND (page_no <= 20)))"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_page_no_not_null",
+    "definition": "NOT NULL page_no"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_pkey",
+    "definition": "PRIMARY KEY (submission_id, page_no)"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_submission_id_file_asset_id_fkey",
+    "definition": "FOREIGN KEY (submission_id, file_asset_id) REFERENCES submission_files(submission_id, file_asset_id)"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_submission_id_file_asset_id_page_in_file_key",
+    "definition": "UNIQUE (submission_id, file_asset_id, page_in_file)"
+  },
+  {
+    "table_name": "submission_pages",
+    "name": "submission_pages_submission_id_not_null",
+    "definition": "NOT NULL submission_id"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_block_key_check",
+    "definition": "CHECK (((block_key)::text ~ '^p[0-9]+-b[0-9]+$'::text))"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_block_key_not_null",
+    "definition": "NOT NULL block_key"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_block_kind_check",
+    "definition": "CHECK (((block_kind)::text = ANY ((ARRAY['PRINTED'::character varying, 'STUDENT'::character varying])::text[])))"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_block_kind_not_null",
+    "definition": "NOT NULL block_kind"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_check",
+    "definition": "CHECK (((split_part(SUBSTRING(block_key FROM 2), '-'::text, 1))::integer = page_no))"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_content_not_null",
+    "definition": "NOT NULL content"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_edited_not_null",
+    "definition": "NOT NULL edited"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_item_index_check",
+    "definition": "CHECK ((item_index >= 0))"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_item_index_not_null",
+    "definition": "NOT NULL item_index"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_low_confidence_not_null",
+    "definition": "NOT NULL low_confidence"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_owner_id_version_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, version_id) REFERENCES transcription_versions(owner_id, id)"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_page_no_not_null",
+    "definition": "NOT NULL page_no"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_pkey",
+    "definition": "PRIMARY KEY (version_id, block_key)"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_version_id_not_null",
+    "definition": "NOT NULL version_id"
+  },
+  {
+    "table_name": "transcription_blocks",
+    "name": "transcription_blocks_version_id_page_no_fkey",
+    "definition": "FOREIGN KEY (version_id, page_no) REFERENCES transcription_pages(version_id, page_no)"
+  },
+  {
+    "table_name": "transcription_confirmations",
+    "name": "transcription_confirmations_confirmed_at_not_null",
+    "definition": "NOT NULL confirmed_at"
+  },
+  {
+    "table_name": "transcription_confirmations",
+    "name": "transcription_confirmations_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "transcription_confirmations",
+    "name": "transcription_confirmations_owner_id_version_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, version_id) REFERENCES transcription_versions(owner_id, id)"
+  },
+  {
+    "table_name": "transcription_confirmations",
+    "name": "transcription_confirmations_pkey",
+    "definition": "PRIMARY KEY (version_id)"
+  },
+  {
+    "table_name": "transcription_confirmations",
+    "name": "transcription_confirmations_version_id_not_null",
+    "definition": "NOT NULL version_id"
+  },
+  {
+    "table_name": "transcription_pages",
+    "name": "transcription_pages_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "transcription_pages",
+    "name": "transcription_pages_owner_id_submission_id_page_no_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id, page_no) REFERENCES submission_pages(owner_id, submission_id, page_no)"
+  },
+  {
+    "table_name": "transcription_pages",
+    "name": "transcription_pages_owner_id_submission_id_version_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id, version_id) REFERENCES transcription_versions(owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "transcription_pages",
+    "name": "transcription_pages_page_no_not_null",
+    "definition": "NOT NULL page_no"
+  },
+  {
+    "table_name": "transcription_pages",
+    "name": "transcription_pages_pkey",
+    "definition": "PRIMARY KEY (version_id, page_no)"
+  },
+  {
+    "table_name": "transcription_pages",
+    "name": "transcription_pages_submission_id_not_null",
+    "definition": "NOT NULL submission_id"
+  },
+  {
+    "table_name": "transcription_pages",
+    "name": "transcription_pages_version_id_not_null",
+    "definition": "NOT NULL version_id"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_api_payload_check",
+    "definition": "CHECK ((jsonb_typeof(api_payload) = 'object'::text))"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_api_payload_not_null",
+    "definition": "NOT NULL api_payload"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_low_confidence_count_check",
+    "definition": "CHECK ((low_confidence_count >= 0))"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_low_confidence_count_not_null",
+    "definition": "NOT NULL low_confidence_count"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_owner_id_id_key",
+    "definition": "UNIQUE (owner_id, id)"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_owner_id_submission_id_id_key",
+    "definition": "UNIQUE (owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_owner_id_submission_id_transcriptio_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id, transcription_id) REFERENCES transcriptions(owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_payload_sha256_check",
+    "definition": "CHECK ((payload_sha256 ~ '^[0-9a-f]{64}$'::text))"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_payload_sha256_not_null",
+    "definition": "NOT NULL payload_sha256"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_quality_flags_check",
+    "definition": "CHECK ((jsonb_typeof(quality_flags) = 'array'::text))"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_quality_flags_not_null",
+    "definition": "NOT NULL quality_flags"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_source_kind_check",
+    "definition": "CHECK (((source_kind)::text = ANY ((ARRAY['OCR'::character varying, 'USER_EDIT'::character varying, 'VERIFIED_CORRECTION'::character varying])::text[])))"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_source_kind_not_null",
+    "definition": "NOT NULL source_kind"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_status_check",
+    "definition": "CHECK (((status)::text = ANY ((ARRAY['QUEUED'::character varying, 'PROCESSING'::character varying, 'COMPLETED'::character varying, 'FAILED'::character varying])::text[])))"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_submission_id_not_null",
+    "definition": "NOT NULL submission_id"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_transcription_id_not_null",
+    "definition": "NOT NULL transcription_id"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_transcription_id_version_no_key",
+    "definition": "UNIQUE (transcription_id, version_no)"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_version_no_check",
+    "definition": "CHECK ((version_no > 0))"
+  },
+  {
+    "table_name": "transcription_versions",
+    "name": "transcription_versions_version_no_not_null",
+    "definition": "NOT NULL version_no"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_job_id_key",
+    "definition": "UNIQUE (job_id)"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_job_id_not_null",
+    "definition": "NOT NULL job_id"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_owner_id_submission_id_id_key",
+    "definition": "UNIQUE (owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_owner_id_submission_id_job_id_fkey",
+    "definition": "FOREIGN KEY (owner_id, submission_id, job_id) REFERENCES processing_jobs(owner_id, submission_id, id)"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_payload_sha256_check",
+    "definition": "CHECK ((payload_sha256 ~ '^[0-9a-f]{64}$'::text))"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_payload_sha256_not_null",
+    "definition": "NOT NULL payload_sha256"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_raw_output_check",
+    "definition": "CHECK ((jsonb_typeof(raw_output) = 'object'::text))"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_raw_output_not_null",
+    "definition": "NOT NULL raw_output"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_schema_version_not_null",
+    "definition": "NOT NULL schema_version"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_submission_id_not_null",
+    "definition": "NOT NULL submission_id"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_submission_id_version_no_key",
+    "definition": "UNIQUE (submission_id, version_no)"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_version_no_check",
+    "definition": "CHECK ((version_no > 0))"
+  },
+  {
+    "table_name": "transcriptions",
+    "name": "transcriptions_version_no_not_null",
+    "definition": "NOT NULL version_no"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "ck_user_consents_actor",
+    "definition": "CHECK (((actor_type)::text = ANY (ARRAY[('SELF'::character varying)::text, ('GUARDIAN'::character varying)::text])))"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "ck_user_consents_notice",
+    "definition": "CHECK ((length(btrim((notice_version)::text)) > 0))"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "ck_user_consents_purpose",
+    "definition": "CHECK ((length(btrim((purpose_code)::text)) > 0))"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "ck_user_consents_status",
+    "definition": "CHECK (((status)::text = ANY (ARRAY[('PENDING'::character varying)::text, ('VERIFIED'::character varying)::text, ('WITHDRAWN'::character varying)::text, ('REJECTED'::character varying)::text])))"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "user_consents_actor_type_not_null",
+    "definition": "NOT NULL actor_type"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "user_consents_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "user_consents_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "user_consents_notice_version_not_null",
+    "definition": "NOT NULL notice_version"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "user_consents_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "user_consents_purpose_code_not_null",
+    "definition": "NOT NULL purpose_code"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "user_consents_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "user_consents_user_id_fkey",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT"
+  },
+  {
+    "table_name": "user_consents",
+    "name": "user_consents_user_id_not_null",
+    "definition": "NOT NULL user_id"
+  },
+  {
+    "table_name": "user_growth",
+    "name": "user_growth_check",
+    "definition": "CHECK (((level_no IS NULL) = (level_policy_id IS NULL)))"
+  },
+  {
+    "table_name": "user_growth",
+    "name": "user_growth_level_no_check",
+    "definition": "CHECK ((level_no > 0))"
+  },
+  {
+    "table_name": "user_growth",
+    "name": "user_growth_level_policy_id_fkey",
+    "definition": "FOREIGN KEY (level_policy_id) REFERENCES policy_versions(id)"
+  },
+  {
+    "table_name": "user_growth",
+    "name": "user_growth_owner_id_fkey",
+    "definition": "FOREIGN KEY (owner_id) REFERENCES users(id)"
+  },
+  {
+    "table_name": "user_growth",
+    "name": "user_growth_owner_id_not_null",
+    "definition": "NOT NULL owner_id"
+  },
+  {
+    "table_name": "user_growth",
+    "name": "user_growth_pkey",
+    "definition": "PRIMARY KEY (owner_id)"
+  },
+  {
+    "table_name": "user_growth",
+    "name": "user_growth_total_exp_check",
+    "definition": "CHECK ((total_exp >= 0))"
+  },
+  {
+    "table_name": "user_growth",
+    "name": "user_growth_total_exp_not_null",
+    "definition": "NOT NULL total_exp"
+  },
+  {
+    "table_name": "user_growth",
+    "name": "user_growth_updated_at_not_null",
+    "definition": "NOT NULL updated_at"
+  },
+  {
+    "table_name": "users",
+    "name": "ck_users_age_group",
+    "definition": "CHECK (((age_group)::text = ANY (ARRAY[('UNDER_14'::character varying)::text, ('AGE_14_PLUS'::character varying)::text, ('UNKNOWN'::character varying)::text])))"
+  },
+  {
+    "table_name": "users",
+    "name": "ck_users_character_config",
+    "definition": "CHECK ((jsonb_typeof(character_config) = 'object'::text))"
+  },
+  {
+    "table_name": "users",
+    "name": "ck_users_nickname",
+    "definition": "CHECK ((length(btrim((nickname)::text)) > 0))"
+  },
+  {
+    "table_name": "users",
+    "name": "ck_users_role",
+    "definition": "CHECK (((role)::text = ANY (ARRAY[('LEARNER'::character varying)::text, ('OPERATOR'::character varying)::text])))"
+  },
+  {
+    "table_name": "users",
+    "name": "ck_users_status",
+    "definition": "CHECK (((status)::text = ANY (ARRAY[('PENDING'::character varying)::text, ('ACTIVE'::character varying)::text, ('DISABLED'::character varying)::text, ('DELETION_REQUESTED'::character varying)::text])))"
+  },
+  {
+    "table_name": "users",
+    "name": "ck_users_timezone",
+    "definition": "CHECK ((length(btrim((timezone)::text)) > 0))"
+  },
+  {
+    "table_name": "users",
+    "name": "users_age_group_not_null",
+    "definition": "NOT NULL age_group"
+  },
+  {
+    "table_name": "users",
+    "name": "users_character_config_not_null",
+    "definition": "NOT NULL character_config"
+  },
+  {
+    "table_name": "users",
+    "name": "users_created_at_not_null",
+    "definition": "NOT NULL created_at"
+  },
+  {
+    "table_name": "users",
+    "name": "users_id_not_null",
+    "definition": "NOT NULL id"
+  },
+  {
+    "table_name": "users",
+    "name": "users_nickname_not_null",
+    "definition": "NOT NULL nickname"
+  },
+  {
+    "table_name": "users",
+    "name": "users_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "table_name": "users",
+    "name": "users_role_not_null",
+    "definition": "NOT NULL role"
+  },
+  {
+    "table_name": "users",
+    "name": "users_status_not_null",
+    "definition": "NOT NULL status"
+  },
+  {
+    "table_name": "users",
+    "name": "users_timezone_not_null",
+    "definition": "NOT NULL timezone"
+  },
+  {
+    "table_name": "users",
+    "name": "users_updated_at_not_null",
+    "definition": "NOT NULL updated_at"
+  }
+]

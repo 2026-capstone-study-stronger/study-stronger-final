@@ -1,0 +1,806 @@
+{
+ "_설명": "오개념 사전 (미적분Ⅰ) 초안. 피드백의 '착각 진단'과 반례는 이 사전에 있는 것만 쓴다. counterexample.claims는 SymPy 식으로, check_misconceptions가 모두 참인지 검사한다. 계산 실수(CALCULATION_ERROR)는 오개념으로 보지 않아 항목을 두지 않는다.",
+ "version": "v0.1 (2026-11-01, 대경 초안 + 승준 패키지 대표오류 반영 · 승준 검토 전)",
+ "source": "04_개념사전/평가요소표_미적분1_v0의 common_error 열을 바탕으로 확장",
+ "fields": {
+  "id": "MC-<단원>-<번호>",
+  "conceptCode": "개념 코드",
+  "errorType": "이 착각이 채점에서 어떤 오류 유형으로 잡히는지",
+  "studentBelief": "학생이 믿는 틀린 규칙 (한 문장)",
+  "counterexample.text": "반례 설명",
+  "counterexample.claims": "반례가 참임을 보이는 SymPy 식 (모두 True여야 함)",
+  "principle": "원리 한 문장",
+  "habit": "습관 문장",
+  "reviewPoint": "다시 볼 교과서 내용",
+  "signals": "풀이에서 이 착각을 의심할 단서 (AI 참고용)",
+  "status": "DRAFT/CHECKED",
+  "standardCode": "2022 개정 성취기준 코드 (승준 패키지와 연결)",
+  "source": "어디서 온 항목인지"
+ },
+ "items": [
+  {
+   "id": "MC-LIM-01",
+   "conceptCode": "MATH-2022-CAL1-LIMIT-001",
+   "standardCode": "12미적Ⅰ-01-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "한쪽 극한만 보고 극한값 단정",
+   "studentBelief": "한쪽에서 다가간 값이 곧 극한값이다",
+   "counterexample": {
+    "text": "f(x)=|x|/x 는 x→0+ 에서 1, x→0- 에서 -1 로 다가가므로 x→0 극한은 없다.",
+    "claims": [
+     "Eq(limit(Abs(x)/x, x, 0, '+'), 1)",
+     "Eq(limit(Abs(x)/x, x, 0, '-'), -1)"
+    ]
+   },
+   "principle": "극한값은 좌극한과 우극한이 같을 때만 존재한다.",
+   "habit": "x→a 극한은 왼쪽·오른쪽 값을 따로 적고 비교한다.",
+   "reviewPoint": "함수의 극한: 좌극한과 우극한",
+   "signals": [
+    "좌극한",
+    "우극한",
+    "x→a-",
+    "x→a+"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-LIM-02",
+   "conceptCode": "MATH-2022-CAL1-LIMIT-001",
+   "standardCode": "12미적Ⅰ-01-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "극한값과 함숫값 혼동",
+   "studentBelief": "f(a)가 있으면 x→a 극한도 f(a)다",
+   "counterexample": {
+    "text": "x≠0일 때 f(x)=x+1, f(0)=5 이면 x→0 극한은 1이고 f(0)=5와 다르다.",
+    "claims": [
+     "Eq(limit(x+1, x, 0), 1)"
+    ]
+   },
+   "principle": "극한은 x=a 근처의 값으로 정해지고, x=a에서의 함숫값과는 따로 본다.",
+   "habit": "극한을 구할 때 f(a)를 그대로 쓰지 말고 근처 값으로 따진다.",
+   "reviewPoint": "함수의 극한의 뜻",
+   "signals": [
+    "f(a)",
+    "함숫값"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-LIM-03",
+   "conceptCode": "MATH-2022-CAL1-LIMIT-002",
+   "standardCode": "12미적Ⅰ-01-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "0/0 꼴에 바로 대입",
+   "studentBelief": "대입해서 0/0이 나오면 극한은 0이거나 없다",
+   "counterexample": {
+    "text": "(x²-1)/(x-1) 은 x=1 대입 시 0/0 이지만 약분하면 x+1 이므로 극한은 2다.",
+    "claims": [
+     "Eq(limit((x**2-1)/(x-1), x, 1), 2)"
+    ]
+   },
+   "principle": "0/0, ∞/∞는 값이 정해지지 않은 꼴이라 식을 바꿔(약분·유리화) 다시 계산해야 한다.",
+   "habit": "대입 결과가 0/0이면 '부정형'이라고 적고 식부터 바꾼다.",
+   "reviewPoint": "극한의 성질과 계산: 부정형",
+   "signals": [
+    "0/0",
+    "대입"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-LIM-04",
+   "conceptCode": "MATH-2022-CAL1-LIMIT-002",
+   "standardCode": "12미적Ⅰ-01-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "∞-∞를 0으로 계산",
+   "studentBelief": "∞-∞ = 0 이다",
+   "counterexample": {
+    "text": "√(x²+x) - x 는 x→∞ 에서 ∞-∞ 꼴이지만 유리화하면 극한은 1/2 이다.",
+    "claims": [
+     "Eq(limit(sqrt(x**2+x)-x, x, oo), Rational(1,2))"
+    ]
+   },
+   "principle": "∞-∞도 부정형이다. 유리화하거나 최고차항으로 묶어서 계산한다.",
+   "habit": "∞-∞가 보이면 유리화부터 한다.",
+   "reviewPoint": "극한의 성질과 계산: ∞-∞ 꼴",
+   "signals": [
+    "∞-∞",
+    "무한대"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-LIM-05",
+   "conceptCode": "MATH-2022-CAL1-LIMIT-002",
+   "standardCode": "12미적Ⅰ-01-02",
+   "errorType": "REASONING_ERROR",
+   "name": "분모→0일 때 분자 조건 누락",
+   "studentBelief": "극한값만 맞추면 미정계수를 정할 수 있다",
+   "counterexample": {
+    "text": "x²/(x-1) 은 x→1 에서 분모만 0으로 가서 발산한다. 극한이 수렴하려면 분자도 0으로 가야 한다.",
+    "claims": [
+     "Eq(limit(x**2/(x-1), x, 1, '+'), oo)"
+    ]
+   },
+   "principle": "분모가 0으로 가는데 극한이 수렴하면 분자도 0으로 가야 한다.",
+   "habit": "미정계수 극한 문제는 '분모→0이므로 분자→0'을 먼저 쓴다.",
+   "reviewPoint": "극한의 성질: 미정계수 결정",
+   "signals": [
+    "분자",
+    "미정계수"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-LIM-06",
+   "conceptCode": "MATH-2022-CAL1-LIMIT-003",
+   "standardCode": "12미적Ⅰ-01-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "함숫값만 있으면 연속",
+   "studentBelief": "f(a)가 정의되면 x=a에서 연속이다",
+   "counterexample": {
+    "text": "x≠0일 때 f(x)=x/|x|, f(0)=1 인 함수는 f(0)=1이 있지만 좌극한이 -1, 우극한이 1이라 x=0에서 불연속이다.",
+    "claims": [
+     "Eq(limit(x/Abs(x), x, 0, '-'), -1)",
+     "Eq(limit(x/Abs(x), x, 0, '+'), 1)"
+    ]
+   },
+   "principle": "연속은 함숫값 존재, 극한 존재(좌=우), 두 값이 같음을 모두 확인해야 한다.",
+   "habit": "연속을 보일 때 f(a), 좌극한, 우극한 세 값을 나란히 적는다.",
+   "reviewPoint": "함수의 연속",
+   "signals": [
+    "연속",
+    "함숫값"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-LIM-07",
+   "conceptCode": "MATH-2022-CAL1-LIMIT-004",
+   "standardCode": "12미적Ⅰ-01-04",
+   "errorType": "REASONING_ERROR",
+   "name": "연속 확인 없이 사잇값 정리 사용",
+   "studentBelief": "양 끝 함숫값 부호가 다르면 항상 근이 있다",
+   "counterexample": {
+    "text": "f(x)=1/x 는 f(-1)=-1, f(1)=1 로 부호가 다르지만 [-1,1]에서 연속이 아니어서 근이 없다.",
+    "claims": [
+     "Eq(len(solve(1/x, x)), 0)"
+    ]
+   },
+   "principle": "사잇값 정리는 닫힌 구간에서 연속일 때만 쓸 수 있다.",
+   "habit": "정리를 쓰기 전에 '닫힌 구간에서 연속'을 먼저 적는다.",
+   "reviewPoint": "연속함수의 성질: 사잇값 정리",
+   "signals": [
+    "사잇값",
+    "부호"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-LIM-08",
+   "conceptCode": "MATH-2022-CAL1-LIMIT-003",
+   "standardCode": "12미적Ⅰ-01-03",
+   "errorType": "REASONING_ERROR",
+   "name": "좌·우 극한만 맞추고 함숫값 확인 누락",
+   "studentBelief": "좌극한과 우극한이 같으면 연속이다",
+   "counterexample": {
+    "text": "x≠1이면 f(x)=x+1, f(1)=5 인 함수는 좌·우극한이 모두 2지만 f(1)=5라서 x=1에서 불연속이다.",
+    "claims": [
+     "Eq(limit(x+1, x, 1, '-'), 2)",
+     "Eq(limit(x+1, x, 1, '+'), 2)",
+     "Ne(Integer(2), 5)"
+    ]
+   },
+   "principle": "연속은 극한값과 함숫값이 같아야 한다. 극한만 같아서는 부족하다.",
+   "habit": "연속 조건은 '좌극한 = 우극한 = f(a)' 세 값을 한 줄에 쓴다.",
+   "reviewPoint": "함수의 연속",
+   "signals": [
+    "좌극한",
+    "우극한",
+    "연속"
+   ],
+   "source": "승준 패키지 대표오류(2022.2026-10-31.v2) → 대경 반례·원리 작성",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-LIM-09",
+   "conceptCode": "MATH-2022-CAL1-LIMIT-004",
+   "standardCode": "12미적Ⅰ-01-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "사잇값 정리로 근이 하나라고 단정",
+   "studentBelief": "양 끝 부호가 다르면 근은 정확히 하나다",
+   "counterexample": {
+    "text": "f(x)=x³-x 는 f(-2)=-6, f(2)=6 으로 부호가 다르고 [-2,2]에서 근이 -1, 0, 1 세 개다.",
+    "claims": [
+     "Eq(len(solve(x**3-x, x)), 3)",
+     "Eq((x**3-x).subs(x, -2), -6)"
+    ]
+   },
+   "principle": "사잇값 정리는 근이 '적어도 하나' 있음을 보일 뿐, 개수는 알려 주지 않는다.",
+   "habit": "근의 개수를 말할 때는 증감(단조성)까지 확인한다.",
+   "reviewPoint": "연속함수의 성질: 사잇값 정리",
+   "signals": [
+    "오직 하나",
+    "유일"
+   ],
+   "source": "승준 패키지 대표오류(2022.2026-10-31.v2) → 대경 반례·원리 작성",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-01",
+   "conceptCode": "MATH-2022-CAL1-DIFF-001",
+   "standardCode": "12미적Ⅰ-02-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "h 계수를 맞추지 않음",
+   "studentBelief": "lim (f(a+2h)-f(a))/h 도 f'(a)다",
+   "counterexample": {
+    "text": "f(x)=x², a=1 이면 lim (f(1+2h)-f(1))/h = 4 이고 f'(1)=2 이다. 분모를 2h로 맞춰야 f'(1)이 된다.",
+    "claims": [
+     "Eq(limit(((1+2*h)**2-1)/h, h, 0), 4)",
+     "Eq(diff(x**2, x).subs(x, 1), 2)"
+    ]
+   },
+   "principle": "미분계수 꼴은 '증가량'과 '분모'가 같아야 한다. 다르면 곱해서 맞춘다.",
+   "habit": "극한식을 보면 분자 안의 증가량과 분모가 같은지 먼저 확인한다.",
+   "reviewPoint": "미분계수의 정의",
+   "signals": [
+    "2h",
+    "f(a+"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-02",
+   "conceptCode": "MATH-2022-CAL1-DIFF-001",
+   "standardCode": "12미적Ⅰ-02-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "양쪽 증가량 극한을 f'(a)로",
+   "studentBelief": "lim (f(a+h)-f(a-h))/h = f'(a)",
+   "counterexample": {
+    "text": "f(x)=x², a=1 이면 lim ((1+h)²-(1-h)²)/h = 4 = 2f'(1) 이다.",
+    "claims": [
+     "Eq(limit(((1+h)**2-(1-h)**2)/h, h, 0), 4)"
+    ]
+   },
+   "principle": "f(a+h)-f(a-h)는 증가량이 2h이므로 2f'(a)가 된다.",
+   "habit": "f(a)를 빼고 더해 두 미분계수 꼴로 나눈다.",
+   "reviewPoint": "미분계수의 정의",
+   "signals": [
+    "a-h"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-03",
+   "conceptCode": "MATH-2022-CAL1-DIFF-002",
+   "standardCode": "12미적Ⅰ-02-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "연속이면 미분가능",
+   "studentBelief": "끊어지지 않은 그래프는 어디서나 미분가능하다",
+   "counterexample": {
+    "text": "|x| 는 x=0에서 연속이지만 우미분계수 1, 좌미분계수 -1로 달라 미분가능하지 않다.",
+    "claims": [
+     "Eq(limit(Abs(h)/h, h, 0, '+'), 1)",
+     "Eq(limit(Abs(h)/h, h, 0, '-'), -1)"
+    ]
+   },
+   "principle": "미분가능하면 연속이지만, 연속이라고 미분가능한 것은 아니다.",
+   "habit": "경계점에서는 연속과 좌·우 미분계수를 따로 확인한다.",
+   "reviewPoint": "미분가능성과 연속성",
+   "signals": [
+    "뾰족",
+    "꺾인"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-04",
+   "conceptCode": "MATH-2022-CAL1-DIFF-002",
+   "standardCode": "12미적Ⅰ-02-02",
+   "errorType": "REASONING_ERROR",
+   "name": "미분가능 조건에서 연속 조건 누락",
+   "studentBelief": "좌·우 도함수 값만 같으면 미분가능하다",
+   "counterexample": {
+    "text": "x<1이면 x², x≥1이면 x²+1 인 함수는 x=1 양쪽 도함수 값이 2로 같지만 불연속이라 미분가능하지 않다.",
+    "claims": [
+     "Eq(diff(x**2, x).subs(x, 1), diff(x**2+1, x).subs(x, 1))",
+     "Ne(Integer(1)**2, Integer(1)**2+1)"
+    ]
+   },
+   "principle": "경계점 미분가능은 '연속'과 '좌·우 미분계수 일치' 두 조건이 모두 필요하다.",
+   "habit": "구간별 함수는 연속 식과 미분계수 식 두 줄을 꼭 쓴다.",
+   "reviewPoint": "미분가능성과 연속성",
+   "signals": [
+    "미분가능",
+    "경계"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-05",
+   "conceptCode": "MATH-2022-CAL1-DIFF-003",
+   "standardCode": "12미적Ⅰ-02-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "곱의 미분을 도함수끼리 곱으로",
+   "studentBelief": "(fg)' = f'g'",
+   "counterexample": {
+    "text": "f=g=x 이면 (x·x)' = 2x 인데 f'g' = 1 이다. x=1에서 2 ≠ 1.",
+    "claims": [
+     "Ne(diff(x**2, x).subs(x, 1), 1)"
+    ]
+   },
+   "principle": "(fg)' = f'g + fg' 이다.",
+   "habit": "곱의 미분이 헷갈리면 전개해서 미분한 결과와 비교한다.",
+   "reviewPoint": "다항함수의 도함수: 곱의 미분법",
+   "signals": [
+    "곱의 미분",
+    "f'g'"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-06",
+   "conceptCode": "MATH-2022-CAL1-DIFF-004",
+   "standardCode": "12미적Ⅰ-02-05",
+   "errorType": "CONCEPT_ERROR",
+   "name": "곡선 밖의 점을 접점으로",
+   "studentBelief": "주어진 점에서의 미분계수가 접선 기울기다",
+   "counterexample": {
+    "text": "y=x² 밖의 점 (0,-1)에서 f'(0)=0으로 그은 y=-1은 곡선과 만나지 않는다. 접점을 (t, t²)로 놓으면 -1=t²-2t·t에서 t=±1이라 실제 접선은 두 개, y=2x-1(접점 (1,1))과 y=-2x-1(접점 (-1,1))이다.",
+    "claims": [
+     "Ne(Integer(0)**2, -1)",
+     "Eq(len(solve(t**2-1, t)), 2)",
+     "Eq(expand(x**2-(2*x-1)), expand((x-1)**2))",
+     "Eq(expand(x**2-(-2*x-1)), expand((x+1)**2))"
+    ]
+   },
+   "principle": "점이 곡선 위에 없으면 접점을 (t, f(t))로 놓고 그 점을 지나는 조건으로 t를 구한다.",
+   "habit": "접선 문제는 먼저 '주어진 점이 곡선 위에 있나?'를 확인한다.",
+   "reviewPoint": "접선의 방정식",
+   "signals": [
+    "접점",
+    "지나는"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치 · 11/12 반례 수정",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-07",
+   "conceptCode": "MATH-2022-CAL1-DIFF-004",
+   "standardCode": "12미적Ⅰ-02-05",
+   "errorType": "CONCEPT_ERROR",
+   "name": "접선 기울기를 함숫값으로",
+   "studentBelief": "x=a에서 접선의 기울기는 f(a)다",
+   "counterexample": {
+    "text": "f(x)=x² 의 x=3에서 f(3)=9 이지만 접선 기울기는 f'(3)=6 이다.",
+    "claims": [
+     "Eq(diff(x**2, x).subs(x, 3), 6)"
+    ]
+   },
+   "principle": "접선의 기울기는 f'(a), 접점의 y좌표는 f(a)다.",
+   "habit": "기울기 자리에는 f', 점 자리에는 f를 쓴다고 표시해 둔다.",
+   "reviewPoint": "접선의 방정식",
+   "signals": [
+    "기울기"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-08",
+   "conceptCode": "MATH-2022-CAL1-DIFF-005",
+   "standardCode": "12미적Ⅰ-02-06",
+   "errorType": "REASONING_ERROR",
+   "name": "평균값 정리의 c를 구간 밖에서",
+   "studentBelief": "식 f'(c)=… 의 해는 모두 답이다",
+   "counterexample": {
+    "text": "f(x)=x³, [0,1] 에서 f'(c)=1 의 해는 c=±1/√3 인데 (0,1) 안의 것은 1/√3 하나뿐이다.",
+    "claims": [
+     "Eq(Abs(solve(3*x**2-1, x)[0]), 1/sqrt(3))"
+    ]
+   },
+   "principle": "평균값 정리의 c는 열린 구간 (a, b) 안에 있어야 한다.",
+   "habit": "해를 구한 뒤 구간 안에 있는지 표시한다.",
+   "reviewPoint": "평균값 정리",
+   "signals": [
+    "c"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-09",
+   "conceptCode": "MATH-2022-CAL1-DIFF-006",
+   "standardCode": "12미적Ⅰ-02-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "f'(a)=0이면 극값",
+   "studentBelief": "도함수가 0인 점은 모두 극값이다",
+   "counterexample": {
+    "text": "f(x)=x³ 은 f'(0)=0 이지만 f'(-1)=3, f'(1)=3 으로 부호가 바뀌지 않아 x=0은 극값이 아니다.",
+    "claims": [
+     "Eq(diff(x**3, x).subs(x, 0), 0)",
+     "Eq(diff(x**3, x).subs(x, -1), 3)",
+     "Eq(diff(x**3, x).subs(x, 1), 3)"
+    ]
+   },
+   "principle": "극값은 f'(x)의 부호가 바뀌는 점에서만 생긴다. f'(a)=0은 후보일 뿐이다.",
+   "habit": "f'(x)=0의 해를 구하면 바로 증감표를 그린다.",
+   "reviewPoint": "함수의 증감과 극값",
+   "signals": [
+    "극값",
+    "f'(x)=0"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-10",
+   "conceptCode": "MATH-2022-CAL1-DIFF-006",
+   "standardCode": "12미적Ⅰ-02-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "극대·극소를 뒤바꿈",
+   "studentBelief": "f'의 부호가 +에서 -로 바뀌면 극소다",
+   "counterexample": {
+    "text": "f(x)=x³-3x 는 f'(-2)=9>0, f'(0)=-3<0 이므로 x=-1에서 증가→감소, 극대다. f(-1)=2 > f(1)=-2.",
+    "claims": [
+     "Eq(diff(x**3-3*x, x).subs(x, -2), 9)",
+     "Eq(diff(x**3-3*x, x).subs(x, 0), -3)",
+     "Eq((x**3-3*x).subs(x, -1), 2)"
+    ]
+   },
+   "principle": "증가하다 감소하면 극대(꼭대기), 감소하다 증가하면 극소(골짜기)다.",
+   "habit": "증감표 화살표(↗↘)를 그리고 꼭대기·골짜기로 읽는다.",
+   "reviewPoint": "함수의 증감과 극값",
+   "signals": [
+    "극대",
+    "극소"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-11",
+   "conceptCode": "MATH-2022-CAL1-DIFF-006",
+   "standardCode": "12미적Ⅰ-02-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "극값과 극값을 갖는 x를 혼동",
+   "studentBelief": "극댓값은 극대가 되는 x값이다",
+   "counterexample": {
+    "text": "f(x)=x³-3x 는 x=-1에서 극대이고 극댓값은 f(-1)=2 이다.",
+    "claims": [
+     "Eq((x**3-3*x).subs(x, -1), 2)"
+    ]
+   },
+   "principle": "극댓값은 함숫값 f(a)이고, a는 극대가 되는 위치다.",
+   "habit": "답 쓰기 전에 묻는 것이 '위치'인지 '값'인지 밑줄 친다.",
+   "reviewPoint": "함수의 증감과 극값",
+   "signals": [
+    "극댓값",
+    "극솟값"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-12",
+   "conceptCode": "MATH-2022-CAL1-DIFF-007",
+   "standardCode": "12미적Ⅰ-02-08",
+   "errorType": "REASONING_ERROR",
+   "name": "닫힌 구간에서 끝값 비교 누락",
+   "studentBelief": "극댓값이 곧 최댓값이다",
+   "counterexample": {
+    "text": "f(x)=x³-3x 의 [-2,3]에서 극댓값은 f(-1)=2 이지만 최댓값은 끝점 f(3)=18 이다.",
+    "claims": [
+     "Eq((x**3-3*x).subs(x, -1), 2)",
+     "Eq(diff(x**3-3*x, x).subs(x, -1), 0)",
+     "Eq((x**3-3*x).subs(x, 3), 18)",
+     "Eq((x**3-3*x).subs(x, -2), -2)"
+    ]
+   },
+   "principle": "닫힌 구간의 최대·최소는 극값과 양 끝 함숫값을 모두 비교해서 정한다.",
+   "habit": "최대·최소 문제는 '극값, f(a), f(b)' 세 값을 한 줄에 나열한다.",
+   "reviewPoint": "함수의 그래프와 최대·최소",
+   "signals": [
+    "최댓값",
+    "최솟값",
+    "구간"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치 · 11/12 반례 수정",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-13",
+   "conceptCode": "MATH-2022-CAL1-DIFF-008",
+   "standardCode": "12미적Ⅰ-02-09",
+   "errorType": "REASONING_ERROR",
+   "name": "실근 개수에서 경계(접할 때) 처리 누락",
+   "studentBelief": "부등호에 등호를 넣어도 되고 빼도 된다",
+   "counterexample": {
+    "text": "x³-3x=k 에서 k=2(극댓값)이면 접하므로 서로 다른 실근은 2개다.",
+    "claims": [
+     "Eq(len(solve(x**3-3*x-2, x)), 2)"
+    ]
+   },
+   "principle": "y=k가 극값과 같으면 접하므로 근의 개수가 달라진다. 경계는 따로 센다.",
+   "habit": "범위를 쓸 때 경계값을 대입해 근 개수를 한 번 확인한다.",
+   "reviewPoint": "미분을 이용한 방정식과 부등식",
+   "signals": [
+    "접할",
+    "경계"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-14",
+   "conceptCode": "MATH-2022-CAL1-DIFF-008",
+   "standardCode": "12미적Ⅰ-02-09",
+   "errorType": "CONCEPT_ERROR",
+   "name": "세 실근 조건을 한쪽 극값만으로",
+   "studentBelief": "극댓값보다 크면(또는 극솟값보다 작으면) 세 점에서 만난다",
+   "counterexample": {
+    "text": "x³-3x=3 (k=3 > 극댓값 2)은 실근이 하나뿐이다.",
+    "claims": [
+     "Eq(len(real_roots(x**3-3*x-3)), 1)"
+    ]
+   },
+   "principle": "y=k가 서로 다른 세 점에서 만나려면 극솟값 < k < 극댓값 이어야 한다.",
+   "habit": "그래프를 그리고 수평선을 위아래로 움직여 교점 수를 세어 본다.",
+   "reviewPoint": "미분을 이용한 방정식과 부등식",
+   "signals": [
+    "세 점",
+    "극댓값보다"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-15",
+   "conceptCode": "MATH-2022-CAL1-DIFF-009",
+   "standardCode": "12미적Ⅰ-02-10",
+   "errorType": "CONCEPT_ERROR",
+   "name": "v=0이면 운동 방향이 바뀜",
+   "studentBelief": "속도가 0인 순간 항상 방향이 바뀐다",
+   "counterexample": {
+    "text": "v(t)=(t-1)² 은 t=1에서 0이지만 v(0)=1, v(2)=1 로 부호가 그대로라 방향이 바뀌지 않는다.",
+    "claims": [
+     "Eq(((t-1)**2).subs(t, 1), 0)",
+     "Eq(((t-1)**2).subs(t, 0), 1)",
+     "Eq(((t-1)**2).subs(t, 2), 1)"
+    ]
+   },
+   "principle": "운동 방향은 v의 부호가 바뀔 때 바뀐다. v=0은 후보일 뿐이다.",
+   "habit": "v=0인 시각 앞뒤에서 v의 부호를 확인한다.",
+   "reviewPoint": "직선 운동의 속도와 가속도",
+   "signals": [
+    "방향",
+    "v=0"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-16",
+   "conceptCode": "MATH-2022-CAL1-DIFF-009",
+   "standardCode": "12미적Ⅰ-02-10",
+   "errorType": "CONCEPT_ERROR",
+   "name": "속도와 가속도 혼동",
+   "studentBelief": "위치를 한 번 미분하면 가속도다",
+   "counterexample": {
+    "text": "x(t)=t³ 이면 v(t)=3t², a(t)=6t 로 t=1에서 v=3, a=6 이다.",
+    "claims": [
+     "Eq(diff(t**3, t, 2).subs(t, 1), 6)",
+     "Eq(diff(t**3, t).subs(t, 1), 3)"
+    ]
+   },
+   "principle": "위치를 한 번 미분하면 속도, 두 번 미분하면 가속도다.",
+   "habit": "x → v → a 를 화살표로 적고 미분 횟수를 센다.",
+   "reviewPoint": "직선 운동의 속도와 가속도",
+   "signals": [
+    "가속도"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-17",
+   "conceptCode": "MATH-2022-CAL1-DIFF-003",
+   "standardCode": "12미적Ⅰ-02-03",
+   "errorType": "CONCEPT_ERROR",
+   "name": "지수만 내리고 차수를 줄이지 않음",
+   "studentBelief": "(xⁿ)' = n·xⁿ",
+   "counterexample": {
+    "text": "(x³)' 은 3x² 이라 x=2에서 12 이다. 3x³ 으로 쓰면 24 가 되어 다르다.",
+    "claims": [
+     "Eq(diff(x**3, x).subs(x, 2), 12)"
+    ]
+   },
+   "principle": "(xⁿ)' = n·xⁿ⁻¹. 지수를 앞으로 내리고 지수는 하나 줄인다.",
+   "habit": "미분한 뒤 차수가 하나 줄었는지 확인한다.",
+   "reviewPoint": "다항함수의 도함수",
+   "signals": [
+    "차수",
+    "지수"
+   ],
+   "source": "승준 패키지 대표오류(2022.2026-10-31.v2) → 대경 반례·원리 작성",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-DIF-18",
+   "conceptCode": "MATH-2022-CAL1-DIFF-006",
+   "standardCode": "12미적Ⅰ-02-07",
+   "errorType": "CONCEPT_ERROR",
+   "name": "극값 조건에서 f(a)=0으로 놓음",
+   "studentBelief": "x=a에서 극값을 가지면 f(a)=0이다 (f'(a)=0과 혼동)",
+   "counterexample": {
+    "text": "f(x)=x³-3x 는 x=1에서 극소이고 f'(1)=0 이지만 극솟값 f(1)은 -2 다.",
+    "claims": [
+     "Eq(diff(x**3-3*x, x).subs(x, 1), 0)",
+     "Eq((x**3-3*x).subs(x, 1), -2)"
+    ]
+   },
+   "principle": "x=a에서 극값이면 f'(a)=0 이고, 극값 자체는 f(a)의 값이다. 두 조건은 다른 식이다.",
+   "habit": "'극값 조건'을 쓸 때 f'(a)=0 과 f(a)=(극값) 두 줄을 따로 쓴다.",
+   "reviewPoint": "함수의 증감과 극값",
+   "signals": [
+    "f(1)=0",
+    "f(a)=0"
+   ],
+   "source": "대경 (실제 AI 실행 P07_V4에서 사전에 없던 착각으로 확인)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-INT-01",
+   "conceptCode": "MATH-2022-CAL1-INT-001",
+   "standardCode": "12미적Ⅰ-03-01",
+   "errorType": "CONCEPT_ERROR",
+   "name": "적분상수 누락",
+   "studentBelief": "부정적분은 하나로 정해진다",
+   "counterexample": {
+    "text": "x² 과 x²+3 은 모두 미분하면 2x 이다. 그래서 부정적분에는 +C 가 붙는다.",
+    "claims": [
+     "Eq(diff(x**2+3, x), diff(x**2, x))"
+    ]
+   },
+   "principle": "부정적분은 상수 차이만큼 여러 개라 +C를 붙이고, 조건으로 C를 정한다.",
+   "habit": "∫ 계산 직후 +C를 쓰고, 조건이 있으면 바로 대입한다.",
+   "reviewPoint": "다항함수의 부정적분",
+   "signals": [
+    "적분상수",
+    "+C"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-INT-02",
+   "conceptCode": "MATH-2022-CAL1-INT-002",
+   "standardCode": "12미적Ⅰ-03-03",
+   "errorType": "REASONING_ERROR",
+   "name": "대칭 근거 없이 2배",
+   "studentBelief": "-a부터 a까지는 0부터 a까지의 2배다",
+   "counterexample": {
+    "text": "∫_{-1}^{1} x³ dx = 0 이지만 2∫_0^1 x³ dx = 1/2 이다. 2배는 우함수일 때만 된다.",
+    "claims": [
+     "Eq(integrate(x**3, (x, -1, 1)), 0)",
+     "Eq(2*integrate(x**3, (x, 0, 1)), Rational(1,2))"
+    ]
+   },
+   "principle": "우함수면 2배, 기함수면 0이다. 어느 쪽인지 밝혀야 한다.",
+   "habit": "대칭 구간 적분은 '우함수/기함수' 판정을 먼저 쓴다.",
+   "reviewPoint": "다항함수의 정적분",
+   "signals": [
+    "2배",
+    "대칭"
+   ],
+   "source": "대경 초안 (평가요소표 common_error 확장)",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-INT-03",
+   "conceptCode": "MATH-2022-CAL1-INT-003",
+   "standardCode": "12미적Ⅰ-03-05",
+   "errorType": "CONCEPT_ERROR",
+   "name": "x축 아래 넓이를 음수로 더함",
+   "studentBelief": "넓이는 정적분 값 그대로다",
+   "counterexample": {
+    "text": "∫_0^2 (x²-2x) dx = -4/3 이지만 그 넓이는 4/3 이다.",
+    "claims": [
+     "Eq(integrate(x**2-2*x, (x, 0, 2)), Rational(-4,3))"
+    ]
+   },
+   "principle": "넓이는 |f(x)|를 적분한 값이다. x축 아래 부분은 부호를 바꿔 더한다.",
+   "habit": "넓이 문제는 교점으로 구간을 나누고 위·아래를 표시한다.",
+   "reviewPoint": "정적분으로 구하는 넓이",
+   "signals": [
+    "넓이",
+    "음수"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-INT-04",
+   "conceptCode": "MATH-2022-CAL1-INT-004",
+   "standardCode": "12미적Ⅰ-03-06",
+   "errorType": "CONCEPT_ERROR",
+   "name": "움직인 거리를 |v| 없이 적분",
+   "studentBelief": "움직인 거리 = ∫v dt",
+   "counterexample": {
+    "text": "v(t)=t-1, 0≤t≤2 이면 ∫v dt = 0(위치 변화)이지만 움직인 거리는 1 이다.",
+    "claims": [
+     "Eq(integrate(t-1, (t, 0, 2)), 0)",
+     "Eq(integrate(Abs(t-1), (t, 0, 2)), 1)"
+    ]
+   },
+   "principle": "위치 변화량은 ∫v, 움직인 거리는 ∫|v| 이다.",
+   "habit": "'거리'라는 말이 보이면 v의 부호가 바뀌는 시각부터 찾는다.",
+   "reviewPoint": "정적분과 직선 운동",
+   "signals": [
+    "거리",
+    "위치"
+   ],
+   "source": "대경 초안 · 승준 패키지 대표오류(패키지 자체 작성 초안 · 공식 출처 아님)와 일치",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-INT-05",
+   "conceptCode": "MATH-2022-CAL1-INT-001",
+   "standardCode": "12미적Ⅰ-03-02",
+   "errorType": "CONCEPT_ERROR",
+   "name": "적분할 때 새 차수로 나누지 않음",
+   "studentBelief": "∫xⁿ dx = xⁿ⁺¹ + C",
+   "counterexample": {
+    "text": "x³ 을 미분하면 3x² 이라 x² 이 아니다. ∫x² dx = x³/3 + C 이다.",
+    "claims": [
+     "Eq(diff(x**3/3, x), x**2)",
+     "Ne(diff(x**3, x).subs(x, 1), 1)"
+    ]
+   },
+   "principle": "∫xⁿ dx = xⁿ⁺¹/(n+1) + C. 차수를 올리고 새 차수로 나눈다.",
+   "habit": "적분 결과를 미분해서 원래 식이 나오는지 검산한다.",
+   "reviewPoint": "다항함수의 부정적분",
+   "signals": [
+    "적분",
+    "차수"
+   ],
+   "source": "승준 패키지 대표오류(2022.2026-10-31.v2) → 대경 반례·원리 작성",
+   "status": "DRAFT"
+  },
+  {
+   "id": "MC-INT-06",
+   "conceptCode": "MATH-2022-CAL1-INT-002",
+   "standardCode": "12미적Ⅰ-03-04",
+   "errorType": "CONCEPT_ERROR",
+   "name": "정적분을 F(a)-F(b)로 계산",
+   "studentBelief": "∫ₐᵇ f dx = F(a) − F(b)",
+   "counterexample": {
+    "text": "∫₀² x dx = F(2)−F(0) = 2 인데 F(0)−F(2) 로 쓰면 −2 가 된다.",
+    "claims": [
+     "Eq(integrate(x, (x, 0, 2)), 2)"
+    ]
+   },
+   "principle": "∫ₐᵇ f(x)dx = F(b) − F(a). 위끝 값에서 아래끝 값을 뺀다.",
+   "habit": "[F(x)]ₐᵇ 를 쓰면 '위 − 아래' 순서를 소리 내어 확인한다.",
+   "reviewPoint": "다항함수의 정적분",
+   "signals": [
+    "F(b)",
+    "위끝"
+   ],
+   "source": "승준 패키지 대표오류(2022.2026-10-31.v2) → 대경 반례·원리 작성",
+   "status": "DRAFT"
+  }
+ ]
+}

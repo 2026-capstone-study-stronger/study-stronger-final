@@ -1,0 +1,1 @@
+Preserved runtime: question-library-20261116. Base server main: 21c3c3b. Source paths and differences reviewed before adding BKT. Auth/optional grades, account isolation, learning scope, recall, question library, discovery, review and current worker preserved. No environment files or storage copied.

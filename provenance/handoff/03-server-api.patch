@@ -1,0 +1,449 @@
+diff --git a/question_bank.py b/question_bank.py
+index e708f67..22a86f6 100644
+--- a/question_bank.py
++++ b/question_bank.py
+@@ -87,9 +87,13 @@ def question_coverage(user: CurrentUser):
+ 
+ @router.get('/dev/questions/recommendations')
+ def recommend_questions(user: CurrentUser, conceptCode: str,
+-                        targetCorrectRate: Annotated[float, Query(ge=0, le=1)]=0.6,
++                        targetCorrectRate: Annotated[float | None, Query(ge=0, le=1)]=None,
+                         limit: Annotated[int, Query(ge=1, le=20)]=3):
+     with connect_db() as c:
++        if targetCorrectRate is None:
++            targetCorrectRate = c.execute('SELECT public.review_target_rate(p.mastery,p.artifact_level) AS rate '
++                'FROM (VALUES (%s::text)) c(code) LEFT JOIN public.review_rank_profile(%s) p USING(code)',
++                (conceptCode,user['id'])).fetchone()['rate']
+         rows = recommended_questions(c, conceptCode, targetCorrectRate, limit)
+     return {'items': [question_public(r) for r in rows], 'conceptCode': conceptCode}
+ 
+@@ -135,13 +139,15 @@ def evaluation_candidates(c, owner, submission_id):
+     """Rank the same current public IDs that the immediate-review queue can deliver."""
+     rows = c.execute(recommendations.latest_results_cte(submission_id, None) + f"""
+         , links AS (
+-            SELECT m.question_id, array_agg(DISTINCT e.item_index) AS item_indices
++            SELECT m.question_id,
++              array_agg(e.item_index ORDER BY e.item_index) AS item_indices,
++              array_agg(m.position_no ORDER BY e.item_index) AS positions
+             FROM results e
+             JOIN public.evaluation_recommendations m
+               ON m.owner_id=e.owner_id AND m.evaluation_id=e.id
+             GROUP BY m.question_id
+         )
+-        SELECT p.*,l.item_indices FROM links l JOIN ({QUESTION_SELECT}) p ON p.question_id=l.question_id
++        SELECT p.*,l.item_indices,l.positions FROM links l JOIN ({QUESTION_SELECT}) p ON p.question_id=l.question_id
+     """, {'owner': owner, 'submission': submission_id}).fetchall()
+     if not rows:
+         return []
+@@ -156,7 +162,8 @@ def evaluation_candidates(c, owner, submission_id):
+     history = progress(c, owner)
+     levels = recommendations.question_levels(c, rows)
+     return [{'questionId': str(r['question_id']), 'row': r, 'codes': linked.get(r['id'], set()),
+-             'eligibleItems': set(r['item_indices']), 'level': levels.get(r['id']),
++             'eligibleItems': set(r['item_indices']),
++             'positions': dict(zip(r['item_indices'], r['positions'])), 'level': levels.get(r['id']),
+              'solved': r['question_id'] in history} for r in rows]
+ 
+ 
+@@ -429,6 +436,16 @@ def get_ratings(user: CurrentUser):
+         return {'items': rating.course_ratings(c, user['id'])}
+ 
+ 
++@router.get('/dev/ratings/leaderboard')
++def get_rating_leaderboard(user: CurrentUser, courseCode: Annotated[str, Query(min_length=1, max_length=64)],
++                           limit: Annotated[int, Query(ge=1, le=100)] = 20,
++                           offset: Annotated[int, Query(ge=0, le=2147483647)] = 0):
++    if user['account_type'] != 'MEMBER':
++        fail(403, 'MEMBER_REQUIRED', '회원 계정으로 로그인하면 랭킹을 볼 수 있습니다.')
++    with connect_db() as c:
++        return rating.course_leaderboard(c, user['id'], courseCode, limit, offset)
++
++
+ @router.get('/dev/question-runs')
+ def list_runs(user: CurrentUser,limit: Annotated[int,Query(ge=1,le=100)]=20,offset: Annotated[int,Query(ge=0)]=0,status:Literal['ALL','IN_PROGRESS','COMPLETED']='ALL'):
+     with connect_db() as c,c.transaction():
+diff --git a/question_discovery.py b/question_discovery.py
+index f50c6a5..accb285 100644
+--- a/question_discovery.py
++++ b/question_discovery.py
+@@ -16,16 +16,31 @@ from source_storage import fail
+ 
+ router = APIRouter()
+ COLLECTION_POLICY = 'unit-concept-coverage-v1'
+-SELECT = """SELECT v.id,v.question_id,v.version_no,v.subject_id,v.unit_id,v.format,v.prompt_text,v.choices,
+- v.import_payload,v.source_correct_rate,v.correct_rate_source,v.correct_rate_source_url,v.content_mode,
+- q.source_type,q.source_key,q.source_metadata,u.name AS unit_name,u.code AS unit_code,
+- COALESCE(p.id,u.id) AS course_id,COALESCE(p.name,u.name) AS course_name,
++LIBRARY_FROM = """
++ FROM public.questions q JOIN LATERAL (
++   SELECT * FROM public.question_versions
++   WHERE question_id=q.id ORDER BY version_no DESC LIMIT 1
++ ) v ON true
++ JOIN public.learning_units u ON u.id=v.unit_id
++ LEFT JOIN public.learning_units p ON p.id=u.parent_unit_id
++"""
++PUBLISHED = "WHERE q.status='ACTIVE' AND v.delivery_ready"
++LIBRARY_SELECT = """SELECT v.id,v.question_id,v.unit_id,v.format,v.choices,
++ v.import_payload->'conceptCodes' AS concept_codes,
++ v.source_correct_rate,v.correct_rate_source,v.correct_rate_source_url,
++ q.source_key,u.name AS unit_name,u.code AS unit_code,
++ COALESCE(p.name,u.name) AS course_name,
+  d.difficulty AS manual_difficulty,d.reviewed_by AS difficulty_reviewed_by,d.reason AS difficulty_reason
+- FROM public.questions q JOIN LATERAL(SELECT * FROM public.question_versions
+- WHERE question_id=q.id ORDER BY version_no DESC LIMIT 1)v ON true
+- JOIN public.learning_units u ON u.id=v.unit_id LEFT JOIN public.learning_units p ON p.id=u.parent_unit_id
++""" + LIBRARY_FROM + """
+  LEFT JOIN question_mapping.review_difficulties d ON d.question_version_id=v.id
+- WHERE q.status='ACTIVE' AND v.delivery_ready"""
++""" + PUBLISHED
++
++CATALOG_SELECT = """SELECT u.id AS unit_id,u.code AS unit_code,u.name AS unit_name,
++ COALESCE(p.id,u.id) AS course_id,COALESCE(p.name,u.name) AS course_name,count(*) AS question_count
++""" + LIBRARY_FROM + PUBLISHED + """
++ GROUP BY u.id,u.code,u.name,p.id,p.name
++ ORDER BY min(q.source_key)
++"""
+ 
+ 
+ def progress(c, owner):
+@@ -36,18 +51,21 @@ def progress(c, owner):
+     return {r['question_id']: r for r in rows}
+ 
+ 
+-def library(c, owner, course=None, unit=None):
++def library(c, owner, course=None, unit=None, collection_key=None):
+     conditions, params = [], []
+     if course: conditions.append('AND COALESCE(p.id,u.id)=%s');params.append(course)
+     if unit: conditions.append('AND u.id=%s');params.append(unit)
+-    rows = c.execute(SELECT + ' ' + ' '.join(conditions) + ' ORDER BY q.source_key',params).fetchall()
++    if collection_key:
++        conditions.append('AND u.code=%s')
++        params.append(collection_key)
++    rows = c.execute(LIBRARY_SELECT + ' ' + ' '.join(conditions) + ' ORDER BY q.source_key', params).fetchall()
+     dp = policy(c, 'DIFFICULTY')
+     names = {r['code']: r['name'] for r in c.execute('SELECT code,name FROM public.concepts WHERE is_active').fetchall()}
+     history = progress(c, owner)
+     for r in rows:
+         r['level'] = difficulty_snapshot(r, dp)
+         r['progress'] = history.get(r['question_id'], {})
+-        codes = (r.get('import_payload') or {}).get('conceptCodes') or []
++        codes = r['concept_codes'] or []
+         r['primary'] = codes[0] if codes else ''
+         r['concept_name'] = names.get(r['primary'], r['unit_name'])
+     return rows, dp
+@@ -68,10 +86,11 @@ def public_question(r, *, collection=False):
+     value=question_view(r);level=r['level'];history=r['progress']
+     label={'EASY':'쉬움','MEDIUM':'보통','HARD':'어려움','UNKNOWN':'미정'}[level['difficulty']]
+     ranking=r.get('ranking')
++    reasons=[f"{r['unit_name']}의 {r['concept_name']} 개념을 연습할 수 있어요."]
+     if ranking:
+-        reasons=recommendations.reasons(ranking['signals'])
++        reasons.extend(recommendations.reasons(ranking['signals']))
+     else:
+-        reasons=[f"{r['unit_name']}의 {r['concept_name']} 개념을 연습할 수 있어요.",f"실측 정답률과 현재 분류 기준에 따른 {label} 문제예요."]
++        reasons.append(f"실측 정답률과 현재 분류 기준에 따른 {label} 문제예요.")
+         if history.get('last_correct') is False:reasons.append('최근 풀이에서 틀린 문제라 다시 확인하기 좋아요.')
+         elif not history:reasons.append('아직 풀지 않은 문제예요.')
+         else:reasons.append('이전에 푼 개념을 다시 확인할 수 있어요.')
+@@ -86,6 +105,9 @@ def public_question(r, *, collection=False):
+ 
+ def rank_for_student(c, owner, rows):
+     """Order the 추천 list by evidence only: recent evaluation, per-concept BKT, then solving history."""
++    targets = {row['code']: float(row['target']) for row in c.execute(
++        'SELECT code,public.review_target_rate(mastery,artifact_level) AS target '
++        'FROM public.review_rank_profile(%s)', (owner,)).fetchall()}
+     evaluations=recommendations.recent_evaluation_signals(c,owner)
+     mastery=recommendations.learner_mastery(c,owner,{r['primary'] for r in rows})
+     ranked=[]
+@@ -102,19 +124,29 @@ def rank_for_student(c, owner, rows):
+         state='WRONG' if history.get('last_correct') is False else 'UNSEEN' if not history else 'SOLVED'
+         score+={'WRONG':2,'UNSEEN':1,'SOLVED':0}[state];signals.append({'code':'HISTORY','state':state})
+         r['ranking']={'score':round(score,6),'signals':signals}
+-        ranked.append(r)
+-    ranked.sort(key=lambda r:(-r['ranking']['score'],abs(float(r['source_correct_rate'] or 0)-.6),r['source_key']))
+-    return ranked
++        rate = r['source_correct_rate']
++        distance = abs(float(rate) - targets.get(r['primary'], .6)) if rate is not None else float('inf')
++        priority = ({'WRONG': 0, 'UNSEEN': 1, 'SOLVED': 2}[state], evaluated is None,
++                    distance, -score, r['source_key'])
++        ranked.append((priority, r))
++    return [row for _, row in sorted(ranked, key=lambda item: item[0])]
+ 
+ 
+ @router.get('/dev/questions/catalog')
+ def catalog(user:CurrentUser):
+     with connect_db() as c,c.transaction():
+-        rows,dp=library(c,user['id']);units={};courses={}
+-        for r in rows:
+-            course=courses.setdefault(str(r['course_id']),{'courseId':r['course_id'],'name':r['course_name'],'questionCount':0,'units':[]});course['questionCount']+=1
+-            u=units.setdefault(str(r['unit_id']),{'unitId':r['unit_id'],'code':r['unit_code'],'name':r['unit_name'],'questionCount':0,'courseId':str(r['course_id'])});u['questionCount']+=1
+-        for u in units.values():courses[u.pop('courseId')]['units'].append(u)
++        rows = c.execute(CATALOG_SELECT).fetchall()
++        dp = policy(c, 'DIFFICULTY')
++    courses = {}
++    for row in rows:
++        course = courses.setdefault(row['course_id'], {
++            'courseId': row['course_id'], 'name': row['course_name'], 'questionCount': 0, 'units': [],
++        })
++        course['questionCount'] += row['question_count']
++        course['units'].append({
++            'unitId': row['unit_id'], 'code': row['unit_code'], 'name': row['unit_name'],
++            'questionCount': row['question_count'],
++        })
+     return {'courses':list(courses.values()),'difficultyPolicyId':dp['id'],
+             'difficultyNote':'실측 정답률에 기반한 연습용 난이도입니다. Rating 점수는 아직 반영하지 않습니다.'}
+ 
+@@ -142,12 +174,26 @@ def explore(user:CurrentUser,courseId:UUID|None=None,unitId:UUID|None=None,
+             difficulty:Literal['ALL','EASY','MEDIUM','HARD','UNKNOWN']='ALL',collectionKey:str|None=None,
+             limit:Annotated[int,Query(ge=1,le=50)]=20,offset:Annotated[int,Query(ge=0)]=0):
+     with connect_db() as c,c.transaction():
+-        rows,dp=library(c,user['id'],courseId,unitId)
+-        if not collectionKey:rows=rank_for_student(c,user['id'],rows)
+-    if collectionKey:
+-        rows=representative_set([r for r in rows if r['unit_code']==collectionKey])
+-        if not rows:fail(404,'COLLECTION_NOT_FOUND','현재 조건에서 제공하는 문제집이 없습니다.')
+-    if difficulty!='ALL':rows=[r for r in rows if r['level']['difficulty']==difficulty]
+-    return {'items':[public_question(r,collection=bool(collectionKey)) for r in rows[offset:offset+limit]],
++        # Ranking and page details must see the same versions if publication runs concurrently.
++        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
++        rows,dp=library(c,user['id'],courseId,unitId,collectionKey)
++        if collectionKey:
++            rows=representative_set(rows)
++            if not rows:fail(404,'COLLECTION_NOT_FOUND','현재 조건에서 제공하는 문제집이 없습니다.')
++        else:
++            rows=rank_for_student(c,user['id'],rows)
++        if difficulty!='ALL':rows=[r for r in rows if r['level']['difficulty']==difficulty]
++        page = rows[offset:offset+limit]
++        if page:
++            details = c.execute(
++                'SELECT v.id,v.version_no,v.subject_id,v.prompt_text,v.import_payload,v.content_mode,'
++                'q.source_type,q.source_metadata FROM public.question_versions v '
++                'JOIN public.questions q ON q.id=v.question_id WHERE v.id=ANY(%s)',
++                ([row['id'] for row in page],),
++            ).fetchall()
++            by_id = {row['id']: row for row in details}
++            for row in page:
++                row.update(by_id[row['id']])
++    return {'items':[public_question(r,collection=bool(collectionKey)) for r in page],
+             'hasMore':len(rows)>offset+limit,'total':len(rows),'difficultyPolicyId':dp['id'],'collectionPolicyId':COLLECTION_POLICY if collectionKey else None,
+             'recommendationPolicyId':None if collectionKey else recommendations.POLICY_ID}
+diff --git a/rating.py b/rating.py
+index 411d745..0f566cd 100644
+--- a/rating.py
++++ b/rating.py
+@@ -8,6 +8,7 @@ from source_storage import fail
+ POLICY = 'rating-v1'
+ INITIAL = 1000
+ MAX_STUDENT = 4500
++STUDENT_DELTA_MULTIPLIER = 5
+ _GROUPS = {
+     '공통': 'COMMON', 'COMMON': 'COMMON',
+     '미적분': 'CAL2', '미적분Ⅱ': 'CAL2', 'CAL2': 'CAL2',
+@@ -71,7 +72,8 @@ def rating_delta(before, difficulty, rate, correct):
+         loss = 4 + Decimal('0.004') * (before - difficulty)
+         nominal = min(18, max(int(difficulty >= 3000), gain)) if correct else min(8, max(1, loss))
+         points = int(Decimal(nominal).to_integral_value(rounding=ROUND_FLOOR))
+-        after = max(INITIAL, min(MAX_STUDENT, before + (points if correct else -points)))
++        delta = (points if correct else -points) * STUDENT_DELTA_MULTIPLIER
++        after = max(INITIAL, min(MAX_STUDENT, before + delta))
+     return after, float(weight)
+ 
+ 
+@@ -100,7 +102,7 @@ def reserve(c, owner, item, question):
+     reason = None
+     if not snapshot:
+         reason = 'RATING_NOT_ESTIMATED'
+-    elif question['format'] != 'INTEGER':
++    elif question['format'] not in ('INTEGER', 'CHOICE'):
+         reason = 'UNSUPPORTED_FORMAT'
+     elif not course:
+         reason = 'NO_COURSE'
+@@ -175,3 +177,39 @@ def course_ratings(c, owner):
+         'LEFT JOIN public.course_ratings r ON u.id=r.course_id AND r.owner_id=%s '
+         "WHERE s.code='MATH' AND u.parent_unit_id IS NULL AND u.is_active ORDER BY u.sort_order,u.code",
+         (INITIAL, owner)).fetchall()
++
++
++def course_leaderboard(c, owner, course_code, limit, offset):
++    require_installed(c)
++    # Rank by score alone. The internal owner key only orders tied rows for pagination.
++    # Read the page and self rank in one snapshot, including when the page is empty.
++    rows = c.execute("""
++        WITH course AS (
++            SELECT u.id FROM public.learning_units u JOIN public.subjects s ON s.id=u.subject_id
++            WHERE s.code='MATH' AND u.parent_unit_id IS NULL AND u.is_active AND u.code=%(code)s
++        ), ranked AS (
++            SELECT r.owner_id, u.nickname, r.rating, rank() OVER (ORDER BY r.rating DESC) AS rank
++            FROM course JOIN public.course_ratings r ON r.course_id=course.id
++            JOIN public.users u ON u.id=r.owner_id
++            WHERE u.status='ACTIVE' AND u.account_type='MEMBER' AND u.signup_completed_at IS NOT NULL
++              AND EXISTS (SELECT 1 FROM public.rating_attempts a
++                          WHERE a.owner_id=r.owner_id AND a.course_id=r.course_id
++                            AND a.exclusion_reason IS NULL AND a.rating_after IS NOT NULL)
++        ), page AS (
++            SELECT * FROM ranked ORDER BY rating DESC, owner_id LIMIT %(lookahead)s OFFSET %(offset)s
++        )
++        SELECT page.rank, page.nickname, page.rating, page.owner_id=%(owner)s AS "isMe",
++               (SELECT rank FROM ranked WHERE owner_id=%(owner)s) AS my_rank,
++               COALESCE(mine.rating, %(initial)s) AS my_rating
++        FROM course LEFT JOIN page ON true
++        LEFT JOIN public.course_ratings mine ON mine.course_id=course.id AND mine.owner_id=%(owner)s
++        ORDER BY page.rating DESC, page.owner_id
++    """, {'code': course_code, 'owner': owner, 'initial': INITIAL,
++          'lookahead': limit + 1, 'offset': offset}).fetchall()
++    if not rows:
++        fail(404, 'COURSE_NOT_FOUND', '랭킹을 제공하는 과목이 아닙니다.')
++    return {'courseCode': course_code,
++            'items': [{key: row[key] for key in ('rank', 'nickname', 'rating', 'isMe')}
++                      for row in rows[:limit] if row['rank'] is not None],
++            'hasMore': len(rows) > limit,
++            'me': {'rank': rows[0]['my_rank'], 'rating': rows[0]['my_rating']}}
+diff --git a/recommendations.py b/recommendations.py
+index 79d3858..d918f97 100644
+--- a/recommendations.py
++++ b/recommendations.py
+@@ -228,14 +228,19 @@ def recommend_for_items(items, candidates, mastery, *, per_item=3, submission_id
+             signals = ([{'code': 'PRIMARY_CONCEPT'}] if matched['primary'] else []) + \
+                 ([{'code': 'SUPPLEMENTARY_CONCEPT', 'conceptIds': matched['supplementary']}] if matched['supplementary'] else []) + signals
+             signals.append({'code': 'HISTORY', 'state': 'SOLVED' if cand['solved'] else 'UNSEEN'})
++            position = float('inf')
++            if item.get('sourceBasis') == 'AI_ESTIMATE' and any(code in mastery for code in matched_codes):
++                position = cand.get('positions', {}).get(item['itemIndex'], position)
+             scored.append({'cand': cand, 'score': round(concept_score + diff_score, 6), 'signals': signals,
+-                           'tie': tiebreak(submission_id, item['itemIndex'], cand['questionId'])})
++                           'position': position, 'tie': tiebreak(submission_id, item['itemIndex'], cand['questionId'])})
+         scored.sort(key=lambda x: (-x['score'], x['tie']))
+         selected, remaining = [], list(scored)
+         while remaining and len(selected) < per_item:
+             best = remaining[0]['score']
+             pool = [x for x in remaining if x['score'] >= best - PARAMETERS['diversityTolerance']]
+-            pick = min(pool, key=lambda x: (x['cand']['questionId'] in assigned, x['cand']['solved'], -x['score'], x['tie']))
++            pick = min(pool, key=lambda x: (
++                x['cand']['questionId'] in assigned, x['cand']['solved'], x['position'], -x['score'], x['tie'],
++            ))
+             remaining.remove(pick)
+             qid = pick['cand']['questionId']
+             pick['duplicateOf'] = sorted(assigned.get(qid, []), key=lambda i: (i is None, i))
+diff --git a/sql/024_adaptive_recommendations.sql b/sql/024_adaptive_recommendations.sql
+new file mode 100644
+index 0000000..b8fa6ab
+--- /dev/null
++++ b/sql/024_adaptive_recommendations.sql
+@@ -0,0 +1,117 @@
++-- Apply after 023_practice_recommendation_pool.sql. Existing matches are preserved.
++BEGIN;
++SET LOCAL lock_timeout = '5s';
++
++-- Ranking targets are not predicted success probabilities or BKT inputs.
++CREATE FUNCTION public.review_target_rate(mastery numeric, artifact_level text)
++RETURNS numeric LANGUAGE sql IMMUTABLE AS $$
++    SELECT 0.60 + (0.50 - coalesce(mastery, 0.50)) * 0.40
++        + CASE artifact_level WHEN 'EASY' THEN 0.15 WHEN 'HARD' THEN -0.15 ELSE 0 END
++$$;
++
++CREATE FUNCTION public.review_rank_profile(owner_key uuid)
++RETURNS TABLE(code text, mastery numeric, artifact_level text)
++LANGUAGE plpgsql STABLE AS $$
++BEGIN
++    -- A bank-only installation has no BKT evidence; use the cold-start target.
++    IF to_regclass('public.learner_concept_state') IS NULL THEN RETURN; END IF;
++    IF to_regclass('public.learner_observation_events') IS NULL THEN
++        RETURN QUERY SELECT s.concept_code::text,s.mastery::numeric,NULL::text
++        FROM public.learner_concept_state s WHERE s.owner_id=owner_key;
++        RETURN;
++    END IF;
++    RETURN QUERY
++        SELECT s.concept_code::text, s.mastery::numeric, latest.level
++        FROM public.learner_concept_state s
++        LEFT JOIN (
++            SELECT DISTINCT ON (e.concept_code) e.concept_code,
++                CASE WHEN e.difficulty_basis='AI_ESTIMATE' THEN e.difficulty_value END AS level
++            FROM public.learner_observation_events e
++            WHERE e.owner_id=owner_key AND e.activity='ARTIFACT'
++            ORDER BY e.concept_code,e.applied_at DESC,e.id DESC
++        ) latest ON latest.concept_code=s.concept_code
++        WHERE s.owner_id=owner_key;
++END $$;
++
++CREATE FUNCTION public.review_concept_candidates(code text)
++RETURNS TABLE(qid uuid,rate numeric) LANGUAGE sql STABLE AS $$
++    SELECT q.id,v.source_correct_rate FROM public.questions q
++    JOIN public.question_versions v ON v.question_id=q.id
++    WHERE q.status='ACTIVE' AND v.delivery_ready AND v.version_no=(
++        SELECT max(v2.version_no) FROM public.question_versions v2 WHERE v2.question_id=q.id)
++    AND EXISTS (SELECT 1 FROM public.question_version_concepts vc
++        JOIN public.concepts pc ON pc.id=vc.concept_id
++        WHERE vc.question_version_id=v.id AND pc.code=$1)
++$$;
++
++CREATE OR REPLACE FUNCTION public.review_match_ids(code text, target_rate numeric, max_count integer)
++RETURNS SETOF uuid LANGUAGE sql STABLE AS $$
++    SELECT qid FROM public.review_concept_candidates(code)
++    ORDER BY abs(rate-target_rate) NULLS LAST,qid LIMIT max_count
++$$;
++
++CREATE OR REPLACE FUNCTION public.register_evaluation_matches(owner_key uuid, result_key uuid)
++RETURNS void LANGUAGE sql AS $$
++    WITH result AS (
++        SELECT job_id,item_index,api_payload->'evaluation' AS ev FROM public.evaluation_results
++        WHERE owner_id=owner_key AND id=result_key
++    ), codes AS (
++        SELECT DISTINCT weak->>'conceptId' AS code FROM result,
++            LATERAL jsonb_array_elements(
++                CASE WHEN jsonb_typeof(ev->'weakConcepts')='array'
++                     THEN ev->'weakConcepts' ELSE '[]'::jsonb END
++            ) weak
++        UNION
++        SELECT ev->>'mainConceptId' FROM result
++    ), existing AS (
++        SELECT question_id,position_no FROM public.evaluation_recommendations
++        WHERE owner_id=owner_key AND evaluation_id=result_key
++    ), sibling_priority AS (
++        SELECT e.item_index,m.question_id,
++            row_number() OVER (PARTITION BY e.id ORDER BY m.position_no,m.question_id) AS position
++        FROM result JOIN public.evaluation_results e ON e.job_id=result.job_id
++          AND e.owner_id=owner_key AND e.item_index IS DISTINCT FROM result.item_index
++        JOIN public.evaluation_recommendations m ON m.evaluation_id=e.id AND m.owner_id=e.owner_id
++    ), sibling_use AS (
++        SELECT question_id,count(DISTINCT item_index) AS uses
++        FROM sibling_priority WHERE position<=3 GROUP BY question_id
++    ), targets AS (
++        SELECT c.code,coalesce(p.mastery,0.5) AS mastery,
++            public.review_target_rate(p.mastery,CASE WHEN ev#>>'{difficulty,basis}'='AI_ESTIMATE'
++                THEN ev#>>'{difficulty,value}' END) AS target
++        FROM codes c CROSS JOIN result LEFT JOIN public.review_rank_profile(owner_key) p ON p.code=c.code
++        WHERE c.code IS NOT NULL
++    ), ranked AS (
++        SELECT t.code,t.mastery,q.qid,row_number() OVER (PARTITION BY t.code ORDER BY
++            coalesce(u.uses,0),abs(q.rate-t.target) NULLS LAST,md5(result_key::text||q.qid::text),q.qid) AS rank
++        FROM targets t CROSS JOIN LATERAL public.review_concept_candidates(t.code) q
++        LEFT JOIN sibling_use u ON u.question_id=q.qid
++        WHERE NOT EXISTS (SELECT 1 FROM existing WHERE question_id=q.qid)
++    ), adaptive AS (
++        SELECT DISTINCT ON (qid) qid,rank,mastery,code FROM ranked WHERE rank<=3
++        ORDER BY qid,rank,mastery,code
++    ), additional AS (
++        -- Preserve the deployed recommendation pool for high perItemLimit and different difficulty bands.
++        SELECT DISTINCT ON (m.id) m.id,c.code,probe.priority,m.rank
++        FROM codes c CROSS JOIN (VALUES (0.60,1), (0.80,2), (0.25,3)) AS probe(rate,priority)
++        CROSS JOIN LATERAL public.review_match_ids(c.code,probe.rate,8) WITH ORDINALITY AS m(id,rank)
++        WHERE c.code IS NOT NULL
++          AND NOT EXISTS (SELECT 1 FROM existing WHERE question_id=m.id)
++          AND NOT EXISTS (SELECT 1 FROM adaptive WHERE qid=m.id)
++        ORDER BY m.id,m.rank,c.code,probe.priority
++    ), picks AS (
++        SELECT qid,0 AS group_no,rank,mastery,code,0 AS priority FROM adaptive
++        UNION ALL
++        SELECT id,1,rank,0.5,code,priority FROM additional
++    )
++    INSERT INTO public.evaluation_recommendations(owner_id,evaluation_id,question_id,position_no)
++    SELECT owner_key,result_key,qid,coalesce((SELECT max(position_no) FROM existing),0)
++        + row_number() OVER (ORDER BY group_no,rank,mastery,code,priority,qid)
++    FROM picks
++    WHERE NOT EXISTS (SELECT 1 FROM existing CROSS JOIN result
++        WHERE NOT (coalesce(ev->'recommendedQuestionIds','[]'::jsonb) ? question_id::text))
++    ORDER BY group_no,rank,mastery,code,priority,qid
++    LIMIT greatest(0,20-(SELECT count(*) FROM existing))
++    ON CONFLICT (evaluation_id,question_id) DO NOTHING
++$$;
++COMMIT;

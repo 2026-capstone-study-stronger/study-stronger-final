@@ -1,0 +1,188 @@
+{
+  "baseUrl": "https://v010.15-134-69-148.sslip.io/api/v1",
+  "syntheticOnly": true,
+  "checks": [
+    {
+      "check": "anonymous mastery rejected",
+      "passed": true
+    },
+    {
+      "check": "guest login and own profile",
+      "passed": true
+    },
+    {
+      "check": "120 initial estimates",
+      "passed": true
+    },
+    {
+      "check": "grade prior SCHOOL/5",
+      "passed": true
+    },
+    {
+      "check": "grade prior SCHOOL/9",
+      "passed": true
+    },
+    {
+      "check": "grade prior MOCK/9",
+      "passed": true
+    },
+    {
+      "check": "grade prior CSAT/9",
+      "passed": true
+    },
+    {
+      "check": "grade deletion restores unobserved defaults",
+      "passed": true
+    },
+    {
+      "check": "priors create no observation",
+      "passed": true
+    },
+    {
+      "check": "existing published question bank loads",
+      "passed": true
+    },
+    {
+      "check": "server confirms bank answer",
+      "passed": true
+    },
+    {
+      "check": "duplicate answer changes mastery once",
+      "passed": true
+    },
+    {
+      "check": "concurrent real answer requests both retained",
+      "passed": true
+    },
+    {
+      "check": "grade edit/delete preserves observed state",
+      "passed": true
+    },
+    {
+      "check": "other account run blocked and own ledger empty",
+      "passed": true
+    },
+    {
+      "check": "other account own estimates remain separate",
+      "passed": true
+    },
+    {
+      "check": "refresh login preserved",
+      "passed": true
+    },
+    {
+      "check": "upload original bytes preserved",
+      "passed": true
+    },
+    {
+      "check": "file and submission alone add no observation",
+      "passed": true
+    },
+    {
+      "check": "other account file and submission blocked",
+      "passed": true
+    },
+    {
+      "check": "real worker evaluation accepted",
+      "passed": true
+    },
+    {
+      "check": "real artifact evaluation completed",
+      "passed": true
+    },
+    {
+      "check": "saved VALID artifact changes mastery",
+      "passed": true
+    },
+    {
+      "check": "AI difficulty source retained",
+      "passed": true
+    },
+    {
+      "check": "personalized feedback persisted",
+      "passed": true
+    },
+    {
+      "check": "original transcription image available",
+      "passed": true
+    },
+    {
+      "check": "other account evaluation/transcription blocked",
+      "passed": true
+    },
+    {
+      "check": "existing learning classification preserved",
+      "passed": true
+    },
+    {
+      "check": "existing recall options available",
+      "passed": true
+    },
+    {
+      "check": "real recall semantic grading completed",
+      "passed": true
+    },
+    {
+      "check": "confirmed recall produces owned observation",
+      "passed": true
+    },
+    {
+      "check": "recall resubmission deduplicated",
+      "passed": true
+    },
+    {
+      "check": "existing review candidates remain available",
+      "passed": true,
+      "available": 25
+    },
+    {
+      "check": "server-confirmed review updates mastery",
+      "passed": true
+    },
+    {
+      "check": "event ledger retains source/format/difficulty/parameters",
+      "passed": true
+    },
+    {
+      "check": "other account recall blocked",
+      "passed": true
+    },
+    {
+      "check": "logout invalidates both test account tokens",
+      "passed": true
+    },
+    {
+      "check": "review-candidate answer still uses existing confirmed key",
+      "passed": true
+    },
+    {
+      "check": "review-candidate answer adds no BKT observation",
+      "passed": true
+    },
+    {
+      "check": "review reason frozen with issued question",
+      "passed": true
+    },
+    {
+      "check": "unflagged confirmed result continues to update BKT",
+      "passed": true
+    },
+    {
+      "check": "attachment-check test login is logged out",
+      "passed": true
+    }
+  ],
+  "workerStates": [
+    "WAITING_CONFIRM/WAITING_CONFIRM",
+    "PROCESSING/EVALUATING",
+    "COMPLETED/None"
+  ],
+  "artifactGrades": [
+    "C"
+  ],
+  "recallVerdicts": [
+    "PARTIAL"
+  ],
+  "completedAt": "2026-11-16T20:49:36.599601+09:00",
+  "allPassed": true
+}

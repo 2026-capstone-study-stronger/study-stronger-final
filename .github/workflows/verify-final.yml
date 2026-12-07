@@ -1,0 +1,57 @@
+name: Verify final submission
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'server/**'
+      - 'ai/**'
+      - 'scripts/**'
+      - 'provenance/files.json'
+      - '.github/workflows/verify-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AI_MOCK: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      TEST_AI_REPO: ${{ github.workspace }}/ai
+      AI_REPO_PATH: ${{ github.workspace }}/ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/verify_snapshot.py
+      - run: pip install -r server/api/requirements-dev.txt -r server/worker/requirements-worker.txt -r server/web_portal/requirements-web-beta.txt
+      - name: API offline regression (database guards unchanged)
+        working-directory: server/api
+        run: python ../../scripts/test_backend.py
+      - name: Worker offline regression
+        working-directory: server/worker
+        run: python ../../scripts/test_backend.py
+      - name: AI schema and deterministic transcription checks
+        working-directory: ai
+        run: |
+          python 03_JSON_Schema/validate_all.py
+          python 12_코드/pipeline/test_transcription_concurrency.py
+          python 12_코드/pipeline/test_worker_adapter.py
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./app/.github/actions/flutter
+      - run: flutter pub get --enforce-lockfile
+        working-directory: app
+      - run: flutter analyze
+        working-directory: app
+      - run: flutter test --concurrency=2 --reporter expanded
+        working-directory: app
+      - run: flutter build web --release --no-pub --no-wasm-dry-run -t lib/main_v010.dart --dart-define=API_BASE_URL=https://v010.15-134-69-148.sslip.io/api/v1
+        working-directory: app

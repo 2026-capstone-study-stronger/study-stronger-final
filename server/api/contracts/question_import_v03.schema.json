@@ -1,0 +1,387 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "PROMPT",
+            "EXPLANATION"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "file": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "file",
+        "sha256"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Choice": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "Choice",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "extractedBy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extractedby"
+        },
+        "checkedBy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkedby"
+        },
+        "checked": {
+          "$ref": "#/$defs/ReviewChecks"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "ReviewChecks": {
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "default": false,
+          "title": "Prompt",
+          "type": "boolean"
+        },
+        "answer": {
+          "default": false,
+          "title": "Answer",
+          "type": "boolean"
+        },
+        "explanation": {
+          "default": false,
+          "title": "Explanation",
+          "type": "boolean"
+        },
+        "classification": {
+          "default": false,
+          "title": "Classification",
+          "type": "boolean"
+        }
+      },
+      "title": "ReviewChecks",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "sourceKey": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Sourcekey",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "sourceType": {
+      "enum": [
+        "OFFICIAL",
+        "AI_PREGENERATED",
+        "AUTHORED",
+        "TEST_FIXTURE"
+      ],
+      "title": "Sourcetype",
+      "type": "string"
+    },
+    "sourceMetadata": {
+      "additionalProperties": true,
+      "title": "Sourcemetadata",
+      "type": "object"
+    },
+    "subjectCode": {
+      "default": "MATH",
+      "title": "Subjectcode",
+      "type": "string"
+    },
+    "unitCode": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unitcode"
+    },
+    "conceptCodes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Conceptcodes",
+      "type": "array"
+    },
+    "format": {
+      "enum": [
+        "INTEGER",
+        "CHOICE"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "prompt": {
+      "maxLength": 50000,
+      "minLength": 1,
+      "title": "Prompt",
+      "type": "string"
+    },
+    "choices": {
+      "items": {
+        "$ref": "#/$defs/Choice"
+      },
+      "maxItems": 20,
+      "title": "Choices",
+      "type": "array"
+    },
+    "correctAnswer": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Correctanswer",
+      "type": "string"
+    },
+    "explanation": {
+      "anyOf": [
+        {
+          "maxLength": 50000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Explanation"
+    },
+    "examSource": {
+      "anyOf": [
+        {
+          "enum": [
+            "KICE",
+            "EDU_OFFICE",
+            "OTHER_PAST",
+            "AI_GENERATED"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Examsource"
+    },
+    "correctRate": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Correctrate"
+    },
+    "correctRateSource": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Correctratesource"
+    },
+    "correctRateSourceUrl": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Correctratesourceurl"
+    },
+    "aiDifficultyEstimate": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Aidifficultyestimate"
+    },
+    "typeCode": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Typecode"
+    },
+    "typeNameRaw": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Typenameraw"
+    },
+    "misconceptionIds": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Misconceptionids",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "maxItems": 100,
+      "title": "Assets",
+      "type": "array"
+    },
+    "status": {
+      "default": "ACTIVE",
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "RETIRED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "review": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Review"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "sourceKey",
+    "version",
+    "sourceType",
+    "sourceMetadata",
+    "subjectCode",
+    "unitCode",
+    "conceptCodes",
+    "format",
+    "prompt",
+    "choices",
+    "correctAnswer",
+    "explanation",
+    "examSource",
+    "correctRate",
+    "correctRateSource",
+    "correctRateSourceUrl",
+    "aiDifficultyEstimate",
+    "typeCode",
+    "typeNameRaw",
+    "misconceptionIds",
+    "assets",
+    "status",
+    "review"
+  ],
+  "title": "QuestionImport",
+  "type": "object",
+  "$id": "study-stronger-question-import-v0.3",
+  "description": "Collected question v0.3: provide every field, including explicit source status/review. The administrator importer also retains the legacy 12-field contract."
+}

@@ -1,0 +1,168 @@
+diff --git a/learner_model.py b/learner_model.py
+index 49f9ad0..b1159f8 100644
+--- a/learner_model.py
++++ b/learner_model.py
+@@ -192,7 +192,7 @@ def difficulty_context(correct_rate=None, estimate=None):
+             'correctRate':actual}
+ 
+ 
+-def feedback_snapshot(c, owner, evaluation_id):
++def feedback_snapshot(c, owner, evaluation_id=None):
+     """Read a coherent state, then release every DB lock before calling AI.
+ 
+     The adapter's optional get/save interface is a private snapshot: saving the
+@@ -201,7 +201,8 @@ def feedback_snapshot(c, owner, evaluation_id):
+     if not installed(c):
+         return None, None
+     with locked_state(c, owner) as (state, config, params, now):
+-        state.seenEvaluations.append(str(evaluation_id))
++        if evaluation_id is not None:
++            state.seenEvaluations.append(str(evaluation_id))
+         snapshot = copy.deepcopy(state)
+ 
+     class SnapshotStore:
+diff --git a/tests/test_ai_pipeline.py b/tests/test_ai_pipeline.py
+index 4817aac..92c1ca3 100644
+--- a/tests/test_ai_pipeline.py
++++ b/tests/test_ai_pipeline.py
+@@ -164,7 +164,7 @@ class PipelineDBTests(unittest.TestCase):
+             return claim_next(c,self.settings)
+ 
+     def test_http_request_confirmation_results_and_private_image(self):
+-        self.settings=replace(self.settings,feedback_enabled=True)
++        self.settings=replace(self.settings,feedback_enabled=True,grading_votes_enabled=True)
+         from main import app
+         from service_auth import get_current_user
+         app.dependency_overrides[get_current_user]=lambda:{'id':self.owner,'timezone':'Asia/Seoul'}
+@@ -197,7 +197,12 @@ class PipelineDBTests(unittest.TestCase):
+                 with self.app_connection() as c:job=claim_next(c,self.settings)
+                 state=http.get(url+'/status').json()
+                 self.assertEqual((state['status'],state['stage'],state['itemCount'],state['processedItemCount']),('PROCESSING','EVALUATING',1,0))
+-                with self.app_connection() as c:evaluate(c,job,self.adapter,self.client,self.settings)
++                with self.app_connection() as c, patch.object(
++                    self.adapter,'run_evaluation_and_feedback', wraps=self.adapter.run_evaluation_and_feedback,
++                ) as vote, patch.object(self.adapter,'run_evaluation', wraps=self.adapter.run_evaluation) as grade:
++                    evaluate(c,job,self.adapter,self.client,self.settings)
++                vote.assert_called_once()
++                self.assertEqual(grade.call_count,3)
+                 r=http.get(url+'/result');self.assertEqual(r.status_code,200,r.text)
+                 self.assertEqual(len(r.json()['items']),1);ev=r.json()['items'][0]['result']['evaluation']
+                 self.assertEqual(ev['scoreScale'],'LEVEL_3');self.assertEqual(ev['transcriptionVersion'],2)
+diff --git a/worker.py b/worker.py
+index 1b6e189..65bbe7d 100644
+--- a/worker.py
++++ b/worker.py
+@@ -149,7 +149,7 @@ def transcribe(c,job,adapter,client,*,cancel=None):
+             ver=c.execute('SELECT * FROM public.transcription_versions WHERE id=%s AND owner_id=%s',(vid,owner)).fetchone()
+             queue_job(c,owner,sub,job['pipeline_request_id'],'EVALUATION',ver)
+ 
+-def generate_feedback(c,job,tr,item_index,adapter,client,settings,*,database_lock=None):
++def generate_feedback(c,job,tr,item_index,adapter,client,settings,*,database_lock=None,prepared_feedback=None):
+     """평가 저장 후 선택적으로 첨삭한다. 첨삭 실패는 이미 저장한 평가를 보존한다."""
+     if not settings.feedback_enabled:return
+     guard = database_lock if database_lock is not None else nullcontext()
+@@ -161,17 +161,19 @@ def generate_feedback(c,job,tr,item_index,adapter,client,settings,*,database_loc
+         observe_evaluation(c, job['owner_id'], source['id'])
+         if feedback_exists(c,job['owner_id'],source['id']):return
+     try:
+-        from learner_model import feedback_snapshot
+-        with guard:
+-            learner_store, learner_params = feedback_snapshot(c, job['owner_id'], source['id'])
+-        learner_kwargs = ({'learner_store':learner_store,'learner_id':str(job['owner_id']),
+-                           'learner_params':learner_params} if learner_store else {})
+-        bank=settings.feedback_bank or Path(__file__).parent/'data/feedback_empty_bank.json'
+-        with timed_stage('feedback_adapter',job=job,item_index=item_index):
+-            result=adapter.run_feedback(tr,[{'itemIndex':item_index,'evaluation':source['api_payload'],'rawOutput':source['raw_output']}],
+-                                        answer_keys=None,client=client,bank_path=str(bank),
+-                                        mapping_db=str(settings.feedback_mapping_db) if settings.feedback_mapping_db else None,
+-                                        **learner_kwargs)
++        result = prepared_feedback
++        if result is None:
++            from learner_model import feedback_snapshot
++            with guard:
++                learner_store, learner_params = feedback_snapshot(c, job['owner_id'], source['id'])
++            learner_kwargs = ({'learner_store':learner_store,'learner_id':str(job['owner_id']),
++                               'learner_params':learner_params} if learner_store else {})
++            bank=settings.feedback_bank or Path(__file__).parent/'data/feedback_empty_bank.json'
++            with timed_stage('feedback_adapter',job=job,item_index=item_index):
++                result=adapter.run_feedback(tr,[{'itemIndex':item_index,'evaluation':source['api_payload'],'rawOutput':source['raw_output']}],
++                                            answer_keys=None,client=client,bank_path=str(bank),
++                                            mapping_db=str(settings.feedback_mapping_db) if settings.feedback_mapping_db else None,
++                                            **learner_kwargs)
+         if result.get('contractVersion')!=FEEDBACK or len(result.get('results',[]))!=1:
+             raise ContractError('unsupported feedback response')
+         r=result['results'][0]
+@@ -233,10 +235,29 @@ def evaluate(c,job,adapter,client,settings):
+ 
+         with database_lock, c.transaction():
+             locked_job(c,owner,job['id'],job['lease_token'],'EVALUATION')
++        prepared_feedback = None
++        evaluation_kwargs = dict(answer_keys=None, sub_type=sub['artifact_type'], unit_code=sub['unit_code'],
++                                 meta={'jobId': str(job['id']), 'attempt': 1}, client=client, only_items=[idx])
+         try:
+-            with timed_stage('evaluation_adapter',job=job,item_index=idx):
+-                result=adapter.run_evaluation(tr,answer_keys=None,sub_type=sub['artifact_type'],unit_code=sub['unit_code'],
+-                                             meta={'jobId':str(job['id']),'attempt':1},client=client,only_items=[idx])
++            with timed_stage('evaluation_adapter', job=job, item_index=idx):
++                result = None
++                vote = getattr(adapter, 'run_evaluation_and_feedback', None)
++                if callable(vote) and settings.feedback_enabled and settings.grading_votes_enabled:
++                    try:
++                        from learner_model import feedback_snapshot
++                        with database_lock:
++                            learner_store, learner_params = feedback_snapshot(c, owner)
++                        bank = settings.feedback_bank or Path(__file__).parent / 'data/feedback_empty_bank.json'
++                        voted = vote(tr, **evaluation_kwargs, bank_path=str(bank),
++                                     mapping_db=str(settings.feedback_mapping_db) if settings.feedback_mapping_db else None,
++                                     learner_store=learner_store, learner_id=str(owner), learner_params=learner_params)
++                        result = voted['evaluation']
++                        prepared_feedback = voted['feedback']
++                    except Exception as error:
++                        log.warning('grading vote unavailable job=%s item=%s type=%s',
++                                    job['id'], idx, type(error).__name__)
++                if result is None:
++                    result = adapter.run_evaluation(tr, **evaluation_kwargs)
+             items=result['results']
+             if len(items)!=1 or type(items[0]['itemIndex']) is not int or items[0]['itemIndex']!=idx:
+                 raise ContractError('adapter item identity mismatch')
+@@ -266,7 +287,8 @@ def evaluate(c,job,adapter,client,settings):
+                         job['id'],idx,payload['status'],payload['error']['errorCode'])
+             return None
+ 
+-        generate_feedback(c,job,tr,idx,adapter,client,settings,database_lock=database_lock)
++        generate_feedback(c,job,tr,idx,adapter,client,settings,database_lock=database_lock,
++                          prepared_feedback=prepared_feedback)
+         if result.get('learningContext') is not None:
+             return result['learningContext'], UUID(payload['evaluationId']), result.get('learningContextMeta')
+         return None
+diff --git a/worker_config.py b/worker_config.py
+index e92299a..e96d9f1 100644
+--- a/worker_config.py
++++ b/worker_config.py
+@@ -35,6 +35,7 @@ class WorkerSettings:
+     transcription_retries: int=1
+     review_pages: int=2
+     review_model: str|None=None
++    grading_votes_enabled: bool=False
+ 
+ def worker_settings():
+     project_dir=Path(__file__).resolve().parent
+@@ -56,6 +57,8 @@ def worker_settings():
+     if mock not in ('0','1'):raise DatabaseConfigurationError('invalid AI_MOCK')
+     feedback=val('AI_FEEDBACK_ENABLED','false')
+     if feedback not in ('true','false'):raise DatabaseConfigurationError('invalid AI_FEEDBACK_ENABLED')
++    grading_votes=val('AI_GRADING_VOTES_ENABLED','false')
++    if grading_votes not in ('true','false'):raise DatabaseConfigurationError('invalid AI_GRADING_VOTES_ENABLED')
+     bank,mapping=path('AI_FEEDBACK_BANK_PATH'),path('AI_FEEDBACK_MAPPING_DB')
+     if mapping and not bank:raise DatabaseConfigurationError('AI_FEEDBACK_MAPPING_DB requires AI_FEEDBACK_BANK_PATH')
+     repo=Path(val('AI_REPO_PATH','../ai'))
+@@ -75,7 +78,8 @@ def worker_settings():
+                           total_seconds=integer('AI_TRANSCRIPTION_TOTAL_SECONDS',300,1,1800),
+                           transcription_retries=integer('AI_TRANSCRIPTION_RETRIES',1,0,3),
+                           review_pages=integer('AI_TRANSCRIPTION_REVIEW_PAGES',2,0,20),
+-                          review_model=val('AI_TRANSCRIPTION_REVIEW_MODEL') or None)
++                          review_model=val('AI_TRANSCRIPTION_REVIEW_MODEL') or None,
++                          grading_votes_enabled=grading_votes=='true')
+ 
+ def make_worker_client(adapter,settings):
+     """.env 비밀 값을 명시적으로 전달한다. 공급자 호출은 이 함수가 하지 않는다."""

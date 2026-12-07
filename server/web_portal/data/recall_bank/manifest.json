@@ -1,0 +1,35 @@
+{
+  "sourceRepository": "2026-capstone-study-stronger/study-stronger-ai",
+  "sourceCommit": "6bfc1c6403ee54857dfb490ec4b07bcd6d9d9bde",
+  "sourcePullRequest": 1,
+  "files": {
+    "20261116_algebra_draft.json": {
+      "sha256": "8a0b551835c373bb451e73e4f81957030b25ac90171c9cee836fd61556830176",
+      "gitBlobSha": "cf933a7f147917a32fbacb85d9999b217b5c77d4"
+    },
+    "20261116_calculus1_draft.json": {
+      "sha256": "1d21bfc59df0433d105556e00000b53ccdac97917b1b035c82a894cb515e974f",
+      "gitBlobSha": "a86d7839a0ff74402b306af8346513bd6b9cc8f6"
+    },
+    "20261116_calculus2_draft.json": {
+      "sha256": "3c15a76cd67271020d39e94e5a05020cd4470f3fa549235701417288a7e84bb4",
+      "gitBlobSha": "d946b3c0057ba97e8df1d9e64d1a587addc24818"
+    },
+    "20261116_common_math1_draft.json": {
+      "sha256": "8ef3fe22ae564e4d6a7fb9eba6fccc748eacd0e83ef2b1fc88c5b4c563348b43",
+      "gitBlobSha": "ec467262218ce12051354ddf817ef35be86bd415"
+    },
+    "20261116_common_math2_draft.json": {
+      "sha256": "25783e9d0b59906894ae0dad0971bfb02ddbb007db4a1b63da04efd9a07ae7e1",
+      "gitBlobSha": "f5e7f0d66bc47ed5262819b0a435f5aaca4c6387"
+    },
+    "20261116_geometry_draft.json": {
+      "sha256": "0bd6693298ef83c9f7954149010825a08c523b6244db1727d552c1e802f8588a",
+      "gitBlobSha": "48220260ad2cc6aef0d0f7e00f6254b967c970be"
+    },
+    "20261116_probability_statistics_draft.json": {
+      "sha256": "340b3031f1b1fecefe297d36208e9c315c86d13d9a7983d8da967963940777f8",
+      "gitBlobSha": "95b232ceb633a380167411f963495620b0cdf54f"
+    }
+  }
+}

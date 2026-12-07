@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "sourceArchiveSha256": "756f985c8adb059e19e8849e36824868f7c94babb236ed988301bede60d3e1e7",
+  "correctRatePolicy": "READ_LATEST_SERVER_DATABASE",
+  "removedClassificationFields": [
+    "correctRate",
+    "usage"
+  ],
+  "files": {
+    "classification_results.jsonl": {
+      "count": 2167,
+      "sha256": "3d76795457e9bac07ae490793dca005e85400776226b4ec76e9443cb6df5c056",
+      "uncompressedBytes": 3239784,
+      "compressedBytes": 584895
+    },
+    "mapping_proposals.jsonl": {
+      "count": 2144,
+      "sha256": "6ac5452c8bf10531be6a7240f6d636289930a67330cf32213d47235950b48e3b",
+      "uncompressedBytes": 3516488,
+      "compressedBytes": 534047
+    }
+  }
+}
