@@ -1,6 +1,33 @@
 {
-  "status": "building",
+  "status": "verified",
+  "buildDate": "2026-12-08",
+  "kind": "rebuilt-debug-test-apk",
+  "originalBinaryProvided": false,
+  "versionName": "0.10.5",
+  "versionCode": 6,
+  "applicationId": "com.example.study_stronger.websync",
   "sourceTree": "6799169dc26da919186b763ef43c49881f9a6787",
-  "version": "0.10.5+6",
-  "originalBinaryProvided": false
+  "sourceBase": "4b730af8df349580b66d3f371595c099d97d39c7",
+  "patches": [
+    "01-app-beta.patch",
+    "02-app-android.patch"
+  ],
+  "flutterSdk": "3.47.8",
+  "dart": "3.13.7",
+  "ndk": "28.2.13676358",
+  "buildArgs": [
+    "flutter",
+    "build",
+    "apk",
+    "--debug",
+    "--no-pub",
+    "-t",
+    "lib/main_v010.dart",
+    "--dart-define=API_BASE_URL=https://v010.15-134-69-148.sslip.io/api/v1"
+  ],
+  "asset": "study-stronger-android-0.10.5-rebuilt-20261208.apk",
+  "sha256": "3c557ac65942e61aebb4a7c33ff2e1818cb952ab4823551f9cbbf017bbff0ad2",
+  "bytes": 210851403,
+  "certificateSha256": "3e7e6806a130b894db7087fde9fa571c4cbc471d8036d987fa86e0d6936770f1",
+  "physicalDeviceTested": false
 }
